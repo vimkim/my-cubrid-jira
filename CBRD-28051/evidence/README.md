@@ -25,3 +25,15 @@ Engine: vimkim/cubrid `CBRD-28051` (4feafd56f6 engine change, 42671ec188 gtest u
 | SA replay F-C1 (self ref) / F-C2 (DROP superclass) | replay-minor-fix.out | both -1425, schema unchanged |
 | SA replay diamond ADD COLUMN | replay-diamond.out | -1397 for g BIT(1600), h INT OK |
 | native testkit cbrd_28051 (3 cases) | testkit-28051c2.txt | 3/3 success |
+
+## Develop sync (engine 7bcd434255, public TC ebe2fa565, private TC 02fbbe0d3)
+
+pr-flow held `/run all`: private `tc/pr-8844` lacked develop's CBRD-28062 answers (pair with engine #8632). Engine branch: non-force merge of `origin/develop`. Develop took -1425 (`ER_VACUUM_OOS_RECLAIM_DEFERRED`), so the new code is -1426, `ER_LAST_ERROR` -1427.
+
+| Check | File | Result |
+|---|---|---|
+| configure-build-and-install | build-develop-merge.log | exit 0 |
+| ctest | ctest-develop-merge.log | 78/78, exit 0 |
+| native testkit cbrd_28051 (3) | testkit-28051d1.txt | 3/3 |
+| native testkit 1003 | testkit-28051d2.txt | 1/1 |
+| cubrid-pr-tc-base-check --pr 8844 | (console) | PASS / PASS |

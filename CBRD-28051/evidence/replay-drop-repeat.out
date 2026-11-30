@@ -1,0 +1,39 @@
+Execute OK. (0.004795 sec) 
+Execute OK. (0.002894 sec) 
+Execute OK. (0.009889 sec) 
+1 row affected. (0.000900 sec) 
+
+In the command from line 5,
+
+ERROR: Cannot define class dba.c_sub because its fixed-length columns alone make every record at least 16241 bytes, which exceeds the maximum record size (16236 bytes). A record must fit in one page, and fixed-length columns take their full size even when NULL and cannot move to out-of-row storage (OOS). Reduce the size or number of fixed-length columns.
+
+
+In the command from line 6,
+
+ERROR: Cannot define class dba.c_sub because its fixed-length columns alone make every record at least 16241 bytes, which exceeds the maximum record size (16236 bytes). A record must fit in one page, and fixed-length columns take their full size even when NULL and cannot move to out-of-row storage (OOS). Reduce the size or number of fixed-length columns.
+
+
+In the command from line 7,
+
+ERROR: Cannot define class dba.c_sub because its fixed-length columns alone make every record at least 16241 bytes, which exceeds the maximum record size (16236 bytes). A record must fit in one page, and fixed-length columns take their full size even when NULL and cannot move to out-of-row storage (OOS). Reduce the size or number of fixed-length columns.
+
+
+=== <Result of SELECT Command in Line 8> ===
+
+              count(*)
+======================
+                     3
+
+1 row selected. (0.015500 sec) 
+1 row affected. (0.000693 sec) 
+Execute OK. (0.010617 sec) 
+Execute OK. (0.002969 sec) 
+
+=== <Result of SELECT Command in Line 12> ===
+
+              count(*)
+======================
+                     1
+
+1 row selected. (0.009699 sec) 
+Execute OK. (0.001233 sec) 

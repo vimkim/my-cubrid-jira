@@ -37,3 +37,12 @@ pr-flow held `/run all`: private `tc/pr-8844` lacked develop's CBRD-28062 answer
 | native testkit cbrd_28051 (3) | testkit-28051d1.txt | 3/3 |
 | native testkit 1003 | testkit-28051d2.txt | 1/1 |
 | cubrid-pr-tc-base-check --pr 8844 | (console) | PASS / PASS |
+
+## pr-flow attempt 3 (engine fe04a2e1a4)
+
+| Check | File | Result |
+|---|---|---|
+| build-and-install | build-attempt3.log | exit 0 |
+| ctest | ctest-attempt3.log | 78/78 |
+| static check 7bcd434255..fe04a2e1a4 | static-check-attempt3.txt | 0 new |
+| repeated rejected DROP (SA) | replay-drop-repeat.out | -1426 x3, schema intact |

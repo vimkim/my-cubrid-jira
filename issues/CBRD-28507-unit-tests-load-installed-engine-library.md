@@ -42,7 +42,7 @@ ldd "$BUILD_DIR/bin/test_oos_bestspace" | grep libcubridsa
 
 ### 빈틈 2: fixture가 configure 시점의 `PATH`와 `CUBRID`를 고정한다
 
-- `unit_tests/oos/CMakeLists.txt`의 DB fixture는 `cmake -E env "CUBRID=$ENV{CUBRID}" ... "PATH=$ENV{PATH}"`로 `scripts/setup_unittestdb.sh`를 실행한다. 이 스크립트가 `cubrid createdb`를 호출한다. `unit_tests/system_catalog/CMakeLists.txt`도 같은 방식을 쓴다.
+- `unit_tests/oos/CMakeLists.txt`의 DB fixture는 `cmake -E env "CUBRID=$ENV{CUBRID}" ... "PATH=$ENV{PATH}"` 로 `scripts/setup_unittestdb.sh`를 실행한다. 이 스크립트가 `cubrid createdb`를 호출한다. `unit_tests/system_catalog/CMakeLists.txt`도 같은 방식을 쓴다.
 - `$ENV{...}`는 configure할 때 값이 결정되어 `CTestTestfile.cmake`에 그대로 기록된다. 그래서 fixture는 빌드한 commit이 아니라 설치본의 `cubrid`로 DB를 만든다. configure 뒤에 `$CUBRID`를 바꾸면 그 설치본조차 아닌, configure 당시의 설치본을 실행한다.
 - 관찰(CBRD-28468 분석, Hyung-Gyu Ryoo): 이 경우 실행된 `cubrid`가 "Symbol `prm_Def' has different size in shared object" 경고를 낸 뒤 `sysprm_check_id_order ()`의 assert로 종료되었다.
 

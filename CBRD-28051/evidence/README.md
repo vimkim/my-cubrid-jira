@@ -14,3 +14,14 @@ Engine: vimkim/cubrid `CBRD-28051` (4feafd56f6 engine change, 42671ec188 gtest u
 | Native testkit SQL: new TCs with answers | 2/2 success | testkit-28051a3.txt |
 | Native testkit SQL: 1003 old answer / new answer | 1 fail (expected) / 1 success | testkit-28051b1.txt, testkit-28051b2.txt |
 | gha-ci `/run all` | run 46401960174, cubrid-ci-watch #151 | ci-trigger-time.txt, ci-watch-register.txt |
+
+## Review minor fixes (pr-flow minor_and_greptile attempt 1, engine 37dd43c4cc, TC c90b50552)
+
+| Check | File | Result |
+|---|---|---|
+| configure-build-and-install (debug_gcc) | build-minor-fix.log | exit 0 |
+| ctest | ctest-minor-fix.log | 74/74, exit 0; `LoaderRejectsEveryBigoneUserRecord` now selected and OK |
+| cubrid-static-check 42671ec188..37dd43c4cc | static-check-minor-fix.txt | 0 new findings, exit 0 |
+| SA replay F-C1 (self ref) / F-C2 (DROP superclass) | replay-minor-fix.out | both -1425, schema unchanged |
+| SA replay diamond ADD COLUMN | replay-diamond.out | -1397 for g BIT(1600), h INT OK |
+| native testkit cbrd_28051 (3 cases) | testkit-28051c2.txt | 3/3 success |

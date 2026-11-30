@@ -1,0 +1,29 @@
+Execute OK. (0.014127 sec) 
+Execute OK. (0.011532 sec) 
+Execute OK. (0.014643 sec) 
+Execute OK. (0.013404 sec) 
+1 row affected. (0.003213 sec) 
+
+=== <Result of SELECT Command in Line 6> ===
+
+           id   octet_length(v)
+===============================
+            1             16100
+
+1 row selected. (0.001369 sec) 
+
+In the command from line 7,
+
+ERROR: The record cannot be stored because its size (16352 bytes) exceeds the maximum record size (16236 bytes) after moving eligible variable-length columns to out-of-row storage (OOS). A record must fit in one page. Reduce the size of fixed-length, small variable-length, or STORAGE FORCE_INLINE columns.
+
+Execute OK. (0.029188 sec) 
+
+=== <Result of SELECT Command in Line 9> ===
+
+              count(*)
+======================
+                     3
+
+1 row selected. (0.039791 sec) 
+1 row affected. (0.001775 sec) 
+Execute OK. (0.002359 sec) 

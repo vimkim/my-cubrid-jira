@@ -71,7 +71,7 @@ MVCC 비활성 여부는 OOS 사용 가능 여부와 무관하다. MVCC 비활�
 | 대상 | 현재 | 예외로 남기지 않는 이유 | 처리 |
 |---|---|---|---|
 | 핵심 11개 카탈로그 (`_db_class`, `_db_query_spec` 등) | `catcls_put_or_value_into_record()`가 레코드를 직접 조립해 OOS 변환을 우회한다 | `OR_CLASSREP`이 있는 정규 포맷 클래스다. MVCC가 활성이라 남기면 수명 관리 층도 남는다. 클래스 객체를 SQL 뷰용으로 옮겨 적은 사본이다 | 조립한 레코드를 기존 OOS 변환(`heap_prepare_oos_record`)에 통과시킨다. catcls 내부 독자가 stub을 Resolve하는지 확인한다 |
-| workspace 경로로 기록되는 시스템 클래스 (`_db_histogram`, `_db_trigger`, `_db_stored_procedure_code`, `_db_ha_apply_info` 등) | `locator_finalize_oos_record()`의 `oid_is_system_class()` 제외와 bigone 거절 예외(`heap_file.c:15593-15599`) | 실측 `REC_BIGONE`이 가장 많은 곳이다. `_db_stored_procedure_code`의 `scode`/`ocode`는 `varchar(1073741823)`(`schema_system_catalog_install.cpp:892-894`)라 큰 PL/CSQL 프로시저는 heap 한계를 넘을 수 있다(미실측). `_db_ha_apply_info.copied_log_path`는 `varchar(4096)`이라 4KiB 페이지에서 한계를 넘을 수 있다 | 제외 조건을 `OID_IS_ROOTOID`로 좁힌다. 서버 측 raw 독자를 조사한다. `_db_histogram` 고유 검증(lockless 조회, 반복 통계 갱신 비용)은 `CBRD-28537`에서 한다 |
+| workspace 경로로 기록되는 시스템 클래스 (`_db_histogram`, `_db_trigger`, `_db_stored_procedure_code`, `_db_ha_apply_info` 등) | `locator_finalize_oos_record()`의 `oid_is_system_class()` 제외와 bigone 거절 예외(`heap_file.c:15593-15599`) | 실측 `REC_BIGONE`이 가장 많은 곳이다. `_db_stored_procedure_code`의 `scode`/`ocode`는 `varchar(1073741823)`(`schema_system_catalog_install.cpp:892-894`)라 큰 PL/CSQL 프로시저는 heap 한계를 넘는다. 30KB 프로시저 하나가 64KB 레코드로 `REC_BIGONE`에 저장됨을 실측했다(§8.5). `_db_ha_apply_info.copied_log_path`는 `varchar(4096)`이라 4KiB 페이지에서 한계를 넘을 수 있다 | 제외 조건을 `OID_IS_ROOTOID`로 좁힌다. 서버 측 raw 독자를 조사한다. `_db_histogram` 고유 검증(lockless 조회, 반복 통계 갱신 비용, vacuum 회수)은 `CBRD-28537`에서 마쳤고, 제외 해제는 이 단계에서 다른 클래스와 함께 한다 |
 | SA `compactdb -S` | 사용자 테이블에 `REC_BIGONE`을 기록한다(24KB 실측) | 원칙을 직접 위반하는 결함이다 | `CBRD-27924` |
 | HA 복제 적용 (`xlocator_repl_force`) | master 레코드 이미지를 그대로 저장한다 | master가 원칙을 지키면 replica도 지켜진다 | 거절 대신 debug assert로 확인한다. replica에서 거절하면 복제가 멈추기 때문이다 |
 
@@ -93,7 +93,7 @@ MVCC 비활성 여부는 OOS 사용 가능 여부와 무관하다. MVCC 비활�
 해석은 다음과 같다.
 
 - **쓰기**: OOS가 일관되게 유리하다. `REC_BIGONE`은 overflow 페이지를 페이지 이미지 redo와 undo 이미지로 로깅하지만, OOS 삽입의 undo는 VFID뿐이고 vacuum 삭제는 이미지 없는 redo다. 자주 갱신되는 큰 카탈로그 행을 `REC_BIGONE`에서 OOS로 옮기는 근거가 된다.
-- **읽기 (결함)**: 조기 크기 확인 없이는 OOS 읽기가 page fetch +34–76%였다. 클라이언트로 값을 가져올 때 `heap_record_replace_oos_oids`가 체인을 모두 읽은 뒤에야 copy area 부족(`S_DOESNT_FIT`)을 알고, 재요청 때 체인을 다시 읽기 때문이다. stub의 전체 길이로 먼저 크기를 확인하면 사라진다. 이 결함은 클라이언트로 가져오는 큰 OOS 행 전체(사용자 테이블 포함)에 해당하며 별도 이슈로 분리한다. 카탈로그 전환은 이 수정 위에서 측정한다.
+- **읽기 (결함)**: 조기 크기 확인 없이는 OOS 읽기가 page fetch +34–76%였다. 클라이언트로 값을 가져올 때 `heap_record_replace_oos_oids`가 체인을 모두 읽은 뒤에야 copy area 부족(`S_DOESNT_FIT`)을 알고, 재요청 때 체인을 다시 읽기 때문이다. stub의 전체 길이로 먼저 크기를 확인하면 사라진다. 이 결함은 클라이언트로 가져오는 큰 OOS 행 전체(사용자 테이블 포함)에 해당하며 `CBRD-28550`으로 분리해 구현 중이다. 카탈로그 전환은 이 수정 위에서 측정한다.
 - **읽기 (중간 크기)**: OOS 기준(16KiB 페이지에서 약 4KB)과 페이지 크기 사이 값은 기존에 한 페이지 inline이지만 OOS에서는 heap 페이지와 OOS 페이지 두 개를 읽어 +44%다. 다만 히스토그램 하나당 2–15회의 버퍼 히트이고, 통계가 바뀐 뒤 클라이언트당 한 번 생긴다. 같은 조건에서 cold 디스크 읽기는 36% 적고 WAL은 37% 적다. 따라서 시스템 클래스에 별도 OOS 기준을 두지 않고 기존 자동 기준을 유지한다. 히스토그램보다 자주 읽히는 카탈로그가 있으면 Phase 0에서 다시 판단한다.
 - **공간**: 전체 페이지 수는 비슷하다(조건에 따라 −39%~+8%). 반복 갱신 직후에는 이전 체인이 vacuum log block 단위로 늦게 회수되어 일시적으로 2배가 되지만, 동시성 스트레스에서 한정된 범위에 머물렀다.
 - **정합성**: debug 빌드 동시성 스트레스(4K/16K, 120초, 통계 반복 갱신과 재컴파일/값 읽기)에서 오류 0건, checkdb 정상이었다. 단 checkdb는 아직 OOS 참조를 검사하지 않으므로(`CBRD-28275`) 약한 근거다.
@@ -102,9 +102,9 @@ MVCC 비활성 여부는 OOS 사용 가능 여부와 무관하다. MVCC 비활�
 
 ### 7. 후속 POC 계획
 
-**선행 조건**: OOS 클라이언트 fetch의 이중 읽기 수정(조기 크기 확인)을 먼저 적용하거나 POC에 포함해 측정한다. POC는 `CBRD-28537` POC의 제외 판단 함수 `oid_is_oos_excluded_class()`를 이어받아, 예외를 클래스 객체 하나로 좁히는 방식으로 진행한다.
+**선행 조건**: OOS 클라이언트 fetch의 이중 읽기 수정(`CBRD-28550`, 조기 크기 확인)을 먼저 적용하거나 POC에 포함해 측정한다. POC는 `CBRD-28537` POC의 제외 판단 함수 `oid_is_oos_excluded_class()`를 이어받아, 예외를 클래스 객체 하나로 좁히는 방식으로 진행한다. `CBRD-28537`은 제품 코드를 만들지 않고, `_db_histogram`의 제외 해제는 Phase 1에 흡수한다. 같은 판단 함수를 두 번 고치고 두 번 리뷰하지 않기 위해서다.
 
-1. **Phase 0**: 클래스 객체 외 `REC_BIGONE` 금지 assert를 넣고, §8의 실측 시나리오와 `createdb`(4KiB, 16KiB)로 남은 생성 경로를 모두 찾는다. 변경 전 기준선을 `CBRD-28537`과 같은 방식(저장 형태, WAL, page fetch, cold read)으로 측정한다. 시나리오는 20KB 뷰(`_db_query_spec`), 큰 트리거, 35KB 파티션, 큰 SP 코드, 250컬럼 DDL, 그리고 4KB~페이지 크기 사이 값이다.
+1. **Phase 0**: 클래스 객체 외 `REC_BIGONE` 금지 assert를 넣고, §8의 실측 시나리오와 `createdb`(4KiB, 16KiB)로 남은 생성 경로를 모두 찾는다(완료, §8.5). 변경 전 기준선을 `CBRD-28537`과 같은 방식(저장 형태, WAL, page fetch, cold read)으로 측정한다. 시나리오는 20KB 뷰(`_db_query_spec`), 큰 트리거, 35KB 파티션, 큰 SP 코드, 250컬럼 DDL, 그리고 4KB~페이지 크기 사이 값이다.
 2. **Phase 1**: workspace 경로 시스템 클래스의 제외를 해제한다. `locator_finalize_oos_record()`와 bigone 거절 조건(`heap_file.c:15593-15599`)이 같은 판단 함수를 쓰게 한다.
 3. **Phase 2**: catcls 경로를 OOS 변환에 통과시킨다.
 4. **Phase 3**: 성능을 다시 측정하고, vacuum `REC_BIGONE` 분기의 도달 불가를 확인한 뒤 제거 범위를 확정한다.
@@ -168,11 +168,33 @@ MVCC 비활성 여부는 OOS 사용 가능 여부와 무관하다. MVCC 비활�
 | HA 복제 적용 (`xlocator_repl_force`) | bigone 거절 예외 경로 | 소스상 예외 경로로 남아 있으며, 본 조사의 런타임 계측에서는 HA 복제를 별도 실행하지 않음 |
 | 사용자 테이블 일반 경로 (SQL DML, workspace, `loaddb -S/-C`, `compactdb -C`) | 차단 완료 (OOS 전환 및 bigone 거절) | 16KiB 계측(`CUBRID_ABORT_ON_HEAP_OVF=1`)에서 `test_oos_sql_bigone` 4/4, `test_oos_sql_storage` 49/49, `test_oos_sql_serial` 3/3, `test_oos_sql_serial_rollback` 5/5, `test_oos_trigger_threshold.sh system` 모두 비카탈로그/비루트 `REC_BIGONE` 0건으로 통과 |
 
+#### 8.5 POC Phase 0 결과: 클래스 객체 외 `REC_BIGONE` 생성 경로 (2026-12-01)
+
+`develop` `95d0fdc4cc` 위의 POC 빌드(`debug_gcc`)에서 `heap_file.c`의 `heap_ovf_insert`/`heap_ovf_update` 호출 6곳 앞에 감지 코드를 넣어, 클래스 객체가 아닌 레코드가 overflow 파일에 쓰일 때마다 위치·클래스·길이를 기록했다. 각 시나리오를 CS 모드와, 새로 만든 DB의 SA 모드(`csql -S`)에서 16KiB, 4KiB 페이지로 실행했다. CS와 SA의 결과는 같았다.
+
+| 시나리오 | 클래스 | 카탈로그 쓰기 경로 | 레코드 길이 | 16KiB | 4KiB | 기록 지점 |
+|---|---|---|---|---|---|---|
+| `createdb` | 없음 (클래스 객체 외 0건) | | | 0 | 0 | |
+| 20KB 뷰 생성 | `_db_query_spec` | catcls | 20,368 | 발생 | 발생 | `heap_update_home` |
+| 21KB로 `ALTER VIEW` | `_db_query_spec` | catcls | 21,380 | 발생 | 발생 | `heap_update_bigone` |
+| 20KB 트리거 동작 | `_db_trigger` | workspace | 20,164 | 발생 | 발생 | `heap_insert_handle_multipage_record` |
+| 값 2000개 리스트 파티션 | `_db_partition` | catcls | 56,096 | 발생 | 발생 | `heap_update_home` |
+| 30KB PL/CSQL 소스 | `_db_stored_procedure_code` | workspace | 64,656–64,768 | 발생 | 발생 | `heap_insert_handle_multipage_record` |
+| 1000버킷 히스토그램 | `_db_histogram` | workspace | 40,128, 갱신 후 72,128 | 발생 | 발생 | `heap_update_home` |
+| 250컬럼 + 1000B 코멘트 | `_db_class` | catcls | 4,220 | 없음 | 발생 | `heap_update_home`, `heap_update_bigone` |
+| 위 테이블에 `ADD COLUMN` | `_db_class` | catcls | 4,236 | 없음 | 발생 | `heap_update_bigone` |
+| 최대 길이 클래스/serial/사용자 코멘트 | 없음 | | | 0 | 0 | |
+
+삭제 경로(`heap_delete_relocation`, `heap_delete_home`)에서는 `REC_BIGONE`이 생기지 않았다. workspace 경로와 catcls 경로 모두에서 `REC_BIGONE`이 생기므로 Phase 1과 Phase 2가 모두 필요하다.
+
+측정 주의: 문자열 값은 저장할 때 압축되므로, 같은 문자를 반복한 값(`'vvvv...'`)은 20KB여도 수백 바이트로 줄어 `REC_BIGONE`이 생기지 않는다. 문자열 카탈로그 행의 시나리오는 무작위 영숫자처럼 압축되지 않는 값으로 만들어야 한다.
+
 ### 9. 관련 이슈
 
 - `CBRD-26978`: `[OOS] [EPIC] TODO 1 - 안정화 및 결함 수정` (상위 에픽)
 - `CBRD-27924`: SA `compactdb` `REC_BIGONE` 경로 해소 및 `heap_may_write_bigone` debug assert (미병합)
-- `CBRD-28537`: `_db_histogram.histogram_values` OOS 적용 POC
+- `CBRD-28537`: `_db_histogram.histogram_values` OOS 적용 POC (검증 완료, 제품 코드 없이 이 POC의 Phase 1에 흡수)
+- `CBRD-28550`: OOS 클라이언트 fetch 이중 읽기 수정 (선행 조건, 구현 중)
 - `CBRD-28051`: DDL fixed-part 크기 검증 (PR #8844, 미병합)
 - `CBRD-28062`: `oos_trigger_threshold` 파라미터 (`a09a504592`)
 - `CBRD-28073`: `_db_serial` `NEXT VALUE` 레코드 형태 유지 수정 (`cbed1d5707`)

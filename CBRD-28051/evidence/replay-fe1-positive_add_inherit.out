@@ -1,0 +1,83 @@
+[0mdirenv: loading ~/gh/cb/CBRD-28051/.envrc
+Preset Mode: debug_gcc
+Install Dir: /home/vimkim/.cub/install/CBRD-28051/debug_gcc
+DB Dir: /home/vimkim/gh/cb/CBRD-28051/.cub-workenv/databases
+Build Dir: /home/vimkim/gh/cb/CBRD-28051/build_preset_debug_gcc
+Execute OK. (0.013218 sec) Committed. (0.001336 sec) 
+Execute OK. (0.004849 sec) Committed. (0.002394 sec) 
+Execute OK. (0.006772 sec) Committed. (0.001526 sec) 
+1 row affected. (0.001221 sec) Committed. (0.001055 sec) 
+Execute OK. (0.003724 sec) Committed. (0.002284 sec) 
+
+=== <Result of SELECT Command in Line 7> ===
+
+  'FP_COLS'             attr_name                    prec  from_class_name     
+===============================================================================
+  'FP_COLS'             'x'                          1600  'fp_b'              
+  'FP_COLS'             'z'                            10  NULL                
+
+2 rows selected. (0.021187 sec) Committed. (0.000137 sec) 
+1 row affected. (0.001043 sec) Committed. (0.001633 sec) 
+
+=== <Result of SELECT Command in Line 9> ===
+
+  'FP_V'                          v            z
+================================================
+  'FP_V'                          1            7
+
+1 row selected. (0.000659 sec) Committed. (0.000019 sec) 
+Execute OK. (0.003769 sec) Committed. (0.001286 sec) 
+Execute OK. (0.005117 sec) Committed. (0.001273 sec) 
+Execute OK. (0.007664 sec) Committed. (0.001632 sec) 
+Execute OK. (0.009320 sec) Committed. (0.001713 sec) 
+1 row affected. (0.000875 sec) Committed. (0.001082 sec) 
+Execute OK. (0.008360 sec) Committed. (0.001513 sec) 
+
+=== <Result of SELECT Command in Line 17> ===
+
+  'FQ_COLS'             class_name            attr_name                    prec  from_class_name     
+=====================================================================================================
+  'FQ_COLS'             'fq_c'                'x'                          1600  'fq_b'              
+  'FQ_COLS'             'fq_c'                'z'                            10  NULL                
+  'FQ_COLS'             'fq_d'                'x'                          1600  'fq_b'              
+  'FQ_COLS'             'fq_d'                'z'                            10  'fq_c'              
+
+4 rows selected. (0.018928 sec) Committed. (0.000153 sec) 
+1 row affected. (0.001021 sec) Committed. (0.003104 sec) 
+
+=== <Result of SELECT Command in Line 19> ===
+
+  'FQ_V'                          v
+===================================
+  'FQ_V'                          1
+
+1 row selected. (0.000631 sec) Committed. (0.000018 sec) 
+Execute OK. (0.003820 sec) Committed. (0.002362 sec) 
+Execute OK. (0.003708 sec) Committed. (0.002290 sec) 
+Execute OK. (0.006823 sec) Committed. (0.001556 sec) 
+Execute OK. (0.007218 sec) Committed. (0.002487 sec) 
+1 row affected. (0.001335 sec) Committed. (0.001688 sec) 
+
+In the command from line 26,
+
+ERROR: The record cannot be stored because its size (16360 bytes) exceeds the maximum record size (16236 bytes) after moving eligible variable-length columns to out-of-row storage (OOS). A record must fit in one page. Reduce the size of fixed-length, small variable-length, or STORAGE FORCE_INLINE columns.
+
+
+=== <Result of SELECT Command in Line 27> ===
+
+  'FR_COLS'             class_name            attr_name                    prec  from_class_name     
+=====================================================================================================
+  'FR_COLS'             'fr_c'                'x'                             8  'fr_a'              
+  'FR_COLS'             'fr_d'                'x'                             8  'fr_a'              
+
+2 rows selected. (0.022023 sec) Committed. (0.000155 sec) 
+1 row affected. (0.001174 sec) Committed. (0.001346 sec) 
+
+=== <Result of SELECT Command in Line 29> ===
+
+  'FR_V'                          v
+===================================
+  'FR_V'                          1
+
+1 row selected. (0.000575 sec) Committed. (0.000018 sec) 
+EXIT=0

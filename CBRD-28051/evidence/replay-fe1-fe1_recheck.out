@@ -1,0 +1,49 @@
+[0mdirenv: loading ~/gh/cb/CBRD-28051/.envrc
+Preset Mode: debug_gcc
+Install Dir: /home/vimkim/.cub/install/CBRD-28051/debug_gcc
+DB Dir: /home/vimkim/gh/cb/CBRD-28051/.cub-workenv/databases
+Build Dir: /home/vimkim/gh/cb/CBRD-28051/build_preset_debug_gcc
+Execute OK. (0.006696 sec) Committed. (0.001309 sec) 
+Execute OK. (0.003753 sec) Committed. (0.003804 sec) 
+Execute OK. (0.008109 sec) Committed. (0.002989 sec) 
+1 row affected. (0.001620 sec) Committed. (0.002373 sec) 
+
+In the command from line 6,
+
+ERROR: The record cannot be stored because its size (16360 bytes) exceeds the maximum record size (16236 bytes) after moving eligible variable-length columns to out-of-row storage (OOS). A record must fit in one page. Reduce the size of fixed-length, small variable-length, or STORAGE FORCE_INLINE columns.
+
+
+=== <Result of SELECT Command in Line 7> ===
+
+  'A6_COLS'             attr_name                    prec  from_class_name     
+===============================================================================
+  'A6_COLS'             'x'                             8  'a6_a'              
+
+1 row selected. (0.023075 sec) Committed. (0.000157 sec) 
+1 row affected. (0.001233 sec) Committed. (0.003824 sec) 
+
+=== <Result of SELECT Command in Line 9> ===
+
+  'A6_V'                          v
+===================================
+  'A6_V'                          1
+
+1 row selected. (0.000662 sec) Committed. (0.000019 sec) 
+Execute OK. (0.005162 sec) Committed. (0.002472 sec) 
+Execute OK. (0.005078 sec) Committed. (0.003594 sec) 
+Execute OK. (0.008286 sec) Committed. (0.002829 sec) 
+1 row affected. (0.001218 sec) Committed. (0.002464 sec) 
+
+In the command from line 15,
+
+ERROR: The record cannot be stored because its size (16356 bytes) exceeds the maximum record size (16236 bytes) after moving eligible variable-length columns to out-of-row storage (OOS). A record must fit in one page. Reduce the size of fixed-length, small variable-length, or STORAGE FORCE_INLINE columns.
+
+
+=== <Result of SELECT Command in Line 16> ===
+
+  'A6_CTRL_X'                  prec  from_class_name     
+=========================================================
+  'A6_CTRL_X'                     8  'a6_ia'             
+
+1 row selected. (0.021564 sec) Committed. (0.000174 sec) 
+EXIT=0

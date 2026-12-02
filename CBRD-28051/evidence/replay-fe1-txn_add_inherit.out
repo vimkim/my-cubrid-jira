@@ -1,0 +1,44 @@
+[0mdirenv: loading ~/gh/cb/CBRD-28051/.envrc
+Preset Mode: debug_gcc
+Install Dir: /home/vimkim/.cub/install/CBRD-28051/debug_gcc
+DB Dir: /home/vimkim/gh/cb/CBRD-28051/.cub-workenv/databases
+Build Dir: /home/vimkim/gh/cb/CBRD-28051/build_preset_debug_gcc
+Execute OK. (0.006587 sec) 
+Execute OK. (0.012513 sec) 
+Execute OK. (0.007624 sec) 
+1 row affected. (0.001467 sec) 
+Execute OK. (0.001724 sec) 
+1 row affected. (0.000526 sec) 
+
+In the command from line 8,
+
+ERROR: The record cannot be stored because its size (16360 bytes) exceeds the maximum record size (16236 bytes) after moving eligible variable-length columns to out-of-row storage (OOS). A record must fit in one page. Reduce the size of fixed-length, small variable-length, or STORAGE FORCE_INLINE columns.
+
+
+=== <Result of SELECT Command in Line 9> ===
+
+  'FT_ROWS'                         count(*)
+============================================
+  'FT_ROWS'                                2
+
+1 row selected. (0.001125 sec) 
+
+=== <Result of SELECT Command in Line 10> ===
+
+  'FT_COLS'             attr_name                    prec  from_class_name     
+===============================================================================
+  'FT_COLS'             'x'                             8  'ft_a'              
+
+1 row selected. (0.021753 sec) 
+2 rows affected. (0.001009 sec) 
+
+=== <Result of SELECT Command in Line 12> ===
+
+  'FT_V'                         id            v
+================================================
+  'FT_V'                          1            1
+  'FT_V'                          2            1
+
+2 rows selected. (0.000547 sec) 
+Execute OK. (0.003218 sec) 
+EXIT=0

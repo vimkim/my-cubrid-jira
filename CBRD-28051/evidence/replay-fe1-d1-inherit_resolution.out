@@ -1,0 +1,50 @@
+[0mdirenv: loading ~/gh/cb/CBRD-28051/.envrc
+Preset Mode: debug_gcc
+Install Dir: /home/vimkim/.cub/install/CBRD-28051/debug_gcc
+DB Dir: /home/vimkim/gh/cb/CBRD-28051/.cub-workenv/databases
+Build Dir: /home/vimkim/gh/cb/CBRD-28051/build_preset_debug_gcc
+Execute OK. (0.005731 sec) Committed. (0.002303 sec) 
+Execute OK. (0.003783 sec) Committed. (0.001205 sec) 
+Execute OK. (0.006737 sec) Committed. (0.002778 sec) 
+1 row affected. (0.001609 sec) Committed. (0.001148 sec) 
+
+In the command from line 6,
+
+ERROR: The record cannot be stored because its size (16356 bytes) exceeds the maximum record size (16236 bytes) after moving eligible variable-length columns to out-of-row storage (OOS). A record must fit in one page. Reduce the size of fixed-length, small variable-length, or STORAGE FORCE_INLINE columns.
+
+
+=== <Result of SELECT Command in Line 7> ===
+
+  'I_C_X'                      prec  from_class_name     
+=========================================================
+  'I_C_X'                         8  'i_a'               
+
+1 row selected. (0.021084 sec) Committed. (0.000111 sec) 
+1 row affected. (0.001250 sec) Committed. (0.003044 sec) 
+Execute OK. (0.003783 sec) Committed. (0.001259 sec) 
+Execute OK. (0.003648 sec) Committed. (0.002284 sec) 
+Execute OK. (0.006496 sec) Committed. (0.001581 sec) 
+1 row affected. (0.001122 sec) Committed. (0.001146 sec) 
+
+In the command from line 13,
+
+ERROR: The record cannot be stored because its size (16356 bytes) exceeds the maximum record size (16236 bytes) after moving eligible variable-length columns to out-of-row storage (OOS). A record must fit in one page. Reduce the size of fixed-length, small variable-length, or STORAGE FORCE_INLINE columns.
+
+
+=== <Result of SELECT Command in Line 14> ===
+
+  'D_C_X'                      prec  from_class_name     
+=========================================================
+  'D_C_X'                         8  'd_a'               
+
+1 row selected. (0.020783 sec) Committed. (0.000180 sec) 
+1 row affected. (0.001297 sec) Committed. (0.002174 sec) 
+
+=== <Result of SELECT Command in Line 16> ===
+
+  'D_C_V'                         v
+===================================
+  'D_C_V'                         1
+
+1 row selected. (0.000655 sec) Committed. (0.000018 sec) 
+EXIT=0

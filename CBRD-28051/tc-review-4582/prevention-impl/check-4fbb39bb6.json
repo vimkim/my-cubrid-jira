@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "result": "FAIL",
+  "repo": "/home/vimkim/gh/cubrid-testcases/tc-pr-8844",
+  "branch": "4fbb39bb6",
+  "head": "4fbb39bb60fe5de93117140d44410e6ee98faf07",
+  "base": "origin/develop",
+  "merge_base": "464d9f6c325605ffe6bd4b1adb332d08196cd691",
+  "strict": false,
+  "rulebook": {
+    "path": "sql/rules/writing-rules.md",
+    "synced_commit": "ebe52dcbb8d1e97ffe68316ce8d92baf75c9c377",
+    "synced_blob": "176a848a93dc1a9a8ad5d728416e309c0e0abdec",
+    "base_blob": "176a848a93dc1a9a8ad5d728416e309c0e0abdec",
+    "changed": false
+  },
+  "files": [
+    {
+      "path": "sql/_01_object/_01_type/_002_bit_varbit/answers/1003.answer",
+      "status": "M",
+      "checked": false,
+      "skipped_reason": "answer or plan file: checked with its .sql"
+    },
+    {
+      "path": "sql/_01_object/_01_type/_002_bit_varbit/cases/1003.sql",
+      "status": "M",
+      "checked": true
+    },
+    {
+      "path": "sql/_36_guava/cbrd_26659/answers/cbrd_26659_oos_bigone.answer",
+      "status": "M",
+      "checked": false,
+      "skipped_reason": "answer or plan file: checked with its .sql"
+    },
+    {
+      "path": "sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_bigone.sql",
+      "status": "M",
+      "checked": true
+    },
+    {
+      "path": "sql/_36_guava/cbrd_28051/answers/cbrd_28051_fixed_part_ddl.answer",
+      "status": "A",
+      "checked": false,
+      "skipped_reason": "checked with its .sql"
+    },
+    {
+      "path": "sql/_36_guava/cbrd_28051/answers/cbrd_28051_force_inline_add_column.answer",
+      "status": "A",
+      "checked": false,
+      "skipped_reason": "checked with its .sql"
+    },
+    {
+      "path": "sql/_36_guava/cbrd_28051/answers/cbrd_28051_self_ref_drop_super.answer",
+      "status": "A",
+      "checked": false,
+      "skipped_reason": "checked with its .sql"
+    },
+    {
+      "path": "sql/_36_guava/cbrd_28051/cases/cbrd_28051_fixed_part_ddl.sql",
+      "status": "A",
+      "checked": true
+    },
+    {
+      "path": "sql/_36_guava/cbrd_28051/cases/cbrd_28051_force_inline_add_column.sql",
+      "status": "A",
+      "checked": true
+    },
+    {
+      "path": "sql/_36_guava/cbrd_28051/cases/cbrd_28051_self_ref_drop_super.sql",
+      "status": "A",
+      "checked": true
+    }
+  ],
+  "commits": [
+    {
+      "sha": "4fbb39bb60fe5de93117140d44410e6ee98faf07",
+      "subject": "[CBRD-28051] Expect -1428 for the fixed-part check and reject the BIT(140000) table of cbrd_26659 at CREATE",
+      "ok": false
+    },
+    {
+      "sha": "15912a2cb70e2163769c24729278dbc9c52bf54c",
+      "subject": "[CBRD-28051] Keep the successful CREATE of 1003 with a col1 that fits in one page",
+      "ok": false
+    },
+    {
+      "sha": "ebe2fa5654318eb23658233f04b38c375f9fb8ff",
+      "subject": "[CBRD-28051] Expect -1426 for the fixed-part check after develop took -1425",
+      "ok": false
+    },
+    {
+      "sha": "c90b50552b760f1e236cea3c89f51cb4d97751c8",
+      "subject": "[CBRD-28051] Add TCs for a self-referencing column and DROP of a superclass",
+      "ok": false
+    },
+    {
+      "sha": "dacaf34cd364ece2bb333c21426777c8b4ea3578",
+      "subject": "[CBRD-28051] Add TCs for the DDL-time fixed-part row size check",
+      "ok": false
+    }
+  ],
+  "waivers": {},
+  "counts": {
+    "error": 8,
+    "warning": 14,
+    "waived": 0,
+    "checked_files": 5,
+    "skipped_files": 0
+  },
+  "findings": [
+    {
+      "severity": "warning",
+      "path": "commit 15912a2cb7",
+      "line": 0,
+      "rule": "sql/AGENTS.md#the-pr",
+      "code": "commit-subject",
+      "message": "'[CBRD-28051] Keep the successful CREATE of 1003 with a col1 that fits in one page' does not start with `Add sql testcase for` or `Revise testcase for`; use that form for the next commit (do not rewrite pushed history)"
+    },
+    {
+      "severity": "warning",
+      "path": "commit 4fbb39bb60",
+      "line": 0,
+      "rule": "sql/AGENTS.md#the-pr",
+      "code": "commit-subject",
+      "message": "'[CBRD-28051] Expect -1428 for the fixed-part check and reject the BIT(140000) table of cbr' does not start with `Add sql testcase for` or `Revise testcase for`; use that form for the next commit (do not rewrite pushed history)"
+    },
+    {
+      "severity": "warning",
+      "path": "commit c90b50552b",
+      "line": 0,
+      "rule": "sql/AGENTS.md#the-pr",
+      "code": "commit-subject",
+      "message": "'[CBRD-28051] Add TCs for a self-referencing column and DROP of a superclass' does not start with `Add sql testcase for` or `Revise testcase for`; use that form for the next commit (do not rewrite pushed history)"
+    },
+    {
+      "severity": "warning",
+      "path": "commit dacaf34cd3",
+      "line": 0,
+      "rule": "sql/AGENTS.md#the-pr",
+      "code": "commit-subject",
+      "message": "'[CBRD-28051] Add TCs for the DDL-time fixed-part row size check' does not start with `Add sql testcase for` or `Revise testcase for`; use that form for the next commit (do not rewrite pushed history)"
+    },
+    {
+      "severity": "warning",
+      "path": "commit ebe2fa5654",
+      "line": 0,
+      "rule": "sql/AGENTS.md#the-pr",
+      "code": "commit-subject",
+      "message": "'[CBRD-28051] Expect -1426 for the fixed-part check after develop took -1425' does not start with `Add sql testcase for` or `Revise testcase for`; use that form for the next commit (do not rewrite pushed history)"
+    },
+    {
+      "severity": "error",
+      "path": "sql/_01_object/_01_type/_002_bit_varbit/cases/1003.sql",
+      "line": 4,
+      "rule": "sql/rules/writing-rules.md#header-and-labels",
+      "code": "header-missing",
+      "message": "the file does not start with a /** ... */ header block that names the issue and lists Coverage:"
+    },
+    {
+      "severity": "error",
+      "path": "sql/_01_object/_01_type/_002_bit_varbit/cases/1003.sql",
+      "line": 4,
+      "rule": "sql/rules/writing-rules.md#header-and-labels",
+      "code": "label-missing",
+      "message": "no `evaluate 'Case N: <expected behavior>';` label; start each case with one"
+    },
+    {
+      "severity": "warning",
+      "path": "sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_bigone.sql",
+      "line": 29,
+      "rule": "sql/rules/writing-rules.md#header-and-labels",
+      "code": "comment-expected-value",
+      "message": "comment may state an expected result ('-- Since CBRD-28051 its fixed-length part alone exceeds the maximum record size,'); put the result after `; result =` in the label"
+    },
+    {
+      "severity": "error",
+      "path": "sql/_36_guava/cbrd_28051/cases/cbrd_28051_fixed_part_ddl.sql",
+      "line": 9,
+      "rule": "sql/rules/writing-rules.md#header-and-labels",
+      "code": "coverage-empty",
+      "message": "`Coverage:` lists no `Case N:` line; list each case as `Case N:  <expected behavior>`"
+    },
+    {
+      "severity": "error",
+      "path": "sql/_36_guava/cbrd_28051/cases/cbrd_28051_fixed_part_ddl.sql",
+      "line": 13,
+      "rule": "sql/rules/writing-rules.md#header-and-labels",
+      "code": "label-missing",
+      "message": "no `evaluate 'Case N: <expected behavior>';` label; start each case with one"
+    },
+    {
+      "severity": "warning",
+      "path": "sql/_36_guava/cbrd_28051/cases/cbrd_28051_fixed_part_ddl.sql",
+      "line": 22,
+      "rule": "sql/rules/writing-rules.md#header-and-labels",
+      "code": "comment-expected-value",
+      "message": "comment may state an expected result ('-- one byte more is rejected'); put the result after `; result =` in the label"
+    },
+    {
+      "severity": "warning",
+      "path": "sql/_36_guava/cbrd_28051/cases/cbrd_28051_fixed_part_ddl.sql",
+      "line": 35,
+      "rule": "sql/rules/writing-rules.md#header-and-labels",
+      "code": "comment-expected-value",
+      "message": "comment may state an expected result ('-- ADD COLUMN on a table with a row: rejected, the schema and the row stay as th'); put the result after `; result =` in the label"
+    },
+    {
+      "severity": "warning",
+      "path": "sql/_36_guava/cbrd_28051/cases/cbrd_28051_fixed_part_ddl.sql",
+      "line": 62,
+      "rule": "sql/rules/writing-rules.md#header-and-labels",
+      "code": "comment-expected-value",
+      "message": "comment may state an expected result ('-- ADD COLUMN on a superclass that pushes only its subclass over the limit: reje'); put the result after `; result =` in the label"
+    },
+    {
+      "severity": "error",
+      "path": "sql/_36_guava/cbrd_28051/cases/cbrd_28051_force_inline_add_column.sql",
+      "line": 8,
+      "rule": "sql/rules/writing-rules.md#header-and-labels",
+      "code": "coverage-empty",
+      "message": "`Coverage:` lists no `Case N:` line; list each case as `Case N:  <expected behavior>`"
+    },
+    {
+      "severity": "error",
+      "path": "sql/_36_guava/cbrd_28051/cases/cbrd_28051_force_inline_add_column.sql",
+      "line": 12,
+      "rule": "sql/rules/writing-rules.md#header-and-labels",
+      "code": "label-missing",
+      "message": "no `evaluate 'Case N: <expected behavior>';` label; start each case with one"
+    },
+    {
+      "severity": "warning",
+      "path": "sql/_36_guava/cbrd_28051/cases/cbrd_28051_force_inline_add_column.sql",
+      "line": 18,
+      "rule": "sql/rules/writing-rules.md#header-and-labels",
+      "code": "comment-expected-value",
+      "message": "comment may state an expected result ('-- fails: row 1 would need 16356 bytes'); put the result after `; result =` in the label"
+    },
+    {
+      "severity": "warning",
+      "path": "sql/_36_guava/cbrd_28051/cases/cbrd_28051_force_inline_add_column.sql",
+      "line": 27,
+      "rule": "sql/rules/writing-rules.md#header-and-labels",
+      "code": "comment-expected-value",
+      "message": "comment may state an expected result ('-- without the large row, the ALTER succeeds'); put the result after `; result =` in the label"
+    },
+    {
+      "severity": "warning",
+      "path": "sql/_36_guava/cbrd_28051/cases/cbrd_28051_force_inline_add_column.sql",
+      "line": 33,
+      "rule": "sql/rules/writing-rules.md#header-and-labels",
+      "code": "comment-expected-value",
+      "message": "comment may state an expected result ('-- control: without FORCE_INLINE the large value moves to OOS, so the ALTER and '); put the result after `; result =` in the label"
+    },
+    {
+      "severity": "error",
+      "path": "sql/_36_guava/cbrd_28051/cases/cbrd_28051_self_ref_drop_super.sql",
+      "line": 1,
+      "rule": "sql/rules/writing-rules.md#header-and-labels",
+      "code": "coverage-missing",
+      "message": "the header block has no `Coverage:` list of `Case N:` lines"
+    },
+    {
+      "severity": "error",
+      "path": "sql/_36_guava/cbrd_28051/cases/cbrd_28051_self_ref_drop_super.sql",
+      "line": 11,
+      "rule": "sql/rules/writing-rules.md#header-and-labels",
+      "code": "label-missing",
+      "message": "no `evaluate 'Case N: <expected behavior>';` label; start each case with one"
+    },
+    {
+      "severity": "warning",
+      "path": "sql/_36_guava/cbrd_28051/cases/cbrd_28051_self_ref_drop_super.sql",
+      "line": 13,
+      "rule": "sql/rules/writing-rules.md#header-and-labels",
+      "code": "comment-expected-value",
+      "message": "comment may state an expected result ('-- 32 + 4 (bound bits) + 8 (self reference) + 16200 (bit(129600)) = 16244 bytes '); put the result after `; result =` in the label"
+    },
+    {
+      "severity": "warning",
+      "path": "sql/_36_guava/cbrd_28051/cases/cbrd_28051_self_ref_drop_super.sql",
+      "line": 23,
+      "rule": "sql/rules/writing-rules.md#header-and-labels",
+      "code": "comment-expected-value",
+      "message": "comment may state an expected result ('-- ALTER ... ADD of a self-referencing column over the limit is rejected'); put the result after `; result =` in the label"
+    }
+  ]
+}

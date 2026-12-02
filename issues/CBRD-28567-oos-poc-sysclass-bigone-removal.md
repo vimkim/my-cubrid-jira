@@ -10,7 +10,7 @@
 
 **영향**: 대상은 큰 뷰 정의, 트리거, 리스트 파티션, PL/CSQL 소스, 히스토그램, 컬럼이 많은 테이블의 카탈로그 행이다. 사용자 테이블 데이터와 SQL 동작은 바뀌지 않는다. 전환하면 이 행들의 쓰기 WAL과 값을 읽지 않는 스캔 비용이 줄고(`CBRD-28537` 실측), heap의 `REC_BIGONE` 처리가 MVCC를 쓰지 않는 클래스 객체 한 경로로 줄어 vacuum/MVCC 코드를 정리할 수 있다. 반대로 OOS 클라이언트 fetch의 이중 읽기(`CBRD-28550`)를 고치지 않고 전환하면 PL/CSQL 호출의 page fetch가 약 24% 늘어나므로 `CBRD-28550`이 선행 조건이다.
 
-**이슈 수행 방안**: `CBRD-28536`의 제안 결정(클래스 객체 단일 예외, workspace 경로와 catcls 경로 전환)을 따른다. 아래 Phase 0–3으로 진행하며 Phase 0–2는 완료했다(클래스 객체 외 `REC_BIGONE` 0건, 정합성 확인, 성능 퇴행은 값 전체 읽기의 소폭 증가뿐). 제품 코드의 형태(토글 제거, assert 위치, 호환성 처리)는 Phase 3 결과로 정한다.
+**이슈 수행 방안**: `CBRD-28536`의 제안 결정(클래스 객체 단일 예외, workspace 경로와 catcls 경로 전환)을 따른다. 아래 Phase 0–3을 완료했다. 클래스 객체 외 `REC_BIGONE` 0건, 정합성 확인, 전환 후 MVCC·vacuum의 `REC_BIGONE` 분기 도달 0건이며, 성능 퇴행은 값 전체 읽기의 소폭 증가뿐이다. 제품 코드 제안은 Description 끝에 정리했다.
 
 ---
 
@@ -84,12 +84,32 @@ catcls가 조립한 레코드를 쓰는 세 곳(`catcls_insert_instance`, `catcl
   - **값 전체 읽기**: 값 하나당 page fetch가 16KiB에서 약 1, 4KiB에서 약 3 늘었다. Phase 1의 트리거 동작 읽기(35 → 45)와 같은 성격으로, OOS chunk 단위 읽기 비용으로 보이며 원인은 Phase 3에서 확인한다. 버퍼가 빈 상태의 디스크 읽기는 같다(32, 83). 뷰 정의는 질의 컴파일 때 클래스 객체에서 읽고 `_db_query_spec`은 카탈로그 조회에서만 읽으므로, 이 증가는 일반 질의 처리에 영향이 없다.
   - **공간**: 같다.
 
-### Phase 3: 남은 확인 (예정)
+### Phase 3: MVCC·vacuum의 `REC_BIGONE` 분기와 남은 확인 (완료)
 
-1. vacuum과 MVCC 조회의 `REC_BIGONE` 분기가 클래스 객체 외에는 도달하지 않음을 assert로 확인하고, 정리 범위를 정한다. 클래스 객체는 MVCC를 쓰지 않으므로 vacuum 대상이 아니다.
-2. HA 복제에서 OOS가 들어 있는 `_db_serial` 행의 적용 경로(`replication.c`)를 확인한다. serial 행 갱신 방식을 바꾸는 `CBRD-28292`와 겹치는지도 본다.
-3. 기존 DB 호환성: 이미 `REC_BIGONE`으로 저장된 카탈로그 행은 그대로 읽혀야 한다. OOS 저장 형식의 부팅 검사(`OOS-ADR-0006`)와의 관계를 정한다.
-4. OOS 값 전체 읽기의 page fetch 증가(4KiB에서 값당 약 3)의 원인을 확인한다. 사용자 테이블에도 해당하면 별도 이슈로 나눈다.
+MVCC 삭제(`heap_delete_bigone`), MVCC 갱신(`heap_update_bigone`), overflow 페이지에서 MVCC 헤더 읽기(`heap_get_mvcc_header`), vacuum(`vacuum_heap_prepare_record`)이 `REC_BIGONE` 레코드에 닿을 때마다 기록하는 계측을 넣었다. Phase 0 시나리오를 실행하고 서버를 내리기 전에 40초 동안 vacuum이 돌도록 기다렸다(debug 빌드, CS 다음 SA). 토글을 끈 실행은 계측이 실제로 동작하는지 보는 대조군이다.
+
+| 분기 | 16KiB 토글 끔 | 16KiB 토글 켬 | 4KiB 토글 끔 | 4KiB 토글 켬 |
+|---|---|---|---|---|
+| `REC_BIGONE` MVCC 삭제 | 4 (뷰, 트리거, 파티션, SP 코드) | 0 | 4 | 0 |
+| `REC_BIGONE` MVCC 갱신 | 1 (뷰) | 0 | 3 (뷰, `_db_class` 2) | 0 |
+| `REC_BIGONE` vacuum | 9 | 0 | 13 | 0 |
+| MVCC 헤더 읽기, 클래스 객체 외 | 45 | 0 | 48 | 0 |
+| MVCC 헤더 읽기, 클래스 객체 (프로세스 수) | 5 | 5 | 11 | 11 |
+
+1. **vacuum·MVCC 분기**: 전환 후에는 MVCC 삭제·갱신과 vacuum이 `REC_BIGONE`을 만나지 않는다. 클래스 객체는 MVCC 헤더 읽기 분기만 쓴다. 클래스 객체를 읽을 때마다 거치는 공통 경로이고, 클래스 객체의 헤더에는 MVCC 정보가 없다. 이에 따른 정리 범위 제안은 다음과 같다.
+   - 제거하고 assert로 대체: `heap_delete_bigone`의 MVCC 분기와 `RVHF_MVCC_DELETE_OVERFLOW` 로그, `heap_update_bigone`의 MVCC 분기, vacuum의 `REC_BIGONE` 처리 전체(삽입 MVCCID 제거와 `RVVAC_REMOVE_OVF_INSID`, 레코드 제거, 복구 시 검사). 복구 인덱스 번호는 디스크에 기록되므로 남기고 처리 함수만 assert로 바꾼다.
+   - 유지: `heap_get_mvcc_header`의 `REC_BIGONE` 분기, 클래스 객체의 MVCC 없는 overflow 삽입·갱신·삭제, `overflow_file.c` 모듈(B-tree, 정렬, extendible hash가 사용).
+2. **기존 DB 호환성**: 이 변경 전 빌드로 만든 DB에는 MVCC가 켜진 카탈로그 `REC_BIGONE` 행이 있을 수 있고, 위 분기를 지우면 vacuum이 그 행에서 실패한다. 11.4 이하 DB는 디스크 호환성 검사로 이미 거절되어 unload/load로만 옮겨지므로, 영향은 출시 전 11.5 DB뿐이다. `OOS-ADR-0006`(accepted, 2026-11-05)은 출시 전 변경이 기존 DB를 읽을 수 없게 만들면 `DISK_STORAGE_FORMAT_REVISION`(현재 1)을 올리라고 정한다. 제품 코드에서 2로 올려 이전 DB를 부팅 시 거절하는 것을 제안한다.
+3. **HA serial 복제 (코드 확인, 실행 안 함)**: 복제 적용기는 serial 행도 사용자 테이블의 OOS 행과 같은 경로(`ws_add_to_repl_obj_list`, `RVREPL_OOS_REUSE` 포함)로 replica에 보낸다. 값을 발급하는 serial 쓰기는 `LOG_REPL_SERIAL_ISSUE_MAGIC` 표시로 replica가 `current_val`과 `started`만 가져간다. serial 행에서 OOS로 가는 열은 코멘트이며, 코멘트는 DDL로만 바뀌고 DDL은 문장으로 복제된다. 또 serial 행이 OOS 기준을 넘는 것은 4KiB 페이지에서 긴 코멘트를 단 경우뿐이다(기준 988B, 16KiB의 기준 약 4KB는 코멘트 상한 1024B보다 크다). 제품 코드 전에 HA 환경 테스트로 확인한다. `CBRD-28292`와의 겹침은 그 구현 때 확인한다.
+4. **값 전체 읽기 비용**: OOS 값 하나를 전부 읽을 때 page fetch가 16KiB에서 약 1, 4KiB에서 약 3 많은 원인은 아직 확인하지 못했다. 카탈로그 행에 한정된 문제가 아니므로 OOS 값 읽기 비용(`CBRD-28064`)과 함께 다룬다.
+
+### 제품 코드 제안
+
+- 토글을 없애고 OOS 제외 판단을 root class로 좁힌다(workspace 경로와 bigone 거절 조건).
+- catcls 세 곳의 OOS 변환과 MVCC 비활성 클래스 헤더 수정을 넣는다.
+- `REC_BIGONE`을 쓰는 heap 6곳에 "클래스 객체만" assert를 두어 원칙을 강제한다(`CBRD-27924`의 debug assert 확장).
+- 위 1의 MVCC·vacuum 분기를 assert로 바꾸고, 저장 형식 revision을 올린다.
+- 검증: HA serial 테스트, 기존 OOS 테스트, QA 회귀.
 
 ### 완료 기준
 

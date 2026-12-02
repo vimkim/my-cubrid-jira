@@ -100,16 +100,27 @@ MVCC 삭제(`heap_delete_bigone`), MVCC 갱신(`heap_update_bigone`), overflow �
    - 제거하고 assert로 대체: `heap_delete_bigone`의 MVCC 분기와 `RVHF_MVCC_DELETE_OVERFLOW` 로그, `heap_update_bigone`의 MVCC 분기, vacuum의 `REC_BIGONE` 처리 전체(삽입 MVCCID 제거와 `RVVAC_REMOVE_OVF_INSID`, 레코드 제거, 복구 시 검사). 복구 인덱스 번호는 디스크에 기록되므로 남기고 처리 함수만 assert로 바꾼다.
    - 유지: `heap_get_mvcc_header`의 `REC_BIGONE` 분기, 클래스 객체의 MVCC 없는 overflow 삽입·갱신·삭제, `overflow_file.c` 모듈(B-tree, 정렬, extendible hash가 사용).
 2. **기존 DB 호환성**: 이 변경 전 빌드로 만든 DB에는 MVCC가 켜진 카탈로그 `REC_BIGONE` 행이 있을 수 있고, 위 분기를 지우면 vacuum이 그 행에서 실패한다. 11.4 이하 DB는 디스크 호환성 검사로 이미 거절되어 unload/load로만 옮겨지므로, 영향은 출시 전 11.5 DB뿐이다. `OOS-ADR-0006`(accepted, 2026-11-05)은 출시 전 변경이 기존 DB를 읽을 수 없게 만들면 `DISK_STORAGE_FORMAT_REVISION`(현재 1)을 올리라고 정한다. 제품 코드에서 2로 올려 이전 DB를 부팅 시 거절하기로 했다(2026-12-02 결정). 개발·CI·QA DB는 다시 만들어야 한다.
-3. **HA serial 복제 (코드 확인, 실행 안 함)**: 복제 적용기는 serial 행도 사용자 테이블의 OOS 행과 같은 경로(`ws_add_to_repl_obj_list`, `RVREPL_OOS_REUSE` 포함)로 replica에 보낸다. 값을 발급하는 serial 쓰기는 `LOG_REPL_SERIAL_ISSUE_MAGIC` 표시로 replica가 `current_val`과 `started`만 가져간다. serial 행에서 OOS로 가는 열은 코멘트이며, 코멘트는 DDL로만 바뀌고 DDL은 문장으로 복제된다. 또 serial 행이 OOS 기준을 넘는 것은 4KiB 페이지에서 긴 코멘트를 단 경우뿐이다(기준 988B, 16KiB의 기준 약 4KB는 코멘트 상한 1024B보다 크다). 제품 코드 전에 HA 환경 테스트로 확인한다. `CBRD-28292`와의 겹침은 그 구현 때 확인한다.
+3. **HA serial 복제 (실행함, 2026-12-03)**: 한 서버에서 컨테이너 두 개로 master/slave를 구성하고(4KiB 페이지, `sync:sync`) 같은 작업을 세 조건으로 돌렸다. 작업은 1,020–1,024B 코멘트를 단 serial의 생성·`NEXT_VALUE`·`ALTER`·`DROP`, 21KB view, 20KB trigger, 251열 테이블, 2,000값 파티션이다.
+
+   | 조건 | slave 적용 | master와 slave 결과 일치 | checkdb | 루트 외 `REC_BIGONE` |
+   |---|---|---|---|---|
+   | 토글 끔(대조군) | 완료 | 일치 | 정상 | 있음(변경 전 동작) |
+   | 토글 켬 | 멈춤 | 불일치 | 정상 | 0 |
+   | 토글 켬, `_db_serial`은 OOS 제외 | 완료 | 일치 | 정상 | 0 |
+
+   토글만 켜면 slave의 적용기가 OOS 스텁이 있는 serial의 첫 `NEXT_VALUE`에서 `HA generic: missing OOS OID while applying replicated heap record`로 멈추고, 같은 지점에서 재시도를 반복한다(두 번 실행해 같은 결과). master는 영향이 없다. 원인은 serial 갱신 경로다. `serial.c`는 행의 저장 형태를 유지한 채(`heap_attrinfo_transform_to_disk_keep_form`) 행 이미지를 `repl_log_insert_serial_issue`로 보내지만 OOS OID는 보내지 않고, replica의 `locator_fixup_oos_oids_in_recdes`는 OID 없는 스텁을 거절한다. `serial.c`의 주석도 `_db_serial` 행이 인라인이라고 전제한다. 앞서 코드만 보고 내린 "복제 경로가 OOS를 처리한다"는 판단은 틀렸다.
+
+   `_db_serial`을 OOS에서 제외해도 원칙은 지켜진다. 파서가 코멘트를 1,024바이트로 제한하고 식별자는 255바이트 이하이므로 serial 행은 약 2.2KB(추정)로 4KiB 페이지의 heap 한도 3,948B보다 작다. Phase 0의 최대 길이 serial 코멘트 시나리오에서도 `REC_BIGONE`은 없었다. serial 복제가 OOS OID를 보내도록 고치는 방안도 있으나 HA 프로토콜과 적용기를 함께 바꿔야 하고 원칙에 주는 이득이 없다.
+
 4. **값 전체 읽기 비용**: OOS 값 하나를 전부 읽을 때 page fetch가 16KiB에서 약 1, 4KiB에서 약 3 많은 원인은 아직 확인하지 못했다. 카탈로그 행에 한정된 문제가 아니므로 OOS 값 읽기 비용(`CBRD-28064`)과 함께 다룬다.
 
 ### 제품 코드 제안
 
-- 토글을 없애고 OOS 제외 판단을 root class로 좁힌다(workspace 경로와 bigone 거절 조건).
+- 토글을 없애고 OOS 제외 판단을 root class와 `_db_serial`로 좁힌다(workspace 경로와 bigone 거절 조건). `_db_serial` 제외는 위 3의 HA 결과에 따른 제안이며 결정 대기다.
 - catcls 세 곳의 OOS 변환과 MVCC 비활성 클래스 헤더 수정을 넣는다.
 - `REC_BIGONE`을 쓰는 heap 6곳에 "클래스 객체만" assert를 두어 원칙을 강제한다(`CBRD-27924`의 debug assert 확장).
 - 위 1의 MVCC·vacuum 분기를 assert로 바꾸고, 저장 형식 revision을 1에서 2로 올린다(결정).
-- 검증: HA serial 테스트, 기존 OOS 테스트, QA 회귀.
+- 검증: 기존 OOS 테스트, HA를 포함한 QA 회귀.
 
 ### 완료 기준
 

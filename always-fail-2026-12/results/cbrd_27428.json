@@ -1,0 +1,43 @@
+{
+  "id": "cbrd_27428",
+  "suite": "sql",
+  "path": "sql/_36_guava/cbrd_27428/cases/cbrd_27428.sql",
+  "verdict": "resolved",
+  "origin_issue": "CBRD-27428",
+  "fix_commit": null,
+  "failing_engines": [
+    {
+      "sha": "0428808972",
+      "pr": 8648,
+      "has_fix": false,
+      "run": 45599229348
+    },
+    {
+      "sha": "8e9a6978f3",
+      "pr": 8747,
+      "has_fix": false,
+      "run": 45599541635
+    },
+    {
+      "sha": "0852ce94b5",
+      "pr": 8767,
+      "has_fix": false,
+      "run": 45780303288
+    }
+  ],
+  "summary": "feature/package에서 #8682(CBRD-26487)가 패키지 소스를 'CREATE OR REPLACE PACKAGE <name> AS'로 저장하는데 #8640의 TC 정답은 작성 원문('create package ... comment')이라 db_package_code 3개 질의가 불일치; CBRD-27527 TC #4386(93b0182c3, 12-01)으로 정답이 갱신된 뒤 같은 PR 재실행 포함 5회 모두 PASS.",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "proposed_commands": [
+    "cubrid-tcr note sql/_36_guava/cbrd_27428/cases/cbrd_27428.sql --suite sql --body \"Resolved on feature/package: 3 FAILs (2026-11-25/26; PRs #8648, #8747, #8767, all based on feature/package 1603ed44af) were an answer mismatch in db_package_code spec_code/body_code (actual 'CREATE OR REPLACE PACKAGE pkg_full AS', answer 'create package pkg_full as ... comment'). The answer from #8640 (TC #4338) was made on a PR head without #8682 (CBRD-26487). It was realigned by TC CUBRID/cubrid-testcases#4386 (93b0182c3, CBRD-27527) together with engine #8685 (7a4c44ce82) on 2026-12-01; since then 5/5 runs pass, including #8648 and #8767.\" --ref run:45780303288"
+  ],
+  "evidence": [
+    "always-fail-2026-12/evidence/cbrd_27428/ancestry.tsv",
+    "always-fail-2026-12/evidence/cbrd_27428/tcc-history.tsv",
+    "always-fail-2026-12/evidence/cbrd_27428/timeline.md",
+    "always-fail-2026-12/evidence/cbrd_27428/failure-45780303288-09.txt",
+    "always-fail-2026-12/evidence/cbrd_27428/failure-45599229348-09.txt"
+  ],
+  "notes": "feature/package only: all 3 failing PRs target feature/package, and the TC (44c0637e1) and its answer revision (93b0182c3) are on the feature/package TC branch, not on cubrid-testcases develop. 'fix' here means the answer revision 93b0182c3 plus engine 7a4c44ce82 (#8685), which no failing engine or TC snapshot had; fix_commit is null because no single engine fix exists. Every failing engine contains c159c8f383 (#8682) and 9afde021c8 (#8640), while the #8640 PR head b7634c5440 lacks c159c8f383. That points to a merge-order mismatch of the answer. The exact engine line that prints the unquoted 'CREATE OR REPLACE PACKAGE <name> AS' was not isolated (probable, not confirmed). #8747's run failed on its PR head before it merged on 11-26; feature/package then carried the same mismatch until 12-01 13:30 KST."
+}

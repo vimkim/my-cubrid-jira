@@ -1,0 +1,88 @@
+{
+  "id": "cbrd_27966",
+  "suite": "shell",
+  "path": "shell/_06_issues/_26_2h/cbrd_27966/cases/cbrd_27966.sh",
+  "verdict": "resolved",
+  "origin_issue": "CBRD-27966",
+  "fix_commit": null,
+  "failing_engines": [
+    {
+      "sha": "1c82ef5d70",
+      "pr": 8775,
+      "has_fix": false,
+      "outcomes": [
+        "ERROR"
+      ],
+      "runs": [
+        46353524690
+      ],
+      "tc_has_revert_6e7744d4a": false
+    },
+    {
+      "sha": "da43258a8c",
+      "pr": 8739,
+      "has_fix": false,
+      "outcomes": [
+        "ERROR"
+      ],
+      "runs": [
+        46354158985
+      ],
+      "tc_has_revert_6e7744d4a": false
+    },
+    {
+      "sha": "758270b5e8",
+      "pr": 8753,
+      "has_fix": false,
+      "outcomes": [
+        "ERROR"
+      ],
+      "runs": [
+        46354787741,
+        46368178134
+      ],
+      "tc_has_revert_6e7744d4a": false
+    },
+    {
+      "sha": "bad59d035e",
+      "pr": 8819,
+      "has_fix": false,
+      "outcomes": [
+        "ERROR"
+      ],
+      "runs": [
+        46373243633,
+        46552358579
+      ],
+      "tc_has_revert_6e7744d4a": false
+    },
+    {
+      "sha": "9631b440cb",
+      "pr": null,
+      "has_fix": false,
+      "outcomes": [
+        "ERROR"
+      ],
+      "runs": [
+        46449932502
+      ],
+      "tc_has_revert_6e7744d4a": false
+    }
+  ],
+  "summary": "엔진 PR #8534(미병합) 전용 TC가 TC PR #4908로 11-30 13:25 develop에 먼저 병합되어, 수정 없는 엔진에서 CBRD-27966 증상(vacuum 미처리 레코드, checkdb assert core)이 재현됨; 21분 뒤 #5251로 revert되어 develop에서 TC가 사라졌고 12-01 02:25Z 이후 실패 없음.",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "proposed_commands": [
+    "cubrid-tcr note shell/_06_issues/_26_2h/cbrd_27966/cases/cbrd_27966.sh --suite shell --body \"Resolved: TC came from tc-private-ex#4908 (draft TC of engine PR CUBRID/cubrid#8534, CBRD-27966), merged to develop 2026-11-30 04:25Z before the engine fix and reverted 04:46Z by #5251 (6e7744d4a). All 7 ERRORs (2026-11-30 06:01Z-12-01 02:25Z, incl. develop run 46449932502) ran TC snapshots taken in that 21-minute window on engines without #8534, and showed the CBRD-27966 symptom ('Num_recs ... expected 0' + checkdb 'Found not vacuumed HEAP record' + vacuum_check_not_vacuumed_rec_header assert core). The TC is not on develop now; re-add PR tc-private-ex#5252 is open and must merge together with engine #8534.\" --ref run:46449932502",
+    "cubrid-tcr link shell/_06_issues/_26_2h/cbrd_27966/cases/cbrd_27966.sh --suite shell --issue CBRD-27966 --relation origin"
+  ],
+  "evidence": [
+    "always-fail-2026-12/evidence/cbrd_27966/ancestry.tsv",
+    "always-fail-2026-12/evidence/cbrd_27966/tcc-history.tsv",
+    "always-fail-2026-12/evidence/cbrd_27966/commits.txt",
+    "always-fail-2026-12/evidence/cbrd_27966/failure-46449932502-16.txt",
+    "always-fail-2026-12/evidence/cbrd_27966/failure-46552358579-15.txt"
+  ],
+  "notes": "cbrd_27966 and cbrd_27966_1 share one cause (same TC PR #4908, same revert #5251, same 7 failing runs and engines, same core in vacuum_check_not_vacuumed_rec_header at vacuum.c:7901). It was a tc_ahead_of_engine case for 21 minutes, but the revert already removed the TC from develop, so develop no longer fails. That makes it resolved, not an active tc_ahead_of_engine: no blocker and no JIRA comment. The CBRD-27966 assignee did the revert and wrote the reason in #5251 ('merged before the engine PR ... fail on the develop engine'), so a comment would repeat it. Every failing TC SHA has merge-base 48cea520d or 3c7afb48b with origin/develop, and none contains the revert. Engine PR #8534 head 2f1d0051c3 PASSes both TCs (run 46715080858). Watch item: the re-add PR CUBRID/cubrid-testcases-private-ex#5252 (OPEN) must not merge before CUBRID/cubrid#8534, or the same failure returns, then as a true tc_ahead_of_engine on develop. CBRD-27966 is in status Develop with no fix commit on origin/develop."
+}

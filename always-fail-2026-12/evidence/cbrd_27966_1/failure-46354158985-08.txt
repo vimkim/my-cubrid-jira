@@ -1,0 +1,60 @@
+# source: http://192.168.1.48:30080/runs/46354158985/shell/shard/08/test-results/linux_shell_64bit_optdebug.xml
+# run: https://github.com/CUBRID/cubrid/actions/runs/46354158985
+== testcase {'classname': 'shell/_06_issues/_26_2h/cbrd_27966_1/cases', 'name': 'shell/_06_issues/_26_2h/cbrd_27966_1/cases/cbrd_27966_1.sh', 'file': 'cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27966_1/cases/cbrd_27966_1.sh', 'time': '303.973'}
+-- error core file or fatal error found
+
+EnvIdentify: EnvId=local[parallel-08]
+Hostname: cubrid-arc-586zc-runner-2ptbr-workflow
+cbrd_27966_1-1 : OK  [case1] cubrid vacuumdb -S after enabling vacuum
+cbrd_27966_1-2 : OK  [case1] server is up and reads b after enabling vacuum
+cbrd_27966_1-3 : NOK [case1] checkdb -C returned 254: case1.out
+ : NOK found core file on host 10.233.104.145(/home/ERROR_BACKUP/AUTO_11.5.0.3136-da43258_20261130_150121)
+<!--HTMLESCAPESTART--><a class=SHELLCORE href="javascript:reportShellCoreIssue('/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27966_1/cases/core.41300', 'AUTO_11.5.0.3136-da43258_20261130_150121', '10.233.104.145', 'null', 'root', '11.5.0.3136-da43258', ' SUMMARY : [Core dumped in vacuum_check_not_vacuumed_rec_header at src/query/vacuum.c:7901]' ) "><i><font color=red>REPORT ISSUE FOR BELOW CRASH</font></i></a><!--HTMLESCAPEEND-->
+=================================== CORE ANALYZER ===================================
+	CORE FILE   : [/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27966_1/cases/core.41300]
+	HOME        : [/home]
+	JAVA_HOME   : [/usr/lib/jvm/java-1.8.0]
+	PROCESS NAME: [cub_admin]
+	SUMMARY     : [Core dumped in vacuum_check_not_vacuumed_rec_header at src/query/vacuum.c:7901]
+	DETAIL STACK:
+--------------------------------------------------------
+#0  0x00007f9ea5fe256f in raise () from /lib64/libc.so.6
+#1  0x00007f9ea5fccee5 in abort () from /lib64/libc.so.6
+#2  0x00007f9ea5fccdb9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+#3  0x00007f9ea5fdac66 in __assert_fail () from /lib64/libc.so.6
+#4  0x00007f9ea4dd8da1 in vacuum_check_not_vacuumed_rec_header (
+    thread_p=0x55e18858b090, oid=0x7ffd76070278, class_oid=<optimized out>, 
+    rec_header=0x7ffd760701c0, btree_node_type=-1)
+    at /__w/cubrid/cubrid/cubrid/src/query/vacuum.c:7901
+#5  0x00007f9ea4dd8e09 in vacuum_check_not_vacuumed_recdes (
+    thread_p=thread_p@entry=0x55e18858b090, oid=oid@entry=0x7ffd76070278, 
+    class_oid=class_oid@entry=0x7ffd76070280, 
+    recdes=recdes@entry=0x7ffd76070290, 
+    btree_node_type=btree_node_type@entry=-1)
+    at /__w/cubrid/cubrid/cubrid/src/query/vacuum.c:7835
+#6  0x00007f9ea50e4720 in heap_chkreloc_next (pgptr=0x7f9e834a2458 "\r", 
+    chk=0x7ffd76070680, thread_p=0x55e18858b090)
+    at /__w/cubrid/cubrid/cubrid/src/storage/heap_file.c:18564
+#7  heap_check_all_pages_by_heapchain (
+    thread_p=thread_p@entry=0x55e18858b090, hfid=hfid@entry=0x7ffd76070774, 
+    chk_objs=chk_objs@entry=0x7ffd76070680, 
+    num_checked=num_checked@entry=0x7ffd76070678)
+    at /__w/cubrid/cubrid/cubrid/src/storage/heap_file.c:17602
+#8  0x00007f9ea50e4ce2 in heap_check_all_pages (
+    thread_p=thread_p@entry=0x55e18858b090, hfid=hfid@entry=0x7ffd76070774)
+    at /__w/cubrid/cubrid/cubrid/src/storage/heap_file.c:17716
+#9  0x00007f9ea50e4fe8 in heap_check_heap_file (
+    thread_p=thread_p@entry=0x55e18858b090, hfid=hfid@entry=0x7ffd76070774)
+    at /__w/cubrid/cubrid/cubrid/src/storage/heap_file.c:17809
+#10 0x00007f9ea50e515d in heap_check_all_heaps (
+    thread_p=thread_p@entry=0x55e18858b090)
+    at /__w/cubrid/cubrid/cubrid/src/storage/heap_file.c:17860
+#11 0x00007f9ea4f520cb in xboot_check_db_consistency (
+    thread_p=0x55e18858b090, check_flag=check_flag@entry=63, 
+    oids=oids@entry=0x0, num_oids=num_oids@entry=0, 
+    index_btid=<optimized out>, index_btid@entry=0x7ffd760708b4)
+    at /__w/cubrid/cubrid/cubrid/src/transaction/boot_sr.c:3888
+#12 0x00007f9ea4a00db6 in boot_check_db_consistency (
+    check_flag=check_flag@entry=63, oids=oids@entry=0x0, 
+    num_oids=num_oids@entry=0, index_btid=index_btid@entry=0x7ffd760708b4)
+    at /__w/cubrid/cubrid/cubrid/src/communication/network_interface_cl.c:4330

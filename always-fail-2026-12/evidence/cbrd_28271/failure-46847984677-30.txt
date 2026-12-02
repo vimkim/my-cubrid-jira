@@ -1,0 +1,40 @@
+# source: http://192.168.1.48:30080/runs/46847984677/shell/shard/30/test-results/linux_shell_64bit_optdebug.xml
+# run: https://github.com/CUBRID/cubrid/actions/runs/46847984677
+== testcase {'classname': 'shell/_06_issues/_26_2h/cbrd_28271/cases', 'name': 'shell/_06_issues/_26_2h/cbrd_28271/cases/cbrd_28271.sh', 'file': 'cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28271/cases/cbrd_28271.sh', 'time': '197.598'}
+-- error core file or fatal error found
+
+EnvIdentify: EnvId=local[parallel-30]
+Hostname: cubrid-arc-586zc-runner-x9488-workflow
+cbrd_28271-1 : OK
+cbrd_28271-2 : OK
+cbrd_28271-3 : NOK sa_crash: csql -S did not run the steps
+ : NOK found core file on host 10.233.104.108(/home/ERROR_BACKUP/AUTO_11.5.0.3148-98a60c1_20261202_193025)
+<!--HTMLESCAPESTART--><a class=SHELLCORE href="javascript:reportShellCoreIssue('/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28271/cases/core.39107', 'AUTO_11.5.0.3148-98a60c1_20261202_193025', '10.233.104.108', 'null', 'root', '11.5.0.3148-98a60c1', ' SUMMARY : [Core dumped in serial_update_serial_object at src/query/serial.c:1760]' ) "><i><font color=red>REPORT ISSUE FOR BELOW CRASH</font></i></a><!--HTMLESCAPEEND-->
+=================================== CORE ANALYZER ===================================
+	CORE FILE   : [/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28271/cases/core.39107]
+	HOME        : [/home]
+	JAVA_HOME   : [/usr/lib/jvm/java-1.8.0]
+	PROCESS NAME: [csql]
+	SUMMARY     : [Core dumped in serial_update_serial_object at src/query/serial.c:1760]
+	DETAIL STACK:
+--------------------------------------------------------
+#0  0x00007f6c0d3df56f in raise () from /lib64/libc.so.6
+#1  0x00007f6c0d3c9fae in abort () from /lib64/libc.so.6
+#2  0x00007f6c0d3c9db9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+#3  0x00007f6c0d3d7c66 in __assert_fail () from /lib64/libc.so.6
+#4  0x00007f6c0c14f075 in serial_update_serial_object (
+    thread_p=0x565274db8a60, pgptr=0x7f6bea0d1458 "\004", 
+    recdesc=0x7ffe94ac5760, attr_info=0x7ffe94ac59c0, 
+    serial_class_oidp=0x7f6c0d3978a8 <oid_Serial_class>, 
+    serial_oidp=0x56527668b000, key_val=0x7ffe94ac5940, prior_val=0x0)
+    at /__w/cubrid/cubrid/cubrid/src/query/serial.c:1760
+#5  0x00007f6c0c1505bc in xserial_get_next_value_internal (
+    thread_p=0x565274db8a60, result_num=result_num@entry=0x56527668af78, 
+    serial_oidp=serial_oidp@entry=0x56527668b000, 
+    num_alloc=num_alloc@entry=1, claimed_entry=claimed_entry@entry=0x0)
+    at /__w/cubrid/cubrid/cubrid/src/query/serial.c:1568
+#6  0x00007f6c0c151261 in xserial_get_next_value (thread_p=0x565274db8a60, 
+    result_num=0x56527668af78, oid_p=0x56527668b000, 
+    cached_num=<optimized out>, num_alloc=1, 
+    is_auto_increment=is_auto_increment@entry=0, 
+    force_set_last_insert_id=false)

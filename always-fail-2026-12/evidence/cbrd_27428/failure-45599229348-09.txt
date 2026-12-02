@@ -1,0 +1,52 @@
+# source: http://192.168.1.48:30080/runs/45599229348/sql/shard/09/test-results/linux_sql_64bit_optdebug.xml
+# run: https://github.com/CUBRID/cubrid/actions/runs/45599229348
+== testcase {'classname': 'sql/_36_guava/cbrd_27428/cases', 'name': 'sql/_36_guava/cbrd_27428/cases/cbrd_27428.sql', 'file': 'cubrid-testcases/sql/_36_guava/cbrd_27428/cases/cbrd_27428.sql', 'time': '0.385'}
+-- failure unexpected result
+** Testcase : sql/_36_guava/cbrd_27428/cases/cbrd_27428.sql - https://github.com/CUBRID/cubrid-testcases/blob/0066eaa50a52f5e32a42aa9a0ceb8ac3edc38bce/sql/_36_guava/cbrd_27428/cases/cbrd_27428.sql
+** Expected : sql/_36_guava/cbrd_27428/answers/cbrd_27428.answer - https://github.com/CUBRID/cubrid-testcases/blob/0066eaa50a52f5e32a42aa9a0ceb8ac3edc38bce/sql/_36_guava/cbrd_27428/answers/cbrd_27428.answer
+
+[Query]
+select pkg_name, owner, spec_code, body_code from db_package_code where pkg_name = 'pkg_full';
+
+[Diff]
+--- answer
++++ actual
+@@ -1,8 +1,8 @@
+ pkg_name    owner    spec_code    body_code    
+-pkg_full     PKG_OWNER     create package pkg_full as
++pkg_full     PKG_OWNER     CREATE OR REPLACE PACKAGE pkg_full AS
+ procedure p (a int);
+ function f (a int) return int;
+-end comment 'pkg_full comment'     create package body pkg_full as
++end     CREATE OR REPLACE PACKAGE BODY pkg_full AS
+ procedure p (a int) as begin null; end;
+ function f (a int) return int as begin return a; end;
+ end     
+
+--- statement boundary ---
+[Query]
+select pkg_name, owner, spec_code, body_code from db_package_code where pkg_name = 'pkg_body_only';
+
+[Diff]
+--- answer
++++ actual
+@@ -1,5 +1,5 @@
+ pkg_name    owner    spec_code    body_code    
+-pkg_body_only     PKG_OWNER     null     create package body pkg_body_only as
++pkg_body_only     PKG_OWNER     null     CREATE OR REPLACE PACKAGE BODY pkg_body_only AS
+ procedure q as begin null; end;
+ end     
+ 
+
+--- statement boundary ---
+[Query]
+select pkg_name, owner, spec_code, body_code from db_package_code where pkg_name = 'pkg_spec_only';
+
+[Diff]
+--- answer
++++ actual
+@@ -1,5 +1,5 @@
+ pkg_name    owner    spec_code    body_code    
+-pkg_spec_only     PKG_OWNER     create package pkg_spec_only as
++pkg_spec_only     PKG_OWNER     CREATE OR REPLACE PACKAGE pkg_spec_only AS
+ procedure r;

@@ -1,0 +1,60 @@
+# source: http://192.168.1.48:30080/runs/46449932502/shell/shard/16/test-results/linux_shell_64bit_optdebug.xml
+# run: https://github.com/CUBRID/cubrid/actions/runs/46449932502
+== testcase {'classname': 'shell/_06_issues/_26_2h/cbrd_27966/cases', 'name': 'shell/_06_issues/_26_2h/cbrd_27966/cases/cbrd_27966.sh', 'file': 'cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27966/cases/cbrd_27966.sh', 'time': '475.556'}
+-- error core file or fatal error found
+
+EnvIdentify: EnvId=local[parallel-16]
+Hostname: cubrid-arc-586zc-runner-wcmb5-workflow
+cbrd_27966-1 : NOK [case1] Num_recs of t is '18547' after enabling vacuum, expected 0
+ : NOK found CHECKDB error on host 10.233.104.168 (/home/ERROR_BACKUP/AUTO_CHECKDB_11.5.0.3129-9631b44_20261201_065019)
+cbrd_27966-2 : NOK [case1] checkdb -C returned 254: Found not vacuumed HEAP record with oid=0|4737|1, class_oid=0|209|2, insert_id=missing, delete_id=6, oldest_mvcc_id=7
+ : NOK found core file on host 10.233.104.168(/home/ERROR_BACKUP/AUTO_11.5.0.3129-9631b44_20261201_065114)
+<!--HTMLESCAPESTART--><a class=SHELLCORE href="javascript:reportShellCoreIssue('/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27966/cases/core.35445', 'AUTO_11.5.0.3129-9631b44_20261201_065114', '10.233.104.168', 'null', 'root', '11.5.0.3129-9631b44', ' SUMMARY : [Core dumped in vacuum_check_not_vacuumed_rec_header at src/query/vacuum.c:7901]' ) "><i><font color=red>REPORT ISSUE FOR BELOW CRASH</font></i></a><!--HTMLESCAPEEND-->
+=================================== CORE ANALYZER ===================================
+	CORE FILE   : [/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27966/cases/core.35445]
+	HOME        : [/home]
+	JAVA_HOME   : [/usr/lib/jvm/java-1.8.0]
+	PROCESS NAME: [cub_server]
+	SUMMARY     : [Core dumped in vacuum_check_not_vacuumed_rec_header at src/query/vacuum.c:7901]
+	DETAIL STACK:
+--------------------------------------------------------
+#0  0x00007f7e61a0756f in raise () from /lib64/libc.so.6
+#1  0x00007f7e619f1ee5 in abort () from /lib64/libc.so.6
+#2  0x0000562a4f3349dc in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+#3  <signal handler called>
+#4  0x00007f7e61a0756f in raise () from /lib64/libc.so.6
+#5  0x00007f7e619f1ee5 in abort () from /lib64/libc.so.6
+#6  0x00007f7e619f1db9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+#7  0x00007f7e619ffc66 in __assert_fail () from /lib64/libc.so.6
+#8  0x00007f7e639731f1 in vacuum_check_not_vacuumed_rec_header (
+    thread_p=0x7f7e60c68b78, oid=0x7f7d65ffa098, class_oid=<optimized out>, 
+    rec_header=0x7f7d65ff9fc0, btree_node_type=-1)
+    at /__w/cubrid/cubrid/cubrid/src/query/vacuum.c:7901
+#9  0x00007f7e63973259 in vacuum_check_not_vacuumed_recdes (
+    thread_p=thread_p@entry=0x7f7e60c68b78, oid=oid@entry=0x7f7d65ffa098, 
+    class_oid=class_oid@entry=0x7f7d65ffa0a0, 
+    recdes=recdes@entry=0x7f7d65ffa0b0, 
+    btree_node_type=btree_node_type@entry=-1)
+    at /__w/cubrid/cubrid/cubrid/src/query/vacuum.c:7835
+#10 0x00007f7e63ab9698 in heap_chkreloc_next (
+    pgptr=0x7f7e380a7208 <incomplete sequence \362>, chk=0x7f7d65ffa4c0, 
+    thread_p=0x7f7e60c68b78)
+    at /__w/cubrid/cubrid/cubrid/src/storage/heap_file.c:18564
+#11 heap_check_all_pages_by_heapchain (thread_p=0x7f7e60c68b78, 
+    hfid=0x7f7d65ffa5b4, chk_objs=0x7f7d65ffa4c0, num_checked=0x7f7d65ffa4bc)
+    at /__w/cubrid/cubrid/cubrid/src/storage/heap_file.c:17602
+#12 0x00007f7e63aba5b5 in heap_check_all_pages (thread_p=0x7f7e60c68b78, 
+    hfid=0x7f7d65ffa5b4)
+    at /__w/cubrid/cubrid/cubrid/src/storage/heap_file.c:18253
+#13 0x00007f7e63abaa68 in heap_check_heap_file (
+    thread_p=thread_p@entry=0x7f7e60c68b78, hfid=hfid@entry=0x7f7d65ffa5b4)
+    at /__w/cubrid/cubrid/cubrid/src/storage/heap_file.c:17809
+#14 0x00007f7e63ababdd in heap_check_all_heaps (
+    thread_p=thread_p@entry=0x7f7e60c68b78)
+    at /__w/cubrid/cubrid/cubrid/src/storage/heap_file.c:17860
+#15 0x00007f7e63b5c8ab in xboot_check_db_consistency (
+    thread_p=thread_p@entry=0x7f7e60c68b78, check_flag=63, 
+    oids=oids@entry=0x7f7c780014c0, num_oids=<optimized out>, 
+    index_btid=<optimized out>)

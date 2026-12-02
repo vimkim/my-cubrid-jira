@@ -1,0 +1,144 @@
+{
+  "id": "cbrd_28414",
+  "suite": "shell",
+  "path": "shell/_06_issues/_26_2h/cbrd_28414/cases/cbrd_28414.sh",
+  "verdict": "stale_base",
+  "origin_issue": "CBRD-28414",
+  "fix_commit": "9874899928778ac61233f37c5f03af6a83305876",
+  "failing_engines": [
+    {
+      "sha": "1f0910d132",
+      "pr": 8780,
+      "has_fix": false,
+      "outcomes": [
+        "FAIL"
+      ],
+      "runs": [
+        46807739686
+      ]
+    },
+    {
+      "sha": "ac988a784c",
+      "pr": 8803,
+      "has_fix": false,
+      "outcomes": [
+        "FAIL"
+      ],
+      "runs": [
+        46808679457
+      ]
+    },
+    {
+      "sha": "8ac7cf5ce6",
+      "pr": 8874,
+      "has_fix": false,
+      "outcomes": [
+        "FAIL"
+      ],
+      "runs": [
+        46808620703
+      ]
+    },
+    {
+      "sha": "fa5c597ba2",
+      "pr": 8792,
+      "has_fix": false,
+      "outcomes": [
+        "FAIL"
+      ],
+      "runs": [
+        46815622972
+      ]
+    },
+    {
+      "sha": "510e2231c1",
+      "pr": 8882,
+      "has_fix": false,
+      "outcomes": [
+        "FAIL"
+      ],
+      "runs": [
+        46822278601
+      ]
+    },
+    {
+      "sha": "276fcfca77",
+      "pr": 8878,
+      "has_fix": false,
+      "outcomes": [
+        "FAIL"
+      ],
+      "runs": [
+        46822927075,
+        46832734827,
+        46844809967,
+        46858655315,
+        46894490370
+      ]
+    },
+    {
+      "sha": "7c8c3b966a",
+      "pr": 8885,
+      "has_fix": false,
+      "outcomes": [
+        "FAIL"
+      ],
+      "runs": [
+        46844322978
+      ]
+    },
+    {
+      "sha": "98a60c1964",
+      "pr": 8754,
+      "has_fix": false,
+      "outcomes": [
+        "FAIL"
+      ],
+      "runs": [
+        46847984677
+      ]
+    },
+    {
+      "sha": "21e8194c82",
+      "pr": 8688,
+      "has_fix": false,
+      "outcomes": [
+        "FAIL"
+      ],
+      "runs": [
+        46849796390
+      ]
+    },
+    {
+      "sha": "d8ddca3888",
+      "pr": 8889,
+      "has_fix": false,
+      "outcomes": [
+        "FAIL"
+      ],
+      "runs": [
+        46879264308
+      ]
+    }
+  ],
+  "summary": "TC #5190(12-02 12:13)이 엔진 수정 #8774(9874899928, 12-02 15:10)보다 먼저 develop에 들어가, 수정이 없는 엔진에서 JDBC로 재실행한 CALL이 hello:1 대신 null을 돌려줘 'CASE2 status=OK result=null' NOK; 수정을 포함한 엔진은 전부 PASS.",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "proposed_commands": [
+    "cubrid-tcr link shell/_06_issues/_26_2h/cbrd_28414/cases/cbrd_28414.sh --suite shell --issue CBRD-28414 --relation origin",
+    "cubrid-tcr signature add shell/_06_issues/_26_2h/cbrd_28414/cases/cbrd_28414.sh --suite shell --id cbrd_28414-case2-null --label \"re-executed prepared CALL returns null instead of hello:1; engine lacks CBRD-28414 fix #8774 (9874899928)\" --text \"CASE2 status=OK result=null\"",
+    "cubrid-tcr blocker add CBRD-28414 --title \"cbrd_28414 (TC tc-private-ex#5190, merged to develop 2026-12-02 03:13Z) needs engine CBRD-28414 / CUBRID/cubrid#8774 (merged 06:10Z)\" --fix-issue CBRD-28414 --pr engine#8774 --pr-optional https://github.com/CUBRID/cubrid-testcases-private-ex/pull/5190 --signature cbrd_28414-case2-null",
+    "cubrid-tcr blockers --key CBRD-28414 --json"
+  ],
+  "evidence": [
+    "always-fail-2026-12/evidence/cbrd_28414/ancestry.tsv",
+    "always-fail-2026-12/evidence/cbrd_28414/tcc-history.tsv",
+    "always-fail-2026-12/evidence/cbrd_28414/commits.txt",
+    "always-fail-2026-12/evidence/cbrd_28414/failure-46822927075-02.txt",
+    "always-fail-2026-12/evidence/cbrd_28414/failure-46815622972-13.txt",
+    "always-fail-2026-12/evidence/cbrd_28414/failure-46879264308-10.txt",
+    "always-fail-2026-12/evidence/cbrd_28414/pr-heads-now.txt"
+  ],
+  "notes": "Clean split over 71 occurrences: every FAIL engine lacks 9874899928 and runs a TC with b3cdcbcab; every engine with the fix PASSes (incl. develop 09a34bf50c, fc874e82ad, f08c159c31). PR #8774's own heads (a859bcc3bb, 153ab104e6) pass because they carry the fix before the squash, which explains has_fix=false there. Expected unblock_action: REBASE_ENGINE (fix merged). Open PRs whose current head still lacks the fix: #8688 (21e8194c82) and #8792 (fa5c597ba2). #8878, #8885, #8754 and #8889 have since rebased and pass, or now contain the fix. Blocker shape mirrors the existing CBRD-28361 (no culprit; the TC landed before the engine fix). The tc-private#N ref may mean cubrid-testcases-private, not -private-ex, so the TC PR is given as a URL."
+}

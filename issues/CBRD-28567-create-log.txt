@@ -1,0 +1,13 @@
+# CBRD-28567 creation log (2026-12-02)
+
+Follow-up POC subtask of CBRD-28536 (user approved creation in the CBRD-28536 session).
+
+## Duplicate check: cubrid-jira-dup candidate-find (15 candidates, complete)
+No duplicate. Related: CBRD-28536 (survey), CBRD-28537 (absorbed POC), CBRD-28550 (prerequisite),
+CBRD-27924, CBRD-28275, CBRD-28292.
+
+## Commands
+cubrid-jira create --project CBRD --type Sub-task --parent CBRD-26978 --summary "[OOS] [POC] 시스템 카탈로그 행의 REC_BIGONE 제거: 클래스 객체 외 OOS 전환 검증" --description-file issues/oos-poc-sysclass-bigone-removal.md --affects-version guava --link-relates CBRD-28537 --yes
+cubrid-jira link CBRD-28567 --type Relates --to CBRD-28536 --yes
+
+Result: https://jira.cubrid.org/browse/CBRD-28567 (Open, Sub-task, Affects guava; Relates CBRD-28537, CBRD-28536)

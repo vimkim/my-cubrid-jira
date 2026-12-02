@@ -56,3 +56,18 @@ pr-flow held `/run all`: private `tc/pr-8844` lacked develop's CBRD-28062 answer
 | native testkit shell cbrd_20145_1 | testkit-28051f1-shell.txt | 1/1 |
 
 /run rerun 46458978180 not posted: engine PR CONFLICTING with develop (develop took -1426/-1427, ER_LAST_ERROR -1428), TC baseline stale in both repos, private develop changed cbrd_20145_1 lock/test1 answers.
+
+## Second develop sync (engine 0b5698b5d8, public TC 4fbb39bb6, private TC 6167d3f4c)
+
+Develop took -1426/-1427; new code -1428, ER_LAST_ERROR -1429.
+
+| Check | File | Result |
+|---|---|---|
+| configure-build-and-install | build-develop-merge2.log | exit 1: develop unit tests test_oos_vacuum_server/test_oos_real_vacuum_server do not compile (heap_alloc_new_pages signature, CBRD-27761), same on origin/develop |
+| build-and-install with local-only NULL patch | build-develop-merge2b.log, local-only-develop-unit-test-fix.patch | exit 0 (patch reverted, not pushed) |
+| ctest | ctest-develop-merge2.log | 82/82 |
+| SQL cbrd_28051 | testkit-28051g2.txt | 3/3 |
+| SQL 1003 | testkit-28051g3.txt | 1/1 |
+| SQL cbrd_26659_oos_bigone (adapted) | testkit-28051g4.txt | 1/1 |
+| shell cbrd_20145_1 | testkit-28051g5.txt | 1/1 |
+| TC baseline | console | PASS/PASS |

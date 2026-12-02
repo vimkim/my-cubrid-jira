@@ -55,3 +55,11 @@ Write `/home/vimkim/gh/my-cubrid-jira/CBRD-28051/no-agent-resolve/report.md`. In
 - any remaining place that still resolves threads
 
 End with a 3-line Korean summary.
+
+## Addendum (user decision, added after kickoff)
+
+The user decided how Greptile threads get resolved. After an agent replies to a Greptile thread, or pushes a fix for it, the agent requests a Greptile re-review by posting `@greptileai review this` on the PR. Greptile then resolves its own threads. Agents still never call `resolveReviewThread`.
+- In pr-flow, after Option A cleanup (whether or not code changed), request the Greptile re-review. pr-flow already posts `@greptileai review this`, so reuse that path. Then count a Greptile thread as handled when Greptile resolves it.
+- If Greptile does not resolve a thread after the re-review, the user resolves it. The gate then needs a bounded wait or a timeout with a clear report. It must not loop.
+- Change the `resolve-greptile-comments` skill to follow this rule: request a re-review instead of resolving.
+- Write this rule in the shared policy (`cubrid-common/references/cubrid-vimkim.md`) next to the no-agent-resolve rule.

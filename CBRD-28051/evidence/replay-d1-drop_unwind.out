@@ -1,0 +1,106 @@
+[0mdirenv: loading ~/gh/cb/CBRD-28051/.envrc
+Preset Mode: debug_gcc
+Install Dir: /home/vimkim/.cub/install/CBRD-28051/debug_gcc
+DB Dir: /home/vimkim/gh/cb/CBRD-28051/.cub-workenv/databases
+Build Dir: /home/vimkim/gh/cb/CBRD-28051/build_preset_debug_gcc
+Execute OK. (0.014342 sec) Committed. (0.002533 sec) 
+Execute OK. (0.004995 sec) Committed. (0.003609 sec) 
+Execute OK. (0.008657 sec) Committed. (0.001531 sec) 
+Execute OK. (0.003456 sec) Committed. (0.002315 sec) 
+1 row affected. (0.000630 sec) Committed. (0.002426 sec) 
+1 row affected. (0.000767 sec) Committed. (0.002456 sec) 
+1 row affected. (0.000767 sec) Committed. (0.002539 sec) 
+Execute OK. (0.000560 sec) Committed. (0.007024 sec) 
+Execute OK. (0.011692 sec) Committed. (0.002967 sec) 
+1 row affected. (0.000633 sec) Committed. (0.003611 sec) 
+
+In the command from line 11,
+
+ERROR: Cannot define class dba.pc because its fixed-length columns alone make every record at least 18536 bytes, which exceeds the maximum record size (16236 bytes). A record must fit in one page, and fixed-length columns take their full size even when NULL and cannot move to out-of-row storage (OOS). Reduce the size or number of fixed-length columns.
+
+
+=== <Result of SELECT Command in Line 12> ===
+
+              count(*)
+======================
+                     1
+
+1 row selected. (0.001284 sec) Committed. (0.000018 sec) 
+
+=== <Result of SELECT Command in Line 13> ===
+
+              count(*)
+======================
+                     1
+
+1 row selected. (0.000303 sec) Committed. (0.000017 sec) 
+
+=== <Result of SELECT Command in Line 14> ===
+
+  super_class_name    
+======================
+  'pa'                
+  'pb'                
+
+2 rows selected. (0.013429 sec) Committed. (0.000066 sec) 
+
+=== <Result of SELECT Command in Line 15> ===
+
+There are no results.
+0 row selected. (0.002469 sec) Committed. (0.000038 sec) 
+
+In line 16, column 1,
+
+ERROR: before ' ; '
+Unknown class "dba.db_trig".
+
+
+=== <Result of SELECT Command in Line 17> ===
+
+  index_name            is_primary_key      
+============================================
+  'pk_pa_id'            'YES'               
+
+1 row selected. (0.018008 sec) Committed. (0.000091 sec) 
+
+In line 18, column 1,
+
+ERROR: before ' ; '
+Unknown class "dba.db_constraint".
+
+fired
+1 row affected. (0.000945 sec) Committed. (0.002403 sec) 
+
+=== <Result of SELECT Command in Line 20> ===
+
+           id
+=============
+            1
+            3
+
+2 rows selected. (0.000651 sec) Committed. (0.000015 sec) 
+
+In the command from line 21,
+
+ERROR: The constraint of the foreign key 'fk_pf_aid' is invalid, due to value '999'.
+
+
+In the command from line 22,
+
+ERROR: The primary key 'pk_pa_id' referred by a foreign key 'fk_pf_aid' is not supposed to be dropped.
+
+
+=== <Result of SELECT Command in Line 23> ===
+
+            i
+=============
+            1
+
+1 row selected. (0.000708 sec) Committed. (0.000016 sec) 
+Execute OK. (0.005235 sec) Committed. (0.001781 sec) 
+
+In the command from line 25,
+
+ERROR: The primary key 'pk_pa_id' referred by a foreign key 'fk_pf_aid' is not supposed to be dropped.
+
+EXIT=0

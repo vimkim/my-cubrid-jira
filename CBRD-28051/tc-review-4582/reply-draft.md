@@ -5,6 +5,9 @@
 - `Revise testcase for 1003: add a header block and case labels`
 - `Revise testcase for cbrd_26659_oos_bigone: make Cases 1 and 2 say that their table does not exist`
 
+이어서 엔진 PR(#8844)의 리뷰 요청(상속 DDL에도 FORCE_INLINE 행 검사)을 반영하면서, 같은 규칙으로 새 TC를 따로 추가했습니다.
+- `Add sql testcase for cbrd_28051: reject inheritance DDL that a FORCE_INLINE row cannot hold`
+
 ## 파일별 변경
 
 **cbrd_28051_fixed_part_ddl.sql / .answer**
@@ -32,5 +35,13 @@
 - CREATE 위 주석에 있던 오류 코드(-1428)는 라벨로 옮기고, "Cases 1 and 2 find no table"이라는 전제만 남겼습니다.
 - 답 파일: +2줄 / -2줄. Case 1, Case 2 라벨 두 줄만 바뀌었습니다. Case 3~7은 바꾸지 않았습니다.
 
+**cbrd_28051_force_inline_inheritance.sql / .answer** (새 TC)
+- 엔진 PR이 `ALTER ... ADD SUPERCLASS`, `INHERIT x OF y`, `DROP SUPERCLASS`, 상위 클래스 컬럼의 `DROP COLUMN`/`RENAME COLUMN`, 상위 클래스의 `DROP TABLE` 에도 FORCE_INLINE 행 검사를 하도록 바뀌어서 추가한 TC입니다.
+- 머리 블록에 `Coverage:` Case 1~10을 두고 케이스마다 `evaluate 'Case N: ...; result = ...';` 라벨을 달았습니다. 기대 결과는 주석이 아니라 라벨에만 적었습니다.
+- Case 1은 대조용 `ADD COLUMN`, Case 2~7은 위 DDL 6종입니다. 모두 `Error:-1397`로 거부되고, 스키마(`db_attribute`, `db_direct_super_class`)가 그대로이며 그 행의 UPDATE가 성공함을 확인합니다. Case 8~9는 큰 행을 지운 뒤 같은 DDL이 허용되는 경우, Case 10은 넓어지는 하위 클래스를 같은 `DROP TABLE` 에서 함께 지우는 경우입니다.
+- 답 파일의 `Error:` 줄은 Case 1~7의 DDL 바로 다음 7줄뿐이고 모두 -1397입니다. 시작과 끝에서 `drop table if exists` 로 정리합니다(하위 클래스부터).
+
 ## 확인
 설치된 CBRD-28051 debug 빌드(0b5698b5d8)로 CTP를 돌렸습니다. 고치기 전 답 파일과 새 결과를 비교해 보니 라벨 줄을 빼면 다섯 파일 모두 같았습니다. 새 답 파일로 다시 돌린 결과는 cbrd_28051 디렉터리 3/3, 1003 1/1, cbrd_26659_oos_bigone 1/1 모두 통과입니다.
+
+새 TC를 포함해 `sql/_36_guava/cbrd_28051` 디렉터리 4/4, 1003 1/1, cbrd_26659_oos_bigone 1/1, 회귀 확인용 `sql/_01_object/_07_alteration` 70/70이 엔진 변경(171a4991d1) 빌드에서 통과했습니다.

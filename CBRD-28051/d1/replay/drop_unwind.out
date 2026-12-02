@@ -1,0 +1,100 @@
+Execute OK. (0.013495 sec) Committed. (0.000709 sec) 
+Execute OK. (0.004980 sec) Committed. (0.000562 sec) 
+Execute OK. (0.011074 sec) Committed. (0.001097 sec) 
+Execute OK. (0.004305 sec) Committed. (0.000530 sec) 
+1 row affected. (0.001034 sec) Committed. (0.000216 sec) 
+1 row affected. (0.000936 sec) Committed. (0.000272 sec) 
+1 row affected. (0.001092 sec) Committed. (0.000208 sec) 
+Execute OK. (0.000847 sec) Committed. (0.004414 sec) 
+Execute OK. (0.014245 sec) Committed. (0.001034 sec) 
+1 row affected. (0.001203 sec) Committed. (0.000444 sec) 
+
+In the command from line 11,
+
+ERROR: Cannot define class dba.pc because its fixed-length columns alone make every record at least 18536 bytes, which exceeds the maximum record size (16236 bytes). A record must fit in one page, and fixed-length columns take their full size even when NULL and cannot move to out-of-row storage (OOS). Reduce the size or number of fixed-length columns.
+
+
+=== <Result of SELECT Command in Line 12> ===
+
+              count(*)
+======================
+                     1
+
+1 row selected. (0.002430 sec) Committed. (0.000041 sec) 
+
+=== <Result of SELECT Command in Line 13> ===
+
+              count(*)
+======================
+                     1
+
+1 row selected. (0.000517 sec) Committed. (0.000026 sec) 
+
+=== <Result of SELECT Command in Line 14> ===
+
+  super_class_name    
+======================
+  'pa'                
+  'pb'                
+
+2 rows selected. (0.019905 sec) Committed. (0.000176 sec) 
+
+=== <Result of SELECT Command in Line 15> ===
+
+There are no results.
+0 row selected. (0.002793 sec) Committed. (0.000067 sec) 
+
+In line 16, column 1,
+
+ERROR: before ' ; '
+Unknown class "dba.db_trig".
+
+
+=== <Result of SELECT Command in Line 17> ===
+
+  index_name            is_primary_key      
+============================================
+  'pk_pa_id'            'YES'               
+
+1 row selected. (0.025022 sec) Committed. (0.000293 sec) 
+
+In line 18, column 1,
+
+ERROR: before ' ; '
+Unknown class "dba.db_constraint".
+
+fired
+1 row affected. (0.001539 sec) Committed. (0.000381 sec) 
+
+=== <Result of SELECT Command in Line 20> ===
+
+           id
+=============
+            1
+            3
+
+2 rows selected. (0.000965 sec) Committed. (0.000021 sec) 
+
+In the command from line 21,
+
+ERROR: The constraint of the foreign key 'fk_pf_aid' is invalid, due to value '999'.
+
+
+In the command from line 22,
+
+ERROR: The primary key 'pk_pa_id' referred by a foreign key 'fk_pf_aid' is not supposed to be dropped.
+
+
+=== <Result of SELECT Command in Line 23> ===
+
+            i
+=============
+            1
+
+1 row selected. (0.001337 sec) Committed. (0.000032 sec) 
+Execute OK. (0.007089 sec) Committed. (0.000670 sec) 
+
+In the command from line 25,
+
+ERROR: The primary key 'pk_pa_id' referred by a foreign key 'fk_pf_aid' is not supposed to be dropped.
+

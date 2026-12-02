@@ -1,0 +1,44 @@
+[0mdirenv: loading ~/gh/cb/CBRD-28051/.envrc
+Preset Mode: debug_gcc
+Install Dir: /home/vimkim/.cub/install/CBRD-28051/debug_gcc
+DB Dir: /home/vimkim/gh/cb/CBRD-28051/.cub-workenv/databases
+Build Dir: /home/vimkim/gh/cb/CBRD-28051/build_preset_debug_gcc
+cubrid-static-check: analyzing 4 files in /mnt/nvme/data-5/tmp/cubrid-static-check-pk37np7p
+# cubrid-static-check `fc874e82ad`..`171a4991d1`
+
+Base is the merge base of `fc874e82ad` and `HEAD`. 4 changed C/C++ files under src/, 2 of them .c/.cpp.
+
+| Check | New | Time |
+| --- | --- | --- |
+| cppcheck (high-signal rules) | 0 | 17 s |
+| clang-tidy (bugprone-*) | 0 | 5 s |
+| Duplicated code (PMD CPD, 100+ tokens, against all of src) | 0 | 8 s |
+| Function complexity (lizard) | 2 | 1 s |
+| Total wall time | | 18 s |
+
+## Function complexity (lizard)
+
+| Function | Location | CCN | Length | |
+| --- | --- | --- | --- | --- |
+| `do_alter_one_clause_with_template` | `src/query/execute_schema.c:460` | 187 → 197 (+10) | 1036 → 1092 (+56) | **large increase** |
+| `do_drop` | `src/query/execute_schema.c:2927` | 9 → 14 (+5) | 54 → 86 (+32) | **large increase** |
+| `sm_delete_class_mop` | `src/object/schema_manager.c:13740` | 60 → 61 (+1) | 392 → 399 (+7) |  |
+| `update_class` | `src/object/schema_manager.c:13295` | 46 → 48 (+2) | 273 → 282 (+9) |  |
+| `check_min_record_size` | `src/object/schema_manager.c:13139` | new, 9 | new, 37 |  |
+| `do_alter_may_widen_instance_attributes` | `src/query/execute_schema.c:15450` | new, 8 | new, 19 |  |
+| `do_save_min_record_sizes` | `src/query/execute_schema.c:15481` | new, 7 | new, 42 |  |
+| `sm_min_record_size` | `src/object/schema_manager.c:13079` | new, 7 | new, 45 |  |
+| `do_check_force_inline_rows_fit_in_hierarchy` | `src/query/execute_schema.c:15368` | new, 6 | new, 31 |  |
+| `do_check_force_inline_rows_fit` | `src/query/execute_schema.c:15415` | new, 6 | new, 22 |  |
+| `do_check_force_inline_rows_of_widened_classes` | `src/query/execute_schema.c:15536` | new, 6 | new, 26 |  |
+| `check_min_record_size_of_subclasses` | `src/object/schema_manager.c:13183` | new, 5 | new, 17 |  |
+| `do_adds_instance_attribute` | `src/query/execute_schema.c:15337` | new, 5 | new, 15 |  |
+| `do_free_min_record_sizes` | `src/query/execute_schema.c:15569` | new, 2 | new, 10 |  |
+
+- 14 changed functions. Flag: CCN +5, length +100 lines, or a new function with CCN ≥ 15.
+
+## Setup notes
+
+- Compile database: `/home/vimkim/gh/cb/CBRD-28051/.lsp/debug_gcc/server/25465eb988a098f3778e2ee6fda9355e5e12744aebd8b5ddab4726485dcaeb47/compile_commands.json`, generated for `/home/vimkim/gh/cb/CBRD-28051`.
+- 2 changed headers. cppcheck and clang-tidy see them only through the changed .c/.cpp files that include them.
+EXIT=1

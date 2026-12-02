@@ -1,0 +1,45 @@
+Execute OK. (0.007123 sec) Committed. (0.000533 sec) 
+Execute OK. (0.004129 sec) Committed. (0.000473 sec) 
+Execute OK. (0.008890 sec) Committed. (0.000937 sec) 
+1 row affected. (0.002178 sec) Committed. (0.000416 sec) 
+Execute OK. (0.002610 sec) Committed. (0.000555 sec) 
+
+=== <Result of SELECT Command in Line 7> ===
+
+  'I_C_X'                      prec  from_class_name     
+=========================================================
+  'I_C_X'                      1600  'i_b'               
+
+1 row selected. (0.028764 sec) Committed. (0.000326 sec) 
+
+In the command from line 8,
+
+ERROR: The record cannot be stored because its size (16356 bytes) exceeds the maximum record size (16236 bytes) after moving eligible variable-length columns to out-of-row storage (OOS). A record must fit in one page. Reduce the size of fixed-length, small variable-length, or STORAGE FORCE_INLINE columns.
+
+Execute OK. (0.004270 sec) Committed. (0.000526 sec) 
+Execute OK. (0.003643 sec) Committed. (0.000524 sec) 
+Execute OK. (0.009721 sec) Committed. (0.001219 sec) 
+1 row affected. (0.001659 sec) Committed. (0.000379 sec) 
+Execute OK. (0.002695 sec) Committed. (0.001846 sec) 
+
+=== <Result of SELECT Command in Line 14> ===
+
+  'D_C_X'                      prec  from_class_name     
+=========================================================
+  'D_C_X'                      1600  'd_b'               
+
+1 row selected. (0.029191 sec) Committed. (0.000332 sec) 
+
+In the command from line 15,
+
+ERROR: The record cannot be stored because its size (16356 bytes) exceeds the maximum record size (16236 bytes) after moving eligible variable-length columns to out-of-row storage (OOS). A record must fit in one page. Reduce the size of fixed-length, small variable-length, or STORAGE FORCE_INLINE columns.
+
+
+=== <Result of SELECT Command in Line 16> ===
+
+  'D_C_V'                         v
+===================================
+  'D_C_V'                         0
+
+1 row selected. (0.001299 sec) Committed. (0.000032 sec) 
+EXIT=0

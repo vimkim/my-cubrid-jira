@@ -1,0 +1,28 @@
+Execute OK. (0.045570 sec) Committed. (0.007919 sec) 
+Execute OK. (0.007227 sec) Committed. (0.000987 sec) 
+Execute OK. (0.016141 sec) Committed. (0.002605 sec) 
+1 row affected. (0.002974 sec) Committed. (0.003624 sec) 
+1 row affected. (0.002546 sec) Committed. (0.004159 sec) 
+Execute OK. (0.103159 sec) Committed. (0.006628 sec) 
+
+=== <Result of SELECT Command in Line 8> ===
+
+  'R_C_X'               data_type                    prec  from_class_name     
+===============================================================================
+  'R_C_X'               'BIT'                        1600  'r_b'               
+
+1 row selected. (0.037321 sec) Committed. (0.000373 sec) 
+
+In the command from line 9,
+
+ERROR: The record cannot be stored because its size (16356 bytes) exceeds the maximum record size (16236 bytes) after moving eligible variable-length columns to out-of-row storage (OOS). A record must fit in one page. Reduce the size of fixed-length, small variable-length, or STORAGE FORCE_INLINE columns.
+
+
+=== <Result of SELECT Command in Line 10> ===
+
+  'R_C_V'                         v
+===================================
+  'R_C_V'                         1
+
+1 row selected. (0.001783 sec) Committed. (0.000044 sec) 
+EXIT=0

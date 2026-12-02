@@ -1,0 +1,112 @@
+[0mdirenv: loading ~/gh/cb/CBRD-28051/.envrc
+Preset Mode: debug_gcc
+Install Dir: /home/vimkim/.cub/install/CBRD-28051/debug_gcc
+DB Dir: /home/vimkim/gh/cb/CBRD-28051/.cub-workenv/databases
+Build Dir: /home/vimkim/gh/cb/CBRD-28051/build_preset_debug_gcc
+Execute OK. (0.009964 sec) Committed. (0.001305 sec) 
+Execute OK. (0.003845 sec) Committed. (0.002249 sec) 
+Execute OK. (0.006644 sec) Committed. (0.001516 sec) 
+1 row affected. (0.001599 sec) Committed. (0.001069 sec) 
+
+In the command from line 6,
+
+ERROR: The record cannot be stored because its size (16356 bytes) exceeds the maximum record size (16236 bytes) after moving eligible variable-length columns to out-of-row storage (OOS). A record must fit in one page. Reduce the size of fixed-length, small variable-length, or STORAGE FORCE_INLINE columns.
+
+
+=== <Result of SELECT Command in Line 7> ===
+
+  'C_C_X'                      prec  from_class_name     
+=========================================================
+  'C_C_X'                         8  'c_a'               
+
+1 row selected. (0.022545 sec) Committed. (0.000160 sec) 
+1 row affected. (0.001366 sec) Committed. (0.002210 sec) 
+Execute OK. (0.003799 sec) Committed. (0.001269 sec) 
+Execute OK. (0.003610 sec) Committed. (0.002318 sec) 
+Execute OK. (0.006756 sec) Committed. (0.001701 sec) 
+1 row affected. (0.001208 sec) Committed. (0.008102 sec) 
+
+In the command from line 13,
+
+ERROR: The record cannot be stored because its size (16357 bytes) exceeds the maximum record size (16236 bytes) after moving eligible variable-length columns to out-of-row storage (OOS). A record must fit in one page. Reduce the size of fixed-length, small variable-length, or STORAGE FORCE_INLINE columns.
+
+
+=== <Result of SELECT Command in Line 14> ===
+
+  'E_C_X'               attr_name                    prec  from_class_name     
+===============================================================================
+  'E_C_X'               'x'                             8  'e_a'               
+
+1 row selected. (0.021828 sec) Committed. (0.000211 sec) 
+1 row affected. (0.001407 sec) Committed. (0.001201 sec) 
+Execute OK. (0.003815 sec) Committed. (0.002280 sec) 
+Execute OK. (0.003723 sec) Committed. (0.001295 sec) 
+Execute OK. (0.005601 sec) Committed. (0.002565 sec) 
+1 row affected. (0.001266 sec) Committed. (0.001155 sec) 
+
+In the command from line 21,
+
+ERROR: The record cannot be stored because its size (16356 bytes) exceeds the maximum record size (16236 bytes) after moving eligible variable-length columns to out-of-row storage (OOS). A record must fit in one page. Reduce the size of fixed-length, small variable-length, or STORAGE FORCE_INLINE columns.
+
+
+=== <Result of SELECT Command in Line 22> ===
+
+  'G_LEAF_PAD'                      count(*)
+============================================
+  'G_LEAF_PAD'                             0
+
+1 row selected. (0.019880 sec) Committed. (0.000186 sec) 
+1 row affected. (0.001352 sec) Committed. (0.001198 sec) 
+Execute OK. (0.003889 sec) Committed. (0.002422 sec) 
+Execute OK. (0.003624 sec) Committed. (0.001236 sec) 
+Execute OK. (0.006716 sec) Committed. (0.002635 sec) 
+1 row affected. (0.001207 sec) Committed. (0.001119 sec) 
+Execute OK. (0.022182 sec) Committed. (0.001941 sec) 
+
+=== <Result of SELECT Command in Line 30> ===
+
+  'M_LEFT'                          count(*)
+============================================
+  'M_LEFT'                                 1
+
+1 row selected. (0.013736 sec) Committed. (0.000187 sec) 
+Execute OK. (0.005134 sec) Committed. (0.001303 sec) 
+1 row affected. (0.001280 sec) Committed. (0.002159 sec) 
+Execute OK. (0.003769 sec) Committed. (0.001256 sec) 
+Execute OK. (0.001943 sec) Committed. (0.002027 sec) 
+1 row affected. (0.001493 sec) Committed. (0.002238 sec) 
+
+=== <Result of SELECT Command in Line 37> ===
+
+  'N_V'                           v
+===================================
+  'N_V'                           1
+
+1 row selected. (0.000719 sec) Committed. (0.000020 sec) 
+Execute OK. (0.003748 sec) Committed. (0.001300 sec) 
+Execute OK. (0.003635 sec) Committed. (0.002298 sec) 
+Execute OK. (0.006043 sec) Committed. (0.001413 sec) 
+1 row affected. (0.001205 sec) Committed. (0.001088 sec) 
+
+In the command from line 43,
+
+ERROR: The record cannot be stored because its size (16356 bytes) exceeds the maximum record size (16236 bytes) after moving eligible variable-length columns to out-of-row storage (OOS). A record must fit in one page. Reduce the size of fixed-length, small variable-length, or STORAGE FORCE_INLINE columns.
+
+
+=== <Result of SELECT Command in Line 44> ===
+
+  'H_C'                        prec  from_class_name     
+=========================================================
+  'H_C'                           8  'h_a'               
+
+1 row selected. (0.021698 sec) Committed. (0.000202 sec) 
+1 row affected. (0.001412 sec) Committed. (0.002239 sec) 
+
+=== <Result of SELECT Command in Line 46> ===
+
+  'V'                   (select v from c_c)  (select v from e_c)  (select v from g_leaf)  (select v from h_c)
+=============================================================================================================
+  'V'                                     1                    1                       1                    1
+
+1 row selected. (0.002109 sec) Committed. (0.000024 sec) 
+EXIT=0

@@ -1,0 +1,24 @@
+## 2026-12-03T03:28:54+09:00 just sync
+Resolved 1 package in 1ms
+   Building cubrid-pr-flow @ file:///home/vimkim/gh/cubrid-pr-flow
+      Built cubrid-pr-flow @ file:///home/vimkim/gh/cubrid-pr-flow
+Prepared 1 package in 389ms
+Uninstalled 1 package in 0.71ms
+Installed 1 package in 1ms
+ ~ cubrid-pr-flow==0.5.0 (from file:///home/vimkim/gh/cubrid-pr-flow)
+Installed 1 executable: cubrid-pr-flow
+Installed /home/vimkim/.local/bin/cubrid-pr-flow
+sync exit=0
+cgroup procs before restart: 1
+active review/fix: []
+## 2026-12-03T03:29:04+09:00 just restart
+PYTHONPATH=src python3 -m cubrid_pr_flow.service restart
+restart completed (cubrid-pr-flow.service)
+restart exit=0
+active
+MainPID=3403495
+ActiveEnterTimestamp=Thu 2026-12-03 03:29:05 KST
+Dec 03 03:29:04 dev2 systemd[2905]: Stopping CUBRID PR Flow Orchestrator...
+Dec 03 03:29:05 dev2 systemd[2905]: Stopped CUBRID PR Flow Orchestrator.
+Dec 03 03:29:05 dev2 systemd[2905]: cubrid-pr-flow.service: Consumed 18.570s CPU time, 72.4M memory peak.
+Dec 03 03:29:05 dev2 systemd[2905]: Started CUBRID PR Flow Orchestrator.

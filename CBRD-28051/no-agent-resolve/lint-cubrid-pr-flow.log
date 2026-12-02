@@ -1,0 +1,20 @@
+## ruff on main 7637625 (repo has no ruff config; compared with bee38d2 baseline)
+17	TRY004 	[ ] type-check-without-type-error
+13	BLE001 	[ ] blind-except
+13	RUF015 	[ ] unnecessary-iterable-allocation-for-first-element
+13	I001   	[*] unsorted-imports
+12	S110   	[ ] try-except-pass
+ 5	PLW1510	[ ] subprocess-run-without-check
+ 4	F401   	[*] unused-import
+ 4	RUF100 	[*] unused-noqa
+ 3	FURB188	[*] slice-to-remove-prefix-or-suffix
+ 2	PIE810 	[ ] multiple-starts-ends-with
+ 1	SIM102 	[ ] collapsible-if
+ 1	UP035  	[*] deprecated-import
+ 1	FURB136	[*] if-expr-min-max
+ 1	ISC004 	[ ] implicit-string-concatenation-in-collection-literal
+ 1	SIM115 	[ ] open-file-with-context-handler
+Found 91 errors.
+[*] 26 fixable with `--fix` (16 unsafe fixes available with `--fix --unsafe-fixes`).
+ruff exit=1
+## baseline bee38d2: Found 88 errors; this commit 91. Delta +3, all following existing file conventions: +1 BLE001 and +1 S110 (the ROLLBACK try/except idiom in _request_greptile_recheck, same as the other 10 sites) and +1 RUF100 (the "# noqa: E402" on the new test import, same as the two imports beside it). No other new finding.

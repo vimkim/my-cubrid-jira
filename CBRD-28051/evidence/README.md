@@ -46,3 +46,13 @@ pr-flow held `/run all`: private `tc/pr-8844` lacked develop's CBRD-28062 answer
 | ctest | ctest-attempt3.log | 78/78 |
 | static check 7bcd434255..fe04a2e1a4 | static-check-attempt3.txt | 0 new |
 | repeated rejected DROP (SA) | replay-drop-repeat.out | -1426 x3, schema intact |
+
+## Option A: cbrd_20145_1 histogram (private TC 638f4b550)
+
+| Check | File | Result |
+|---|---|---|
+| configure-build-and-install at fe04a2e1a4 | build-fe04a2e1a4.log | exit 0 |
+| shell preflight | preflight-28051f1-shell.txt | pass |
+| native testkit shell cbrd_20145_1 | testkit-28051f1-shell.txt | 1/1 |
+
+/run rerun 46458978180 not posted: engine PR CONFLICTING with develop (develop took -1426/-1427, ER_LAST_ERROR -1428), TC baseline stale in both repos, private develop changed cbrd_20145_1 lock/test1 answers.

@@ -116,7 +116,7 @@ MVCC 삭제(`heap_delete_bigone`), MVCC 갱신(`heap_update_bigone`), overflow �
 
 ### 제품 코드 제안
 
-- 토글을 없애고 OOS 제외 판단을 root class와 `_db_serial`로 좁힌다(workspace 경로와 bigone 거절 조건). `_db_serial` 제외는 위 3의 HA 결과에 따른 제안이며 결정 대기다.
+- 토글을 없애고 OOS 제외 판단을 root class와 `_db_serial`로 좁힌다(workspace 경로와 bigone 거절 조건). `_db_serial` 제외는 위 3의 HA 결과에 따라 결정했다(2026-12-03 결정).
 - catcls 세 곳의 OOS 변환과 MVCC 비활성 클래스 헤더 수정을 넣는다.
 - `REC_BIGONE`을 쓰는 heap 6곳에 "클래스 객체만" assert를 두어 원칙을 강제한다(`CBRD-27924`의 debug assert 확장).
 - 위 1의 MVCC·vacuum 분기를 assert로 바꾸고, 저장 형식 revision을 1에서 2로 올린다(결정).

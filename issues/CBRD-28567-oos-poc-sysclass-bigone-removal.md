@@ -99,7 +99,7 @@ MVCC 삭제(`heap_delete_bigone`), MVCC 갱신(`heap_update_bigone`), overflow �
 1. **vacuum·MVCC 분기**: 전환 후에는 MVCC 삭제·갱신과 vacuum이 `REC_BIGONE`을 만나지 않는다. 클래스 객체는 MVCC 헤더 읽기 분기만 쓴다. 클래스 객체를 읽을 때마다 거치는 공통 경로이고, 클래스 객체의 헤더에는 MVCC 정보가 없다. 이에 따른 정리 범위 제안은 다음과 같다.
    - 제거하고 assert로 대체: `heap_delete_bigone`의 MVCC 분기와 `RVHF_MVCC_DELETE_OVERFLOW` 로그, `heap_update_bigone`의 MVCC 분기, vacuum의 `REC_BIGONE` 처리 전체(삽입 MVCCID 제거와 `RVVAC_REMOVE_OVF_INSID`, 레코드 제거, 복구 시 검사). 복구 인덱스 번호는 디스크에 기록되므로 남기고 처리 함수만 assert로 바꾼다.
    - 유지: `heap_get_mvcc_header`의 `REC_BIGONE` 분기, 클래스 객체의 MVCC 없는 overflow 삽입·갱신·삭제, `overflow_file.c` 모듈(B-tree, 정렬, extendible hash가 사용).
-2. **기존 DB 호환성**: 이 변경 전 빌드로 만든 DB에는 MVCC가 켜진 카탈로그 `REC_BIGONE` 행이 있을 수 있고, 위 분기를 지우면 vacuum이 그 행에서 실패한다. 11.4 이하 DB는 디스크 호환성 검사로 이미 거절되어 unload/load로만 옮겨지므로, 영향은 출시 전 11.5 DB뿐이다. `OOS-ADR-0006`(accepted, 2026-11-05)은 출시 전 변경이 기존 DB를 읽을 수 없게 만들면 `DISK_STORAGE_FORMAT_REVISION`(현재 1)을 올리라고 정한다. 제품 코드에서 2로 올려 이전 DB를 부팅 시 거절하는 것을 제안한다.
+2. **기존 DB 호환성**: 이 변경 전 빌드로 만든 DB에는 MVCC가 켜진 카탈로그 `REC_BIGONE` 행이 있을 수 있고, 위 분기를 지우면 vacuum이 그 행에서 실패한다. 11.4 이하 DB는 디스크 호환성 검사로 이미 거절되어 unload/load로만 옮겨지므로, 영향은 출시 전 11.5 DB뿐이다. `OOS-ADR-0006`(accepted, 2026-11-05)은 출시 전 변경이 기존 DB를 읽을 수 없게 만들면 `DISK_STORAGE_FORMAT_REVISION`(현재 1)을 올리라고 정한다. 제품 코드에서 2로 올려 이전 DB를 부팅 시 거절하기로 했다(2026-12-02 결정). 개발·CI·QA DB는 다시 만들어야 한다.
 3. **HA serial 복제 (코드 확인, 실행 안 함)**: 복제 적용기는 serial 행도 사용자 테이블의 OOS 행과 같은 경로(`ws_add_to_repl_obj_list`, `RVREPL_OOS_REUSE` 포함)로 replica에 보낸다. 값을 발급하는 serial 쓰기는 `LOG_REPL_SERIAL_ISSUE_MAGIC` 표시로 replica가 `current_val`과 `started`만 가져간다. serial 행에서 OOS로 가는 열은 코멘트이며, 코멘트는 DDL로만 바뀌고 DDL은 문장으로 복제된다. 또 serial 행이 OOS 기준을 넘는 것은 4KiB 페이지에서 긴 코멘트를 단 경우뿐이다(기준 988B, 16KiB의 기준 약 4KB는 코멘트 상한 1024B보다 크다). 제품 코드 전에 HA 환경 테스트로 확인한다. `CBRD-28292`와의 겹침은 그 구현 때 확인한다.
 4. **값 전체 읽기 비용**: OOS 값 하나를 전부 읽을 때 page fetch가 16KiB에서 약 1, 4KiB에서 약 3 많은 원인은 아직 확인하지 못했다. 카탈로그 행에 한정된 문제가 아니므로 OOS 값 읽기 비용(`CBRD-28064`)과 함께 다룬다.
 
@@ -108,7 +108,7 @@ MVCC 삭제(`heap_delete_bigone`), MVCC 갱신(`heap_update_bigone`), overflow �
 - 토글을 없애고 OOS 제외 판단을 root class로 좁힌다(workspace 경로와 bigone 거절 조건).
 - catcls 세 곳의 OOS 변환과 MVCC 비활성 클래스 헤더 수정을 넣는다.
 - `REC_BIGONE`을 쓰는 heap 6곳에 "클래스 객체만" assert를 두어 원칙을 강제한다(`CBRD-27924`의 debug assert 확장).
-- 위 1의 MVCC·vacuum 분기를 assert로 바꾸고, 저장 형식 revision을 올린다.
+- 위 1의 MVCC·vacuum 분기를 assert로 바꾸고, 저장 형식 revision을 1에서 2로 올린다(결정).
 - 검증: HA serial 테스트, 기존 OOS 테스트, QA 회귀.
 
 ### 완료 기준

@@ -1,0 +1,43 @@
+# cmd: curl -fsS http://192.168.1.48:30080/runs/46322699495/sql/shard/09/artifacts/ctp_log.tgz | tar xz; diff -u sql/_36_guava/cbrd_26401/invisible_plcsql.answer sql/_36_guava/cbrd_26401/invisible_plcsql.result | head -40
+# run: https://github.com/CUBRID/cubrid/actions/runs/46322699495  shard sql/09  (build:11.5.0.3132-dfc4558)
+--- ctp_log:result/y2026/m11/schedule_linux_sql_64bit_3008311553_11.5.0.3132-dfc4558/sql/_36_guava/cbrd_26401/invisible_plcsql.answer	2026-11-30 08:39:05.000000000 +0900
++++ ctp_log:result/y2026/m11/schedule_linux_sql_64bit_3008311553_11.5.0.3132-dfc4558/sql/_36_guava/cbrd_26401/invisible_plcsql.result	2026-11-30 08:39:05.000000000 +0900
+@@ -317,261 +317,217 @@
+ 0
+ 
+ ===================================================
+-id    c1_value    
+-1     30     
+-2     40     
+-3     30     
+-4     null     
+-6     60     
+-
++Error:-21019
++Cannot communicate with the broker or received invalid packet
+ 
+ ===================================================
+ 0
+ 
+ ===================================================
+-count_result    
+-4     
+-
++Error:-677
++Failed to connect to database server, 'basic', on the following host(s): localhost
+ 
+ ===================================================
+-0
++Error:-677
++Failed to connect to database server, 'basic', on the following host(s): localhost
+ 
+ ===================================================
+-id    c1    c3    sum_val    
+-1     30     1500     1530     
+-2     40     2000     2040     
+-3     30     3000     3030     
+-4     null     null     null     
+-6     60     6000     6060     
+-
++Error:-677
+# diff exit: 1 (1 = differs)

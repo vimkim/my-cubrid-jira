@@ -1,0 +1,33 @@
+# cmd: curl -fsS http://192.168.1.48:30080/runs/46591501198/sql/shard/01/artifacts/ctp_log.tgz | tar xz; diff -u sql/_05_plcsql/_01_testspec/_06_authorization/01_normal_grant_revoke.answer sql/_05_plcsql/_01_testspec/_06_authorization/01_normal_grant_revoke.result | head -30
+# run: https://github.com/CUBRID/cubrid/actions/runs/46591501198  shard sql/01  (build:11.5.0.3159-5655e22)
+--- ctp_log:result/y2026/m12/schedule_linux_sql_64bit_0116354298_11.5.0.3159-5655e22/sql/_05_plcsql/_01_testspec/_06_authorization/01_normal_grant_revoke.answer	2026-12-01 16:46:17.000000000 +0900
++++ ctp_log:result/y2026/m12/schedule_linux_sql_64bit_0116354298_11.5.0.3159-5655e22/sql/_05_plcsql/_01_testspec/_06_authorization/01_normal_grant_revoke.result	2026-12-01 16:46:17.000000000 +0900
+@@ -4,13 +4,16 @@
+ 
+ 
+ ===================================================
+-0
++Error:-581
++Attempted to update the database when updates are disabled. 
+ 
+ ===================================================
+-0
++Error:-581
++Attempted to update the database when updates are disabled. 
+ 
+ ===================================================
+-0
++Error:-581
++Attempted to update the database when updates are disabled. 
+ 
+ ===================================================
+ grantor.name    grantee.name    object_type    object_of    auth_type    is_grantable    
+@@ -18,22 +21,20 @@
+ 
+ ===================================================
+ unique_name    sp_name    sp_type    return_type    arg_count    target_method    owner.name    
+-dba.sp1     sp1     2     4     0     SP1() return java.lang.String     DBA     
+-dba.sp2     sp2     1     0     0     SP2()     DBA     
+ 
+ 
+# diff exit: 141 (1 = differs)

@@ -1,0 +1,89 @@
+# console excerpt: run 46847984677 shard 19 (PR 8754), check 2 NOK
+# $ python3 console.py <xml> tran_info.sh ; source http://192.168.1.48:30080/runs/46847984677/shell/shard/19/test-results/linux_shell_64bit_optdebug.xml
++ wait_loaddb_start
++ (( i=0 ))
++ (( i<10 ))
++ sleep 2
++ /home/CUBRID/bin/cubrid loaddb --no-user-specified-name -udba -C -s tdb_schema -d tdb_objects -i tdb_indexes db21654
++ '[' Linux == Windows_NT ']'
+++ ps ux
+++ grep 'cubrid loaddb --no-user-specified-name -udba -C -s tdb_schema -d tdb_objects'
+++ grep -v grep
+++ wc -l
++ cnt=1
++ '[' 1 -gt 0 ']'
++ break
++ '[' Linux == Windows_NT ']'
+++ ps ux
+++ grep 'cubrid loaddb --no-user-specified-name -udba -C'
+++ grep -v grep
+++ awk '{print $2}'
++ pid=91851
+++ hostname
++ host_name=cubrid-arc-586zc-runner-7hwpg-workflow
++ found0=false
++ found1=false
++ (( j=0 ))
++ (( j<5 ))
++ cubrid tranlist db21654
+++ grep -n '\-\-\-\-\-' tranlist.log
+++ head -1
+++ cut -d: -f1
++ startline0=2
+++ grep -n '\-\-\-\-\-' tranlist.log
+++ tail -1
+++ cut -d: -f1
++ endline0=12
++ tran_chk_line0=3
++ tran_end_line0=11
++ '[' 3 -le 11 ']'
++ '[' Linux == Windows_NT ']'
+...
++ found1=true
++ tran_chk_line1=8
++ '[' 8 -le 10 ']'
++ '[' Linux == Windows_NT ']'
+++ sed -n 8p table.log
+++ grep -c ''\''DBA'\'' * '\''loaddb'\'' * '\''root'\'' * '\''cubrid-arc-586zc-runner-7hwpg-workflow'\'' * 91851'
++ cnt1=1
++ '[' 1 -eq 1 ']'
++ found1=true
++ tran_chk_line1=9
++ '[' 9 -le 10 ']'
++ '[' Linux == Windows_NT ']'
+++ sed -n 9p table.log
+++ grep -c ''\''DBA'\'' * '\''loaddb'\'' * '\''root'\'' * '\''cubrid-arc-586zc-runner-7hwpg-workflow'\'' * 91851'
++ cnt1=0
++ '[' 0 -eq 1 ']'
++ found1=false
++ break
++ '[' true == false -o false == false ']'
++ break
++ '[' Linux == Windows_NT ']'
++ kill -9 91851
++ '[' true == true ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 1 : OK'
+----------------- 1 : OK
++ echo 'tran_info-1 : OK'
++ let 'case_no = case_no + 1'
++ '[' false == true ']'
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 2 : NOK'
+----------------- 2 : NOK
++ echo 'tran_info-2 : NOK'
+
+# console excerpt: run 46886614642 shard 22 (PR 8754), check 1 NOK (2nd poll iteration)
++ found0=true
++ tran_chk_line0=10
++ '[' 10 -le 10 ']'
++ '[' Linux == Windows_NT ']'
+++ sed -n 10p tranlist.log
+++ grep -c 'DBA * cubrid-arc-586zc-runner-8khjn-workflow * 76824 * loaddb'
++ cnt0=0
++ '[' 0 -eq 1 ']'
++ found0=false
++ break
++ csql -udba db21654 -c 'show transaction tables'

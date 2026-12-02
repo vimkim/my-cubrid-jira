@@ -1,0 +1,25 @@
+{
+  "id": "cbrd_27286",
+  "suite": "shell",
+  "path": "shell/_06_issues/_26_2h/cbrd_27286/cases/cbrd_27286.sh",
+  "verdict": "draft",
+  "summary": "[TC][flaky] cbrd_27286.sh: 서버 기동 중 PL 서버 감시 상태 assert로 cub_server가 core를 남기고 기동에 실패한다",
+  "draft_file": "issues/flaky-2026-12-cbrd_27286.md",
+  "existing_issue": null,
+  "failure_signature": "check 3 server start fails: cub_server asserts 'm_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE' in cubpl::server_monitor_task::do_initialize (pl_sr.cpp:436) during boot_restart_server",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-27613",
+    "CBRD-28572"
+  ],
+  "evidence": [
+    "flaky-2026-12/evidence/cbrd_27286/console-excerpts.txt",
+    "flaky-2026-12/evidence/cbrd_27286/diagnose.json",
+    "flaky-2026-12/evidence/cbrd_27286/dup-candidates.txt",
+    "flaky-2026-12/evidence/cbrd_27286/failures.txt",
+    "flaky-2026-12/evidence/cbrd_27286/history-summary.txt",
+    "flaky-2026-12/evidence/cbrd_27286/source-pl_sr.txt",
+    "flaky-2026-12/evidence/cbrd_27286/tcc-status.json"
+  ],
+  "notes": "Not pr_caused: same assert on unrelated PRs 8632 (vimkim, OOS param) and 8793; both passed on same-SHA rerun; pl_sr.cpp unchanged since 2026-04. Code-reading hypothesis: unlocked check-then-act between wait_for_ready and do_initialize. Co-failed with cbrd_21737 in run 46358400165 (different cause)."
+}

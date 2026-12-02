@@ -1,0 +1,24 @@
+{
+  "id": "cbrd_26896_b",
+  "suite": "shell",
+  "path": "shell/_40_guava/cbrd_26896/cbrd_26896_b/cases/cbrd_26896_b.sh",
+  "verdict": "draft",
+  "summary": "[TC][flaky] cbrd_26896_b.sh: TC 전용 브로커 포트(474xx)에 연결하지 못해 질의 대체 검사가 모두 NOK가 된다",
+  "draft_file": "issues/flaky-2026-12-cbrd_26896_b.md",
+  "existing_issue": null,
+  "failure_signature": "TC-owned broker on port band 474xx unreachable: every QR check 'Cannot connect to a broker ... localhost:47401', or pre-check 'port 47404 (qr_small) is already in use'",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-28420"
+  ],
+  "evidence": [
+    "flaky-2026-12/evidence/cbrd_26896_b/console-excerpts.txt",
+    "flaky-2026-12/evidence/cbrd_26896_b/diagnose.json",
+    "flaky-2026-12/evidence/cbrd_26896_b/dup-candidates.txt",
+    "flaky-2026-12/evidence/cbrd_26896_b/failures.txt",
+    "flaky-2026-12/evidence/cbrd_26896_b/history-summary.txt",
+    "flaky-2026-12/evidence/cbrd_26896_b/tc-source.txt",
+    "flaky-2026-12/evidence/cbrd_26896_b/tcc-status.json"
+  ],
+  "notes": "Not pr_caused: fails on develop run 46449915302; PR 8728 passed on same-SHA rerun. QR_PORT_BASE is always 47400 in GitHub CI (all workers use broker port 13091), contrary to the band design comment. Sibling TCs cbrd_26896_a/c/d/e share the scheme (not in my assignment). Broker start inside run_group.sh not traced, so cause open."
+}

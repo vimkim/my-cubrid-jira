@@ -1,0 +1,13 @@
+$ cubrid-jira-dup candidate-find issues/flaky-2026-12-cbrd_21506_dml_07.md --json  (first run synced; later runs --no-sync)
+exit 0 complete=True index.synced_at=2026-12-02T19:16:08.000287+00:00 index.complete=True errors=[]
+
+CBRD-27095	Closed	[Regression] Core dumped in xbtree_load_online_index at src/storage/btree_load.c:5241
+CBRD-27773	Open	When an online index build is chosen as a deadlock victim, both transactions wait forever (assert in debug)
+CBRD-22499	Closed	[Online Index] Core dumped in btree_fix_root_for_insert at src/storage/btree.c:26281
+CBRD-27635	Resolved	온라인 인덱스 생성 시 non-leaf 경계 키가 overflow key 이면 복사본을 해제하지 않아 restrack_assert 로 서버 중단
+CBRD-24387	Closed	Rewrite page handling for overflow oid in btree
+CBRD-27678	Open	[online index] Parallel build commits an index with missing keys on worker failure
+CBRD-28579	Open	[TC] shell 테스트케이스 cbrd_27139가 CI에서 gdb로 qo_plan_cmp를 호출하지 못해 모든 PR의 test_shell을 실패시킨다
+CBRD-20703	Closed	Improve index loading performance 
+CBRD-27675	Open	[online index] Index built in a REPEATABLE READ transaction returns wrong results
+CBRD-28296	Develop	[TC] shell bug_bts_13242의 lock dump가 SELECT 완료 전에 실행되어 간헐 실패한다

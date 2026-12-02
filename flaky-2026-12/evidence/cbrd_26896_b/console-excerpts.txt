@@ -1,0 +1,37 @@
+# run 46449915302 shard 21 (develop 12fd5458b2); source http://192.168.1.48:30080/runs/46449915302/shell/shard/21/test-results/linux_shell_64bit_optdebug.xml
+++ pwd
++ qr_common=/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26896/common
+++ get_broker_port_from_shell_config
++++ awk '/<port>/' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
+++ port='  <port>13091</port>'
+++ port='13091</port>'
+++ port=13091
+++ echo 13091
++ qr_broker_port=13091
++ '[' -z 13091 ']'
+++ expr 40000 + '(' 13091 '*' 7 % 100 ')' '*' 200
++ QR_PORT_BASE=47400
++ QR_WORK=/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26896/cbrd_26896_b/cases/work
++ rm -rf /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26896/cbrd_26896_b/cases/work
++ mkdir -p /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26896/cbrd_26896_b/cases/work/out
++ QR_RESULT_FILE=/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26896/cbrd_26896_b/cases/work/out/results.txt
++ :
++ QR_NEED_DB2=yes
++ QR_TERSE=1
++ export QR_WORK QR_PORT_BASE QR_NEED_DB2 QR_RESULT_FILE QR_TERSE
++ echo '[INFO] cbrd_26896 categories: B1 B2 B3 B4 (QR_PORT_BASE=47400)'
+[INFO] cbrd_26896 categories: B1 B2 B3 B4 (QR_PORT_BASE=47400)
++ bash /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26896/common/bin/run_group.sh B1 B2 B3 B4
+[05:55:03] compiling qrtester
+[05:55:04] creating databases: qrtestdb qrtestdb2 
+[05:55:18] === B1 ===
+  ?[31mFAIL?[0m QR-B1-01
+        qrtester exit=3 (0=ok 1=expect-fail 2=input-error 3=connect)
+        QRT connect-error reason="Cannot connect to a broker[CAS INFO-localhost:47401,0,0],[SESSION-0],[URL-jdbc:cubrid:localhost:47401:qrtestdb:dba:********:?charset=utf-8]."
+  ?[31mFAIL?[0m QR-B1-02
+        qrtester exit=3 (0=ok 1=expect-fail 2=input-error 3=connect)
+        QRT connect-error reason="Cannot connect to a broker[CAS INFO-localhost:47401,0,0],[SESSION-0],[URL-jdbc:cubrid:localhost:47401:qrtestdb:dba:********:?charset=utf-8]."
+  ?[31mFAIL?[0m QR-B1-03
+        qrtester exit=3 (0=ok 1=expect-fail 2=input-error 3=connect)
+        QRT connect-error reason="Cannot connect to a broker[CAS INFO-localhost:47401,0,0],[SESSION-0],[URL-jdbc:cubrid:localhost:47401:qrtestdb:dba:********:?charset=utf-8]."
+  ?[31mFAIL?[0m QR-B1-04

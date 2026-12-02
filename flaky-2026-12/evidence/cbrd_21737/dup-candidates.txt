@@ -1,0 +1,13 @@
+$ cubrid-jira-dup candidate-find issues/flaky-2026-12-cbrd_21737.md --json  (first run synced; later runs --no-sync)
+exit 0 complete=True index.synced_at=2026-12-02T19:16:08.000287+00:00 index.complete=True errors=[]
+
+CBRD-28579	Open	[TC] shell 테스트케이스 cbrd_27139가 CI에서 gdb로 qo_plan_cmp를 호출하지 못해 모든 PR의 test_shell을 실패시킨다
+CBRD-28395	Resolved	[Regression] CBRD-27562 (#8537) 이후 shell TC cbrd_27744_sa 의 SA 크래시 복구 serial 검사가 실패한다
+CBRD-28290	Open	[OOS] shell TC cbrd_26863 검사 4의 overlap 판정 기준 변경 재검토
+CBRD-28580	Open	[TC] shell 테스트케이스 cbrd_28270의 S2가 CBRD-28270 merge 이후 develop 기반 CI에서 전제조건(고르지 않은 초기 배치)을 만들지 못해 실패한다
+CBRD-28582	Open	[관리용] [EPIC] 2026년 12월 develop strict flaky 모음
+CBRD-28578	Confirmed	[OOS] OOS 값을 INSERT하다가 새 OOS 파일 페이지를 할당할 때 cub_server가 pgbuf_fix NEW_PAGE assertion으로 비정상 종료한다
+CBRD-28296	Develop	[TC] shell bug_bts_13242의 lock dump가 SELECT 완료 전에 실행되어 간헐 실패한다
+CBRD-28571	Confirmed	pgbuf_simple_fix가 남긴 trylock 오류로 이후 페이지 fix가 실패할 수 있다
+CBRD-28366	Resolved	[shell] cbrd_27325 TC 가 log 위치에 따라 settle 단계에서 실패한다
+CBRD-28521	Resolved	[OOS] 커밋 postpone으로 실행하는 OOS 회수가 빈 버퍼 대기 시간 초과(-1123)를 만나면 여전히 서버를 FATAL로 종료한다

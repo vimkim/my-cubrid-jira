@@ -1,0 +1,20 @@
+{
+  "id": "24_error_viewtable_percent_type_parameter",
+  "suite": "sql",
+  "path": "sql/_05_plcsql/_01_testspec/_02_declaration/_09_percent_type/cases/24_error_viewtable_percent_type_parameter.sql",
+  "verdict": "draft",
+  "summary": "[TC][flaky] 24_error_viewtable_percent_type_parameter.sql: PL/CSQL 프로시저의 둘째 DBMS_OUTPUT 줄에 첫째 줄의 문자열 리터럴이 간헐적으로 찍힌다",
+  "draft_file": "issues/flaky-2026-12-24_error_viewtable_percent_type_parameter.md",
+  "existing_issue": null,
+  "failure_signature": "CALL type_support(...) output line 2 is 'v_SHORT     -32768' instead of 'v_SMALLINT  -32768' (same one-line diff in both failures, no core)",
+  "relates_with": [],
+  "dup_candidates": [],
+  "evidence": [
+    "flaky-2026-12/evidence/24_error_viewtable_percent_type_parameter/diff-45555386539.txt",
+    "flaky-2026-12/evidence/24_error_viewtable_percent_type_parameter/diff-46085747402.txt",
+    "flaky-2026-12/evidence/24_error_viewtable_percent_type_parameter/dup-candidates.txt",
+    "flaky-2026-12/evidence/24_error_viewtable_percent_type_parameter/history-and-scope.txt",
+    "issues/flaky-2026-12-24_error_viewtable_percent_type_parameter.md"
+  ],
+  "notes": "2 FAIL / 1804 runs since 2026-10-14 (PR 8668 run 45555386539, PR 8741 run 46085747402); neither PR touches PL/CSQL; same engine+TC SHA (1b3bc2a7fd/da1de17d) passed on rerun 45578225060; the TC is the only failure in its shard both times. Independent of the shard-01 cbrd_27742_02 crash cluster (different runs, no crash). Root cause not investigated (no local repro per brief). Suggested type: Sub-task under CBRD-28582; Affects Version/s guava if converted to Correct Error."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "cbrd_23768",
+  "suite": "shell",
+  "path": "shell/_39_fig_cake/cbrd_23768/cases/cbrd_23768.sh",
+  "verdict": "draft",
+  "summary": "[TC][flaky] cbrd_23768.sh: PID 부분 문자열 grep이 다른 프로세스와 맞아 Test 1.2가 잠금 경합으로 오판한다",
+  "draft_file": "issues/flaky-2026-12-cbrd_23768.md",
+  "existing_issue": null,
+  "failure_signature": "Test 1.2 NOK 'Found active processes ... Active process(es): 259' where 259 is not any session-2 pid (substring grep on ps -ef)",
+  "relates_with": [],
+  "dup_candidates": [],
+  "evidence": [
+    "flaky-2026-12/evidence/cbrd_23768/console-excerpts.txt",
+    "flaky-2026-12/evidence/cbrd_23768/diagnose.json",
+    "flaky-2026-12/evidence/cbrd_23768/dup-candidates.txt",
+    "flaky-2026-12/evidence/cbrd_23768/failures.txt",
+    "flaky-2026-12/evidence/cbrd_23768/history-summary.txt",
+    "flaky-2026-12/evidence/cbrd_23768/tc-source.txt",
+    "flaky-2026-12/evidence/cbrd_23768/tcc-status.json"
+  ],
+  "notes": "Proven false positive in develop run 46449949638: matched pid 259 is none of 60766/60767/60768. PR 8817 failure xml holds only the passing re-attempt. Weak frequency (2 in 14d + 1 in Oct) but clear TC defect; lead may prefer hold."
+}

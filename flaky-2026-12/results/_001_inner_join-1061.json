@@ -1,0 +1,29 @@
+{
+  "id": "_001_inner_join-1061",
+  "suite": "sql",
+  "path": "sql/_06_manipulation/_01_select/_001_inner_join/cases/1061.sql",
+  "verdict": "existing",
+  "summary": "",
+  "draft_file": null,
+  "existing_issue": "CBRD-28380",
+  "failure_signature": "collateral of cub_server abort (pgbuf_timed_sleep, vacuum_heap_page 300 s latch wait) in cbrd_27742_02.sql earlier in shard sql/01: create class t2 -> Error:-494 (t2 left over by crashed cbrd_27742_02)",
+  "relates_with": [
+    "07_permission_with_recursive",
+    "12_db_stored_procedure_view_permission",
+    "01_normal_grant_revoke",
+    "cbrd_27927",
+    "_002_outer_join-1009"
+  ],
+  "dup_candidates": [
+    "CBRD-28380",
+    "CBRD-28426",
+    "CBRD-28490"
+  ],
+  "evidence": [
+    "flaky-2026-12/evidence/_001_inner_join-1061/diff-45385469421.txt",
+    "flaky-2026-12/evidence/_001_inner_join-1061/diff-46591501198.txt",
+    "flaky-2026-12/evidence/07_permission_with_recursive/shard01-cbrd_27742_02-crash.txt",
+    "flaky-2026-12/evidence/07_permission_with_recursive/dup-candidates.txt"
+  ],
+  "notes": "Collateral failure. In all 5 develop-based failing runs (PRs 8707/8514/8754/8785/8860, shard sql/01) cbrd_27742_02.sql hangs ~304 s and cub_server aborts in pgbuf_timed_sleep (vacuum_heap_page waiting for a heap page WRITE latch); the TCs that run later in that shard then fail on -581 or on objects (t, t2, v2, p1..p3, f4, f5) that cbrd_27742_02 never dropped. Same engine+TC SHA passed on rerun for 3 of 5. CBRD-28380 (Open) describes exactly this (names cbrd_27742_02.sql, PR #8514 run, 'the 6 later TCs in the same shard failed'). The fix landed as CBRD-28426 (2c48c513d8, develop 2026-12-02), which is in snapshot HEAD 09a34bf50c but in none of the failing engine SHAs; no failure after the merge yet. The 6th failing PR (7374, run 44460264113) is a mass-failure run (11287 SQL failures) and not attributable. NOTE: the root TC sql/_05_plcsql/_01_testspec/_05_bug_fix/cbrd-27742/cases/cbrd_27742_02.sql is in the snapshot flaky list but in no assignment file; it is covered by the same CBRD-28380/28426. Suggest the lead link these TCs to CBRD-28380 and close it if CBRD-28426 covers it."
+}

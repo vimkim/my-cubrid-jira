@@ -1,0 +1,23 @@
+{
+  "id": "cbrd_28061",
+  "suite": "shell",
+  "path": "shell/_06_issues/_26_2h/cbrd_28061/cases/cbrd_28061.sh",
+  "verdict": "draft",
+  "summary": "[TC][flaky] cbrd_28061.sh: fault_injection_ids를 끈 직후 vacuum 스레드가 sysprm_find_fi_code_in_integer_list에서 core를 남긴다",
+  "draft_file": "issues/flaky-2026-12-cbrd_28061.md",
+  "existing_issue": null,
+  "failure_signature": "ERROR CoreDump: cub_server core in sysprm_find_fi_code_in_integer_list <- fi_test(500001) <- log_sysop_end_random_exit <- heap_remove_page_on_vacuum (vacuum worker), right after SET SYSTEM PARAMETERS 'fault_injection_ids=0'",
+  "relates_with": [],
+  "dup_candidates": [],
+  "evidence": [
+    "flaky-2026-12/evidence/cbrd_28061/diagnose.json",
+    "flaky-2026-12/evidence/cbrd_28061/tcc-status.json",
+    "flaky-2026-12/evidence/cbrd_28061/tcc-history-14d.excerpt.json",
+    "flaky-2026-12/evidence/cbrd_28061/failure-noks.txt",
+    "flaky-2026-12/evidence/cbrd_28061/outcomes-by-tc-blob.txt",
+    "flaky-2026-12/evidence/cbrd_28061/notes.md",
+    "flaky-2026-12/evidence/cbrd_28061/core-stacks.txt",
+    "flaky-2026-12/evidence/cbrd_28061/dup-candidates.txt"
+  ],
+  "notes": "Snapshot counts (44 fails / 26 PRs) mix two signatures. 36 FAIL 'NOK setup: h1 holds 11520 rows in 237 pages' come only from the pre-fix TC blob 23f37e87bd and were fixed by TC f726b044d (#5102, 2026-11-24); PR runs whose TC branch lacked #5102 kept failing until 11-27. Not flaky. The draft covers only the core signature: 7 ERROR on the fixed blob bb1da1f56c (625 PASS / 7 ERROR / 1 FAIL), PRs 8585, 8693, 8702, 8800, 8815, 8885 plus no-PR run 45644785939. Hypothesis (unproven): the PRM_INTEGER_LIST reset frees the list while vacuum reads it. Proposed fields: Sub-task under CBRD-28582; the core is engine-side, so the lead may want Affects Version guava. CBRD-28061 itself is Resolved (different stack)."
+}

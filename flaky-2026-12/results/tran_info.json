@@ -1,0 +1,22 @@
+{
+  "id": "tran_info",
+  "suite": "shell",
+  "path": "shell/_35_cherry/issue_21654_server_side_loaddb/tran_info/cases/tran_info.sh",
+  "verdict": "draft",
+  "summary": "[TC][flaky] tran_info.sh: loaddb 실행 중 트랜잭션 목록에 loaddb가 아닌 행이 섞여 판정이 실패한다",
+  "draft_file": "issues/flaky-2026-12-tran_info.md",
+  "existing_issue": null,
+  "failure_signature": "check 1 or check 2 NOK: during server-side loaddb a row in 'cubrid tranlist' / 'show transaction tables' does not match the loaddb client pattern",
+  "relates_with": [],
+  "dup_candidates": [],
+  "evidence": [
+    "flaky-2026-12/evidence/tran_info/console-excerpts.txt",
+    "flaky-2026-12/evidence/tran_info/diagnose.json",
+    "flaky-2026-12/evidence/tran_info/dup-candidates.txt",
+    "flaky-2026-12/evidence/tran_info/failures.txt",
+    "flaky-2026-12/evidence/tran_info/history-summary.txt",
+    "flaky-2026-12/evidence/tran_info/tc-source.txt",
+    "flaky-2026-12/evidence/tran_info/tcc-status.json"
+  ],
+  "notes": "Fails on 7 PRs and 5 PR-less develop runs. The non-matching row content is not logged by the TC (tranlist.log/table.log not printed). Co-fails with cbrd_24642 in runs 44335124432/45557885371/45756980861 but different cause."
+}

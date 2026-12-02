@@ -1,0 +1,24 @@
+{
+  "id": "cbrd_27650",
+  "suite": "shell",
+  "path": "shell/_06_issues/_26_2h/cbrd_27650/cases/cbrd_27650.sh",
+  "verdict": "existing",
+  "summary": "",
+  "draft_file": null,
+  "existing_issue": "CBRD-28288",
+  "failure_signature": "Old TC only: 'S1: fault injection 700001 did not fire within 90 s' and 'S5: other sessions on the worker of dq at the failure: d1, expected none'",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-27650",
+    "CBRD-28288"
+  ],
+  "evidence": [
+    "flaky-2026-12/evidence/cbrd_27650/diagnose.json",
+    "flaky-2026-12/evidence/cbrd_27650/tcc-status.json",
+    "flaky-2026-12/evidence/cbrd_27650/tcc-history-14d.excerpt.json",
+    "flaky-2026-12/evidence/cbrd_27650/failure-noks.txt",
+    "flaky-2026-12/evidence/cbrd_27650/outcomes-by-tc-blob.txt",
+    "flaky-2026-12/evidence/cbrd_27650/notes.md"
+  ],
+  "notes": "All 44 failures ran TC blob 1eb5946852 (as added by 179664a30, #4876). TC revised by b8bb8829f '[CBRD-27650][CBRD-28288] Revise cbrd_27650: S5 waits for a settled placement and retries, S1 opens 10 sessions (#5182)' on 2026-11-26. The revised blob e3e2d9ee4d (= origin/develop) has 423 PASS / 0 non-PASS. The last FAIL (11-30, PR 8740) still ran the old TC on a stale PR TC branch. Both CBRD-27650 and CBRD-28288 are Resolved; the TC fix commit tags both. Fixed; no new Sub-task needed. Recheck only if it fails on blob e3e2d9ee4d."
+}

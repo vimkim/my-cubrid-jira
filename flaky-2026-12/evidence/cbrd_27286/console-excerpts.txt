@@ -1,0 +1,36 @@
+# run 46610484194 shard 43 (PR 8793, engine 0871ac427a); source http://192.168.1.48:30080/runs/46610484194/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml
+      <error message="core file or fatal error found" type="CoreDump"><![CDATA[
+EnvIdentify: EnvId=local[parallel-43]
+Hostname: cubrid-arc-586zc-runner-nfxr4-workflow
+cbrd_27286-1 : OK  SA: t3 rows after TRUNCATE+ROLLBACK, TRUNCATE+COMMIT, INSERT: 3 0 1
+cbrd_27286-2 : OK  CS: t1 CLOBs after ROLLBACK, rows after COMMIT, CLOB after INSERT: clob-one clob-two 0 clob-new
+cbrd_27286-3 : NOK server start failed: This may take a long time depending on the amount of recovery works to do. ++ cubrid server start: fail cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STATE_READ
+ : NOK found core file on host 10.233.111.240(/home/ERROR_BACKUP/AUTO_11.5.0.3165-0871ac4_20261201_222735)
+<!--HTMLESCAPESTART--><a class=SHELLCORE href="javascript:reportShellCoreIssue('/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27286/cases/core.130846', 'AUTO_11.5.0.3165-0871ac4_20261201_222735', '10.233.111.240', 'null', 'root', '11.5.0.3165-0871ac4', ' SUMMARY : [Core dumped in cu
+=================================== CORE ANALYZER ===================================
+	CORE FILE   : [/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27286/cases/core.130846]
+	HOME        : [/home]
+	JAVA_HOME   : [/usr/lib/jvm/java-1.8.0]
+	PROCESS NAME: [cub_server]
+	SUMMARY     : [Core dumped in cubpl::server_monitor_task::do_initialize at src/sp/pl_sr.cpp:466]
+	DETAIL STACK:
+--------------------------------------------------------
+#0  0x00007f53546b456f in raise () from /lib64/libc.so.6
+#1  0x00007f535469efae in abort () from /lib64/libc.so.6
+#2  0x00007f535469edb9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
++ cubrid server start db27286
+++ tail -3 server_start.out
++ abort_test 'server start failed: This may take a long time depending on the amount of recovery works to do.
+++ cubrid server start: fail
+cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE'\'' failed.'
++ write_nok 'server start failed: This may take a long time depending on the amount of recovery works to do.
+++ cubrid server start: fail
+cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE'\'' failed.'
++ '[' -z 'server start failed: This may take a long time depending on the amount of recovery works to do.
+++ cubrid server start: fail
+cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE'\'' failed.' ']'
++ '[' -f 'server start failed: This may take a long time depending on the amount of recovery works to do.
+++ cubrid server start: fail
+cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE'\'' failed.' ']'
++ echo '----------------- 3 : NOK' server start failed: This may take a long time depending on the amount of recovery works to do. ++ cubrid server start: fail cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int 'cubpl::server_monitor_task::do_initialize():' Assertion '`m_state' == 'SERV
+----------------- 3 : NOK server start failed: This may take a long time depending on the amount of recovery works to do. ++ cubrid server start: fail cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STA

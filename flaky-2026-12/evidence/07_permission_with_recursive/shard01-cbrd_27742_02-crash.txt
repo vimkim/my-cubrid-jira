@@ -1,0 +1,104 @@
+# Shared cause for: 07_permission_with_recursive, 12_db_stored_procedure_view_permission, 01_normal_grant_revoke, cbrd_27927, _001_inner_join-1061, _002_outer_join-1009
+# cmd per run: curl -fsS http://192.168.1.48:30080/runs/<RUN>/sql/shard/01/{shard.done,artifacts/ctp_log.tgz}; grep ':nok' summary_info; grep 'Core dumped' *.err
+
+## run 46591501198 (https://github.com/CUBRID/cubrid/actions/runs/46591501198)
+suite=sql idx=01 assigned=3557 test_rc=1 
+main.info:
+build:11.5.0.3159-5655e22 success:3533 fail:5 total:3538 end_time:2026-12-01 16:46:45 
+err files:
+  sql/_05_plcsql/_01_testspec/_05_bug_fix/cbrd-27742/cbrd_27742_02.err
+     core.1080 [cub_server] Core dumped in pgbuf_timed_sleep at src/storage/page_buffer.c:8092
+nok:
+sql/_05_plcsql/_01_testspec/_05_bug_fix/cbrd-27742/cases/cbrd_27742_02.sql:nok    303931ms
+sql/_05_plcsql/_01_testspec/_05_bug_fix/cbrd-27927/cases/cbrd_27927.sql:nok    1168ms
+sql/_05_plcsql/_01_testspec/_06_authorization/cases/01_normal_grant_revoke.sql:nok    1272ms
+sql/_05_plcsql/_01_testspec/_06_authorization/cases/07_permission_with_recursive.sql:nok    194ms
+sql/_05_plcsql/_01_testspec/_06_authorization/cases/12_db_stored_procedure_view_permission.sql:nok    317ms
+sql/_06_manipulation/_01_select/_001_inner_join/cases/1061.sql:nok    39ms
+sql/_06_manipulation/_01_select/_002_outer_join/cases/1009.sql:nok    7ms
+
+## run 46405897831 (https://github.com/CUBRID/cubrid/actions/runs/46405897831)
+suite=sql idx=01 assigned=3557 test_rc=1 
+main.info:
+build:11.5.0.3147-19e6c09 success:3534 fail:4 total:3538 end_time:2026-12-01 01:20:45 
+err files:
+  sql/_05_plcsql/_01_testspec/_05_bug_fix/cbrd-27742/cbrd_27742_02.err
+     core.1061 [cub_server] Core dumped in pgbuf_timed_sleep at src/storage/page_buffer.c:8092
+nok:
+sql/_05_plcsql/_01_testspec/_05_bug_fix/cbrd-27742/cases/cbrd_27742_02.sql:nok    303823ms
+sql/_05_plcsql/_01_testspec/_05_bug_fix/cbrd-27927/cases/cbrd_27927.sql:nok    779ms
+sql/_05_plcsql/_01_testspec/_06_authorization/cases/07_permission_with_recursive.sql:nok    197ms
+sql/_05_plcsql/_01_testspec/_06_authorization/cases/12_db_stored_procedure_view_permission.sql:nok    343ms
+sql/_06_manipulation/_01_select/_001_inner_join/cases/1061.sql:nok    37ms
+sql/_06_manipulation/_01_select/_002_outer_join/cases/1009.sql:nok    9ms
+
+## run 45617357842 (https://github.com/CUBRID/cubrid/actions/runs/45617357842)
+suite=sql idx=01 assigned=3557 test_rc=1 
+main.info:
+build:11.5.0.3076-d9d641f success:3534 fail:4 total:3538 end_time:2026-11-26 02:36:02 
+err files:
+  sql/_05_plcsql/_01_testspec/_05_bug_fix/cbrd-27742/cbrd_27742_02.err
+     core.1060 [cub_server] Core dumped in pgbuf_timed_sleep at src/storage/page_buffer.c:8074
+nok:
+sql/_05_plcsql/_01_testspec/_05_bug_fix/cbrd-27742/cases/cbrd_27742_02.sql:nok    304112ms
+sql/_05_plcsql/_01_testspec/_05_bug_fix/cbrd-27927/cases/cbrd_27927.sql:nok    753ms
+sql/_05_plcsql/_01_testspec/_06_authorization/cases/07_permission_with_recursive.sql:nok    174ms
+sql/_05_plcsql/_01_testspec/_06_authorization/cases/12_db_stored_procedure_view_permission.sql:nok    292ms
+sql/_06_manipulation/_01_select/_001_inner_join/cases/1061.sql:nok    27ms
+sql/_06_manipulation/_01_select/_002_outer_join/cases/1009.sql:nok    14ms
+
+## run 45385469421 (https://github.com/CUBRID/cubrid/actions/runs/45385469421)
+suite=sql idx=01 assigned=3557 test_rc=1 
+main.info:
+build:11.5.0.3046-337e4f5 success:3533 fail:5 total:3538 end_time:2026-11-25 01:20:26 
+err files:
+  sql/_05_plcsql/_01_testspec/_05_bug_fix/cbrd-27742/cbrd_27742_02.err
+     core.1060 [cub_server] Core dumped in pgbuf_timed_sleep at src/storage/page_buffer.c:8063
+nok:
+sql/_05_plcsql/_01_testspec/_05_bug_fix/cbrd-27742/cases/cbrd_27742_02.sql:nok    304390ms
+sql/_05_plcsql/_01_testspec/_05_bug_fix/cbrd-27927/cases/cbrd_27927.sql:nok    913ms
+sql/_05_plcsql/_01_testspec/_06_authorization/cases/01_normal_grant_revoke.sql:nok    1048ms
+sql/_05_plcsql/_01_testspec/_06_authorization/cases/07_permission_with_recursive.sql:nok    181ms
+sql/_05_plcsql/_01_testspec/_06_authorization/cases/12_db_stored_procedure_view_permission.sql:nok    263ms
+sql/_06_manipulation/_01_select/_001_inner_join/cases/1061.sql:nok    23ms
+sql/_06_manipulation/_01_select/_002_outer_join/cases/1009.sql:nok    8ms
+
+## run 45350710825 (https://github.com/CUBRID/cubrid/actions/runs/45350710825)
+suite=sql idx=01 assigned=3557 test_rc=1 
+main.info:
+build:11.5.0.3037-3565986 success:3534 fail:4 total:3538 end_time:2026-11-24 19:12:47 
+err files:
+  sql/_05_plcsql/_01_testspec/_05_bug_fix/cbrd-27742/cbrd_27742_02.err
+     core.1060 [cub_server] Core dumped in pgbuf_timed_sleep at src/storage/page_buffer.c:8063
+nok:
+sql/_05_plcsql/_01_testspec/_05_bug_fix/cbrd-27742/cases/cbrd_27742_02.sql:nok    304195ms
+sql/_05_plcsql/_01_testspec/_06_authorization/cases/07_permission_with_recursive.sql:nok    172ms
+sql/_05_plcsql/_01_testspec/_06_authorization/cases/12_db_stored_procedure_view_permission.sql:nok    284ms
+sql/_06_manipulation/_01_select/_001_inner_join/cases/1061.sql:nok    27ms
+sql/_06_manipulation/_01_select/_002_outer_join/cases/1009.sql:nok    9ms
+
+## crash stack excerpt, run 46591501198, cbrd_27742_02.err (frames 8-15)
+#8  0x00007f1a49dbc1ca in pgbuf_timed_sleep (bufptr=0x7f1a3fb8ad10, 
+#9  pgbuf_block_bcb (thread_p=thread_p@entry=0x7f1a45b22228, 
+#10 0x00007f1a49dd250b in pgbuf_latch_bcb_upon_fix (
+#11 pgbuf_fix_debug (thread_p=thread_p@entry=0x7f1a45b22228, 
+#12 0x00007f1a49c217cb in vacuum_heap_page (thread_p=0x7f1a45b22228, 
+#13 0x00007f1a49c3245c in vacuum_heap (was_interrupted=false, 
+#14 vacuum_process_log_block (thread_p=0x7f1a45b22228, data=0x7f194c00c4c8, 
+#15 0x00007f1a49981295 in cubthread::worker_pool_impl<(cubthread::stats_t)1>::wrapped_task::execute (this=0x55ee68fb67c8, thread_ref=...)
+    at src/thread/thread_worker_pool_impl.hpp:2095
+
+## same engine+TC SHA PASS on rerun (cubrid-tcc history cbrd_27742_02.sql --suite sql --json)
+3565986d5e: 45350710825 FAIL tc=1bef8716 / 45406676982 PASS tc=1bef8716
+337e4f5867: 45385469421 FAIL tc=8386e07a / 45570850997 PASS tc=8386e07a
+5655e22f18: 46591501198 FAIL tc=df186d98 / 46789515786 PASS tc=df186d98
+cbrd_27742_02 overall (cubrid-tcc status): PASS 926 / FAIL 7. History lists 8 non-PASS occurrences: 5 = this crash (~304 s, 11-24..12-01); 2 = PR 7374 mass-failure runs; 1 = PR 7566 on 11-12 (605 ms, not analyzed).
+
+## fix ancestry (git -C ~/gh/cb/develop merge-base --is-ancestor)
+CBRD-27742 fix ad7a255c55 (TC's own fix): IN all 5 failing engine SHAs -> not a stale-base failure
+CBRD-28426 fix 2c48c513d8 (merged develop 2026-12-02T13:13+09:00): NOT in 5655e22f18 (last failing), IN snapshot HEAD 09a34bf50c
+
+## existing issues (curl https://jira.cubrid.org/rest/api/2/issue/<KEY>)
+CBRD-28380 Open: [PL/CSQL] 행마다 부르는 저장 함수가 같은 테이블을 읽으면, 그 페이지를 고치려는 vacuum 이나 다른 세션과 페이지 래치 교착에 빠진다
+  body: 'CI test_sql 에서 cbrd_27742_02.sql 이 ... 실패했고, 같은 shard 의 뒤 testcase 6개가 연달아 실패했다' (PR #8514 run, SELECT c, f5() FROM t2)
+CBRD-28426 Resolved/Fixed: Page dead-latch ... when a scan runs a subquery or stored function while holding a heap or B-tree page (covers CBRD-28380 path A: fixed heap scan + stored function)

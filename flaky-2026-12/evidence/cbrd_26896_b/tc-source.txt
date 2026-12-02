@@ -1,0 +1,16 @@
+# git -C cubrid-testcases-private-ex show origin/develop(0c6a7c045):shell/_40_guava/cbrd_26896/common/ctp_run.sh | grep -n -E 'QR_PORT_BASE|resource band|differ' (context)
+15:  # resource band: 100 disjoint 200-wide bands in 40000-59999, picked by the worker's broker port.
+16:  # CTP workers' ports may differ by as little as 1 (30095/30096), so a plain offset would let two
+17-  # workers' bands overlap; multiplying by 7 (coprime with 100) keeps ports within 100 of each
+18:  # other in different bands.
+19-  qr_broker_port=`get_broker_port_from_shell_config`
+20-  [ -z "$qr_broker_port" ] && qr_broker_port=0
+21:  QR_PORT_BASE=`expr 40000 + \( $qr_broker_port \* 7 % 100 \) \* 200`
+22-
+23-  QR_WORK=$cur_path/work
+--
+30:  export QR_WORK QR_PORT_BASE QR_NEED_DB2 QR_RESULT_FILE QR_TERSE
+31-
+32:  echo "[INFO] cbrd_26896 categories: $qr_cats (QR_PORT_BASE=$QR_PORT_BASE)"
+33-  bash "$qr_common/bin/run_group.sh" $qr_cats
+34-

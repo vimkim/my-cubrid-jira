@@ -1,0 +1,17 @@
+# cmd: cubrid-jira-dup candidate-find --title "[TC][flaky] cbrd_27742_02.sql: vacuum이 pgbuf_timed_sleep assert로 cub_server core" --json < body  (exit 0)
+# complete=True synced_at=2026-12-02T19:07:23.222552+00:00
+CBRD-28490 Resolved PL/CSQL 함수가 중첩 SQL로 같은 PK 인덱스를 읽는 동안 vacuum의 btree 루트 래치 promote가 300초 대기 후 assert로 서버가 비정상 종료됨
+CBRD-28380 Open [PL/CSQL] 행마다 부르는 저장 함수가 같은 테이블을 읽으면, 그 페이지를 고치려는 vacuum 이나 다른 세션과 페이지 래치 교착에 빠진다
+CBRD-28578 Confirmed [OOS] OOS 값을 INSERT하다가 새 OOS 파일 페이지를 할당할 때 cub_server가 pgbuf_fix NEW_PAGE assertion으로 비정상 종료한다
+CBRD-28018 Resolved [VACUUM] CDC 아카이브 보존 TC(cbrd_27179)에서 서버를 강제 종료·재시작한 뒤 vacuum 이 해제된 heap 페이지를 OLD_PAGE 로 잡아 debug assert 가 간헐적으로 난다
+CBRD-28421 Resolved 인덱스 스캔의 key filter 가 부질의로 같은 인덱스를 다시 스캔하면 leaf 래치를 쥔 채 루트·왼쪽 leaf 를 기다려, split·vacuum 병합과 페이지 래치 교착(LATCH TIMEDOUT, debu
+CBRD-28485 Closed [Regression] Core dumped in parser_create_node_block at src/parser/parse_tree.c:287
+CBRD-20048 Open [MVCC][RQG] core dumped by pgbuf_timed_sleep
+CBRD-27723 Closed Parallel heap scan deadlocks with vacuum removing an empty heap page
+CBRD-27591 Resolved [PL/CSQL] DML on the page being scanned by the calling SELECT waits on its own page latch
+CBRD-28573 Confirmed [PGBUF] ordered fix가 재정렬 중 놓은 보유 페이지의 dealloc 보호를 등록한 BCB가 아닌 현재 BCB에서 해제한다
+CBRD-28525 Open 버퍼 할당 대기가 page_latch_timeout을 넘기면 assert 중단 또는 잠금 이중 해제가 된다
+CBRD-26325 Analysis [Regression] Core dumped in pgbuf_timed_sleep at src/storage/page_buffer.c:6850
+CBRD-27739 Resolved A page keeps a READ latch nobody holds after repeated page latch timeouts, and every later access to it times out
+CBRD-22128 Closed [shell] core was dumped by cub_server in pgbuf_timed_sleep (thread_p=0x7ff1042dc018,      bufptr=0x7ff0e01c5410, thrd_en
+CBRD-28163 Resolved [Regression] 페이지 래치 대기가 타임아웃 나면 waiter_exists 가 남아, READ 래치만 걸린 페이지를 읽는 질의도 래치 타임아웃으로 철회됨

@@ -1,0 +1,21 @@
+{
+  "id": "cbrd_21737",
+  "suite": "shell",
+  "path": "shell/_06_issues/_18_2h/cbrd_21737/cases/cbrd_21737.sh",
+  "verdict": "draft",
+  "summary": "[TC][flaky] cbrd_21737.sh: statdump를 종료한 직후 확인한 stat.log가 비어 있다",
+  "draft_file": "issues/flaky-2026-12-cbrd_21737.md",
+  "existing_issue": null,
+  "failure_signature": "check 3 NOK 'stat.log is empty' (checks 1,2,4 OK) right after statdump is killed",
+  "relates_with": [],
+  "dup_candidates": [],
+  "evidence": [
+    "flaky-2026-12/evidence/cbrd_21737/diagnose.json",
+    "flaky-2026-12/evidence/cbrd_21737/dup-candidates.txt",
+    "flaky-2026-12/evidence/cbrd_21737/failures.txt",
+    "flaky-2026-12/evidence/cbrd_21737/history-summary.txt",
+    "flaky-2026-12/evidence/cbrd_21737/tc-source.txt",
+    "flaky-2026-12/evidence/cbrd_21737/tcc-status.json"
+  ],
+  "notes": "Not pr_caused despite 14d window showing only PR 8632: retained history has 8 fails on PRs 8318/8347/8565/8198/8632 and 3 PR-less develop runs, with same-SHA passes. Matches existing tcr signature cbrd_21737-stat-log-empty and the earlier note (grep buffering race). TC-side fix likely."
+}

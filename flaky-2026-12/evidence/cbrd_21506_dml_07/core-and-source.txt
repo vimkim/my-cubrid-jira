@@ -1,0 +1,51 @@
+# cubrid-tcc evidence / console: core summaries per failing run (from failures.txt), assert(0) location in develop source
+### run 39772813997 shard 31 pr 7837 engine c5cda0993a
+### run 44113899036 shard 37 pr None (None) engine 6fa7524098 tc ca8f7672c2 2026-11-17T20:17:15Z
+<!--HTMLESCAPESTART--><a class=SHELLCORE href="javascript:reportShellCoreIssue('/home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/core.49623', 'AUTO_11.5.0.2939-6fa7524_20261118_051232', '10.233.111.132', 'null', 'root', '11.5.0.2939-6fa7524', ' SUMMARY : [Core dumped in xbtree_load_online_index at src/storage/btree_load.c:7434]' ) "><i><font color=red>REPORT ISSUE FOR BELOW CRASH</font></i></a><!--HTMLESCAPEEND-->
+	SUMMARY     : [Core dumped in xbtree_load_online_index at src/storage/btree_load.c:7434]
+### run 45624204026 shard 33 pr 8694 (CBRD-27969) engine c808c816ef tc 917e84f6f7 2026-11-25T18:38:59Z
+<!--HTMLESCAPESTART--><a class=SHELLCORE href="javascript:reportShellCoreIssue('/home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/core.57300', 'AUTO_11.5.0.3079-c808c81_20261126_033331', '10.233.104.244', 'null', 'root', '11.5.0.3079-c808c81', ' SUMMARY : [Core dumped in xbtree_load_online_index at src/storage/btree_load.c:7782]' ) "><i><font color=red>REPORT ISSUE FOR BELOW CRASH</font></i></a><!--HTMLESCAPEEND-->
+	SUMMARY     : [Core dumped in xbtree_load_online_index at src/storage/btree_load.c:7782]
+### run 45942278505 shard 37 pr 8703 (CBRD-28162_trigger_correlation_compiler) engine 0d27fcfc11 tc c0e2ab5347 2026-11-27T08:31:20Z
+<!--HTMLESCAPESTART--><a class=SHELLCORE href="javascript:reportShellCoreIssue('/home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/core.55842', 'AUTO_11.5.0.3109-0d27fcf_20261127_172458', '10.233.111.74', 'null', 'root', '11.5.0.3109-0d27fcf', ' SUMMARY : [Core dumped in xbtree_load_online_index at src/storage/btree_load.c:7782]' ) "><i><font color=red>REPORT ISSUE FOR BELOW CRASH</font></i></a><!--HTMLESCAPEEND-->
+	SUMMARY     : [Core dumped in xbtree_load_online_index at src/storage/btree_load.c:7782]
+### run 45953816683 shard 34 pr 8526 (CBRD-28040) engine 901dab70ed tc 51a7f8d879 2026-11-27T09:52:29Z
+
+# git show c808c816ef:src/storage/btree_load.c | sed -n 7748,7784p (assert(0) at 7782; same assert(0) is at line 7434 in 6fa7524098)
+
+  for (cur_class = 0; cur_class < n_classes; cur_class++)
+    {
+      /* Promote the lock to SCH_M_LOCK */
+      /* we need to do this in a loop to retry in case of interruption */
+      while (true)
+	{
+	  lock_ret = lock_object (thread_p, &class_oids[cur_class], oid_Root_class_oid, SCH_M_LOCK, LK_UNCOND_LOCK);
+	  if (lock_ret == LK_GRANTED)
+	    {
+	      break;
+	    }
+#if defined (SERVER_MODE)
+	  else if (lock_ret == LK_NOTGRANTED_DUE_ERROR)
+	    {
+	      if (er_errid () == ER_INTERRUPTED)
+		{
+		  // interruptions cannot be allowed here; lock must be promoted to either commit or rollback changes
+		  er_clear ();
+		  // make sure the transaction interrupt flag is cleared
+		  logtb_set_tran_index_interrupt (thread_p, thread_p->tran_index, false);
+		  // and retry
+		  continue;
+		}
+	    }
+	  else if (lock_ret == LK_NOTGRANTED_DUE_TIMEOUT && css_is_shutdowning_server ())
+	    {
+	      // server shutdown forced timeout; but consistency requires that we get the lock upgrade no matter what
+	      er_clear ();
+	      continue;
+	    }
+#endif // SERVER_MODE
+
+	  // it is neither expected nor acceptable.
+	  assert (0);
+	}
+    }

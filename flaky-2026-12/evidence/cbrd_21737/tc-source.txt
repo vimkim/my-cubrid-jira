@@ -1,0 +1,14 @@
+# git -C cubrid-testcases-private-ex show origin/develop(0c6a7c045):shell/_06_issues/_18_2h/cbrd_21737/cases/cbrd_21737.sh | grep -n -E 'statdump|xkill|-s stat.log' (context)
+32:cubrid statdump $db -i 1 |grep checkpoint > stat.log &
+33-java Insert $db $port
+34-
+--
+37:	xkill -f "cub_admin"
+38-else
+39:	xkill -f "statdump"
+40-fi
+41-
+--
+49:if [ -s stat.log ]
+50-then
+51-	write_ok

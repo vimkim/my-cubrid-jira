@@ -1,0 +1,11 @@
+# $ cubrid-tcc history shell/_06_issues/_13_1h/bug_bts_7452/cases/bug_bts_7452.sh --json | (count by time; CBRD-27581 #8512 merged to develop as 1bdecddb89 at 2026-11-23 18:44 +0900)
+# exit 0
+before 2026-11-19 06:00Z: PASS 902 FAIL 0 earliest 2026-10-14T00:37:57Z
+after CBRD-27581 merge (2026-11-23 09:44Z): PASS 717 FAIL 4
+PR 8512 runs: [('2026-11-19T06:20', 'FAIL', 'cedd35f955')]
+# $ git merge-base --is-ancestor 1bdecddb89 <failing engine sha> (CUBRID/cubrid; cedd35f955 is PR 8512 head itself, before squash)
+065abc3464 contains CBRD-27581
+752406c1e6 contains CBRD-27581
+cedd35f955 lacks CBRD-27581
+e0b4c6345a contains CBRD-27581
+f05ec40494 contains CBRD-27581

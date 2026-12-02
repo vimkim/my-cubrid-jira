@@ -1,0 +1,22 @@
+{
+  "id": "_019_elt",
+  "suite": "sql",
+  "path": "sql/_14_mysql_compatibility_2/_01_string_functions/cases/_019_elt.sql",
+  "verdict": "pr_caused",
+  "summary": "",
+  "draft_file": null,
+  "existing_issue": null,
+  "failure_signature": "Error:-581 on CREATE TABLE then -493/-494, right after a cub_server crash in a new sql/_13_issues/_26_2h TC whose engine fix is not in the PR head (shard sql/03)",
+  "relates_with": [
+    "_016_insert",
+    "_017_md5",
+    "_018_space"
+  ],
+  "dup_candidates": [],
+  "evidence": [
+    "flaky-2026-12/evidence/_019_elt/diff-45580684694.txt",
+    "flaky-2026-12/evidence/_019_elt/diff-45771146940.txt",
+    "flaky-2026-12/evidence/_016_insert/shard03-stale-base-crash.txt"
+  ],
+  "notes": "Not flaky by itself; PR-caused (stale PR base vs new TC). In every failing run in shard sql/03 a new regression TC in sql/_13_issues/_26_2h (cbrd_28137/28298/28255/28321; older: cbrd_27948/28024/28044) crashes cub_server because the engine fix for that TC is MISSING from the PR head SHA (checked with git merge-base --is-ancestor for 8 crash/PR pairs, all missing). The string-function TCs _014.._019 run right after it and fail with -581/-493/-494. The only 'flaky group' (PR 8743, 5fc0f13199) is a rerun-failed-only run (unit=case) where cbrd_28321 crashed again and _016.._019 ran in a different order. Other runs: 45541869091 PR 8688 feature/default_expr = PR change (DEFAULT expression DDL rejected in ~30 TCs); 44460264113 PR 7374 = mass failure. Fix is in the PRs (rebase onto develop), not in this TC. Systemic CI observation for the lead: tc/pr-N runs new develop TCs against un-rebased PR heads, so a crash in one new TC also fails later TCs in the shard."
+}

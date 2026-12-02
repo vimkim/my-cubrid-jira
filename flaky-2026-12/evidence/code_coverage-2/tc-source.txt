@@ -1,0 +1,60 @@
+# git -C cubrid-testcases-private-ex show origin/develop(0c6a7c045):shell/_24_apricot/_06_key_locking/code_coverage/2/cases/code_coverage2.sh | grep -n -E 'count=\$\(ps|^sleep [0-9]+$' (context)
+9:#        count=$(ps -u $USER x | grep -v grep | grep $1 | wc -l)
+10-# else
+11-#    count=$(tasklist | grep csql.exe |wc -l)
+--
+18:		count=$(ps -u $USER x | grep -v grep | grep $1 | wc -l)
+19-	fi
+20-
+--
+52:sleep 10
+53-get_process_status $BG_PID2
+54-res1=$?
+--
+81:sleep 4
+82-get_process_status $BG_PID2
+83-res1=$?
+--
+109:sleep 5
+110-get_process_status $BG_PID2
+111-res1=$?
+--
+136:sleep 4
+137-get_process_status $BG_PID2
+138-res1=$?
+--
+194:sleep 12
+195-get_process_status $BG_PID2
+196-res1=$?
+--
+244:sleep 4
+245-get_process_status $BG_PID2
+246-res1=$?
+--
+282:sleep 6
+283-get_process_status $BG_PID1
+284-res1=$?
+--
+312:sleep 10
+313-get_process_status $BG_PID2
+314-res1=$?
+--
+371:sleep 6
+372-get_process_status $BG_PID3
+373-res1=$?
+--
+399:sleep 3
+400-get_process_status $BG_PID2
+401-res1=$?
+--
+425:sleep 3
+426-get_process_status $BG_PID2
+427-res1=$?
+--
+468:sleep 4
+469-get_process_status $BG_PID2
+470-res1=$?
+--
+498:sleep 4
+499-get_process_status $BG_PID2
+500-res1=$?

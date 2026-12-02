@@ -1,0 +1,93 @@
+# cubrid-tcc history shell/_06_issues/_26_2h/cbrd_27286/cases/cbrd_27286.sh --json (exit 0); excerpts from retained JUnit xml
+
+### run 46358400165 shard 15 pr 8632 (CBRD-28062-oos-param) engine 78a2da4a61 tc 36042f72ee 2026-11-30T07:03:12Z
+URL https://github.com/CUBRID/cubrid/actions/runs/46358400165
+SRC http://192.168.1.48:30080/runs/46358400165/shell/shard/15/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+name="shell/_06_issues/_26_2h/cbrd_27286/cases/cbrd_27286.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27286/cases/cbrd_27286.sh" time="104.031">
+      <error message="core file or fatal error found" type="CoreDump"><![CDATA[
+EnvIdentify: EnvId=local[parallel-15]
+Hostname: cubrid-arc-586zc-runner-97lsj-workflow
+cbrd_27286-1 : OK  SA: t3 rows after TRUNCATE+ROLLBACK, TRUNCATE+COMMIT, INSERT: 3 0 1
+cbrd_27286-2 : OK  CS: t1 CLOBs after ROLLBACK, rows after COMMIT, CLOB after INSERT: clob-one clob-two 0 clob-new
+cbrd_27286-3 : NOK server start failed: This may take a long time depending on the amount of recovery works to do. ++ cubrid server start: fail cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE' failed.
+ : NOK found core file on host 10.233.111.131(/home/ERROR_BACKUP/AUTO_11.5.0.3137-78a2da4_20261130_154735)
+<!--HTMLESCAPESTART--><a class=SHELLCORE href="javascript:reportShellCoreIssue('/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27286/cases/core.31597', 'AUTO_11.5.0.3137-78a2da4_20261130_154735', '10.233.111.131', 'null', 'root', '11.5.0.3137-78a2da4', ' SUMMARY : [Core dumped in cubpl::server_monitor_task::do_initialize at src/sp/pl_sr.cpp:466]' ) "><i><font color=red>REPORT ISSUE FOR BELOW CRASH</font></i></a><!--HTMLESCAPEEND-->
+=================================== CORE ANALYZER ===================================
+	CORE FILE   : [/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27286/cases/core.31597]
+	HOME        : [/home]
+	JAVA_HOME   : [/usr/lib/jvm/java-1.8.0]
+	PROCESS NAME: [cub_server]
+	SUMMARY     : [Core dumped in cubpl::server_monitor_task::do_initialize at src/sp/pl_sr.cpp:466]
+	DETAIL STACK:
+--------------------------------------------------------
+#0  0x00007f75e0ae556f in raise () from /lib64/libc.so.6
+#1  0x00007f75e0acffae in abort () from /lib64/libc.so.6
+#2  0x00007f75e0acfdb9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+#3  0x00007f75e0addc66 in __assert_fail () from /lib64/libc.so.6
+#4  0x00007f75e27f4267 in cubpl::server_monitor_task::do_initialize (
+    this=<optimized out>) at /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:466
+#5  0x00007f75e27f4445 in cubpl::server_monitor_task::wait_for_ready (
+    this=0x5580f524f1d0) at /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:400
+#6  0x00007f75e27f4475 in cubpl::server_manager::wait_for_server_ready (
+    this=0x5580e46e1f70) at /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:275
+#7  0x00007f75e2c3e94a in boot_restart_server (thread_p=0x5580e468a210, 
+    print_restart=print_restart@entry=true, 
+    db_name=db_name@entry=0x7ffe4a083133 "db27286", 
+    from_backup=from_backup@entry=false, 
+    check_coll_and_timezone=check_coll_and_timezone@entry=0x7ffe4a081452, 
+    r_args=r_args@entry=0x0, skip_vacuum=false)
+    at /__w/cubrid/cubrid/cubrid/src/transaction/boot_sr.c:2710
+#8  0x00007f75e2749ed4 in net_se
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE'\'' failed.'
+cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE'\'' failed.'
+cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE'\'' failed.' ']'
+cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE'\'' failed.' ']'
+----------------- 3 : NOK server start failed: This may take a long time depending on the amount of recovery works to do. ++ cubrid server start: fail cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE' failed.
+
+### run 46610484194 shard 43 pr 8793 (CBRD-28416) engine 0871ac427a tc 825d98c397 2026-12-01T13:43:00Z
+URL https://github.com/CUBRID/cubrid/actions/runs/46610484194
+SRC http://192.168.1.48:30080/runs/46610484194/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+name="shell/_06_issues/_26_2h/cbrd_27286/cases/cbrd_27286.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27286/cases/cbrd_27286.sh" time="105.625">
+      <error message="core file or fatal error found" type="CoreDump"><![CDATA[
+EnvIdentify: EnvId=local[parallel-43]
+Hostname: cubrid-arc-586zc-runner-nfxr4-workflow
+cbrd_27286-1 : OK  SA: t3 rows after TRUNCATE+ROLLBACK, TRUNCATE+COMMIT, INSERT: 3 0 1
+cbrd_27286-2 : OK  CS: t1 CLOBs after ROLLBACK, rows after COMMIT, CLOB after INSERT: clob-one clob-two 0 clob-new
+cbrd_27286-3 : NOK server start failed: This may take a long time depending on the amount of recovery works to do. ++ cubrid server start: fail cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE' failed.
+ : NOK found core file on host 10.233.111.240(/home/ERROR_BACKUP/AUTO_11.5.0.3165-0871ac4_20261201_222735)
+<!--HTMLESCAPESTART--><a class=SHELLCORE href="javascript:reportShellCoreIssue('/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27286/cases/core.130846', 'AUTO_11.5.0.3165-0871ac4_20261201_222735', '10.233.111.240', 'null', 'root', '11.5.0.3165-0871ac4', ' SUMMARY : [Core dumped in cubpl::server_monitor_task::do_initialize at src/sp/pl_sr.cpp:466]' ) "><i><font color=red>REPORT ISSUE FOR BELOW CRASH</font></i></a><!--HTMLESCAPEEND-->
+=================================== CORE ANALYZER ===================================
+	CORE FILE   : [/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27286/cases/core.130846]
+	HOME        : [/home]
+	JAVA_HOME   : [/usr/lib/jvm/java-1.8.0]
+	PROCESS NAME: [cub_server]
+	SUMMARY     : [Core dumped in cubpl::server_monitor_task::do_initialize at src/sp/pl_sr.cpp:466]
+	DETAIL STACK:
+--------------------------------------------------------
+#0  0x00007f53546b456f in raise () from /lib64/libc.so.6
+#1  0x00007f535469efae in abort () from /lib64/libc.so.6
+#2  0x00007f535469edb9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+#3  0x00007f53546acc66 in __assert_fail () from /lib64/libc.so.6
+#4  0x00007f53563c3647 in cubpl::server_monitor_task::do_initialize (
+    this=<optimized out>) at /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:466
+#5  0x00007f53563c3825 in cubpl::server_monitor_task::wait_for_ready (
+    this=0x5580b6364ff0) at /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:400
+#6  0x00007f53563c3855 in cubpl::server_manager::wait_for_server_ready (
+    this=0x5580a57d70b0) at /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:275
+#7  0x00007f53568142fa in boot_restart_server (thread_p=0x5580a577f210, 
+    print_restart=print_restart@entry=true, 
+    db_name=db_name@entry=0x7ffcb351c126 "db27286", 
+    from_backup=from_backup@entry=false, 
+    check_coll_and_timezone=check_coll_and_timezone@entry=0x7ffcb351a662, 
+    r_args=r_args@entry=0x0, skip_vacuum=false)
+    at /__w/cubrid/cubrid/cubrid/src/transaction/boot_sr.c:2710
+#8  0x00007f53563192b4 in net_
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE'\'' failed.'
+cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE'\'' failed.'
+cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE'\'' failed.' ']'
+cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE'\'' failed.' ']'
+----------------- 3 : NOK server start failed: This may take a long time depending on the amount of recovery works to do. ++ cubrid server start: fail cub_server: /__w/cubrid/cubrid/cubrid/src/sp/pl_sr.cpp:436: int cubpl::server_monitor_task::do_initialize(): Assertion `m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE' failed.

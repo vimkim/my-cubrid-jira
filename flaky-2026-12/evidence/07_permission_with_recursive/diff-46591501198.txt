@@ -1,0 +1,43 @@
+# cmd: curl -fsS http://192.168.1.48:30080/runs/46591501198/sql/shard/01/artifacts/ctp_log.tgz | tar xz; diff -u sql/_05_plcsql/_01_testspec/_06_authorization/07_permission_with_recursive.answer sql/_05_plcsql/_01_testspec/_06_authorization/07_permission_with_recursive.result | head -40
+# run: https://github.com/CUBRID/cubrid/actions/runs/46591501198  shard sql/01  (build:11.5.0.3159-5655e22)
+--- ctp_log:result/y2026/m12/schedule_linux_sql_64bit_0116354298_11.5.0.3159-5655e22/sql/_05_plcsql/_01_testspec/_06_authorization/07_permission_with_recursive.answer	2026-12-01 16:46:18.000000000 +0900
++++ ctp_log:result/y2026/m12/schedule_linux_sql_64bit_0116354298_11.5.0.3159-5655e22/sql/_05_plcsql/_01_testspec/_06_authorization/07_permission_with_recursive.result	2026-12-01 16:46:18.000000000 +0900
+@@ -6,7 +6,12 @@
+ 
+ ===================================================
+ unique_name    sp_name    owner.name    
++dba.p1     p1     DBA     
++dba.p3     p3     DBA     
++dba.f5     f5     DBA     
+ dba.fibonacci     fibonacci     DBA     
++dba.p2     p2     DBA     
++dba.f4     f4     DBA     
+ public.fibonacci     fibonacci     PUBLIC     
+ 
+ 
+@@ -31,6 +36,36 @@
+ DBMS_OUTPUT.put_line('unknown exception');
+ RETURN -1;
+ END     CREATE     
++Func_FIBONACCI     DBA     CREATE OR REPLACE FUNCTION f5() RETURN integer AUTHID OWNER AS
++n INT;
++BEGIN
++SELECT COUNT(*) INTO n FROM (SELECT c AS x FROM t2 GROUP BY c) z;
++RETURN n;
++END     CREATE     
++Func_FIBONACCI     DBA     CREATE OR REPLACE FUNCTION f4() RETURN integer AUTHID OWNER AS
++n INT;
++BEGIN
++SELECT COUNT(*) INTO n FROM v2;
++RETURN n;
++END     CREATE     
++Func_FIBONACCI     DBA     CREATE OR REPLACE PROCEDURE p3() AUTHID OWNER AS
++n INT;
++BEGIN
++SELECT COUNT(*) INTO n FROM v2;
++DBMS_OUTPUT.PUT_LINE('p3: ' || n);
++END     CREATE     
++Func_FIBONACCI     DBA     CREATE OR REPLACE PROCEDURE p2() AUTHID OWNER AS
++n INT;
++BEGIN
+# diff exit: 1 (1 = differs)

@@ -1,0 +1,21 @@
+{
+  "id": "cbrd_25369",
+  "suite": "shell",
+  "path": "shell/_06_issues/_24_1h/cbrd_25369/cases/cbrd_25369.sh",
+  "verdict": "draft",
+  "summary": "[TC][flaky] cbrd_25369.sh: 같은 NET_BUF_SIZE 값의 단위 표기 8개 중 하나에서 fetch 횟수가 0으로 집계된다",
+  "draft_file": "issues/flaky-2026-12-cbrd_25369.md",
+  "existing_issue": null,
+  "failure_signature": "check 1 NOK: one of 8 NET_BUF_SIZE unit spellings gets fetch count 0 ('[FAIL] All fetch counts should be same ... fetch_counts : 407 0 407 ...')",
+  "relates_with": [],
+  "dup_candidates": [],
+  "evidence": [
+    "flaky-2026-12/evidence/cbrd_25369/diagnose.json",
+    "flaky-2026-12/evidence/cbrd_25369/dup-candidates.txt",
+    "flaky-2026-12/evidence/cbrd_25369/failures.txt",
+    "flaky-2026-12/evidence/cbrd_25369/history-summary.txt",
+    "flaky-2026-12/evidence/cbrd_25369/tc-source.txt",
+    "flaky-2026-12/evidence/cbrd_25369/tcc-status.json"
+  ],
+  "notes": "All 8 retained 14d failures share the signature; position/value of the 0 varies. Same engine 0c9f39bd1c + TC 374f027a43 failed (46380411342) and passed (46431672208). Cause unproven; TC discards ./test output. Co-fails with bug_bts_7452 in run 45790097194 (different cause)."
+}

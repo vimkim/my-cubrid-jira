@@ -1,0 +1,21 @@
+{
+  "id": "cbrd_24642",
+  "suite": "shell",
+  "path": "shell/_06_issues/_23_1h/cbrd_24642/cases/cbrd_24642.sh",
+  "verdict": "draft",
+  "summary": "[TC][flaky] cbrd_24642.sh: 잘못된 비밀번호 로그인의 expect 로그에서 오류 문장 끝의 마침표나 줄바꿈이 빠진다",
+  "draft_file": "issues/flaky-2026-12-cbrd_24642.md",
+  "existing_issue": null,
+  "failure_signature": "check 2 NOK: expect log of wrong-password login misses the trailing '.' or trailing blank line of 'ERROR: Invalid username or password.'",
+  "relates_with": [],
+  "dup_candidates": [],
+  "evidence": [
+    "flaky-2026-12/evidence/cbrd_24642/diagnose.json",
+    "flaky-2026-12/evidence/cbrd_24642/dup-candidates.txt",
+    "flaky-2026-12/evidence/cbrd_24642/failures.txt",
+    "flaky-2026-12/evidence/cbrd_24642/history-summary.txt",
+    "flaky-2026-12/evidence/cbrd_24642/tc-source.txt",
+    "flaky-2026-12/evidence/cbrd_24642/tcc-status.json"
+  ],
+  "notes": "Likely TC-side race (expect matches text without the period, then log_file closes immediately); script-reading hypothesis, not reproduced. Two xml entries (46338349577) show only the passing re-attempt."
+}

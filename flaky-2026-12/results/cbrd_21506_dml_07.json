@@ -1,0 +1,25 @@
+{
+  "id": "cbrd_21506_dml_07",
+  "suite": "shell",
+  "path": "shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/cbrd_21506_dml_07.sh",
+  "verdict": "existing",
+  "summary": "",
+  "draft_file": null,
+  "existing_issue": "CBRD-27773",
+  "failure_signature": "cub_server core: assert(0) in the SCH_M lock re-promotion loop of xbtree_load_online_index (btree_load.c:7782; 7434 on older develop)",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-27773",
+    "CBRD-27095",
+    "CBRD-27678"
+  ],
+  "evidence": [
+    "flaky-2026-12/evidence/cbrd_21506_dml_07/core-and-source.txt",
+    "flaky-2026-12/evidence/cbrd_21506_dml_07/diagnose.json",
+    "flaky-2026-12/evidence/cbrd_21506_dml_07/dup-candidates.txt",
+    "flaky-2026-12/evidence/cbrd_21506_dml_07/failures.txt",
+    "flaky-2026-12/evidence/cbrd_21506_dml_07/history-summary.txt",
+    "flaky-2026-12/evidence/cbrd_21506_dml_07/tcc-status.json"
+  ],
+  "notes": "CBRD-27773 (Open, cubrid todo) documents exactly this assert(0) branch: online index build chosen as deadlock victim -> LK_NOTGRANTED_DUE_ABORTED -> assert(0) in debug, infinite wait in release; it also cites a sibling shell TC cbrd_21506_dml_01. lock_ret in our cores not verified (cores on runner ERROR_BACKUP). Draft deleted. Suggest tcr link of this TC to CBRD-27773."
+}

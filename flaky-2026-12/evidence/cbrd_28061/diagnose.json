@@ -1,0 +1,101 @@
+{
+ "command": "cubrid-tc-health diagnose cbrd_28061 --suite shell --no-fallback --json",
+ "exit_code": 0,
+ "path": "shell/_06_issues/_26_2h/cbrd_28061/cases/cbrd_28061.sh",
+ "classification": "flaky",
+ "recommended_action": "RERUN",
+ "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Flaky TC입니다 (최근 14일 혼재 2건, 실패 44회 / 26개 PR).",
+ "what": {
+  "origin": "unknown",
+  "blocker_id": null,
+  "signatures": [],
+  "rules": [],
+  "culprit": null,
+  "jira": null,
+  "tracking_issues": [],
+  "notes": [],
+  "issue_links": []
+ },
+ "evidence": {
+  "fails": 44,
+  "runs": 44,
+  "pr_count": 26,
+  "flaky_groups": 2,
+  "pass_runs_on_fail_sha": 2,
+  "first_seen": "2026-11-23T11:18:22Z",
+  "last_seen": "2026-12-02T11:14:55Z",
+  "sample_runs": [
+   {
+    "run_id": 45778643298,
+    "suite": "shell",
+    "shard": "00",
+    "completed_at": "2026-11-26T07:57:17Z",
+    "engine_sha": "5d4af2de47",
+    "pr_number": 8664,
+    "url": "https://github.com/CUBRID/cubrid/actions/runs/45778643298"
+   },
+   {
+    "run_id": 45743600296,
+    "suite": "shell",
+    "shard": "47",
+    "completed_at": "2026-11-26T03:30:23Z",
+    "engine_sha": "5d4af2de47",
+    "pr_number": 8664,
+    "url": "https://github.com/CUBRID/cubrid/actions/runs/45743600296"
+   },
+   {
+    "run_id": 45644785939,
+    "suite": "shell",
+    "shard": "16",
+    "completed_at": "2026-11-25T18:54:49Z",
+    "engine_sha": "a5ab407ba0",
+    "pr_number": null,
+    "url": "https://github.com/CUBRID/cubrid/actions/runs/45644785939"
+   },
+   {
+    "run_id": 45600911428,
+    "suite": "shell",
+    "shard": "20",
+    "completed_at": "2026-11-25T16:19:27Z",
+    "engine_sha": "05900a377b",
+    "pr_number": 8696,
+    "url": "https://github.com/CUBRID/cubrid/actions/runs/45600911428"
+   },
+   {
+    "run_id": 45584197538,
+    "suite": "shell",
+    "shard": "13",
+    "completed_at": "2026-11-25T14:32:15Z",
+    "engine_sha": "a46ea7610b",
+    "pr_number": 8702,
+    "url": "https://github.com/CUBRID/cubrid/actions/runs/45584197538"
+   },
+   {
+    "run_id": 45578594759,
+    "suite": "shell",
+    "shard": "47",
+    "completed_at": "2026-11-25T12:55:42Z",
+    "engine_sha": "2a3d8b5147",
+    "pr_number": 8693,
+    "url": "https://github.com/CUBRID/cubrid/actions/runs/45578594759"
+   }
+  ],
+  "direct_shas": []
+ },
+ "meta": {
+  "generated_at": "2026-12-02T19:02:30Z",
+  "duration_ms": 7590,
+  "window_days": 14,
+  "tcc_latest_at": "2026-12-02T18:47:04Z",
+  "tcc_mtime": "2026-12-02T19:02:28Z",
+  "tcr_mtime": "2026-12-02T18:28:46Z",
+  "commit_source": "github",
+  "tcr_source": "cli+sqlite",
+  "tcc_available": true,
+  "collecting": false,
+  "warnings": [],
+  "jira_index_mtime": "2026-12-02T18:14:13Z",
+  "jira_hydration_source": "jql+index",
+  "tracking_issue_keys": 25
+ }
+}

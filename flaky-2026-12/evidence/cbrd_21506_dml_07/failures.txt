@@ -1,0 +1,156 @@
+# cubrid-tcc history shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/cbrd_21506_dml_07.sh --json (exit 0); excerpts from retained JUnit xml
+
+### run 39772813997 shard 31 pr 7837 engine c5cda0993a
+FETCH ERROR HTTP Error 404: Not Found
+
+### run 44113899036 shard 37 pr None (None) engine 6fa7524098 tc ca8f7672c2 2026-11-17T20:17:15Z
+URL https://github.com/CUBRID/cubrid/actions/runs/44113899036
+SRC http://192.168.1.48:30080/runs/44113899036/shell/shard/37/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+name="shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/cbrd_21506_dml_07.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/cbrd_21506_dml_07.sh" time="411.710">
+      <error message="core file or fatal error found" type="CoreDump"><![CDATA[
+EnvIdentify: EnvId=local[parallel-37]
+Hostname: cubrid-arc-586zc-runner-klcdk-workflow
+cbrd_21506_dml_07-1 : NOK
+cbrd_21506_dml_07-2 : OK
+ : NOK found core file on host 10.233.111.132(/home/ERROR_BACKUP/AUTO_11.5.0.2939-6fa7524_20261118_051232)
+<!--HTMLESCAPESTART--><a class=SHELLCORE href="javascript:reportShellCoreIssue('/home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/core.49623', 'AUTO_11.5.0.2939-6fa7524_20261118_051232', '10.233.111.132', 'null', 'root', '11.5.0.2939-6fa7524', ' SUMMARY : [Core dumped in xbtree_load_online_index at src/storage/btree_load.c:7434]' ) "><i><font color=red>REPORT ISSUE FOR BELOW CRASH</font></i></a><!--HTMLESCAPEEND-->
+=================================== CORE ANALYZER ===================================
+	CORE FILE   : [/home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/core.49623]
+	HOME        : [/home]
+	JAVA_HOME   : [/usr/lib/jvm/java-1.8.0]
+	PROCESS NAME: [cub_server]
+	SUMMARY     : [Core dumped in xbtree_load_online_index at src/storage/btree_load.c:7434]
+	DETAIL STACK:
+--------------------------------------------------------
+#0  0x00007efd10aa456f in raise () from /lib64/libc.so.6
+#1  0x00007efd10a8eee5 in abort () from /lib64/libc.so.6
+#2  0x0000561e9a9329dc in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+#3  <signal handler called>
+#4  0x00007efd10aa456f in raise () from /lib64/libc.so.6
+#5  0x00007efd10a8eee5 in abort () from /lib64/libc.so.6
+#6  0x00007efd10a8edb9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+#7  0x00007efd10a9cc66 in __assert_fail () from /lib64/libc.so.6
+#8  0x00007efd12a7ba40 in xbtree_load_online_index (
+    thread_p=thread_p@entry=0x7efd0f93de08, btid=btid@entry=0x7efa5dffa658, 
+    bt_name=<optimized out>, key_type=<optimized out>, 
+    class_oids=<optimized out>, n_classes=<optimized out>, 
+    n_attrs=<optimized out>, attr_ids=<optimized out>, 
+    attrs_prefix_length=<optimized out>, hfids=<optimized out>, 
+    unique_pk=<optimized out>, not_null_flag=<optimized out>, 
+    fk_refcls_oid=<optimized out>, fk_refcls_pk_btid=<optimized out>, 
+    fk_name=<optimized out>, pred_stream=<optimized out>, 
+    pred_stream_size=<optimized out>, func_pred_stream=<optimized out>, 
+    func_pred_stream_size=<optimized out>, func_col_id=<optimized out>, 
+    func_attr_index_start=<optimized out>, ib_thread_count=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/storage/btree_load.c:7434
+#9  0x00007efd126e154d in sbtree_load_index (
+    thread_p=thread_p@entry=0x7efd0f93de08, rid=rid
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+----------------- 1 : NOK
+
+### run 45624204026 shard 33 pr 8694 (CBRD-27969) engine c808c816ef tc 917e84f6f7 2026-11-25T18:38:59Z
+URL https://github.com/CUBRID/cubrid/actions/runs/45624204026
+SRC http://192.168.1.48:30080/runs/45624204026/shell/shard/33/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+name="shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/cbrd_21506_dml_07.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/cbrd_21506_dml_07.sh" time="417.445">
+      <error message="core file or fatal error found" type="CoreDump"><![CDATA[
+EnvIdentify: EnvId=local[parallel-33]
+Hostname: cubrid-arc-586zc-runner-pv2qz-workflow
+cbrd_21506_dml_07-1 : NOK
+cbrd_21506_dml_07-2 : OK
+ : NOK found core file on host 10.233.104.244(/home/ERROR_BACKUP/AUTO_11.5.0.3079-c808c81_20261126_033331)
+<!--HTMLESCAPESTART--><a class=SHELLCORE href="javascript:reportShellCoreIssue('/home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/core.57300', 'AUTO_11.5.0.3079-c808c81_20261126_033331', '10.233.104.244', 'null', 'root', '11.5.0.3079-c808c81', ' SUMMARY : [Core dumped in xbtree_load_online_index at src/storage/btree_load.c:7782]' ) "><i><font color=red>REPORT ISSUE FOR BELOW CRASH</font></i></a><!--HTMLESCAPEEND-->
+=================================== CORE ANALYZER ===================================
+	CORE FILE   : [/home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/core.57300]
+	HOME        : [/home]
+	JAVA_HOME   : [/usr/lib/jvm/java-1.8.0]
+	PROCESS NAME: [cub_server]
+	SUMMARY     : [Core dumped in xbtree_load_online_index at src/storage/btree_load.c:7782]
+	DETAIL STACK:
+--------------------------------------------------------
+#0  0x00007fe61788156f in raise () from /lib64/libc.so.6
+#1  0x00007fe61786bee5 in abort () from /lib64/libc.so.6
+#2  0x00005625930f49dc in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+#3  <signal handler called>
+#4  0x00007fe61788156f in raise () from /lib64/libc.so.6
+#5  0x00007fe61786bee5 in abort () from /lib64/libc.so.6
+#6  0x00007fe61786bdb9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+#7  0x00007fe617879c66 in __assert_fail () from /lib64/libc.so.6
+#8  0x00007fe619871480 in xbtree_load_online_index (
+    thread_p=thread_p@entry=0x7fe61666f938, btid=btid@entry=0x7fe35cff8658, 
+    bt_name=<optimized out>, key_type=<optimized out>, 
+    class_oids=<optimized out>, n_classes=<optimized out>, 
+    n_attrs=<optimized out>, attr_ids=<optimized out>, 
+    attrs_prefix_length=<optimized out>, hfids=<optimized out>, 
+    unique_pk=<optimized out>, not_null_flag=<optimized out>, 
+    fk_refcls_oid=<optimized out>, fk_refcls_pk_btid=<optimized out>, 
+    fk_name=<optimized out>, pred_stream=<optimized out>, 
+    pred_stream_size=<optimized out>, func_pred_stream=<optimized out>, 
+    func_pred_stream_size=<optimized out>, func_col_id=<optimized out>, 
+    func_attr_index_start=<optimized out>, ib_thread_count=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/storage/btree_load.c:7782
+#9  0x00007fe6194c7dbf in sbtree_load_index (
+    thread_p=thread_p@entry=0x7fe61666f938, rid=rid
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+----------------- 1 : NOK
+
+### run 45942278505 shard 37 pr 8703 (CBRD-28162_trigger_correlation_compiler) engine 0d27fcfc11 tc c0e2ab5347 2026-11-27T08:31:20Z
+URL https://github.com/CUBRID/cubrid/actions/runs/45942278505
+SRC http://192.168.1.48:30080/runs/45942278505/shell/shard/37/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+name="shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/cbrd_21506_dml_07.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/cbrd_21506_dml_07.sh" time="418.792">
+      <error message="core file or fatal error found" type="CoreDump"><![CDATA[
+EnvIdentify: EnvId=local[parallel-37]
+Hostname: cubrid-arc-586zc-runner-4vpnd-workflow
+cbrd_21506_dml_07-1 : NOK
+cbrd_21506_dml_07-2 : OK
+ : NOK found core file on host 10.233.111.74(/home/ERROR_BACKUP/AUTO_11.5.0.3109-0d27fcf_20261127_172458)
+<!--HTMLESCAPESTART--><a class=SHELLCORE href="javascript:reportShellCoreIssue('/home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/core.55842', 'AUTO_11.5.0.3109-0d27fcf_20261127_172458', '10.233.111.74', 'null', 'root', '11.5.0.3109-0d27fcf', ' SUMMARY : [Core dumped in xbtree_load_online_index at src/storage/btree_load.c:7782]' ) "><i><font color=red>REPORT ISSUE FOR BELOW CRASH</font></i></a><!--HTMLESCAPEEND-->
+=================================== CORE ANALYZER ===================================
+	CORE FILE   : [/home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/core.55842]
+	HOME        : [/home]
+	JAVA_HOME   : [/usr/lib/jvm/java-1.8.0]
+	PROCESS NAME: [cub_server]
+	SUMMARY     : [Core dumped in xbtree_load_online_index at src/storage/btree_load.c:7782]
+	DETAIL STACK:
+--------------------------------------------------------
+#0  0x00007fbd3c2a056f in raise () from /lib64/libc.so.6
+#1  0x00007fbd3c28aee5 in abort () from /lib64/libc.so.6
+#2  0x0000556639e589dc in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+#3  <signal handler called>
+#4  0x00007fbd3c2a056f in raise () from /lib64/libc.so.6
+#5  0x00007fbd3c28aee5 in abort () from /lib64/libc.so.6
+#6  0x00007fbd3c28adb9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+#7  0x00007fbd3c298c66 in __assert_fail () from /lib64/libc.so.6
+#8  0x00007fbd3e2a3990 in xbtree_load_online_index (
+    thread_p=thread_p@entry=0x7fbd3b08d6e8, btid=btid@entry=0x7fbaf77fd658, 
+    bt_name=<optimized out>, key_type=<optimized out>, 
+    class_oids=<optimized out>, n_classes=<optimized out>, 
+    n_attrs=<optimized out>, attr_ids=<optimized out>, 
+    attrs_prefix_length=<optimized out>, hfids=<optimized out>, 
+    unique_pk=<optimized out>, not_null_flag=<optimized out>, 
+    fk_refcls_oid=<optimized out>, fk_refcls_pk_btid=<optimized out>, 
+    fk_name=<optimized out>, pred_stream=<optimized out>, 
+    pred_stream_size=<optimized out>, func_pred_stream=<optimized out>, 
+    func_pred_stream_size=<optimized out>, func_col_id=<optimized out>, 
+    func_attr_index_start=<optimized out>, ib_thread_count=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/storage/btree_load.c:7782
+#9  0x00007fbd3deeb7bf in sbtree_load_index (
+    thread_p=thread_p@entry=0x7fbd3b08d6e8, rid=rid@e
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+----------------- 1 : NOK
+
+### run 45953816683 shard 34 pr 8526 (CBRD-28040) engine 901dab70ed tc 51a7f8d879 2026-11-27T09:52:29Z
+URL https://github.com/CUBRID/cubrid/actions/runs/45953816683
+SRC http://192.168.1.48:30080/runs/45953816683/shell/shard/34/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+name="shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/cbrd_21506_dml_07.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/cbrd_21506_dml_07.sh" time="320.342">
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+

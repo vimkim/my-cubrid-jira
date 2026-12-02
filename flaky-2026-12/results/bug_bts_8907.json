@@ -1,0 +1,23 @@
+{
+  "id": "bug_bts_8907",
+  "suite": "shell",
+  "path": "shell/_06_issues/_12_2h/bug_bts_8907/cases/bug_bts_8907.sh",
+  "verdict": "draft",
+  "summary": "[TC][flaky] bug_bts_8907.sh: 서버 재시작 뒤 10초 동안 CCI 클라이언트가 -224만 받고 다시 prepare하지 못한다",
+  "draft_file": "issues/flaky-2026-12-bug_bts_8907.md",
+  "existing_issue": null,
+  "failure_signature": "bug_bts_8907-2 NOK: after server restart the CCI client gets only 'cci_prepare fail: -224' (ER_OBJ_NO_CONNECT) x16, no -677, and never prepares again within 10 s (1 of 11 runs: -4 x17)",
+  "relates_with": [],
+  "dup_candidates": [],
+  "evidence": [
+    "flaky-2026-12/evidence/bug_bts_8907/diagnose.json",
+    "flaky-2026-12/evidence/bug_bts_8907/tcc-status.json",
+    "flaky-2026-12/evidence/bug_bts_8907/tcc-history-14d.excerpt.json",
+    "flaky-2026-12/evidence/bug_bts_8907/failure-noks.txt",
+    "flaky-2026-12/evidence/bug_bts_8907/outcomes-by-tc-blob.txt",
+    "flaky-2026-12/evidence/bug_bts_8907/notes.md",
+    "flaky-2026-12/evidence/bug_bts_8907/prepare-fail-codes.txt",
+    "flaky-2026-12/evidence/bug_bts_8907/dup-candidates.txt"
+  ],
+  "notes": "The TC file is unchanged in the window (blob 6163ca090a: 816 PASS / 12 FAIL). The failures span 9 PRs plus no-PR run 46449898820. The existing registry signature bug_bts_8907-reconnect-window-224 matches, with no JIRA link. Not a duplicate of any dup candidate."
+}

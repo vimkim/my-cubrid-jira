@@ -1,0 +1,8 @@
+# git -C cubrid-testcases-private-ex show origin/develop(0c6a7c045):shell/_06_issues/_26_2h/cbrd_27099/cases/cbrd_27099.sh | grep -n -E 'remote_lock_timeout|lock_timeout=' (context)
+52:remote_lock_timeout=0      # case 6: a lock wait on the remote fails at once
+53-
+54-# Run SQL file $2 on db $1; more arguments go to csql.  A csql still running
+--
+140:printf "\n[@${remote_db}]\nlock_timeout=${remote_lock_timeout}\n" >> $CUBRID/conf/cubrid.conf
+141-
+142-cubrid server start ${remote_db}

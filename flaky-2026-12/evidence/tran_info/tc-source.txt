@@ -1,0 +1,20 @@
+# git -C cubrid-testcases-private-ex show origin/develop(0c6a7c045):shell/_35_cherry/issue_21654_server_side_loaddb/tran_info/cases/tran_info.sh | grep -n -E 'cubrid tranlist|show transaction tables|grep -c' (context)
+59:    cubrid tranlist $db > tranlist.log 2>&1
+60-    startline0=`grep -n "\-\-\-\-\-" tranlist.log |head -1 |cut -d: -f1`
+61-    endline0=`grep -n "\-\-\-\-\-" tranlist.log |tail -1 |cut -d: -f1`
+--
+69:            cnt0=`sed -n "${tran_chk_line0}p" tranlist.log |grep -c "DBA * $host_name * $pid_win * loaddb"`
+70-        else
+71:            cnt0=`sed -n "${tran_chk_line0}p" tranlist.log |grep -c "DBA * $host_name * $pid * loaddb"`
+72-        fi
+73-    
+--
+86:    csql -udba $db -c "show transaction tables" > table.log 2>&1
+87-    sed -i '/^$/d' table.log
+88-    sed -i '/SYSTEM_INTERNAL/d' table.log
+--
+100:            cnt1=`sed -n "${tran_chk_line1}p" table.log |grep -c "'DBA' * 'loaddb' * '$USER' * '$host_name' * $pid_win"`
+101-        else
+102:            cnt1=`sed -n "${tran_chk_line1}p" table.log |grep -c "'DBA' * 'loaddb' * '$USER' * '$host_name' * $pid"`
+103-        fi
+104-    

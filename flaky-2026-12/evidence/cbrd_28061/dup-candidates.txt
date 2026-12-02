@@ -1,0 +1,23 @@
+# command: cubrid-jira-dup candidate-find issues/flaky-2026-12-cbrd_28061.md --json ; exit 0
+# schema=cubrid-jira-dup/candidates/1 complete=True errors=[] index.synced_at=2026-12-02T19:10:30.189166+00:00 index.complete=True
+CBRD-27198 | Closed | Fixed | [Regression] Core dumped in disk_reserve_sectors at src/storage/disk_manager.c:4424
+CBRD-28431 | Resolved | Fixed | [DBLink 2PC] coordinator가 _db_global_tran 'P' row를 log flush 없이 두고 XA PREPARE를 보내, 크래시 후 participant가 in-doubt로 남음
+CBRD-28579 | Open | None | [TC] shell 테스트케이스 cbrd_27139가 CI에서 gdb로 qo_plan_cmp를 호출하지 못해 모든 PR의 test_shell을 실패시킨다
+CBRD-28395 | Resolved | Not a bug | [Regression] CBRD-27562 (#8537) 이후 shell TC cbrd_27744_sa 의 SA 크래시 복구 serial 검사가 실패한다
+CBRD-21253 | Closed | Fixed | [RQG ] core dump in disk_reserve_sectors at src/storage/disk_manager.c:4134
+CBRD-27776 | Resolved | Fixed | Assertion in check_hashjoin_xasl when joining two derived tables that hash-join on a function index expression
+CBRD-20385 | Resolved | Completed | pre-commit hook to automatically apply indent
+CBRD-28580 | Open | None | [TC] shell 테스트케이스 cbrd_28270의 S2가 CBRD-28270 merge 이후 develop 기반 CI에서 전제조건(고르지 않은 초기 배치)을 만들지 못해 실패한다
+CBRD-28582 | Open | None | [관리용] [EPIC] 2026년 12월 develop strict flaky 모음
+CBRD-20186 | Closed | Not a bug | [Regression][shell] core is dumped by cub_server
+CBRD-28290 | Open | None | [OOS] shell TC cbrd_26863 검사 4의 overlap 판정 기준 변경 재검토
+CBRD-22126 | Closed | Not a bug | [shell] the error message is not correct when execute "csql -u bb $db -c "kill 1;" sometimes
+CBRD-28578 | Confirmed | None | [OOS] OOS 값을 INSERT하다가 새 OOS 파일 페이지를 할당할 때 cub_server가 pgbuf_fix NEW_PAGE assertion으로 비정상 종료한다
+CBRD-28377 | Resolved | Fixed | [OOS] vacuum이 OOS chain을 회수하다 일시적 오류(-1123)를 만나면 블록을 다시 처리하지 않고 서버를 FATAL로 종료한다
+CBRD-28419 | Develop | None | [shell] cbrd_26403 TC 가 통계를 모을 때 vacuum 이 끝났는지에 따라 s_iscan 비용이 달라져 실패한다
+CBRD-28366 | Resolved | Fixed | [shell] cbrd_27325 TC 가 log 위치에 따라 settle 단계에서 실패한다
+CBRD-28552 | Resolved | Fixed | 병렬 작업 스레드가 index skip scan 으로 키 범위에 할당한 값을 주 스레드가 XASL 정리에서 해제해 서버 SIGSEGV(pr_clear_value < qexec_clear_regu_var)
+CBRD-20976 | Closed | Fixed | [Regression] an extra  space character is added in the msg file
+CBRD-28296 | Develop | None | [TC] shell bug_bts_13242의 lock dump가 SELECT 완료 전에 실행되어 간헐 실패한다
+CBRD-25148 | Closed | Not a bug | Avoid possible memory leak in ux_execute_array ()
+# verdict: no candidate covers this TC or its failure signature (top hits are other TC/flaky issues and the parent CBRD-28582).

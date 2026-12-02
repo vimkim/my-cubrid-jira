@@ -1,0 +1,25 @@
+# cmd: cubrid-tcc history sql/_05_plcsql/_01_testspec/_02_declaration/_09_percent_type/cases/24_error_viewtable_percent_type_parameter.sql --suite sql --json  (exit 0)
+observations: 1804 (2026-10-14 .. 2026-12-02), PASS 1802, FAIL 2
+FAIL 45555386539 2026-11-25T07:41:17Z PR 8668 engine 1b3bc2a7fd tc da1de17d  shard sql/01  596 ms
+FAIL 46085747402 2026-11-28T00:17:22Z PR 8741 engine 1279755ce7 tc ab83fb1e  shard sql/01  733 ms
+same engine+TC SHA: 1b3bc2a7fd tc=da1de17d -> 45578225060 PASS (2026-11-25)
+1279755ce7: no other run indexed
+
+# both failures: the only failing TC in its shard (failed.list / summary_info), no .err / core in ctp_log.tgz
+45555386539/01: success 3537 fail 1 total 3538
+46085747402/01: success 3537 fail 1 total 3538
+
+# identical diff in both runs (see diff-*.txt): only the 2nd DBMS_OUTPUT line of CALL type_support(...) differs
+-v_SMALLINT  -32768
++v_SHORT     -32768
+# TC source (cubrid-testcases develop 464d9f6c3): procedure body prints
+#   dbms_output.put_line('v_SHORT     ' || v_SHORT    );
+#   dbms_output.put_line('v_SMALLINT  ' || v_SMALLINT );
+# both literals are 12 chars; both arguments are -32768 (SHORT/SMALLINT %TYPE from view type_support)
+
+# cmd: gh pr view <N> -R CUBRID/cubrid --json title,files
+8741 [CBRD-27743] Judge a remote DML sink in one place, with the columns of its target  (15 files: parser/dblink/xasl; no PL/CSQL, no pl_engine)
+8668 [CBRD-28138] Replace a reused index scan OID buffer smaller than index_scan_oid_buffer_size ...  (2 files: src/query/scan_manager.c, src/storage/btree.c)
+
+# duplicate search: cubrid-jira-dup candidate-find (20 candidates, complete=true, synced 2026-12-02T19:08:31Z) -> no match
+# JQL: text ~ "put_line" (since 2026-06), text ~ "24_error_viewtable_percent_type_parameter", text ~ "DBMS_OUTPUT" AND text ~ "간헐" -> no match

@@ -1,0 +1,47 @@
+# git show origin/develop:src/sp/pl_sr.cpp | sed -n 392,437p  (pl_sr.cpp unchanged since 2026-04-06 0d6a8d5190)
+  void
+  server_monitor_task::wait_for_ready ()
+  {
+    if (m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE)
+      {
+#if defined (SA_MODE)
+	assert (lang_is_all_initialized ());
+#endif
+	do_initialize ();
+      }
+
+#if defined (SERVER_MODE)
+    auto pred = [this] () -> bool { return m_state == SERVER_MONITOR_STATE_RUNNING ||
+					   (!BO_IS_SERVER_RESTARTED () && m_state == SERVER_MONITOR_STATE_FAILED_TO_INITIALIZE);
+				  };
+
+    std::unique_lock<std::mutex> ulock (m_monitor_mutex);
+    m_monitor_cv.wait (ulock, pred);
+#else
+    if (m_state != SERVER_MONITOR_STATE_RUNNING)
+      {
+	// retry starting pl server
+	int try_count = 0;
+	do
+	  {
+	    m_state = SERVER_MONITOR_STATE_UNKNOWN;
+	    do_monitor ();
+	  }
+	while (try_count++ < 10 && m_state != SERVER_MONITOR_STATE_RUNNING);
+      }
+#endif
+  }
+
+  bool
+  server_monitor_task::is_running () const
+  {
+    return m_state == SERVER_MONITOR_STATE_RUNNING;
+  }
+
+  int
+  server_monitor_task::do_initialize ()
+  {
+    int error = ER_FAILED;
+
+    assert (m_state == SERVER_MONITOR_STATE_READY_TO_INITIALIZE);
+    if (!lang_is_all_initialized ())

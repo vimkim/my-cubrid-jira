@@ -1,0 +1,14 @@
+$ cubrid-tcc history shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_07/cases/cbrd_21506_dml_07.sh --json
+exit 0
+history_result=SEEN_BEFORE indexed_occurrences=1490 FAIL/ERROR=5 PASS=1485 window=2026-10-14T00:00:00Z..2026-12-02T19:00:08Z
+
+## FAIL/ERROR occurrences
+completed	outcome	run_id	shard	engine	tc_sha	tc_branch	pr	head_ref	dur_s
+2026-10-22T13:07:19Z	FAIL	39772813997	31	c5cda0993a	3a9598eb77	tc/pr-7837	7837	cas-merge	410
+2026-11-17T20:17:15Z	ERROR	44113899036	37	6fa7524098	ca8f7672c2	develop	None	None	412
+2026-11-25T18:38:59Z	ERROR	45624204026	33	c808c816ef	917e84f6f7	tc/pr-8694	8694	CBRD-27969	417
+2026-11-27T08:31:20Z	ERROR	45942278505	37	0d27fcfc11	c0e2ab5347	tc/pr-8703	8703	CBRD-28162_trigger_correlation_compiler	419
+2026-11-27T09:52:29Z	ERROR	45953816683	34	901dab70ed	51a7f8d879	tc/pr-8526	8526	CBRD-28040	420
+
+## PASS occurrences on an engine_sha that also failed (flaky groups / same-sha reruns)
+2026-11-27T16:11:31Z	PASS	45953816683	34	901dab70ed	51a7f8d879	tc/pr-8526	8526	CBRD-28040	320

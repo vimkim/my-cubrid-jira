@@ -1,0 +1,25 @@
+{
+  "id": "cbrd_28307",
+  "suite": "shell",
+  "path": "shell/_06_issues/_26_2h/cbrd_28307/cases/cbrd_28307.sh",
+  "verdict": "draft",
+  "summary": "[TC][flaky] cbrd_28307.sh: 첫 라운드에서 CDC 클라이언트가 4초 동안 로그 항목을 하나도 추출하지 못한다",
+  "draft_file": "issues/flaky-2026-12-cbrd_28307.md",
+  "existing_issue": null,
+  "failure_signature": "round 1 NOK: CDC client connected (RESULT=OK) but extracted 0 items before server stop ('END rc=-10 ITEMS=0')",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-28461",
+    "CBRD-28457",
+    "CBRD-28498"
+  ],
+  "evidence": [
+    "flaky-2026-12/evidence/cbrd_28307/diagnose.json",
+    "flaky-2026-12/evidence/cbrd_28307/dup-candidates.txt",
+    "flaky-2026-12/evidence/cbrd_28307/failures.txt",
+    "flaky-2026-12/evidence/cbrd_28307/history-summary.txt",
+    "flaky-2026-12/evidence/cbrd_28307/tc-source.txt",
+    "flaky-2026-12/evidence/cbrd_28307/tcc-status.json"
+  ],
+  "notes": "New TC (2026-11-25). Not pr_caused: fails on develop runs 46449926847/46679852088 and both PRs passed on same-SHA rerun. Related CBRD-28461 (client sees -10 on server-side extraction failure) - could explain if -10 came early; unverified."
+}

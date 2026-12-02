@@ -1,0 +1,180 @@
+# cubrid-tcc history shell/_06_issues/_26_2h/cbrd_27099/cases/cbrd_27099.sh --json (exit 0); excerpts from retained JUnit xml
+
+### run 45769044663 shard 32 pr 7374 (feature/CBRD-26246-develop) engine 14407c0bb6 tc 38750eb686 2026-11-26T08:47:09Z
+URL https://github.com/CUBRID/cubrid/actions/runs/45769044663
+SRC http://192.168.1.48:30080/runs/45769044663/shell/shard/32/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+EnvIdentify: EnvId=local[parallel-32]
+Hostname: cubrid-arc-586zc-runner-7z42f-workflow
+cbrd_27099-1 : OK
+cbrd_27099-2 : OK
+cbrd_27099-3 : OK
+cbrd_27099-4 : OK
+cbrd_27099-5 : NOK case5: gap in 1 / 40 runs
+session 1 run 8: missing CNT:3
+3 rows affected. (0.002943 sec) Committed. (0.000009 sec) 
+=== <Result of SELECT Command in Line 2> ===
+  'PRE:'||count(*)    
+======================
+  'PRE:0'             
+1 row selected. (0.004133 sec) Committed. (0.000003 sec) 
+In the command from line 3,
+ERROR: Your transaction (index 3, DBA@cubrid-arc-586zc-runner-7z42f-workflow|39171) timed out waiting on READ on page 1|705. You are waiting for user(s) (null) to release the page lock.
+=== <Result of SELECT Command in Line 4> ===
+  'CNT:'||count(*)    
+======================
+  'CNT:0'             
+1 row selected. (0.005494 sec) Committed. (0.000007 sec) 
+cbrd_27099-6 : OK
+17:30:20----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27099/cases--- time=30
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+----------------- 5 : NOK case5: gap in 1 / 40 runs
+
+### run 45770883099 shard 41 pr 8730 (CBRD-28317) engine 7a4056cc81 tc 9a8b191e19 2026-11-26T09:49:45Z
+URL https://github.com/CUBRID/cubrid/actions/runs/45770883099
+SRC http://192.168.1.48:30080/runs/45770883099/shell/shard/41/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+EnvIdentify: EnvId=local[parallel-41]
+Hostname: cubrid-arc-586zc-runner-z2pwr-workflow
+cbrd_27099-1 : OK
+cbrd_27099-2 : OK
+cbrd_27099-3 : NOK case3: visibility gap 1 / 10
+run 4: missing UPD:3(same session)
+1 row affected. (0.008325 sec) Committed. (0.000016 sec) 
+4 rows affected. (0.002778 sec) Committed. (0.000066 sec) 
+In the command from line 3,
+ERROR: dblink - Your transaction (index 1, DBA@cubrid-arc-586zc-runner-z2pwr-workflow|100554) timed out waiting on READ on page 1|641. You are waiting for user(s) (null) to release the page lock.[CAS INFO-127.0.0.1:13091,1,100554].
+=== <Result of SELECT Command in Line 4> ===
+  'UPD:'||count(*)    
+======================
+  'UPD:0'             
+1 row selected. (0.007189 sec) Committed. (0.000005 sec) 
+3 rows affected. (0.012592 sec) Committed. (0.000007 sec) 
+=== <Result of SELECT Command in Line 6> ===
+  'DEL:'||count(*)    
+======================
+  'DEL:0'             
+1 row selected. (0.008987 sec) Committed. (0.000006 sec) 
+=== <Result of SELECT Command in Line 7> ===
+  'CNT:'||count(*)    
+======================
+  'CNT:1'             
+1 row selected. (0.004292 sec) Committed. (0.000006 sec) 
+=== <Result of SELECT Command in Line 1> ===
+  'CNT:'||count(*)    
+======================
+  'CNT:1'             
+1 row selected. (0.007031 sec) Committed. (0.000006 sec) 
+=== <Result of SELECT Command in Line 2> ===
+  'CNT2:'||count(*)   
+======================
+  'CNT2:0'            
+1 row selected. (0.009197 sec) Committed. (0.000005 sec) 
+cbrd_27099-4 : OK
+cbrd_27099-5 : OK
+cbrd_27099-6 : OK
+18:28:10----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27099/cases--- time=33
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+----------------- 3 : NOK case3: visibility gap 1 / 10
+
+### run 45939641721 shard 33 pr 8789 (CBRD-28430) engine 7748da8c98 tc 92bf40f563 2026-11-27T07:30:37Z
+URL https://github.com/CUBRID/cubrid/actions/runs/45939641721
+SRC http://192.168.1.48:30080/runs/45939641721/shell/shard/33/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+EnvIdentify: EnvId=local[parallel-33]
+Hostname: cubrid-arc-586zc-runner-xcb8r-workflow
+cbrd_27099-1 : OK
+cbrd_27099-2 : OK
+cbrd_27099-3 : NOK case3: visibility gap 1 / 10
+run 5: missing UPD:3(same session)
+1 row affected. (0.006317 sec) Committed. (0.000003 sec) 
+4 rows affected. (0.001869 sec) Committed. (0.000036 sec) 
+In the command from line 3,
+ERROR: dblink - Your transaction (index 1, DBA@cubrid-arc-586zc-runner-xcb8r-workflow|24143) timed out waiting on READ on page 0|4673. You are waiting for user(s) (null) to release the page lock.[CAS INFO-127.0.0.1:13091,1,24143].
+=== <Result of SELECT Command in Line 4> ===
+  'UPD:'||count(*)    
+======================
+  'UPD:0'             
+1 row selected. (0.006363 sec) Committed. (0.000007 sec) 
+3 rows affected. (0.010360 sec) Committed. (0.000005 sec) 
+=== <Result of SELECT Command in Line 6> ===
+  'DEL:'||count(*)    
+======================
+  'DEL:0'             
+1 row selected. (0.008355 sec) Committed. (0.000004 sec) 
+=== <Result of SELECT Command in Line 7> ===
+  'CNT:'||count(*)    
+======================
+  'CNT:1'             
+1 row selected. (0.003115 sec) Committed. (0.000003 sec) 
+=== <Result of SELECT Command in Line 1> ===
+  'CNT:'||count(*)    
+======================
+  'CNT:1'             
+1 row selected. (0.005435 sec) Committed. (0.000013 sec) 
+=== <Result of SELECT Command in Line 2> ===
+  'CNT2:'||count(*)   
+======================
+  'CNT2:0'            
+1 row selected. (0.009540 sec) Committed. (0.000009 sec) 
+cbrd_27099-4 : OK
+cbrd_27099-5 : OK
+cbrd_27099-6 : OK
+16:04:20----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27099/cases--- time=29
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+----------------- 3 : NOK case3: visibility gap 1 / 10
+
+### run 46010498712 shard 31 pr 8755 (CBRD-28363_verify-password) engine 6a4f7d2019 tc 40f5354308 2026-11-27T16:36:30Z
+URL https://github.com/CUBRID/cubrid/actions/runs/46010498712
+SRC http://192.168.1.48:30080/runs/46010498712/shell/shard/31/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+name="shell/_06_issues/_26_2h/cbrd_27099/cases/cbrd_27099.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27099/cases/cbrd_27099.sh" time="30.438">
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+
+
+### run 46346008094 shard 26 pr 8620 (CBRD-28183) engine 99f1f294cf tc 1d542333bb 2026-11-30T04:02:03Z
+URL https://github.com/CUBRID/cubrid/actions/runs/46346008094
+SRC http://192.168.1.48:30080/runs/46346008094/shell/shard/26/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+EnvIdentify: EnvId=local[parallel-26]
+Hostname: cubrid-arc-586zc-runner-sd5bt-workflow
+cbrd_27099-1 : OK
+cbrd_27099-2 : OK
+cbrd_27099-3 : NOK case3: visibility gap 1 / 10
+run 5: missing UPD:3(same session)
+1 row affected. (0.008626 sec) Committed. (0.000005 sec) 
+4 rows affected. (0.002824 sec) Committed. (0.000052 sec) 
+In the command from line 3,
+ERROR: dblink - Your transaction (index 1, DBA@cubrid-arc-586zc-runner-sd5bt-workflow|35728) timed out waiting on WRITE on page 0|4673. You are waiting for user(s) (null) to release the page lock.[CAS INFO-127.0.0.1:13091,1,35728].
+=== <Result of SELECT Command in Line 4> ===
+  'UPD:'||count(*)    
+======================
+  'UPD:0'             
+1 row selected. (0.005344 sec) Committed. (0.000009 sec) 
+3 rows affected. (0.010654 sec) Committed. (0.000013 sec) 
+=== <Result of SELECT Command in Line 6> ===
+  'DEL:'||count(*)    
+======================
+  'DEL:0'             
+1 row selected. (0.008525 sec) Committed. (0.000006 sec) 
+=== <Result of SELECT Command in Line 7> ===
+  'CNT:'||count(*)    
+======================
+  'CNT:1'             
+1 row selected. (0.003601 sec) Committed. (0.000004 sec) 
+=== <Result of SELECT Command in Line 1> ===
+  'CNT:'||count(*)    
+======================
+  'CNT:1'             
+1 row selected. (0.006059 sec) Committed. (0.000006 sec) 
+=== <Result of SELECT Command in Line 2> ===
+  'CNT2:'||count(*)   
+======================
+  'CNT2:0'            
+1 row selected. (0.009690 sec) Committed. (0.000006 sec) 
+cbrd_27099-4 : OK
+cbrd_27099-5 : OK
+cbrd_27099-6 : OK
+12:44:37----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27099/cases--- time=31
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+----------------- 3 : NOK case3: visibility gap 1 / 10

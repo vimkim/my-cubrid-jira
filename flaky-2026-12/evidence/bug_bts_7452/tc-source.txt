@@ -1,0 +1,12 @@
+# git -C cubrid-testcases-private-ex show origin/develop(0c6a7c045):shell/_06_issues/_13_1h/bug_bts_7452/cases/kill.sh | grep -n -E 'kill|sleep' (context)
+3:sleep 10
+4-
+5-if [ $OS == Windows_NT ]
+--
+8:/bin/kill -9 -f $pid1 
+9-
+10-else
+--
+14:kill -2 $pid1 $pid2
+15-
+16-fi

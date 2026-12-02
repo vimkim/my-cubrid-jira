@@ -1,0 +1,36 @@
+# Shared cause for: invisible_plcsql, cbrd_26431
+
+## run 46600296402 (https://github.com/CUBRID/cubrid/actions/runs/46600296402)
+suite=sql idx=09 assigned=622 test_rc=1 
+main.info:
+build:11.5.0.3157-5800ffd success:621 fail:1 total:622 end_time:2026-12-01 18:26:22 
+err files:
+  36_guava/cbrd_26401/invisible_plcsql.err
+     core.1060 [cub_server] Core dumped in pgbuf_timed_sleep at src/storage/page_buffer.c:8092
+nok:
+sql/_36_guava/cbrd_26401/cases/invisible_plcsql.sql:nok    307366ms
+
+## run 46322699495 (https://github.com/CUBRID/cubrid/actions/runs/46322699495)
+suite=sql idx=09 assigned=587 test_rc=0 
+main.info:
+build:11.5.0.3132-dfc4558 success:585 fail:2 total:587 end_time:2026-11-30 08:55:54 
+err files:
+  36_guava/cbrd_26401/invisible_plcsql.err
+     core.1059 [cub_server] Core dumped in pgbuf_timed_sleep at src/storage/page_buffer.c:8074
+nok:
+sql/_36_guava/cbrd_26401/cases/invisible_plcsql.sql:nok    305885ms
+sql/_36_guava/cbrd_26431/cases/cbrd_26431.sql:nok    111ms
+
+## crash stack excerpt, run 46600296402, invisible_plcsql.err
+#8  0x00007fada703c1ca in pgbuf_timed_sleep (bufptr=0x7fada13be810, 
+#9  pgbuf_block_bcb (thread_p=thread_p@entry=0x7fada2da1cb8, 
+#10 0x00007fada704081a in pgbuf_promote_read_latch_debug (
+#11 0x00007fada6f26f77 in btree_merge_node_and_advance (
+#12 0x00007fada6f28ad1 in btree_search_key_and_apply_functions (
+#13 btree_delete_internal (thread_p=thread_p@entry=0x7fada2da1cb8, 
+#14 0x00007fada6f2a319 in btree_vacuum_insert_mvccid (
+#15 0x00007fada6eb207c in vacuum_process_log_block (thread_p=0x7fada2da1cb8, 
+
+## fix ancestry: CBRD-28426 fix 2c48c513d8 NOT in 5800ffdcfa (PR 8865) nor dfc4558cc3 (PR 8755); IN snapshot HEAD 09a34bf50c
+## existing issues: CBRD-28490 Resolved (Duplicate of CBRD-28426), body names invisible_plcsql.sql section 36 and run 46322699495, and says cbrd_26431.sql failed next because the server was recovering
+## third invisible_plcsql/cbrd_26431 failure: run 44460264113 (PR 7374 feature/CBRD-26246-develop) = mass failure run (11287 SQL failures), not attributable

@@ -1,0 +1,25 @@
+{
+  "id": "bug_bts_7452",
+  "suite": "shell",
+  "path": "shell/_06_issues/_13_1h/bug_bts_7452/cases/bug_bts_7452.sh",
+  "verdict": "draft",
+  "summary": "[TC][flaky] bug_bts_7452.sh: CBRD-27581 이후 checkdb를 SIGINT로 중단하면 서버 로그에 인덱스 OID 개수 불일치 Internal error가 남는다",
+  "draft_file": "issues/flaky-2026-12-bug_bts_7452.md",
+  "existing_issue": null,
+  "failure_signature": "server err log after SIGINT-interrupted checkdb: 'Internal error: INDEX i ON CLASS dba.foo ... Expecting 200100 OID entry values, but N were found on B+tree'",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-27581"
+  ],
+  "evidence": [
+    "flaky-2026-12/evidence/bug_bts_7452/console-excerpts.txt",
+    "flaky-2026-12/evidence/bug_bts_7452/diagnose.json",
+    "flaky-2026-12/evidence/bug_bts_7452/dup-candidates.txt",
+    "flaky-2026-12/evidence/bug_bts_7452/failures.txt",
+    "flaky-2026-12/evidence/bug_bts_7452/history-summary.txt",
+    "flaky-2026-12/evidence/bug_bts_7452/onset.txt",
+    "flaky-2026-12/evidence/bug_bts_7452/tc-source.txt",
+    "flaky-2026-12/evidence/bug_bts_7452/tcc-status.json"
+  ],
+  "notes": "LIKELY REGRESSION from CBRD-27581 (#8512, merged 1bdecddb89 2026-11-23): 902 PASS / 0 FAIL from 2026-10-14 until the #8512 CI run failed (2026-11-19); after merge 717 PASS / 4 FAIL; every failing engine contains the change. Consider linking/notifying CBRD-27581 owner. Not pr_caused because it now fails on unrelated PRs and develop."
+}

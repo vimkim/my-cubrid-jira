@@ -1,0 +1,22 @@
+{
+  "id": "code_coverage-2",
+  "suite": "shell",
+  "path": "shell/_24_apricot/_06_key_locking/code_coverage/2/cases/2.sh",
+  "verdict": "draft",
+  "summary": "[TC][flaky] code_coverage/2.sh: 고정 sleep 뒤 두 번째 세션 csql이 아직 남아 있어 잠금 시나리오 하나가 Failed가 된다",
+  "draft_file": "issues/flaky-2026-12-code_coverage-2.md",
+  "existing_issue": null,
+  "failure_signature": "one of 17 locking subtests prints 'Code Coverage Locking Test N Failed, 1' (session-2 csql still in ps after a fixed sleep); N differs each run",
+  "relates_with": [],
+  "dup_candidates": [],
+  "evidence": [
+    "flaky-2026-12/evidence/code_coverage-2/console-excerpts.txt",
+    "flaky-2026-12/evidence/code_coverage-2/diagnose.json",
+    "flaky-2026-12/evidence/code_coverage-2/dup-candidates.txt",
+    "flaky-2026-12/evidence/code_coverage-2/failures.txt",
+    "flaky-2026-12/evidence/code_coverage-2/history-summary.txt",
+    "flaky-2026-12/evidence/code_coverage-2/tc-source.txt",
+    "flaky-2026-12/evidence/code_coverage-2/tcc-status.json"
+  ],
+  "notes": "Failing subtests 1,16,5,17,3,12 across 6 retained runs (incl. develop 44335161177). get_process_status greps the PID as a substring of ps output. Cause unproven."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "cbrd_26431",
+  "suite": "sql",
+  "path": "sql/_36_guava/cbrd_26431/cases/cbrd_26431.sql",
+  "verdict": "existing",
+  "summary": "",
+  "draft_file": null,
+  "existing_issue": "CBRD-28426",
+  "failure_signature": "collateral: Error:-581/-493 right after invisible_plcsql.sql crashed cub_server earlier in shard sql/09",
+  "relates_with": [
+    "invisible_plcsql"
+  ],
+  "dup_candidates": [
+    "CBRD-28490",
+    "CBRD-28426"
+  ],
+  "evidence": [
+    "flaky-2026-12/evidence/cbrd_26431/diff-46322699495.txt",
+    "flaky-2026-12/evidence/invisible_plcsql/shard09-crash.txt"
+  ],
+  "notes": "Only 2 failures: run 46322699495 (PR 8755) right after invisible_plcsql.sql crashed the server (CBRD-28490 body says so explicitly), and run 44460264113 (PR 7374 mass-failure run). No failure of its own; covered by CBRD-28490 -> CBRD-28426 (fixed 2026-12-02)."
+}

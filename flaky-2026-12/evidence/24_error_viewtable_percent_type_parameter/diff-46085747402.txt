@@ -1,0 +1,14 @@
+# cmd: curl -fsS http://192.168.1.48:30080/runs/46085747402/sql/shard/01/artifacts/ctp_log.tgz | tar xz; diff -u sql/_05_plcsql/_01_testspec/_02_declaration/_09_percent_type/24_error_viewtable_percent_type_parameter.answer sql/_05_plcsql/_01_testspec/_02_declaration/_09_percent_type/24_error_viewtable_percent_type_parameter.result | head -30
+# run: https://github.com/CUBRID/cubrid/actions/runs/46085747402  shard sql/01  (build:11.5.0.3135-1279755)
+--- ctp_log:result/y2026/m11/schedule_linux_sql_64bit_2809083488_11.5.0.3135-1279755/sql/_05_plcsql/_01_testspec/_02_declaration/_09_percent_type/24_error_viewtable_percent_type_parameter.answer	2026-11-28 09:11:19.000000000 +0900
++++ ctp_log:result/y2026/m11/schedule_linux_sql_64bit_2809083488_11.5.0.3135-1279755/sql/_05_plcsql/_01_testspec/_02_declaration/_09_percent_type/24_error_viewtable_percent_type_parameter.result	2026-11-28 09:11:19.000000000 +0900
+@@ -15,7 +15,7 @@
+ 
+ 
+ v_SHORT     -32768
+-v_SMALLINT  -32768
++v_SHORT     -32768
+ v_INTEGER   -2147483648
+ v_INT       -2147483648
+ v_BIGINT    -9223372036854775808
+# diff exit: 1 (1 = differs)

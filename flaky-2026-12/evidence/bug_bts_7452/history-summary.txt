@@ -1,0 +1,14 @@
+$ cubrid-tcc history shell/_06_issues/_13_1h/bug_bts_7452/cases/bug_bts_7452.sh --json
+exit 0
+history_result=SEEN_BEFORE indexed_occurrences=1638 FAIL/ERROR=5 PASS=1633 window=2026-10-14T00:00:00Z..2026-12-02T19:00:08Z
+
+## FAIL/ERROR occurrences
+completed	outcome	run_id	shard	engine	tc_sha	tc_branch	pr	head_ref	dur_s
+2026-11-19T06:20:16Z	FAIL	44464707394	40	cedd35f955	e89f23123d	tc/pr-8512	8512	CBRD-27581	53
+2026-11-26T13:22:22Z	FAIL	45790097194	28	f05ec40494	59b3c8a5fb	tc/pr-8538	8538	CBRD-24777-createdb-min-volume	54
+2026-12-01T16:11:54Z	FAIL	46649733680	01	065abc3464	25f0184840	tc/pr-8672	8672	CBRD-28251-drop-failed-update-repl-record	53
+2026-12-01T19:48:50Z	FAIL	46679812828	17	752406c1e6	64d845e74d	develop	None	None	53
+2026-12-02T09:12:26Z	FAIL	46834775648	35	e0b4c6345a	bd84055a06	tc/pr-8741	8741	CBRD-27743_dblink_dml_sink_policy_unify	54
+
+## PASS occurrences on an engine_sha that also failed (flaky groups / same-sha reruns)
+2026-11-26T14:31:47Z	PASS	45837231136	00	f05ec40494	59b3c8a5fb	tc/pr-8538	8538	CBRD-24777-createdb-min-volume	47

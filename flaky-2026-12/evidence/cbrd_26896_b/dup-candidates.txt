@@ -1,0 +1,13 @@
+$ cubrid-jira-dup candidate-find issues/flaky-2026-12-cbrd_26896_b.md --json  (first run synced; later runs --no-sync)
+exit 0 complete=True index.synced_at=2026-12-02T19:16:08.000287+00:00 index.complete=True errors=[]
+
+CBRD-28579	Open	[TC] shell 테스트케이스 cbrd_27139가 CI에서 gdb로 qo_plan_cmp를 호출하지 못해 모든 PR의 test_shell을 실패시킨다
+CBRD-28420	Open	[shell] apis_1125 TC 의 케이스 19 가 runner 에 따라 localhost. 로 브로커에 접속하지 못하고 실패한다
+CBRD-28580	Open	[TC] shell 테스트케이스 cbrd_28270의 S2가 CBRD-28270 merge 이후 develop 기반 CI에서 전제조건(고르지 않은 초기 배치)을 만들지 못해 실패한다
+CBRD-28395	Resolved	[Regression] CBRD-27562 (#8537) 이후 shell TC cbrd_27744_sa 의 SA 크래시 복구 serial 검사가 실패한다
+CBRD-28290	Open	[OOS] shell TC cbrd_26863 검사 4의 overlap 판정 기준 변경 재검토
+CBRD-28582	Open	[관리용] [EPIC] 2026년 12월 develop strict flaky 모음
+CBRD-28542	Open	Query replace: SELECT 전용 브로커에서 INCR()·serial NEXT_VALUE를 쓰는 SELECT 대체가 적재되어 원본 SELECT가 데이터를 바꿈
+CBRD-28419	Develop	[shell] cbrd_26403 TC 가 통계를 모을 때 vacuum 이 끝났는지에 따라 s_iscan 비용이 달라져 실패한다
+CBRD-26896	Test	CAS 질의 대체 기능
+CBRD-28366	Resolved	[shell] cbrd_27325 TC 가 log 위치에 따라 settle 단계에서 실패한다

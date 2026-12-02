@@ -1,0 +1,24 @@
+{
+  "id": "invisible_plcsql",
+  "suite": "sql",
+  "path": "sql/_36_guava/cbrd_26401/cases/invisible_plcsql.sql",
+  "verdict": "existing",
+  "summary": "",
+  "draft_file": null,
+  "existing_issue": "CBRD-28426",
+  "failure_signature": "TC hangs ~306 s, cub_server aborts in pgbuf_timed_sleep (vacuum btree_merge_node_and_advance promote of btree root latch) while a PL/CSQL function reads the same PK index per row",
+  "relates_with": [
+    "cbrd_26431"
+  ],
+  "dup_candidates": [
+    "CBRD-28490",
+    "CBRD-28426",
+    "CBRD-28380"
+  ],
+  "evidence": [
+    "flaky-2026-12/evidence/invisible_plcsql/diff-46322699495.txt",
+    "flaky-2026-12/evidence/invisible_plcsql/diff-46600296402.txt",
+    "flaky-2026-12/evidence/invisible_plcsql/shard09-crash.txt"
+  ],
+  "notes": "Both develop-based failures (PR 8755 run 46322699495, PR 8865 run 46600296402, shard sql/09) are this crash. CBRD-28490 (Resolved, Duplicate) names this TC, section 36, and run 46322699495; it was closed as duplicate of CBRD-28426 (Resolved/Fixed, 2c48c513d8 merged 2026-12-02). Fix is in snapshot HEAD 09a34bf50c, not in either failing engine SHA. Third failure = PR 7374 mass-failure run. Watch for recurrence after 2026-12-02; if it recurs, reopen against CBRD-28426."
+}

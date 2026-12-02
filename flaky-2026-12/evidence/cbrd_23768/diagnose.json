@@ -1,0 +1,88 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "shell/_39_fig_cake/cbrd_23768/cases/cbrd_23768.sh",
+  "commit": null,
+  "id": "shell:shell/_39_fig_cake/cbrd_23768/cases/cbrd_23768.sh",
+  "suite": "shell",
+  "path": "shell/_39_fig_cake/cbrd_23768/cases/cbrd_23768.sh",
+  "short_name": "cbrd_23768",
+  "classification": "flaky",
+  "recommended_action": "RERUN",
+  "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Flaky TC입니다 (최근 14일 혼재 1건, 실패 2회 / 1개 PR).",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": []
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 2,
+    "runs": 2,
+    "pr_count": 1,
+    "prs": [
+      {
+        "number": 8817,
+        "author": "beyondykk9",
+        "head_ref": "CBRD-28487",
+        "url": "https://github.com/CUBRID/cubrid/pull/8817"
+      }
+    ],
+    "flaky_groups": 1,
+    "pass_runs_on_fail_sha": 1,
+    "first_seen": "2026-11-30T09:56:50Z",
+    "last_seen": "2026-11-30T22:48:44Z",
+    "sample_runs": [
+      {
+        "run_id": 46449949638,
+        "suite": "shell",
+        "shard": "08",
+        "completed_at": "2026-11-30T22:48:44Z",
+        "engine_sha": "0e1c852d54",
+        "pr_number": null,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46449949638"
+      },
+      {
+        "run_id": 46371016100,
+        "suite": "shell",
+        "shard": "22",
+        "completed_at": "2026-11-30T09:56:50Z",
+        "engine_sha": "79ce4494ff",
+        "pr_number": 8817,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46371016100"
+      }
+    ],
+    "direct_shas": [
+      "0e1c852d5474c065f76366db76c5ca6e044db6d0"
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-12-02T19:03:46Z",
+    "duration_ms": 7948,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-02T18:47:04Z",
+    "tcc_mtime": "2026-12-02T19:03:43Z",
+    "tcr_mtime": "2026-12-02T18:28:46Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-02T18:14:13Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 25
+  }
+}

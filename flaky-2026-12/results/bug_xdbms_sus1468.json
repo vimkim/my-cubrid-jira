@@ -1,0 +1,21 @@
+{
+  "id": "bug_xdbms_sus1468",
+  "suite": "shell",
+  "path": "shell/_05_addition/bug_xdbms_sus1468/cases/bug_xdbms_sus1468.sh",
+  "verdict": "existing",
+  "summary": "",
+  "draft_file": null,
+  "existing_issue": "CUBRIDQA-1136",
+  "failure_signature": "bug_xdbms_sus1468-1 NOK rows_1=10000 rows_2=2000 (case 2 ss_int insert stops at exactly 2000 rows)",
+  "relates_with": [],
+  "dup_candidates": [],
+  "evidence": [
+    "flaky-2026-12/evidence/bug_xdbms_sus1468/diagnose.json",
+    "flaky-2026-12/evidence/bug_xdbms_sus1468/tcc-status.json",
+    "flaky-2026-12/evidence/bug_xdbms_sus1468/tcc-history-14d.excerpt.json",
+    "flaky-2026-12/evidence/bug_xdbms_sus1468/failure-noks.txt",
+    "flaky-2026-12/evidence/bug_xdbms_sus1468/outcomes-by-tc-blob.txt",
+    "flaky-2026-12/evidence/bug_xdbms_sus1468/notes.md"
+  ],
+  "notes": "TC regression, already fixed in the TC repo. Introduced by d18fb37d5 [CUBRIDQA-1136] (#5256, 2026-11-30): blob 01fca3c1a0, 100 PASS / 10 FAIL. Fixed by 89a8bd639 '[CUBRIDQA-1136] Fix the unstable bug_xdbms_sus1468: prepare the insert of ss_int once (11.5) (#5331)' (2026-12-02 10:44 KST): blob a4497ff90c (= origin/develop), 58 PASS / 0 FAIL. The last FAIL was 2026-12-01T18:04Z, before the fix. existing_issue is the QA project umbrella CUBRIDQA-1136 (Open), not CBRD; there is no CBRD issue. The lead may prefer pr_caused-like 'TC-fixed' handling. No Sub-task needed."
+}

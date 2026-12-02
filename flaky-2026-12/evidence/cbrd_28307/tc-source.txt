@@ -1,0 +1,13 @@
+# git -C cubrid-testcases-private-ex show origin/develop(0c6a7c045):shell/_06_issues/_26_2h/cbrd_28307/cases/cbrd_28307.sh | grep -n -E 'RESULT=|sleep 4|extracted nothing' (context)
+90:        grep -q "RESULT=" cdc.$i.out 2>/dev/null && break
+91-        sleep 0.1
+92-    done
+--
+102:    sleep 4
+103-
+104-    kill -0 $DPID 2>/dev/null && dml_running=y || dml_running=n
+--
+141:    if ! grep -q "RESULT=OK" cdc.$i.out || [ $items -le 0 ]; then
+142:        fail_msg="$fail_msg [round $i] CDC client extracted nothing: $(head -3 cdc.$i.out | tr '\n' ' ')"
+143-    fi
+144-    if [ -n "$fail_msg" ]; then

@@ -1,0 +1,12 @@
+$ cubrid-tcc history shell/_39_fig_cake/cbrd_23768/cases/cbrd_23768.sh --json
+exit 0
+history_result=SEEN_BEFORE indexed_occurrences=1642 FAIL/ERROR=3 PASS=1639 window=2026-10-14T00:00:00Z..2026-12-02T19:00:08Z
+
+## FAIL/ERROR occurrences
+completed	outcome	run_id	shard	engine	tc_sha	tc_branch	pr	head_ref	dur_s
+2026-10-16T05:12:12Z	FAIL	38848722887	42	dedbce0f49	94a4276c90	tc/pr-8147	8147	CBRD-27600	29
+2026-11-30T09:56:50Z	FAIL	46371016100	22	79ce4494ff	730ad042cd	tc/pr-8817	8817	CBRD-28487	29
+2026-11-30T22:48:44Z	FAIL	46449949638	08	0e1c852d54	f85552b968	develop	None	None	29
+
+## PASS occurrences on an engine_sha that also failed (flaky groups / same-sha reruns)
+2026-12-01T02:28:21Z	PASS	46371016100	22	79ce4494ff	730ad042cd	tc/pr-8817	8817	CBRD-28487	29

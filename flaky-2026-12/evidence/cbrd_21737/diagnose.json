@@ -1,0 +1,119 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "shell/_06_issues/_18_2h/cbrd_21737/cases/cbrd_21737.sh",
+  "commit": null,
+  "id": "shell:shell/_06_issues/_18_2h/cbrd_21737/cases/cbrd_21737.sh",
+  "suite": "shell",
+  "path": "shell/_06_issues/_18_2h/cbrd_21737/cases/cbrd_21737.sh",
+  "short_name": "cbrd_21737",
+  "classification": "flaky",
+  "recommended_action": "RERUN",
+  "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Flaky TC입니다 (최근 14일 혼재 1건, 실패 4회 / 1개 PR).",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [
+      {
+        "id": "cbrd_21737-stat-log-empty",
+        "testcase_id": 2,
+        "label": "NOK stat.log is empty (no core)",
+        "frames": [],
+        "required_text": [
+          "NOK stat.log is empty"
+        ],
+        "created_at": "2026-11-19T05:11:21Z"
+      }
+    ],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [
+      {
+        "id": 3,
+        "testcase_id": 2,
+        "body": "Signature 'cbrd_21737-3 : NOK stat.log is empty' (checks 1,2,4 OK) seen on runs 40995546195 (PR 8318), 41048233875 (PR 8347) and 43854919568 (PR 8565, engine 436d1cd5bb); base develop 666bb10ae6 run 43897550601 passed with the same testcase tree. Likely a race: the test checks stat.log right after kill -9 of statdump, before the buffered grep flushes.",
+        "refs": [
+          "https://github.com/CUBRID/cubrid/actions/runs/43854919568"
+        ],
+        "actor": "vimkim",
+        "created_at": "2026-11-17T06:53:57Z"
+      }
+    ],
+    "issue_links": []
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 4,
+    "runs": 3,
+    "pr_count": 1,
+    "prs": [
+      {
+        "number": 8632,
+        "author": "vimkim",
+        "head_ref": "CBRD-28062-oos-param",
+        "url": "https://github.com/CUBRID/cubrid/pull/8632"
+      }
+    ],
+    "flaky_groups": 1,
+    "pass_runs_on_fail_sha": 1,
+    "first_seen": "2026-11-25T21:29:29Z",
+    "last_seen": "2026-12-01T18:35:26Z",
+    "sample_runs": [
+      {
+        "run_id": 46679770629,
+        "suite": "shell",
+        "shard": "29",
+        "completed_at": "2026-12-01T18:35:26Z",
+        "engine_sha": "ac6996ddef",
+        "pr_number": null,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46679770629"
+      },
+      {
+        "run_id": 46358400165,
+        "suite": "shell",
+        "shard": "47",
+        "completed_at": "2026-11-30T07:02:06Z",
+        "engine_sha": "78a2da4a61",
+        "pr_number": 8632,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46358400165"
+      },
+      {
+        "run_id": 45644859497,
+        "suite": "shell",
+        "shard": "43",
+        "completed_at": "2026-11-25T21:29:29Z",
+        "engine_sha": "e74826c46c",
+        "pr_number": null,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/45644859497"
+      }
+    ],
+    "direct_shas": [
+      "ac6996ddef9cb5460cd28da6978c331193cf6d63"
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-12-02T19:03:46Z",
+    "duration_ms": 7948,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-02T18:47:04Z",
+    "tcc_mtime": "2026-12-02T19:03:43Z",
+    "tcr_mtime": "2026-12-02T18:28:46Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-02T18:14:13Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 25
+  }
+}

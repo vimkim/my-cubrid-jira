@@ -1,0 +1,280 @@
+# cubrid-tcc history shell/_06_issues/_23_1h/cbrd_24642/cases/cbrd_24642.sh --json (exit 0); excerpts from retained JUnit xml
+
+### run 40800729766 shard 45 pr 8234 engine 8c28419b97
+FETCH ERROR HTTP Error 404: Not Found
+
+### run 40815373675 shard 23 pr 8212 engine 23100a47c9
+FETCH ERROR HTTP Error 404: Not Found
+
+### run 40846726147 shard 42 pr 8124 engine 91d1107fac
+FETCH ERROR HTTP Error 404: Not Found
+
+### run 40864331166 shard 10 pr 8325 engine fb7b51acea
+FETCH ERROR HTTP Error 404: Not Found
+
+### run 40975370181 shard 04 pr 8328 engine 2cbc75e332
+FETCH ERROR HTTP Error 404: Not Found
+
+### run 40982316547 shard 01 pr 8320 engine 473b3efe67
+FETCH ERROR HTTP Error 404: Not Found
+
+### run 41034172525 shard 16 pr 8337 engine 53b27dd066
+FETCH ERROR HTTP Error 404: Not Found
+
+### run 43172872259 shard 45: testcase not in xml
+
+### run 43341763688 shard 01: testcase not in xml
+
+### run 43452073074 shard 28: testcase not in xml
+
+### run 43630333224 shard 00: testcase not in xml
+
+### run 43830570907 shard 01: testcase not in xml
+
+### run 43897561665 shard 17: testcase not in xml
+
+### run 44049957988 shard 05: testcase not in xml
+
+### run 44236596190 shard 19 pr 8604 (CBRD-28174) engine 2f938b7209 tc cce8c73186 2026-11-18T05:22:53Z
+URL https://github.com/CUBRID/cubrid/actions/runs/44236596190
+SRC http://192.168.1.48:30080/runs/44236596190/shell/shard/19/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+EnvIdentify: EnvId=local[parallel-19]
+Hostname: cubrid-arc-586zc-runner-qvk64-workflow
+cbrd_24642-1 : OK
+cbrd_24642-2 : NOK
+diff test_login.log test_login2.answer failed
+spawn csql -S -u test --skip-title cbrd_24642			spawn csql -S -u test --skip-title cbrd_24642
+Enter Password : 						Enter Password : 
+ERROR: Invalid username or password.			      \	ERROR: Invalid username or password.
+							      >
+13:55:19----/home/cubrid-testcases-private-ex/shell/_06_issues/_23_1h/cbrd_24642/cases--- time=10
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+ERROR: Invalid username or password.
+----------------- 2 : NOK
+ERROR: Invalid username or password.			      \	ERROR: Invalid username or password.
+
+### run 44329981072 shard 41 pr 8618 (CBRD-27507_regression) engine b50436da30 tc c8811534c6 2026-11-18T16:15:41Z
+URL https://github.com/CUBRID/cubrid/actions/runs/44329981072
+SRC http://192.168.1.48:30080/runs/44329981072/shell/shard/41/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+EnvIdentify: EnvId=local[parallel-41]
+Hostname: cubrid-arc-586zc-runner-r5g89-workflow
+cbrd_24642-1 : OK
+cbrd_24642-2 : NOK
+diff test_login.log test_login2.answer failed
+spawn csql -S -u test --skip-title cbrd_24642			spawn csql -S -u test --skip-title cbrd_24642
+Enter Password : 						Enter Password : 
+ERROR: Invalid username or password			      \	ERROR: Invalid username or password.
+							      >
+01:00:49----/home/cubrid-testcases-private-ex/shell/_06_issues/_23_1h/cbrd_24642/cases--- time=9
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+ERROR: Invalid username or password.
+< ERROR: Invalid username or password
+> ERROR: Invalid username or password.
+----------------- 2 : NOK
+ERROR: Invalid username or password			      \	ERROR: Invalid username or password.
+
+### run 44335124432 shard 28 pr None (None) engine 2bd700874f tc 5be62fb39d 2026-11-18T17:00:20Z
+URL https://github.com/CUBRID/cubrid/actions/runs/44335124432
+SRC http://192.168.1.48:30080/runs/44335124432/shell/shard/28/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+EnvIdentify: EnvId=local[parallel-28]
+Hostname: cubrid-arc-586zc-runner-v555v-workflow
+cbrd_24642-1 : OK
+cbrd_24642-2 : NOK
+diff test_login.log test_login2.answer failed
+spawn csql -S -u test --skip-title cbrd_24642			spawn csql -S -u test --skip-title cbrd_24642
+Enter Password : 						Enter Password : 
+ERROR: Invalid username or password.			      \	ERROR: Invalid username or password.
+							      >
+01:47:05----/home/cubrid-testcases-private-ex/shell/_06_issues/_23_1h/cbrd_24642/cases--- time=10
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+ERROR: Invalid username or password.
+----------------- 2 : NOK
+ERROR: Invalid username or password.			      \	ERROR: Invalid username or password.
+
+### run 45535177173 shard 00 pr 8701 (CBRD-28321) engine dc707e4400 tc 42b1cee7c5 2026-11-25T04:03:24Z
+URL https://github.com/CUBRID/cubrid/actions/runs/45535177173
+SRC http://192.168.1.48:30080/runs/45535177173/shell/shard/00/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+EnvIdentify: EnvId=local[parallel-00]
+Hostname: cubrid-arc-586zc-runner-xbnc8-workflow
+cbrd_24642-1 : OK
+cbrd_24642-2 : NOK
+diff test_login.log test_login2.answer failed
+spawn csql -S -u test --skip-title cbrd_24642			spawn csql -S -u test --skip-title cbrd_24642
+Enter Password : 						Enter Password : 
+ERROR: Invalid username or password			      \	ERROR: Invalid username or password.
+							      >
+12:38:31----/home/cubrid-testcases-private-ex/shell/_06_issues/_23_1h/cbrd_24642/cases--- time=9
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+ERROR: Invalid username or password.
+< ERROR: Invalid username or password
+> ERROR: Invalid username or password.
+----------------- 2 : NOK
+ERROR: Invalid username or password			      \	ERROR: Invalid username or password.
+
+### run 45557885371 shard 46 pr 8525 (CBRD-28060) engine 4db32a1cc9 tc 3cd290979a 2026-11-25T10:04:34Z
+URL https://github.com/CUBRID/cubrid/actions/runs/45557885371
+SRC http://192.168.1.48:30080/runs/45557885371/shell/shard/46/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+EnvIdentify: EnvId=local[parallel-46]
+Hostname: cubrid-arc-586zc-runner-xq7nb-workflow
+cbrd_24642-1 : OK
+cbrd_24642-2 : NOK
+diff test_login.log test_login2.answer failed
+spawn csql -S -u test --skip-title cbrd_24642			spawn csql -S -u test --skip-title cbrd_24642
+Enter Password : 						Enter Password : 
+ERROR: Invalid username or password			      \	ERROR: Invalid username or password.
+							      >
+18:44:57----/home/cubrid-testcases-private-ex/shell/_06_issues/_23_1h/cbrd_24642/cases--- time=10
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+ERROR: Invalid username or password.
+< ERROR: Invalid username or password
+> ERROR: Invalid username or password.
+----------------- 2 : NOK
+ERROR: Invalid username or password			      \	ERROR: Invalid username or password.
+
+### run 45756980861 shard 10 pr 7374 (feature/CBRD-26246-develop) engine 6812eff70c tc 7aaa51f346 2026-11-26T05:30:32Z
+URL https://github.com/CUBRID/cubrid/actions/runs/45756980861
+SRC http://192.168.1.48:30080/runs/45756980861/shell/shard/10/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+EnvIdentify: EnvId=local[parallel-10]
+Hostname: cubrid-arc-586zc-runner-6k76z-workflow
+cbrd_24642-1 : OK
+cbrd_24642-2 : NOK
+diff test_login.log test_login2.answer failed
+spawn csql -S -u test --skip-title cbrd_24642			spawn csql -S -u test --skip-title cbrd_24642
+Enter Password : 						Enter Password : 
+ERROR: Invalid username or password.				ERROR: Invalid username or password.
+							      >
+14:15:11----/home/cubrid-testcases-private-ex/shell/_06_issues/_23_1h/cbrd_24642/cases--- time=9
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+ERROR: Invalid username or password.
+----------------- 2 : NOK
+ERROR: Invalid username or password.				ERROR: Invalid username or password.
+
+### run 45848761988 shard 28 pr None (None) engine 2de1681185 tc 2e50482ab5 2026-11-26T19:56:37Z
+URL https://github.com/CUBRID/cubrid/actions/runs/45848761988
+SRC http://192.168.1.48:30080/runs/45848761988/shell/shard/28/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+EnvIdentify: EnvId=local[parallel-28]
+Hostname: cubrid-arc-586zc-runner-7r2tv-workflow
+cbrd_24642-1 : OK
+cbrd_24642-2 : NOK
+diff test_login.log test_login2.answer failed
+spawn csql -S -u test --skip-title cbrd_24642			spawn csql -S -u test --skip-title cbrd_24642
+Enter Password : 						Enter Password : 
+ERROR: Invalid username or password.			      \	ERROR: Invalid username or password.
+							      >
+04:47:42----/home/cubrid-testcases-private-ex/shell/_06_issues/_23_1h/cbrd_24642/cases--- time=9
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+ERROR: Invalid username or password.
+----------------- 2 : NOK
+ERROR: Invalid username or password.			      \	ERROR: Invalid username or password.
+
+### run 45957571245 shard 14 pr 8748 (CBRD-28103) engine 8815efd22b tc 4f1a8aeef5 2026-11-27T11:01:39Z
+URL https://github.com/CUBRID/cubrid/actions/runs/45957571245
+SRC http://192.168.1.48:30080/runs/45957571245/shell/shard/14/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+EnvIdentify: EnvId=local[parallel-14]
+Hostname: cubrid-arc-586zc-runner-4tk9x-workflow
+cbrd_24642-1 : OK
+cbrd_24642-2 : NOK
+diff test_login.log test_login2.answer failed
+spawn csql -S -u test --skip-title cbrd_24642			spawn csql -S -u test --skip-title cbrd_24642
+Enter Password : 						Enter Password : 
+ERROR: Invalid username or password.			      \	ERROR: Invalid username or password.
+							      >
+19:45:12----/home/cubrid-testcases-private-ex/shell/_06_issues/_23_1h/cbrd_24642/cases--- time=9
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+ERROR: Invalid username or password.
+----------------- 2 : NOK
+ERROR: Invalid username or password.			      \	ERROR: Invalid username or password.
+
+### run 46338349577 shard 42 pr 8677 (CBRD-28240_support-multi-fetcher) engine 2a4a378ac5 tc 2971c89a46 2026-11-30T02:47:27Z
+URL https://github.com/CUBRID/cubrid/actions/runs/46338349577
+SRC http://192.168.1.48:30080/runs/46338349577/shell/shard/42/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+name="shell/_06_issues/_23_1h/cbrd_24642/cases/cbrd_24642.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_23_1h/cbrd_24642/cases/cbrd_24642.sh" time="10.245">
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+
+
+### run 46359262461 shard 08 pr 8790 (CBRD-28365) engine 5cb20c41b5 tc 07430fe28f 2026-11-30T07:28:39Z
+URL https://github.com/CUBRID/cubrid/actions/runs/46359262461
+SRC http://192.168.1.48:30080/runs/46359262461/shell/shard/08/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+EnvIdentify: EnvId=local[parallel-08]
+Hostname: cubrid-arc-586zc-runner-vwztm-workflow
+cbrd_24642-1 : OK
+cbrd_24642-2 : NOK
+diff test_login.log test_login2.answer failed
+spawn csql -S -u test --skip-title cbrd_24642			spawn csql -S -u test --skip-title cbrd_24642
+Enter Password : 						Enter Password : 
+ERROR: Invalid username or password			      \	ERROR: Invalid username or password.
+							      >
+16:05:51----/home/cubrid-testcases-private-ex/shell/_06_issues/_23_1h/cbrd_24642/cases--- time=9
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+ERROR: Invalid username or password.
+< ERROR: Invalid username or password
+> ERROR: Invalid username or password.
+----------------- 2 : NOK
+ERROR: Invalid username or password			      \	ERROR: Invalid username or password.
+
+### run 46389869680 shard 00 pr 8790 (CBRD-28365) engine 5cb20c41b5 tc 07430fe28f 2026-11-30T09:26:05Z
+URL https://github.com/CUBRID/cubrid/actions/runs/46389869680
+SRC http://192.168.1.48:30080/runs/46389869680/shell/shard/00/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+EnvIdentify: EnvId=local[parallel-00]
+Hostname: cubrid-arc-light-kn6f7-runner-z6vns-workflow
+cbrd_24642-1 : OK
+cbrd_24642-2 : NOK
+diff test_login.log test_login2.answer failed
+spawn csql -S -u test --skip-title cbrd_24642			spawn csql -S -u test --skip-title cbrd_24642
+Enter Password : 						Enter Password : 
+ERROR: Invalid username or password.				ERROR: Invalid username or password.
+							      >
+18:25:50----/home/cubrid-testcases-private-ex/shell/_06_issues/_23_1h/cbrd_24642/cases--- time=9
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+ERROR: Invalid username or password.
+----------------- 2 : NOK
+ERROR: Invalid username or password.				ERROR: Invalid username or password.
+
+### run 46408109822 shard 24 pr 8846 (CBRD-28389-discard-waiter-bit) engine 0dd59712ff tc 2c784810f1 2026-11-30T16:57:04Z
+URL https://github.com/CUBRID/cubrid/actions/runs/46408109822
+SRC http://192.168.1.48:30080/runs/46408109822/shell/shard/24/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+EnvIdentify: EnvId=local[parallel-24]
+Hostname: cubrid-arc-586zc-runner-4q6v7-workflow
+cbrd_24642-1 : OK
+cbrd_24642-2 : NOK
+diff test_login.log test_login2.answer failed
+spawn csql -S -u test --skip-title cbrd_24642			spawn csql -S -u test --skip-title cbrd_24642
+Enter Password : 						Enter Password : 
+ERROR: Invalid username or password.			      \	ERROR: Invalid username or password.
+							      >
+01:42:35----/home/cubrid-testcases-private-ex/shell/_06_issues/_23_1h/cbrd_24642/cases--- time=10
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+ERROR: Invalid username or password.
+----------------- 2 : NOK
+ERROR: Invalid username or password.			      \	ERROR: Invalid username or password.
+
+### run 46449949638 shard 17 pr None (None) engine 0e1c852d54 tc f85552b968 2026-11-30T22:45:11Z
+URL https://github.com/CUBRID/cubrid/actions/runs/46449949638
+SRC http://192.168.1.48:30080/runs/46449949638/shell/shard/17/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+EnvIdentify: EnvId=local[parallel-17]
+Hostname: cubrid-arc-586zc-runner-pzbpz-workflow
+cbrd_24642-1 : OK
+cbrd_24642-2 : NOK
+diff test_login.log test_login2.answer failed
+spawn csql -S -u test --skip-title cbrd_24642			spawn csql -S -u test --skip-title cbrd_24642
+Enter Password : 						Enter Password : 
+ERROR: Invalid username or password.				ERROR: Invalid username or password.
+							      >
+07:22:35----/home/cubrid-testcases-private-ex/shell/_06_issues/_23_1h/cbrd_24642/cases--- time=9
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+ERROR: Invalid username or password.
+----------------- 2 : NOK
+ERROR: Invalid username or password.				ERROR: Invalid username or password.

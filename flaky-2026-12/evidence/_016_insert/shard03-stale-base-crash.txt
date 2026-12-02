@@ -1,0 +1,152 @@
+# Shared cause for: _016_insert, _017_md5, _018_space, _019_elt (also _014_repeat, _015_substring_index, not assigned)
+# Pattern: in shard sql/03 a NEW regression TC in sql/_13_issues/_26_2h crashes cub_server because the PR engine head lacks that TC's engine fix
+# (the run's testcase branch tc/pr-N already contains the new TC; the tested engine SHA is the PR head, which does not contain the fix).
+# TCs that run right after the crash (_014.._019 string functions) fail with -581 (updates disabled) / -493 / -494. Why -581 lasts for
+# several TCs after the crash was not examined.
+
+## run 45938510576 (https://github.com/CUBRID/cubrid/actions/runs/45938510576)
+suite=sql idx=03 assigned=2949 test_rc=1 
+main.info:
+build:11.5.0.3070-d03cff2 success:2934 fail:15 total:2949 end_time:2026-11-27 14:34:41 
+err files:
+  13_issues/_26_2h/cbrd_28137.err
+     core.1060 [cub_server] Core dumped in btree_select_visible_object_for_range_scan at src/storage/btree.c:32165
+nok:
+sql/_13_issues/_26_2h/cases/cbrd_27611.sql:nok    396ms
+sql/_13_issues/_26_2h/cases/cbrd_28137.sql:nok    2234ms
+sql/_13_issues/_26_2h/cases/cbrd_28138.sql:nok    181ms
+sql/_13_issues/_26_2h/cases/cbrd_28153.sql:nok    528ms
+sql/_13_issues/_26_2h/cases/cbrd_28154.sql:nok    164ms
+sql/_13_issues/_26_2h/cases/cbrd_28155.sql:nok    111ms
+sql/_13_issues/_26_2h/cases/cbrd_28174.sql:nok    159ms
+sql/_13_issues/_26_2h/cases/cbrd_28202.sql:nok    0ms
+sql/_13_issues/_26_2h/cases/cbrd_28247.sql:nok    99ms
+sql/_13_issues/_26_2h/cases/cbrd_28295.sql:nok    223ms
+sql/_13_issues/_26_2h/cases/cbrd_28321.sql:nok    393ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_014_repeat.sql:nok    933ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_015_substring_index.sql:nok    1435ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_016_insert.sql:nok    1243ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_017_md5.sql:nok    458ms
+
+## run 45808408439 (https://github.com/CUBRID/cubrid/actions/runs/45808408439)
+suite=sql idx=03 assigned=2955 test_rc=1 
+main.info:
+build:11.5.0.3091-e02f4e9 success:2950 fail:5 total:2955 end_time:2026-11-26 23:47:25 
+err files:
+  13_issues/_26_2h/cbrd_28298.err
+     core.1061 [cub_server] Core dumped in db_to_number at src/query/string_opfunc.c:16689
+nok:
+sql/_13_issues/_26_2h/cases/cbrd_28298.sql:nok    3792ms
+sql/_13_issues/_26_2h/cases/cbrd_28321.sql:nok    337ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_014_repeat.sql:nok    946ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_015_substring_index.sql:nok    1309ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_016_insert.sql:nok    951ms
+
+## run 45771146940 (https://github.com/CUBRID/cubrid/actions/runs/45771146940)
+suite=sql idx=03 assigned=2955 test_rc=1 
+main.info:
+build:11.5.0.3090-ac15960 success:2947 fail:8 total:2955 end_time:2026-11-26 18:02:05 
+err files:
+  13_issues/_26_2h/cbrd_28298.err
+     core.1060 [cub_server] Core dumped in db_to_number at src/query/string_opfunc.c:16689
+nok:
+sql/_13_issues/_26_2h/cases/cbrd_28298.sql:nok    3885ms
+sql/_13_issues/_26_2h/cases/cbrd_28321.sql:nok    323ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_014_repeat.sql:nok    901ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_015_substring_index.sql:nok    1394ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_016_insert.sql:nok    1237ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_017_md5.sql:nok    557ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_018_space.sql:nok    359ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_019_elt.sql:nok    540ms
+
+## run 45603558494 (https://github.com/CUBRID/cubrid/actions/runs/45603558494)
+suite=sql idx=03 assigned=2951 test_rc=1 
+main.info:
+build:11.5.0.3075-fb05460 success:2942 fail:9 total:2951 end_time:2026-11-26 01:17:42 
+err files:
+  13_issues/_26_2h/cbrd_28255.err
+     core.1060 [cub_server] Core dumped in er_dump_call_stack_internal at src/base/stack_dump.c:388
+nok:
+sql/_13_issues/_26_2h/cases/cbrd_28255.sql:nok    2463ms
+sql/_13_issues/_26_2h/cases/cbrd_28295.sql:nok    192ms
+sql/_13_issues/_26_2h/cases/cbrd_28321.sql:nok    328ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_014_repeat.sql:nok    932ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_015_substring_index.sql:nok    1389ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_016_insert.sql:nok    1218ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_017_md5.sql:nok    516ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_018_space.sql:nok    347ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_019_elt.sql:nok    445ms
+
+## run 45580684694 (https://github.com/CUBRID/cubrid/actions/runs/45580684694)
+suite=sql idx=03 assigned=2946 test_rc=1 
+main.info:
+build:11.5.0.3066-5fc0f13 success:2939 fail:7 total:2946 end_time:2026-11-25 21:44:21 
+err files:
+  13_issues/_26_2h/cbrd_28321.err
+     core.1060 [cub_server] Core dumped in qdata_check_output_column at src/query/query_opfunc.c:529
+nok:
+sql/_13_issues/_26_2h/cases/cbrd_28321.sql:nok    2370ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_014_repeat.sql:nok    1132ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_015_substring_index.sql:nok    1504ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_016_insert.sql:nok    1478ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_017_md5.sql:nok    618ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_018_space.sql:nok    434ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_019_elt.sql:nok    400ms
+
+## run 44209664475 (https://github.com/CUBRID/cubrid/actions/runs/44209664475)
+suite=sql idx=03 assigned=2900 test_rc=1 
+main.info:
+build:11.5.0.2960-b8f0b78 success:2886 fail:14 total:2900 end_time:2026-11-18 09:59:35 
+err files:
+  13_issues/_26_2h/cbrd_27948.err
+     core.1081 [cub_server] Core dumped in qdata_check_output_column at src/query/query_opfunc.c:529
+  13_issues/_26_2h/cbrd_28024.err
+     core.1710 [cub_server] Core dumped in float_numeric_div_fast at src/query/numeric_opfunc.c:1694
+nok:
+sql/_13_issues/_26_2h/cases/cbrd_27914.sql:nok    726ms
+sql/_13_issues/_26_2h/cases/cbrd_27948.sql:nok    1872ms
+sql/_13_issues/_26_2h/cases/cbrd_27955.sql:nok    57ms
+sql/_13_issues/_26_2h/cases/cbrd_27957.sql:nok    134ms
+sql/_13_issues/_26_2h/cases/cbrd_27961.sql:nok    92ms
+sql/_13_issues/_26_2h/cases/cbrd_27963.sql:nok    196ms
+sql/_13_issues/_26_2h/cases/cbrd_27993.sql:nok    1550ms
+sql/_13_issues/_26_2h/cases/cbrd_28024.sql:nok    1487ms
+sql/_13_issues/_26_2h/cases/cbrd_28030.sql:nok    490ms
+sql/_13_issues/_26_2h/cases/cbrd_28044.sql:nok    236ms
+sql/_13_issues/_26_2h/cases/cbrd_28049.sql:nok    352ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_014_repeat.sql:nok    945ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_015_substring_index.sql:nok    567ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_016_insert.sql:nok    319ms
+
+## run 44042306792 (https://github.com/CUBRID/cubrid/actions/runs/44042306792)
+suite=sql idx=03 assigned=2895 test_rc=1 
+main.info:
+build:11.5.0.2926-f9e7d4d success:2890 fail:5 total:2895 end_time:2026-11-17 20:45:05 
+err files:
+  13_issues/_26_2h/cbrd_28044.err
+     core.1064 [cub_server] Core dumped in mspace_free at src/heaplayers/malloc_2_8_3.c:5035
+nok:
+sql/_13_issues/_26_2h/cases/cbrd_28044.sql:nok    3332ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_014_repeat.sql:nok    954ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_015_substring_index.sql:nok    1412ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_016_insert.sql:nok    1263ms
+sql/_14_mysql_compatibility_2/_01_string_functions/cases/_017_md5.sql:nok    568ms
+
+## fix ancestry of the crashing TC's own fix vs PR engine head (git -C ~/gh/cb/develop log origin/develop --grep CBRD-N; merge-base --is-ancestor FIX ENGINE)
+cbrd_28137 PR8749 eng=d03cff27d1 | fix a5819390d3 (2026-11-25): MISSING
+cbrd_28298 PR8770 eng=e02f4e9fa1 | fix 7ac243883e (2026-11-26): MISSING
+cbrd_28298 PR8723 eng=ac15960204 | fix 7ac243883e (2026-11-26): MISSING
+cbrd_28255 PR8736 eng=fb05460a1f | fix ca39c2c6a4 (2026-11-25): MISSING
+cbrd_28321 PR8743 eng=5fc0f13199 | fix e23905d89a (2026-11-25): MISSING
+cbrd_27948 PR8553 eng=b8f0b7884c | fix 125c4787f1 (2026-11-17): MISSING
+cbrd_28024 PR8553 eng=b8f0b7884c | fix 8b9e7fd01f (2026-11-17): MISSING
+cbrd_28044 PR8550 eng=f9e7d4df98 | fix 4bf2b2e32b (2026-11-15): MISSING
+
+## the one 'flaky group' (same engine+TC SHA PASS) is a rerun-failed-only run, not an independent rerun
+PR 8743 eng=5fc0f13199 tc=0a1becfc: 45580684694 FAIL; 45751475179 PASS
+45751475179 plan/split.meta: unit=case rerun_failed=10 par=1 -> it re-ran only the 10 failed TCs in one shard, in another order
+45751475179 failed.list still has sql/_13_issues/_26_2h/cases/cbrd_28321.sql (crash repeats deterministically); _016.._019 PASS only because they no longer ran right after it
+
+## other runs in the snapshot window
+45541869091 PR 8688 (feature/default_expr): no crash; _016_insert fails on 'create table ttt_insert (s varchar(22) default insert(...))' -> Error:-494, together with ~30 other DEFAULT-expression TCs in shards 03/05/07/08 -> PR change (see diff-45541869091.txt)
+44460264113 PR 7374 (feature/CBRD-26246-develop): mass failure run, 11287 SQL failures across all shards -> not attributable

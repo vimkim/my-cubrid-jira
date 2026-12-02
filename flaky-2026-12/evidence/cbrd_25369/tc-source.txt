@@ -1,0 +1,6 @@
+# git -C cubrid-testcases-private-ex show origin/develop(0c6a7c045):shell/_06_issues/_24_1h/cbrd_25369/cases/cbrd_25369.sh | grep -n -E 'broker restart|\./test \$port|count=\$\(grep fetch' (context)
+188:            cubrid broker restart > /dev/null 2>&1
+189:            ./test $port $db_name "select * from t1" > /dev/null 2>&1
+190:            count=$(grep fetch $CUBRID/log/broker/sql_log/*.log | grep srv_h_id | grep cursor_pos | wc -l)
+191-            #ex. fetch_counts=(100 100 100 100 ...). The count depends on the count of valid unit. 
+192-            fetch_counts+=($count)

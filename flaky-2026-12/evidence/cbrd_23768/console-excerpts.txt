@@ -1,0 +1,45 @@
+# run 46449949638 shard 08 (develop 0e1c852d54), Test 1.2 NOK; source http://192.168.1.48:30080/runs/46449949638/shell/shard/08/test-results/linux_shell_64bit_optdebug.xml
+# reported active pid 259 is not one of the session-2 pids 60766/60767/60768
+3 rows affected. (0.000797 sec) Committed. (0.000004 sec) 
+Execute OK. (0.000044 sec) 
++ cat
++ t1_pid=60764
++ sleep 0.5
++ csql -udba --no-auto-commit db23768 -i tran1.sql
+
+=== <Result of SELECT Command in Line 1> ===
+
+            a            a            a
+=======================================
+            4            4            4
+
+1 row selected. (0.002303 sec) 
++ t2_pid1=60766
++ csql -udba db23768 -c 'select * from t_a where a in (1,2,3) for update;'
++ t2_pid2=60767
++ csql -udba db23768 -c 'select * from t_b where a <> 4 for update;'
++ t2_pid3=60768
++ sleep 1
++ csql -udba db23768 -c 'select * from t_c where a <> 4 for update;'
+++ local active_pid_count
+++ '[' Linux == Windows_NT ']'
++++ ps -ef
++++ grep -v grep
++++ grep -c -E '60766|60767|60768'
+++ active_pid_count=1
+++ echo 1
++ active_pid_count=1
++ '[' 1 -eq 0 ']'
+++ list_active_pids '60766|60767|60768'
+++ local 'pids=60766|60767|60768'
+++ local active_proc_list
+++ '[' Linux == Windows_NT ']'
++++ ps -ef
++++ grep -v grep
++++ grep -E '60766|60767|60768'
++++ awk '{print $2}'
+++ active_proc_list=259
+++ echo 259
++ active_proc_list=259
+++ echo 259
++ write_nok 'Test 1.2 - Found active processes, lock contention occurred from the query in session 2. Active process(es): 259'

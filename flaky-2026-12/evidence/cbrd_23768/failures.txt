@@ -1,0 +1,30 @@
+# cubrid-tcc history shell/_39_fig_cake/cbrd_23768/cases/cbrd_23768.sh --json (exit 0); excerpts from retained JUnit xml
+
+### run 38848722887 shard 42 pr 8147 engine dedbce0f49
+FETCH ERROR HTTP Error 404: Not Found
+
+### run 46371016100 shard 22 pr 8817 (CBRD-28487) engine 79ce4494ff tc 730ad042cd 2026-11-30T09:56:50Z
+URL https://github.com/CUBRID/cubrid/actions/runs/46371016100
+SRC http://192.168.1.48:30080/runs/46371016100/shell/shard/22/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+name="shell/_39_fig_cake/cbrd_23768/cases/cbrd_23768.sh" file="cubrid-testcases-private-ex/shell/_39_fig_cake/cbrd_23768/cases/cbrd_23768.sh" time="29.387">
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+
+
+### run 46449949638 shard 08 pr None (None) engine 0e1c852d54 tc f85552b968 2026-11-30T22:48:44Z
+URL https://github.com/CUBRID/cubrid/actions/runs/46449949638
+SRC http://192.168.1.48:30080/runs/46449949638/shell/shard/08/test-results/linux_shell_64bit_optdebug.xml
+--- failure header ---
+EnvIdentify: EnvId=local[parallel-08]
+Hostname: cubrid-arc-586zc-runner-mgc8r-workflow
+cbrd_23768-1 : OK
+cbrd_23768-2 : NOK Test 1.2 - Found active processes, lock contention occurred from the query in session 2. Active process(es): 259
+cbrd_23768-3 : OK
+cbrd_23768-4 : OK
+cbrd_23768-5 : OK
+cbrd_23768-6 : OK
+cbrd_23768-7 : OK
+cbrd_23768-8 : OK
+07:46:24----/home/cubrid-testcases-private-ex/shell/_39_fig_cake/cbrd_23768/cases--- time=28
+--- console lines matching NOK/FAIL/core/error (max 40) ---
+----------------- 2 : NOK Test 1.2 - Found active processes, lock contention occurred from the query in session 2. Active process(es): 259

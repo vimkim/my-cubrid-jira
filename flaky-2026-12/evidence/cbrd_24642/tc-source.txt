@@ -1,0 +1,21 @@
+# git -C cubrid-testcases-private-ex show origin/develop(0c6a7c045):shell/_06_issues/_23_1h/cbrd_24642/cases/test_login.exp | grep -n -E 'expect|log_file' (context)
+1:# !/usr/bin/expect -f
+2-
+3:log_file -noappend -a ./test_login.log
+4-
+5-set DBNAME   [lindex $argv 0]
+--
+12:expect "Enter Password :"
+13-send "${PASSWORD}\r"
+14-
+--
+16:    expect "csql>"
+17-    send ";ex \r"
+18-} else {
+19:    expect "Invalid username or password"
+20-    send "\r"
+21-}
+--
+23:log_file;
+24-
+25:expect eof

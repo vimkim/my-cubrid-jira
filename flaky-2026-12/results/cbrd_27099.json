@@ -1,0 +1,25 @@
+{
+  "id": "cbrd_27099",
+  "suite": "shell",
+  "path": "shell/_06_issues/_26_2h/cbrd_27099/cases/cbrd_27099.sh",
+  "verdict": "draft",
+  "summary": "[TC][flaky] cbrd_27099.sh: 원격 DML이 페이지 래치 대기 시간 초과로 실패해 커밋 직후 가시성 검사가 NOK가 된다",
+  "draft_file": "issues/flaky-2026-12-cbrd_27099.md",
+  "existing_issue": null,
+  "failure_signature": "case 3/5 visibility NOK after a remote DML fails with 'timed out waiting on READ/WRITE on page ... (null) to release the page lock'",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-28171",
+    "CBRD-28163",
+    "CBRD-27739"
+  ],
+  "evidence": [
+    "flaky-2026-12/evidence/cbrd_27099/diagnose.json",
+    "flaky-2026-12/evidence/cbrd_27099/dup-candidates.txt",
+    "flaky-2026-12/evidence/cbrd_27099/failures.txt",
+    "flaky-2026-12/evidence/cbrd_27099/history-summary.txt",
+    "flaky-2026-12/evidence/cbrd_27099/tc-source.txt",
+    "flaky-2026-12/evidence/cbrd_27099/tcc-status.json"
+  ],
+  "notes": "New TC (#4690, 2026-11-26, author Kimhak). TC puts lock_timeout=0 on the whole remote DB for case 6; hypothesis: lock_timeout 0 makes page latch waits fail at once (see CBRD-28171 text). Related CBRD-28163/27739/28171 (not duplicates). Run 46010498712 xml only holds the passing re-attempt."
+}

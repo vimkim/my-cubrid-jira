@@ -1,0 +1,43 @@
+# cmd: curl -fsS http://192.168.1.48:30080/runs/46591501198/sql/shard/01/artifacts/ctp_log.tgz | tar xz; diff -u sql/_05_plcsql/_01_testspec/_06_authorization/12_db_stored_procedure_view_permission.answer sql/_05_plcsql/_01_testspec/_06_authorization/12_db_stored_procedure_view_permission.result | head -40
+# run: https://github.com/CUBRID/cubrid/actions/runs/46591501198  shard sql/01  (build:11.5.0.3159-5655e22)
+--- ctp_log:result/y2026/m12/schedule_linux_sql_64bit_0116354298_11.5.0.3159-5655e22/sql/_05_plcsql/_01_testspec/_06_authorization/12_db_stored_procedure_view_permission.answer	2026-12-01 16:46:19.000000000 +0900
++++ ctp_log:result/y2026/m12/schedule_linux_sql_64bit_0116354298_11.5.0.3159-5655e22/sql/_05_plcsql/_01_testspec/_06_authorization/12_db_stored_procedure_view_permission.result	2026-12-01 16:46:19.000000000 +0900
+@@ -26,6 +26,18 @@
+ 
+ ===================================================
+ sp_name    owner    code    
++f4     DBA     CREATE OR REPLACE FUNCTION f4() RETURN integer AUTHID OWNER AS
++n INT;
++BEGIN
++SELECT COUNT(*) INTO n FROM v2;
++RETURN n;
++END     
++f5     DBA     CREATE OR REPLACE FUNCTION f5() RETURN integer AUTHID OWNER AS
++n INT;
++BEGIN
++SELECT COUNT(*) INTO n FROM (SELECT c AS x FROM t2 GROUP BY c) z;
++RETURN n;
++END     
+ fibonacci     OWNER_USER     CREATE OR REPLACE FUNCTION fibonacci(n IN integer) RETURN integer AUTHID OWNER AS
+ invalid_input EXCEPTION;
+ BEGIN
+@@ -46,6 +58,24 @@
+ RETURN -1;
+ END     
+ hello     OWNER_USER     null     
++p1     DBA     CREATE OR REPLACE PROCEDURE p1() AUTHID OWNER AS
++n INT;
++BEGIN
++SELECT COUNT(*) INTO n FROM (SELECT c AS x FROM t WHERE c > 0 GROUP BY c) z;
++DBMS_OUTPUT.PUT_LINE('p1: ' || n);
++END     
++p2     DBA     CREATE OR REPLACE PROCEDURE p2() AUTHID OWNER AS
++n INT;
++BEGIN
++SELECT COUNT(*) INTO n FROM (SELECT c AS x FROM t2 GROUP BY c) z;
++DBMS_OUTPUT.PUT_LINE('p2: ' || n);
++END     
++p3     DBA     CREATE OR REPLACE PROCEDURE p3() AUTHID OWNER AS
++n INT;
++BEGIN
+# diff exit: 1 (1 = differs)

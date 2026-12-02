@@ -1,0 +1,25 @@
+{
+  "id": "bug_bts_5492",
+  "suite": "shell",
+  "path": "shell/_06_issues/_11_1h/bug_bts_5492/cases/bug_bts_5492.sh",
+  "verdict": "draft",
+  "summary": "[TC][flaky] bug_bts_5492.sh: CAS가 1개인 브로커에서 실행 중 CAS가 재시작된 뒤 요청이 시간 초과되고 60초 동안 CAS가 다시 뜨지 않는다",
+  "draft_file": "issues/flaky-2026-12-bug_bts_5492.md",
+  "existing_issue": null,
+  "failure_signature": "bug_bts_5492-2 NOK 'no single broker1 CAS within 60 s after the run, got pid2=[]' + -3 result2 diff; JDBC 'Request timed out' from the restarted CAS (MIN/MAX_NUM_APPL_SERVER=1, APPL_SERVER_MAX_SIZE=1)",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-26528"
+  ],
+  "evidence": [
+    "flaky-2026-12/evidence/bug_bts_5492/diagnose.json",
+    "flaky-2026-12/evidence/bug_bts_5492/tcc-status.json",
+    "flaky-2026-12/evidence/bug_bts_5492/tcc-history-14d.excerpt.json",
+    "flaky-2026-12/evidence/bug_bts_5492/failure-noks.txt",
+    "flaky-2026-12/evidence/bug_bts_5492/outcomes-by-tc-blob.txt",
+    "flaky-2026-12/evidence/bug_bts_5492/notes.md",
+    "flaky-2026-12/evidence/bug_bts_5492/phase2-signature.txt",
+    "flaky-2026-12/evidence/bug_bts_5492/dup-candidates.txt"
+  ],
+  "notes": "The TC file is unchanged in the window (blob fa4bee9add: 814 PASS / 10 FAIL). All 10 failing runs share the same pattern. The failures span 9 PRs plus no-PR run 45425237401. CBRD-26528 (Tested, CAS restart on RSS+SWAP) is the background of the APPL_SERVER_MAX_SIZE=1 setting: related, not a duplicate. The draft links it. The dup search found no duplicate; CBRD-28185 was read and is unrelated."
+}

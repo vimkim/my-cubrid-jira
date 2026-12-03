@@ -53,7 +53,7 @@
 | CBRD-28596 | flaky | 경계 | `cbrd_28307.sh` | 첫 라운드에서 CDC 클라이언트가 4초 동안 로그 항목을 하나도 추출하지 못한다 |
 | CBRD-28597 | flaky | TC 수정 | `code_coverage/2.sh` | 고정 sleep 뒤 두 번째 세션 csql이 아직 남아 있어 잠금 시나리오 하나가 Failed가 된다 |
 | CBRD-28598 | flaky | 경계 | `tran_info.sh` | loaddb 실행 중 트랜잭션 목록에 loaddb가 아닌 행이 섞여 판정이 실패한다 |
-| CBRD-XXXXX | seems-broken | CI 환경 의심 | `cbrd_27494.sh` | CI에서 gdb가 붙잡은 cub_master 스레드에서 함수를 호출하지 못해 판정 8개 중 6개가 매번 NOK가 된다 |
+| CBRD-28606 | seems-broken | CI 환경 의심 | `cbrd_27494.sh` | CI에서 gdb가 붙잡은 cub_master 스레드에서 함수를 호출하지 못해 판정 8개 중 6개가 매번 NOK가 된다 |
 
 ## 기존 이슈로 대응 중인 TC (12건)
 

@@ -1,0 +1,27 @@
+cubrid-static-check: analyzing 1 files in /mnt/nvme/data-5/tmp/cubrid-static-check-eknzvqee
+# cubrid-static-check `860ee29c7e`..`e7f6aab918`
+
+Base is the merge base of `origin/develop` and `HEAD`. 1 changed C/C++ files under src/, 1 of them .c/.cpp.
+
+| Check | New | Time |
+| --- | --- | --- |
+| cppcheck (high-signal rules) | 0 | 48 s |
+| clang-tidy (bugprone-*) | 0 | 9 s |
+| Duplicated code (PMD CPD, 100+ tokens, against all of src) | 0 | 8 s |
+| Function complexity (lizard) | 0 | 2 s |
+| Total wall time | | 49 s |
+
+## Function complexity (lizard)
+
+| Function | Location | CCN | Length | |
+| --- | --- | --- | --- | --- |
+| `heap_attrinfo_transform_variable_to_disk` | `src/storage/heap_file.c:15464` | 29 → 26 (-3) | 174 → 137 (-37) |  |
+| `heap_attrinfo_dbvalue_to_recdes` | `src/storage/heap_file.c:14915` | 15 → 12 (-3) | 91 → 57 (-34) |  |
+| `heap_attrvalue_copy_lob` | `src/storage/heap_file.c:14866` | new, 5 | new, 47 |  |
+
+- 3 changed functions. Flag: CCN +5, length +100 lines, or a new function with CCN ≥ 15.
+
+## Setup notes
+
+- Compile database: `/home/vimkim/gh/cb/CBRD-27884/.lsp/debug_gcc/server/6bd1696e09b2431474b58d8143e984060ac7f40f4f527850f6f4cb0e1bab4ddb/compile_commands.json`, generated for `/home/vimkim/gh/cb/CBRD-27884`.
+static-check exit=0

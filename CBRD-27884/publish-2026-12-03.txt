@@ -1,0 +1,27 @@
+2026-12-03T13:51:16+09:00
+engine #8369 OPEN draft=true head=e7f6aab918 commits=1 files=1 mergeable=MERGEABLE mergeState=BLOCKED
+testcases #3991 CLOSED head=1f9d16fa16 commits=0 files=0
+private-ex #4700 CLOSED head=ef5c4f8b77 commits=0 files=0
+code-style	pending	0	https://github.com/CUBRID/cubrid/actions/runs/47038283735/job/144019908468	
+cppcheck	pending	0	https://github.com/CUBRID/cubrid/actions/runs/47038283735/job/144019908829	
+license	pending	0	https://github.com/CUBRID/cubrid/actions/runs/47038283735/job/144019908900	
+memory-monitor-check	pending	0	https://github.com/CUBRID/cubrid/actions/runs/47038283735/job/144019908792	
+pr-style	pending	0	https://github.com/CUBRID/cubrid/actions/runs/47038283735/job/144019908901	
+Re-check stale verdicts	skipping	0	https://github.com/CUBRID/cubrid/actions/runs/47038280383/job/144019899472	
+Check TC PRs	pending	0	https://github.com/CUBRID/cubrid/actions/runs/47038280383/job/144019897673	
+
+Pushes (user approved option A, --force-with-lease):
+- CUBRID/cubrid-testcases tc/pr-8369: 9eba8369bb -> 1f9d16fa16 (origin/develop)
+- CUBRID/cubrid-testcases-private-ex tc/pr-8369: 58e07d479a -> ef5c4f8b77 (origin/develop)
+- vimkim/cubrid CBRD-27881-oos-lob-copy: 02d915e3d9 -> e7f6aab918
+
+Side effect: GitHub closed TC PRs #3991 and #4700 automatically when their head became equal to base
+(issue events: "closed" actor=vimkim at 04:50:49Z / 04:50:57Z, the same second as head_ref_force_pushed).
+No explicit close command was run. GitHub will not reopen a PR whose head has no commits over its base.
+
+Restore (user approved option 1), 2026-12-03:
+- cubrid-testcases tc/pr-8369: 1f9d16fa16 -> b2ccaae22a (empty "chore: Initialize TC branch for PR #8369" on develop); #3991 reopened: OPEN, draft, commits=1, files=0
+- private-ex tc/pr-8369: ef5c4f8b77 -> c9ec918b41 (same); #4700 reopened: OPEN, draft, commits=1, files=0
+- Engine "Check TC PRs" still shows the stale SUCCESS from run 47038280383 (04:51Z). The tc-merge-gate scheduled resweep
+  (cron */15, MIN_AGE_SEC=1800) sets EXPECTED=FAILURE for a SUCCESS verdict older than 30 min while tc/pr-8369 is open,
+  and re-runs the gate. The next engine push (synchronize) also re-runs it.

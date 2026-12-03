@@ -1,0 +1,34 @@
+{
+  "id": "_016_insert",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_14_mysql_compatibility_2/_01_string_functions/cases/_016_insert.sql",
+  "verdict": "pr_caused",
+  "origin_issue": null,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "Error:-581 on the first statements, then -493, right after cub_server crashed in sql/_13_issues/_26_2h/cases/cbrd_28500.sql (assert in qdata_copy_to_accumulator, dbtype_function.i:2386) in shard sql/03; the PR engine head lacks the CBRD-28500 fix 53e3c88a1e (#8872)",
+  "relates_with": [],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note sql/_14_mysql_compatibility_2/_01_string_functions/cases/_016_insert.sql --suite sql --reason collateral --ref run:47011436532 --body 'No new JIRA issue (CBRD-28582 sweep 2026-12-03b): the failures after the 2026-12-02 note are also collateral in shard sql/03. In runs 47005944428 and 47011436532 (PR #8886, engines 16ee410b04 and fcb1228157, branched from develop 9874899928 before #8872) the new TC sql/_13_issues/_26_2h/cases/cbrd_28500.sql crashed cub_server (assert in qdata_copy_to_accumulator). Those engines lack the CBRD-28500 fix 53e3c88a1e. _014_repeat, _015_substring_index and _016_insert ran next and failed with -581/-493. Action: rebase the PR onto develop.'",
+    "cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28500.sql --suite sql --issue CBRD-28500 --relation origin   # optional: lets future stale-base crashes of cbrd_28500 resolve to its fix issue"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-03b/triage-2026-12-03b/evidence/_016_insert/shard03-47011436532.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-03b/triage-2026-12-03b/evidence/_016_insert/shard03-47005944428.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-03b/triage-2026-12-03b/evidence/_016_insert/fix-ancestry.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-03b/triage-2026-12-03b/evidence/_016_insert/cbrd_28500-crash-runs-without-016-fail.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-03b/triage-2026-12-03b/evidence/_016_insert/history-fail.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-03b/triage-2026-12-03b/evidence/_016_insert/history-since-1202.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-03b/triage-2026-12-03b/evidence/_016_insert/summary_info-47011436532.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-03b/triage-2026-12-03b/evidence/_016_insert/summary_info-47005944428.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-03b/triage-2026-12-03b/evidence/_016_insert/diagnose.json",
+    "/home/vimkim/gh/my-cubrid-jira/flaky-2026-12/results/_016_insert.json",
+    "/home/vimkim/gh/my-cubrid-jira/flaky-2026-12/evidence/_016_insert/shard03-stale-base-crash.txt"
+  ],
+  "notes": "Why it is back in the queue: TCR note 52 (2026-12-02 19:24Z) has no --reason. The 2026-12-03 05:51Z reason=collateral notes went only to _017_md5, _018_space and _019_elt. _016_insert also failed twice after note 52, both in PR #8886 (CBRD-27240, base develop, OPEN): run 47005944428 (2026-12-03 01:04Z, engine 16ee410b04) and run 47011436532 (01:43Z, engine fcb1228157, TC branch tc/pr-8886 9a67ba11b9). Same mechanism as the note, but a different crashing TC: in both runs shard sql/03 had 5 NOK. Execution order from result-file mtimes: cbrd_28500 (core: cub_server assert in qdata_copy_to_accumulator, dbtype_function.i:2386 via query_aggregate.cpp:900), then cbrd_28532 (-581, collateral: the engine has the CBRD-28532 fix 34eda32fe0), then _014_repeat, _015_substring_index and _016_insert (-581/-493). Fix ancestry: git merge-base --is-ancestor 53e3c88a1e (CBRD-28500, #8872, merged 2026-12-02 17:01 KST) is NO for both fcb1228157 and 16ee410b04. Both engines branch from develop 9874899928 (2026-12-02 15:10 KST) and are 26 commits behind origin/develop 909ed2225b. The note's conclusion (collateral, stale PR base, rebase) still holds. Only the crasher is new (cbrd_28500 instead of the 2026-11 _26_2h TCs). Siblings: _017_md5, _018_space and _019_elt PASSED in run 47011436532 and in 47005944428 (xml testcase without failure; summary_info lists only 3 string_functions NOK, _014.._016), so they did not co-fail and stay as noted. _014_repeat and _015_substring_index co-failed but are not in the queue. The collateral depends on timing: cbrd_28500 also crashed in 46858138284 (PR #8886, engine 93d3996bae), 46879264308 and 46847984677 without _016 failing. Side observation outside scope: in 47034509086 (PR #8903, engine 100f0d65cf, which has the fix) cbrd_28500 failed only collaterally after a cbrd_28394 crash, and _016 passed. If cbrd_28500 keeps crashing stale PR heads, _016 may re-enter the queue after the new note, because the reason holds only until the next failure. A TCR blocker for CBRD-28500 (stale base) on cbrd_28500 is the durable fix. The lead decides."
+}

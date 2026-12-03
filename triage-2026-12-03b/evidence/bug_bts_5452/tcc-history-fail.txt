@@ -1,0 +1,24 @@
+SEEN_BEFORE: 3 earlier failure snapshots; 3 distinct failed engine commits in this result
+Testcase: CUBRID/cubrid-testcases-private-ex / shell/_06_issues/_11_1h/bug_bts_5452/cases/bug_bts_5452.sh; variant unknown
+Target: run 46915272743 / snapshot 211416 / latest_indexed_failure
+  PR unknown; author unknown
+Scope: all indexed branches; prior verified executions: 3
+Window: 2026-10-14T00:00:00Z through 2026-12-03T06:00:07Z UTC
+Coverage: partial; 8914 enumerated runs; 77128 complete / 87739 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, no_observations, not_indexed, ordering_unknown, parse_unsupported, plan_unavailable, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress, size_limit_exceeded, source_unreachable
+Last synchronized: 2026-12-03T06:04:35Z; generation 2273477
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+Completed UTC         Engine        TC revision   Outcome  Run / snapshot
+2026-12-02T21:53:41Z  c524092d8add  b18abad1b933  FAIL     46915272743 / 211416
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/46915272743/shell/shard/42/test-results/linux_shell_64bit_optdebug.xml
+2026-12-01T06:58:31Z  1ba28604000a  a3ea79438a8c  FAIL     46582332906 / 174235
+  PR #8795; author @soheejung-cs; title: [CBRD-28234] Skip a class dropped before its turn in UPDATE STATISTICS ON ALL CLASSES instead of failing the run; base: develop; head: CBRD-28234; https://github.com/CUBRID/cubrid/pull/8795
+  http://192.168.1.48:30080/runs/46582332906/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml
+2026-12-01T06:58:31Z  1ba28604000a  a3ea79438a8c  FAIL     46582332906 / 172361
+  PR #8795; author @soheejung-cs; title: [CBRD-28234] Skip a class dropped before its turn in UPDATE STATISTICS ON ALL CLASSES instead of failing the run; base: develop; head: CBRD-28234; https://github.com/CUBRID/cubrid/pull/8795
+  http://192.168.1.48:30080/runs/46582332906/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml
+2026-10-22T13:06:20Z  c5cda0993a21  3a9598eb7772  FAIL     39772813997 / 13254
+  PR #7837; author @xmilex-git; title: [CBRD-27430] [PoC] CAS·SQL 컴파일러 서버 통합 및 추가 최적화의 성능 개선 검증; base: develop; head: cas-merge; https://github.com/CUBRID/cubrid/pull/7837
+  http://192.168.1.48:30080/runs/39772813997/shell/shard/40/test-results/test-shell.xml

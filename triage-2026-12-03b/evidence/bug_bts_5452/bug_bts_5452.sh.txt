@@ -1,0 +1,77 @@
+#!/bin/sh
+set -x
+
+. $init_path/init.sh
+init test
+
+db=db_5452
+
+cubrid service stop
+
+cubrid_createdb -r --db-volume-size=20m --log-volume-size=20M $db
+cubrid server start $db
+cubrid broker start
+
+csql -u dba -e $db -i  scenario/init.sql
+
+port=`get_broker_port_from_shell_config`
+
+echo "" >> scenario/conf/config.properties
+echo "jdbc.url=jdbc:cubrid:localhost:$port:$db:::" >> scenario/conf/config.properties
+
+cat scenario/conf/config.properties
+
+cd scenario
+javac src/com/nhncorp/cubrid/r40/*.java -d bin >javac.log 2>&1 
+
+##class path must be specified here, because this case use its own classes instead of the default ones
+if [ $OS = "Linux" ]
+then
+    java -cp "bin:$CUBRID/jdbc/cubrid_jdbc.jar" com.nhncorp.cubrid.r40.Scenario 10 > ../test.log 2>&1 &
+else
+    echo $CLASSPATH
+    java -classpath "./bin;$CLASSPATH:$CUBRID/jdbc/cubrid_jdbc.jar" com.nhncorp.cubrid.r40.Scenario 10 > ../test.log 2>&1 & 
+fi
+
+cd ..
+
+sleep 300
+
+cubrid broker status -f > broker.log
+
+cnt_broker=`cat broker.log | grep -v "grep" | grep "$db" | wc -l`
+if [ $cnt_broker -eq 10 ]
+then
+    write_ok
+else
+    write_nok broker.log
+fi
+
+if [ $OS == Windows_NT ]
+then
+  pid_scenario=`ps -W| grep /java |awk '{print $1}'`
+  
+  /bin/kill -9 $pid_scenario
+else
+  pid_scenario=`ps -u $USER -f | grep -v grep | grep "java" | grep "com.nhncorp.cubrid.r40.Scenario" | awk '{print $2}'`
+  kill -9 $pid_scenario
+fi
+
+cnt_java=`cat test.log | grep -v "grep" | grep "cubrid.jdbc.driver.CUBRIDException" | grep "Cannot connect to a broker" | wc -l`
+
+if [ $cnt_java -eq 0 ]
+then
+    write_ok
+else
+    write_nok
+fi
+cat test.log
+cubrid server stop $db
+cubrid broker stop
+cubrid deletedb $db
+
+rm -rf lob
+rm -rf *.err
+rm -rf scenario
+finish
+

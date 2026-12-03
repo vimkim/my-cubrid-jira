@@ -1,0 +1,28 @@
+{'classname': 'sql/_36_guava/cbrd_27510/cases', 'name': 'sql/_36_guava/cbrd_27510/cases/01_fetch_gate_probes.sql', 'file': 'cubrid-testcases/sql/_36_guava/cbrd_27510/cases/01_fetch_gate_probes.sql', 'time': '0.097'}
+failure {'message': 'unexpected result', 'type': 'UnexpectedResult'}
+** Testcase : sql/_36_guava/cbrd_27510/cases/01_fetch_gate_probes.sql - https://github.com/CUBRID/cubrid-testcases/blob/43be45cb3f1b4d0a41c3b063bb456beb8b855b58/sql/_36_guava/cbrd_27510/cases/01_fetch_gate_probes.sql
+** Expected : sql/_36_guava/cbrd_27510/answers/01_fetch_gate_probes.answer - https://github.com/CUBRID/cubrid-testcases/blob/43be45cb3f1b4d0a41c3b063bb456beb8b855b58/sql/_36_guava/cbrd_27510/answers/01_fetch_gate_probes.answer
+
+[Query]
+set @p = 0.5;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,1 +1,1 @@
+-0
++Error:-1071
+
+--- statement boundary ---
+[Query]
+select percentile_cont(@p) within group (order by i), percentile_disc(@p) within group (order by c) from fg_t;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,1 @@
+-percentile_cont( cast(@p as double)) within group (order by i)    percentile_disc( cast(@p as double)) within group (order by c)    
+-102.0     1.5     
+-
++Error:-1070
+

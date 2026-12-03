@@ -1,0 +1,145 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "sql/_36_guava/cbrd_27510/cases/01_fetch_gate_probes.sql",
+  "commit": null,
+  "id": "sql:sql/_36_guava/cbrd_27510/cases/01_fetch_gate_probes.sql",
+  "repository": "CUBRID/cubrid-testcases",
+  "suite": "sql",
+  "path": "sql/_36_guava/cbrd_27510/cases/01_fetch_gate_probes.sql",
+  "short_name": "01_fetch_gate_probes",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_27510/cases/01_fetch_gate_probes.sql",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases",
+    "path": "sql/_36_guava/cbrd_27510/cases/01_fetch_gate_probes.sql",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_27510/cases/01_fetch_gate_probes.sql",
+    "source": "github_graphql",
+    "commit_sha": "4002ad58194937d516335806a28247b0aa7bc858",
+    "commit_short_sha": "4002ad5819",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases/commit/4002ad58194937d516335806a28247b0aa7bc858",
+    "commit_title": "[CBRD-27510] implement domain collation pin before execution (#3588)",
+    "date": "2026-10-11T09:53:53Z",
+    "author_login": "ssihil",
+    "author_name": "ssihil",
+    "author_url": "https://github.com/ssihil",
+    "via_bot": "cubrid-tc-sync-bot[bot]",
+    "pr": {
+      "number": 3588,
+      "title": "[CBRD-27510] implement domain collation pin before execution",
+      "url": "https://github.com/CUBRID/cubrid-testcases/pull/3588",
+      "state": "merged",
+      "merged_at": "2026-10-11T09:53:53Z",
+      "head_ref": "tc/pr-8022"
+    },
+    "engine_pr": {
+      "number": 8022,
+      "repository": "CUBRID/cubrid",
+      "url": "https://github.com/CUBRID/cubrid/pull/8022"
+    }
+  },
+  "classification": "flaky",
+  "recommended_action": "RERUN",
+  "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Strict Flaky TC입니다 (최근 14일 혼재 2건, 실패 3회 / 통과 1503회, 실패율 0.2%, 3개 PR).",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": []
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 3,
+    "passes": 1503,
+    "fail_rate": 0.002,
+    "recent_fails": 3,
+    "recent_passes": 644,
+    "recent_fail_rate": 0.0046,
+    "runs": 3,
+    "pr_count": 3,
+    "prs": [
+      {
+        "number": 8883,
+        "author": "InChiJun",
+        "head_ref": "CBRD-28509",
+        "url": "https://github.com/CUBRID/cubrid/pull/8883"
+      },
+      {
+        "number": 8878,
+        "author": "cubrid-submodule-bot[bot]",
+        "head_ref": "bump/cubridmanager",
+        "url": "https://github.com/CUBRID/cubrid/pull/8878"
+      },
+      {
+        "number": 8863,
+        "author": "xmilex-git",
+        "head_ref": "CBRD-28345",
+        "url": "https://github.com/CUBRID/cubrid/pull/8863"
+      }
+    ],
+    "flaky_groups": 2,
+    "pass_runs_on_fail_sha": 2,
+    "first_seen": "2026-12-02T19:08:31Z",
+    "last_seen": "2026-12-03T03:33:34Z",
+    "sample_runs": [
+      {
+        "run_id": 47024464840,
+        "suite": "sql",
+        "shard": "00",
+        "completed_at": "2026-12-03T03:33:34Z",
+        "engine_sha": "3e316879c8",
+        "pr_number": 8878,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47024464840"
+      },
+      {
+        "run_id": 47003959098,
+        "suite": "sql",
+        "shard": "00",
+        "completed_at": "2026-12-03T01:07:37Z",
+        "engine_sha": "1883660171",
+        "pr_number": 8863,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47003959098"
+      },
+      {
+        "run_id": 46941393818,
+        "suite": "sql",
+        "shard": "00",
+        "completed_at": "2026-12-02T19:08:31Z",
+        "engine_sha": "1c52144043",
+        "pr_number": 8883,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46941393818"
+      }
+    ],
+    "direct_shas": []
+  },
+  "meta": {
+    "generated_at": "2026-12-03T06:39:03Z",
+    "duration_ms": 17757,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-03T06:02:45Z",
+    "tcc_mtime": "2026-12-03T06:04:35Z",
+    "tcr_mtime": "2026-12-03T06:17:49Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-03T06:12:55Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 39,
+    "tc_history_total": 360,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 360
+  }
+}

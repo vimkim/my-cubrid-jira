@@ -1,0 +1,40 @@
+SEEN_BEFORE: 13 earlier failure snapshots; 14 distinct failed engine commits in this result
+Testcase: CUBRID/cubrid-testcases / sql/_36_guava/cbrd_27510/cases/01_fetch_gate_probes.sql; variant unknown
+Target: run 47024464840 / snapshot 215902 / latest_indexed_failure
+  PR #8878; author @cubrid-submodule-bot[bot]; title: [CBRD-26446] Update cubridmanager submodule to 80491d2; base: develop; head: bump/cubridmanager; https://github.com/CUBRID/cubrid/pull/8878
+Scope: all indexed branches; prior verified executions: 1634
+Window: 2026-10-14T00:00:00Z through 2026-12-03T06:00:07Z UTC
+Coverage: partial; 8914 enumerated runs; 15097 complete / 12215 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, no_observations, not_indexed, ordering_unknown, plan_unavailable, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress
+Last synchronized: 2026-12-03T06:04:35Z; generation 2273477
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+024ae97f35722615faedd920236703830467e62c  run 41081557529/snapshot 84302
+  Run 41081557529: PR #8278; author @hgryoo; title: [CBRD-27654] Ask whether a savepoint can still be rolled back to, not whether one was ever declared; base: develop; head: CBRD-27654; https://github.com/CUBRID/cubrid/pull/8278
+0a24fccd29531daa9608af1bc6c742711d16ceab  run 40898901928/snapshot 95218
+  Run 40898901928: PR #8286; author @hgryoo; title: [CBRD-26503] Replace the instant lock mode with the statement-scoped row lock; base: develop; head: CBRD-26503; https://github.com/CUBRID/cubrid/pull/8286
+1883660171b2eb75de5c7b648104e835ccf7591f  run 47003959098/snapshot 213646
+  Run 47003959098: PR #8863; author @xmilex-git; title: [CBRD-28345] Hash join writes both inputs and its result to temporary list files (TPC-H Q9 forced to hash joins: 8.35G -> 16.31G instructions); base: develop; head: CBRD-28345; https://github.com/CUBRID/cubrid/pull/8863
+1c521440434a2e208fa14f8b03198cf43dd21574  run 46941393818/snapshot 209961
+  Run 46941393818: PR #8883; author @InChiJun; title: [CBRD-28509] Check the positions, lengths, lock modes and required values that server request handlers take from the client; base: develop; head: CBRD-28509; https://github.com/CUBRID/cubrid/pull/8883
+2b07f612a81e49cc16d766ed01090d13bba0884b  run 38862915270/snapshot 8147
+  Run 38862915270: PR #8183; author @jihyekim-0; title: [CBRD-27457] Stop charging an IO penalty for hash-join spill; base: develop; head: CBRD-27457; https://github.com/CUBRID/cubrid/pull/8183
+3e316879c8f2b546527dd9d13e83fa6aab1c9813  run 47024464840/snapshot 215902
+  Run 47024464840: PR #8878; author @cubrid-submodule-bot[bot]; title: [CBRD-26446] Update cubridmanager submodule to 80491d2; base: develop; head: bump/cubridmanager; https://github.com/CUBRID/cubrid/pull/8878
+401abb7959098444d795ecfacc848f86efc73152  run 40804753411/snapshot 104139
+  Run 40804753411: PR #8309; author @Hamkua; title: [CBRD-27376] Unnest [NOT] EXISTS / [NOT] IN subqueries over several tables into SEMI / ANTI JOINs; base: develop; head: CBRD-27376; https://github.com/CUBRID/cubrid/pull/8309
+7b18218fa96977b1b7d79fd17c3a55b08c13deea  run 41081563199/snapshot 84241
+  Run 41081563199: PR #8286; author @hgryoo; title: [CBRD-26503] Replace the instant lock mode with the statement-scoped row lock; base: develop; head: CBRD-26503; https://github.com/CUBRID/cubrid/pull/8286
+8a1f93c5e9dcf81bea8dd7e09198d561f7a7adec  run 44476454513/snapshot 131301, run 44460264113/snapshot 132685
+  Run 44476454513: PR #7374; author @youngjun9072; title: [CBRD-26246] Add HA replication option support; base: develop; head: feature/CBRD-26246-develop; https://github.com/CUBRID/cubrid/pull/7374
+  Run 44460264113: PR #7374; author @youngjun9072; title: [CBRD-26246] Add HA replication option support; base: develop; head: feature/CBRD-26246-develop; https://github.com/CUBRID/cubrid/pull/7374
+9285e74010e7dcfc4f875eb30ee40d861ec1584b  run 41024314032/snapshot 87738
+  Run 41024314032: PR #8314; author @soheejung-cs; title: [CBRD-27231] Keep the kept parse tree of a prepared statement off the registry while it executes, so nested SQL cannot free it; base: develop; head: CBRD-27231; https://github.com/CUBRID/cubrid/pull/8314
+a555e7742c8f6def070bbc6cbc6efa229e51805f  run 40826263676/snapshot 101929
+  Run 40826263676: PR #8319; author @kwangsoochae; title: [CBRD-26076] Support a PL/CSQL block as the action of a trigger; base: develop; head: CBRD-26076_trigger_action_plcsql_block; https://github.com/CUBRID/cubrid/pull/8319
+b1189e3e6f959946fe5729c39a5f4203886d563b  run 40833404920/snapshot 100641
+  Run 40833404920: PR #8323; author @kwangsoochae; title: [CBRD-26923] Support a remote MERGE whose source is a local table; base: develop; head: CBRD-26923_dblink_merge_local_source; https://github.com/CUBRID/cubrid/pull/8323
+ce697b69a3bc1445a70b15dd8e7a6b0b196257ed  run 40800796121/snapshot 105122
+  Run 40800796121: PR #8237; author @shparkcubrid; title: [CBRD-27701] Hash the whole key value for the sampled index prefix distinct estimate; base: develop; head: CBRD-27701; https://github.com/CUBRID/cubrid/pull/8237
+e8bac03d266deefd02f4c0fd27038f33a93eda70  run 40898898430/snapshot 95279
+  Run 40898898430: PR #8278; author @hgryoo; title: [CBRD-27654] Ask whether a savepoint can still be rolled back to, not whether one was ever declared; base: develop; head: CBRD-27654; https://github.com/CUBRID/cubrid/pull/8278

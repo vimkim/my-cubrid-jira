@@ -1,0 +1,12 @@
+# git -C ~/gh/cb/develop, origin fetched + engine SHAs fetched by id (2026-12-03T06:41:44Z)
+origin/develop HEAD: 909ed2225b
+fix 53e3c88a1e (committed 2026-12-02T17:01:56+09:00) [CBRD-28500] Resolve the data type of an expression again when typing it again turns it from CHAR to VARCHAR, so that a CASE folded into it keeps its type (#8872)
+  merge-base --is-ancestor 53e3c88a1e fcb1228157: NO (engine lacks fix)
+  merge-base --is-ancestor 53e3c88a1e 16ee410b04: NO (engine lacks fix)
+fix 34eda32fe0 (committed 2026-12-02T12:14:52+09:00) [CBRD-28532] Check a self-referencing FK's referenced columns against the primary key in CREATE TABLE (#8861)
+  merge-base --is-ancestor 34eda32fe0 fcb1228157: YES (engine has fix)
+  merge-base --is-ancestor 34eda32fe0 16ee410b04: YES (engine has fix)
+engine fcb1228157: merge-base with develop = 9874899928 2026-12-02T15:10:20+09:00 [CBRD-28414] Clear the values the client reads or copies, so they do not pile up in a long connection (#8774); develop commits missing = 26
+engine 16ee410b04: merge-base with develop = 9874899928 2026-12-02T15:10:20+09:00 [CBRD-28414] Clear the values the client reads or copies, so they do not pile up in a long connection (#8774); develop commits missing = 26
+
+# PR #8886 (gh pr view): base=develop, head=fcb1228157e2 (OPEN), 17 commits, oldest 2026-12-02T07:16Z

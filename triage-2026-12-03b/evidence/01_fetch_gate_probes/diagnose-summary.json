@@ -1,0 +1,88 @@
+{
+  "classification": "flaky",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": []
+  },
+  "commit": null,
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "recommended_action": "RERUN",
+  "evidence": {
+    "fails": 3,
+    "passes": 1503,
+    "fail_rate": 0.002,
+    "recent_fails": 3,
+    "recent_passes": 644,
+    "recent_fail_rate": 0.0046,
+    "runs": 3,
+    "pr_count": 3,
+    "prs": [
+      {
+        "number": 8883,
+        "author": "InChiJun",
+        "head_ref": "CBRD-28509",
+        "url": "https://github.com/CUBRID/cubrid/pull/8883"
+      },
+      {
+        "number": 8878,
+        "author": "cubrid-submodule-bot[bot]",
+        "head_ref": "bump/cubridmanager",
+        "url": "https://github.com/CUBRID/cubrid/pull/8878"
+      },
+      {
+        "number": 8863,
+        "author": "xmilex-git",
+        "head_ref": "CBRD-28345",
+        "url": "https://github.com/CUBRID/cubrid/pull/8863"
+      }
+    ],
+    "flaky_groups": 2,
+    "pass_runs_on_fail_sha": 2,
+    "first_seen": "2026-12-02T19:08:31Z",
+    "last_seen": "2026-12-03T03:33:34Z",
+    "sample_runs": [
+      {
+        "run_id": 47024464840,
+        "suite": "sql",
+        "shard": "00",
+        "completed_at": "2026-12-03T03:33:34Z",
+        "engine_sha": "3e316879c8",
+        "pr_number": 8878,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47024464840"
+      },
+      {
+        "run_id": 47003959098,
+        "suite": "sql",
+        "shard": "00",
+        "completed_at": "2026-12-03T01:07:37Z",
+        "engine_sha": "1883660171",
+        "pr_number": 8863,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47003959098"
+      },
+      {
+        "run_id": 46941393818,
+        "suite": "sql",
+        "shard": "00",
+        "completed_at": "2026-12-02T19:08:31Z",
+        "engine_sha": "1c52144043",
+        "pr_number": 8883,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46941393818"
+      }
+    ],
+    "direct_shas": []
+  }
+}

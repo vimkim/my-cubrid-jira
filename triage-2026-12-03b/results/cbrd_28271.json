@@ -1,0 +1,36 @@
+{
+  "id": "cbrd_28271",
+  "suite": "shell",
+  "bucket": "untriaged_repeated",
+  "triage_stage": "noted",
+  "path": "shell/_06_issues/_26_2h/cbrd_28271/cases/cbrd_28271.sh",
+  "verdict": "resolved",
+  "origin_issue": "CBRD-28271",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": "CBRD-28271",
+  "failure_signature": "cbrd_28271-2 : NOK page : free '1152' (slots.log) on TC commits without 5cbe997e2 (#5343); separately, 2 stale-base ERRORs core in serial_update_serial_object (serial.c:1760) on engines lacking 4a16c60cee",
+  "relates_with": [],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note shell/_06_issues/_26_2h/cbrd_28271/cases/cbrd_28271.sh --suite shell --reason resolved --ref run:46915287030 --body \"Resolved by TC fix CUBRID/cubrid-testcases-private-ex#5343 (5cbe997e2, merged 2026-12-02T07:50Z). All 43 FAILs ('cbrd_28271-2 : NOK page : free 1152') ran TC commits without 5cbe997e2. The 7 failures after note 60 (2026-12-02 21:08Z-22:24Z) came from 6 workflow_dispatch backfill runs ('dispatch all <sha>', created 15:29Z) for develop commits of 04:50Z-07:42Z; each pinned the TC develop commit of its time (9fc2b3e9e8, b18abad1b9, e91e484557), all before #5343. Same signature, nothing new. The 2 ERRORs (PR #8754 98a60c1964, PR #8889 d8ddca3888, core in serial_update_serial_object) are stale bases without 4a16c60cee. 86 PASS on TC commits with 5cbe997e2 across 77 engines, none failed.\"",
+    "cubrid-tcr link shell/_06_issues/_26_2h/cbrd_28271/cases/cbrd_28271.sh --suite shell --issue CBRD-28271 --relation origin"
+  ],
+  "evidence": [
+    "triage-2026-12-03b/evidence/cbrd_28271/analysis.md",
+    "triage-2026-12-03b/evidence/cbrd_28271/occurrences_with_fix.tsv",
+    "triage-2026-12-03b/evidence/cbrd_28271/tc_sha_ancestry.txt",
+    "triage-2026-12-03b/evidence/cbrd_28271/engine_ancestry.txt",
+    "triage-2026-12-03b/evidence/cbrd_28271/post_note_runs.jsonl",
+    "triage-2026-12-03b/evidence/cbrd_28271/excerpt_46915277062.txt",
+    "triage-2026-12-03b/evidence/cbrd_28271/excerpt_46915280923.txt",
+    "triage-2026-12-03b/evidence/cbrd_28271/excerpt_46858655315.txt",
+    "triage-2026-12-03b/evidence/cbrd_28271/excerpt_46879264308.txt",
+    "triage-2026-12-03b/evidence/cbrd_28271/tcr_show.txt",
+    "triage-2026-12-03b/evidence/cbrd_28271/history.json",
+    "triage-2026-12-03b/evidence/cbrd_28271/diagnose.json",
+    "triage-2026-12-03b/evidence/cbrd_28271/jira_28271.txt"
+  ],
+  "notes": "Why it is still '분석 필요': note 60 (2026-12-02T19:45Z) has reason=null, and 7 FAIL observations completed after it (last 22:24:28Z, run 46915287030). Those post-note failures are NOT on TC commits with 5cbe997e2: they are 6 workflow_dispatch backfill runs on develop (created 15:29Z, before the note) that re-tested develop engine commits from 2026-12-02 04:50Z-07:42Z with the TC develop commit of that time (9fc2b3e9e8 05:09Z, b18abad1b9 07:33Z, e91e484557 04:25Z; #5343 merged 07:50Z). Their engines all contain 4a16c60cee and f4c1a82107, so it is the known 'NOK page : free 1152' signature, not the serial_update_serial_object core and nothing new (excerpt_46915277062/46915280923). The note's conclusion still holds. Full cross-tab: 43 FAIL all on TC commits without 5cbe997e2 (run 46915280923 is indexed twice); 2 ERROR on TC with 5cbe997e2 but engines 98a60c1964 (PR #8754) and d8ddca3888 (PR #8889) without 4a16c60cee or f4c1a82107 = stale base, serial.c:1760 assert core in csql (excerpt_46879264308); 86 PASS on TC with 5cbe997e2 across 77 engines, latest 2026-12-03T06:04Z. Four PR failures between 12:53Z and 13:52Z (#8688, #8878, #8883) also used tc/pr-* commits without 5cbe997e2. The 14-day flaky_groups=0. Origin CBRD-28271 is Resolved/Fixed. No new JIRA issue needed. The origin link is optional; the --reason resolved note is what clears '분석 필요'. Note: the local engine fetch hit a stale-ref lock on origin/feature/sensitivity-label; all needed shas resolved anyway."
+}

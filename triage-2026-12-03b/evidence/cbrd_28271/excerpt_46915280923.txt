@@ -1,0 +1,86 @@
+=== execution 211285 run 46915280923
+tc_sha=9fc2b3e9e8e87b875a2c719dde7da0df07c03d5d
+tc_branch=develop
+
+sha=9874899928778ac61233f37c5f03af6a83305876
+mode=debug
+ns=develop
+run_id=46822562129
+run_attempt=1
+built_at=1796191985
+recipe=cubridci/cubridci:develop|-m optdebug
+workflow=gha-ci
+
+<testcase classname="shell/_06_issues/_26_2h/cbrd_28271/cases" name="shell/_06_issues/_26_2h/cbrd_28271/cases/cbrd_28271.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28271/cases/cbrd_28271.sh" time="52.604">
+      <failure message="Test failed" type="TestFailure"><![CDATA[
+EnvIdentify: EnvId=local[parallel-29]
+Hostname: cubrid-arc-586zc-runner-q2tjx-workflow
+cbrd_28271-1 : OK
+cbrd_28271-2 : NOK page : free '1152' (slots.log)
+06:46:52----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28271/cases--- time=52
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Thu Dec  3 06:46:00 KST 2026)'
+[INFO] TEST START (Thu Dec  3 06:46:00 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28271/cases
++ cd /home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28271/cases
++ case_no=1
++ full_name=cbrd_28271.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1796247960
+++ echo 1796247960
++ begin_time=1796247960
+++ date +%Y-%m-%d
++ date_str=2026-12-03
+++ date +%H:%M:%S
++ time_str=06:46:00
++ echo 06:46:00----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28271/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28271/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/broker /home/CUBRID/log/manager
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/

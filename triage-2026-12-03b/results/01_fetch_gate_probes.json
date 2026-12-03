@@ -1,0 +1,49 @@
+{
+  "id": "01_fetch_gate_probes",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_36_guava/cbrd_27510/cases/01_fetch_gate_probes.sql",
+  "verdict": "draft_subtask",
+  "origin_issue": "CBRD-27510",
+  "summary": "[TC][flaky] 01_fetch_gate_probes.sql: 재실행 CI에서 앞선 TC들이 남긴 세션 변수가 20개 한도를 채워 set @p가 -1071로 실패한다",
+  "draft_file": "issues/flaky-2026-12-01_fetch_gate_probes.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "Case 7 'set @p = 0.5' -> Error:-1071 (ER_SES_TOO_MANY_VARIABLES), next percentile select -> Error:-1070; identical in all 3 Dec failures",
+  "relates_with": [
+    "CBRD-28426 (Resolved; its TC cbrd_28426.sql, merged 2026-12-02 13:12 KST via cubrid-testcases #4504, leaks 5 session variables and pushed the count to 20)"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --summary '[TC][flaky] 01_fetch_gate_probes.sql: 재실행 CI에서 앞선 TC들이 남긴 세션 변수가 20개 한도를 채워 set @p가 -1071로 실패한다' --description-file issues/flaky-2026-12-01_fetch_gate_probes.md",
+    "cubrid-jira link <NEW> --type Relates --to CBRD-28426",
+    "cubrid-jira link <NEW> --type Relates --to CBRD-27510",
+    "cubrid-tcr link sql/_36_guava/cbrd_27510/cases/01_fetch_gate_probes.sql --suite sql --issue <NEW> --relation tracks"
+  ],
+  "evidence": [
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/diagnose.json",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/tcc-history-fail.txt",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/explain-47003959098.txt",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/junit-failure-47024464840.txt",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/junit-failure-47003959098.txt",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/junit-failure-46941393818.txt",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/junit-failure-44460264113.txt",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/failed.list-47024464840.txt",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/failed.list-47003959098.txt",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/failed.list-46941393818.txt",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/cofail-cbrd_28126-47024464840.txt",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/cofail-cbrd_28247-47024464840.txt",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/cofail-cbrd_24111-47024464840.txt",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/shard00-rerun-runs.tsv",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/split.meta-47003959098.txt",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/split.meta-47034509086-normal.txt",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/tcc-history-since1128.json",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/session-variable-leak-count.txt",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/leak-scan.py",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/cbrd_28426-tc-excerpt.txt",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/tcr-show.txt",
+    "triage-2026-12-03b/evidence/01_fetch_gate_probes/dup.json"
+  ],
+  "notes": "Not collateral: two of three failing runs have this TC as the only failure; co-failures in 47024464840 are unrelated plan/trace diffs. Not engine-caused: same engine 1883660171 + TC c354e536dd FAIL in a 2394-case rerun and PASS in a 385-case rerun; engine 3e316879c8 failed in rerun, passed in the normal run. All shard-00 occurrences are rerun plans (split.meta unit=case, par=1, one CTP process); normal runs put the TC in shard 09 (unit=dir, par=10) and never failed. Since 2026-11-30: 19 shard-00 reruns, 3 FAIL; the 3 FAILs are exactly the reruns containing ~2000 sql/_13_issues cases after cbrd_28426.sql landed (2026-12-02 04:12Z). Two 11-30 reruns with ~1980 _13_issues cases passed. Session variable count from TC sources (path-ascending order assumed; inferred, not proven): 14 leaked names + 6 new own names = 20 = MAX_SESSION_VARIABLES_COUNT before 'set @p' (fail); 9 + 6 = 15 in the 11-30 set (pass). Older failures: 2026-11-19 PR #7374 feature branch had a different diff (-1396/-493); October failures not retained. No TCR note existed. Fix candidates for ANALYSIS: deallocate variables in cbrd_28426.sql and the 8 other leaking TCs, make 01_fetch_gate_probes independent, or reset session per file in the CI rerun runner."
+}

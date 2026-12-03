@@ -1,0 +1,231 @@
+{'classname': 'sql/_36_guava/cbrd_28126/cases', 'name': 'sql/_36_guava/cbrd_28126/cases/cbrd_28126.sql', 'file': 'cubrid-testcases/sql/_36_guava/cbrd_28126/cases/cbrd_28126.sql', 'time': '0.580'}
+failure {'message': 'unexpected result', 'type': 'UnexpectedResult'}
+** Testcase : sql/_36_guava/cbrd_28126/cases/cbrd_28126.sql - https://github.com/CUBRID/cubrid-testcases/blob/761c40a71a66518ed6ed10c0618210a0adc7f939/sql/_36_guava/cbrd_28126/cases/cbrd_28126.sql
+** Expected : sql/_36_guava/cbrd_28126/answers/cbrd_28126.answer - https://github.com/CUBRID/cubrid-testcases/blob/761c40a71a66518ed6ed10c0618210a0adc7f939/sql/_36_guava/cbrd_28126/answers/cbrd_28126.answer
+
+[Query]
+show trace;
+
+[Diff]
+--- answer
++++ actual
+@@ -11,14 +11,6 @@
+ 
+   TABLE SCAN (b)
+ 
+-  rewritten query: select b.col_a from [dba.t_lo] b
+-
+-  TABLE SCAN (b)
+-
+-  rewritten query: select b.col_a from [dba.t_hi] b
+-
+-  TABLE SCAN (b)
+-
+   rewritten query: (select max(b.col_a) from (select b.col_a from [dba.t_lo] b union all select b.col_a from [dba.t_hi] b) b (col_a))
+ 
+   SORT (order by)
+@@ -30,19 +22,15 @@
+ Trace Statistics:
+   SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+     SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-      UNION (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-            (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-        SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-          SCAN (table: dba.t_lo), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-        SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-          SCAN (table: dba.t_hi), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++    SUBQUERY (uncorrelated)
++      CTE (non_recursive_part)
++        UNION (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++              (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (table: dba.t_lo), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (table: dba.t_hi), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+       SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+         SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-          UNION (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-                (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-            SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-              SCAN (table: dba.t_lo), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-            SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-              SCAN (table: dba.t_hi), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+      
+ 
+
+--- statement boundary ---
+[Query]
+show trace;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,14 +1,6 @@
+ trace    
+ 
+ Query Plan:
+-  TABLE SCAN (a)
+-
+-  rewritten query: select a.col_a from [dba.t_lo] a
+-
+-  TABLE SCAN (a)
+-
+-  rewritten query: select a.col_a from [dba.t_hi] a
+-
+   TABLE SCAN (b)
+ 
+   rewritten query: select b.col_a from [dba.t_lo] b
+@@ -32,19 +24,14 @@
+     SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+     ORDERBY (time: ?, sort: true, page: ?, ioread: ?)
+     SUBQUERY (uncorrelated)
++      CTE (non_recursive_part)
++        UNION (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++              (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (table: dba.t_lo), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (table: dba.t_hi), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+       SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+         SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-          UNION (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-                (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-            SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-              SCAN (table: dba.t_lo), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-            SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-              SCAN (table: dba.t_hi), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-      UNION (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-            (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-        SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-          SCAN (table: dba.t_lo), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-        SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-          SCAN (table: dba.t_hi), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+      
+ 
+
+--- statement boundary ---
+[Query]
+show trace;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,22 +1,6 @@
+ trace    
+ 
+ Query Plan:
+-  TABLE SCAN (a)
+-
+-  rewritten query: select a.col_a from [dba.t_lo] a
+-
+-  TABLE SCAN (a)
+-
+-  rewritten query: select a.col_a from [dba.t_hi] a
+-
+-  TABLE SCAN (b)
+-
+-  rewritten query: select b.col_a from [dba.t_lo] b
+-
+-  TABLE SCAN (b)
+-
+-  rewritten query: select b.col_a from [dba.t_hi] b
+-
+   TABLE SCAN (dba.v_both)
+ 
+   rewritten query: select [dba.v_both].col_a from [dba.t_lo] [dba.v_both]
+@@ -43,26 +27,14 @@
+       SCAN (hash temp(m), build time: ?, time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+     ORDERBY (time: ?, sort: true, page: ?, ioread: ?)
+     SUBQUERY (uncorrelated)
+-             (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++      CTE (non_recursive_part)
++        UNION (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++              (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (table: dba.t_lo), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (table: dba.t_hi), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+       SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+         SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-          UNION (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-                (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-            SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-              SCAN (table: dba.t_lo), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-            SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-              SCAN (table: dba.t_hi), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-      UNION (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-            (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-        SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-          SCAN (table: dba.t_lo), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-        SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-          SCAN (table: dba.t_hi), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-      UNION (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-            (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-        SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-          SCAN (table: dba.t_lo), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-        SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-          SCAN (table: dba.t_hi), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+      
+ 
+
+--- statement boundary ---
+[Query]
+show trace;
+
+[Diff]
+--- answer
++++ actual
+@@ -23,14 +23,6 @@
+ 
+   TABLE SCAN (dba.v_both)
+ 
+-  rewritten query: select [dba.v_both].col_a from [dba.t_lo] [dba.v_both]
+-
+-  TABLE SCAN (dba.v_both)
+-
+-  rewritten query: select [dba.v_both].col_a from [dba.t_hi] [dba.v_both]
+-
+-  TABLE SCAN (dba.v_both)
+-
+   rewritten query: select [dba.v_both].col_a from (select [dba.v_both].col_a from [dba.t_lo] [dba.v_both] union all select [dba.v_both].col_a from [dba.t_hi] [dba.v_both]) [dba.v_both] (col_a)
+ 
+   SORT (order by)
+@@ -47,16 +39,19 @@
+       SCAN (hash temp(m), build time: ?, time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+       MEMOIZE (time: ?, hit: ?, miss: ?, size: ?KB, enabled: true)
+     ORDERBY (time: ?, sort: true, page: ?, ioread: ?)
++    SUBQUERY (uncorrelated)
++             (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++      CTE (non_recursive_part)
++        UNION (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++              (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (table: dba.t_lo), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (table: dba.t_hi), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+       UNION (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+             (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+         SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+           SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-            UNION (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-                  (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-              SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-                SCAN (table: dba.t_lo), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-              SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-                SCAN (table: dba.t_hi), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+         SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+           SCAN (table: dba.t_mix), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+       UNION (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+@@ -65,11 +60,5 @@
+           SCAN (table: dba.t_mix), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+         SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+           SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-            UNION (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-                  (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-              SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-                SCAN (table: dba.t_lo), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-              SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-                SCAN (table: dba.t_hi), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+      
+ 
+

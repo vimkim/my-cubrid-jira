@@ -1,0 +1,41 @@
+{
+  "id": "bug_bts_5452",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_11_1h/bug_bts_5452/cases/bug_bts_5452.sh",
+  "verdict": "draft_subtask",
+  "origin_issue": null,
+  "summary": "[TC][flaky] bug_bts_5452.sh: broker status 출력에 NUL 바이트가 섞이면 grep이 0건으로 세어 CAS 10개 확인이 NOK가 된다",
+  "draft_file": "issues/flaky-2026-12-bug_bts_5452.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "bug_bts_5452-1 NOK: cnt_broker=0 although the broker.log printed right after shows 10 db_5452 CAS rows; BUSY CAS SQL line reads '?xecute insert ...' (first byte replaced, likely NUL from torn log_msg read)",
+  "relates_with": [],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --summary '[TC][flaky] bug_bts_5452.sh: broker status 출력에 NUL 바이트가 섞이면 grep이 0건으로 세어 CAS 10개 확인이 NOK가 된다' --description-file issues/flaky-2026-12-bug_bts_5452.md",
+    "cubrid-tcr link shell/_06_issues/_11_1h/bug_bts_5452/cases/bug_bts_5452.sh --suite shell --issue <NEW> --relation tracks"
+  ],
+  "evidence": [
+    "triage-2026-12-03b/evidence/bug_bts_5452/diagnose.json",
+    "triage-2026-12-03b/evidence/bug_bts_5452/tcc-status.txt",
+    "triage-2026-12-03b/evidence/bug_bts_5452/tcc-history-fail.txt",
+    "triage-2026-12-03b/evidence/bug_bts_5452/same-engine-history.txt",
+    "triage-2026-12-03b/evidence/bug_bts_5452/junit-failure-211416.txt",
+    "triage-2026-12-03b/evidence/bug_bts_5452/junit-failure-174235.txt",
+    "triage-2026-12-03b/evidence/bug_bts_5452/trace-cnt_broker-211416.txt",
+    "triage-2026-12-03b/evidence/bug_bts_5452/trace-cnt_broker-174235.txt",
+    "triage-2026-12-03b/evidence/bug_bts_5452/brokerlog-at-nok-211416.txt",
+    "triage-2026-12-03b/evidence/bug_bts_5452/brokerlog-at-nok-174235.txt",
+    "triage-2026-12-03b/evidence/bug_bts_5452/failed.list-46915272743-211416.txt",
+    "triage-2026-12-03b/evidence/bug_bts_5452/failed.list-46582332906-174235.txt",
+    "triage-2026-12-03b/evidence/bug_bts_5452/test_status-211416.txt",
+    "triage-2026-12-03b/evidence/bug_bts_5452/junit-failure-13254-oct.txt",
+    "triage-2026-12-03b/evidence/bug_bts_5452/bug_bts_5452.sh.txt",
+    "triage-2026-12-03b/evidence/bug_bts_5452/source-excerpts.txt",
+    "triage-2026-12-03b/evidence/bug_bts_5452/tcr-show.txt",
+    "triage-2026-12-03b/evidence/bug_bts_5452/dup.json"
+  ],
+  "notes": "Two failing runs (46582332906 is indexed twice): PR #8795 engine 1ba2860400 (FAIL then PASS on same engine + TC a3ea79438a = strict flaky) and develop workflow_dispatch run 46915272743 engine c524092d8a (on develop). Not collateral: this TC is the only failure in its shard in both runs; co-failures cbrd_28271/cbrd_27139/bug_xdbms_sus1468 ran in other shards (separate containers). Not engine regression: the checked behavior (10 CAS attached after 300 s) held; only the count was wrong. Race code is old (cas.c log_msg reset blame 2025-12-17, monitor vprintf from shared memory). Mechanism (inferred): CAS clears log_msg[0] while broker_monitor vprintf copies the already-measured string -> NUL byte in broker.log -> GNU grep treats input as binary -> 0 lines. The raw byte is not retained; the junit XML shows '?'. 2026-10-22 failure (PR #7837 cas-merge PoC) had a different broker status format and is excluded. No TCR note existed. Fix candidates: grep -a / strip NUL in TC, or copy log_msg to a local buffer in broker_monitor."
+}

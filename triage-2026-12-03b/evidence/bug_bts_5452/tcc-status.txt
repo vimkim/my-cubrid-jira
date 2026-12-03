@@ -1,0 +1,20 @@
+UNKNOWN | flaky: UNKNOWN | data: FRESH
+Testcase: shell/_06_issues/_11_1h/bug_bts_5452/cases/bug_bts_5452.sh; variant unknown
+Latest observed completion: 2026-12-03T06:00:47Z
+Window: 2026-11-19T06:40:11Z through 2026-12-03T06:40:11Z UTC
+Scope: repository=CUBRID/cubrid, suite=shell
+833 observations in 771 runs; PASS=830, FAIL=3, ERROR=0, SKIP=0, NOT_RUN=0
+  PASS run 47032153451 / snapshot 216761 / engine 173b8decfc40
+  PR #8836; author @childyouth; title: [CBRD-27353] Report a name that is no column of a DBLink table even when it is spelled c; base: develop; head: CBRD-27353; https://github.com/CUBRID/cubrid/pull/8836
+  Evidence: cubrid-tcc evidence --execution 216761
+Latest known failure: 2026-12-02T21:53:41Z / run 46915272743 / snapshot 211416; 2 runs with failures
+Flakiness: 0 comparable recorded contexts; 0 with independent PASS and FAIL/ERROR evidence.
+Flakiness limits: comparison_context_unknown, insufficient_comparable_executions, mixed_outcomes_do_not_establish_flakiness
+Status limits: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, no_observations, not_indexed, ordering_unknown, parse_unsupported, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress, size_limit_exceeded, source_unreachable
+Window: 2026-11-19T06:40:11Z through 2026-12-03T06:40:11Z UTC
+Coverage: partial; 3401 enumerated runs; 39810 complete / 47990 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, no_observations, not_indexed, ordering_unknown, parse_unsupported, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress, size_limit_exceeded, source_unreachable
+Last synchronized: 2026-12-03T06:04:35Z; generation 2273477
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+Refresh evidence with cubrid-tcc sync-data, or select an explicit --since/--until window.

@@ -1,0 +1,20 @@
+UNKNOWN | flaky: UNKNOWN | data: FRESH
+Testcase: sql/_36_guava/cbrd_27510/cases/01_fetch_gate_probes.sql; variant unknown
+Latest observed completion: 2026-12-03T05:55:50Z
+Window: 2026-11-19T06:40:00Z through 2026-12-03T06:40:00Z UTC
+Scope: repository=CUBRID/cubrid, suite=sql
+860 observations in 808 runs; PASS=856, FAIL=4, ERROR=0, SKIP=0, NOT_RUN=0
+  PASS run 47034509086 / snapshot 216537 / engine 100f0d65cf28
+  PR #8903; author @vimkim; title: [CBRD-28578] Drop stale OOS bestspace hints of a destroyed file; base: develop; head: CBRD-28578; https://github.com/CUBRID/cubrid/pull/8903
+  Evidence: cubrid-tcc evidence --execution 216537
+Latest known failure: 2026-12-03T03:33:34Z / run 47024464840 / snapshot 215902; 4 runs with failures
+Flakiness: 0 comparable recorded contexts; 0 with independent PASS and FAIL/ERROR evidence.
+Flakiness limits: comparison_context_unknown, insufficient_comparable_executions, mixed_outcomes_do_not_establish_flakiness
+Status limits: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, no_observations, not_indexed, ordering_unknown, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress
+Window: 2026-11-19T06:40:00Z through 2026-12-03T06:40:00Z UTC
+Coverage: partial; 3401 enumerated runs; 8374 complete / 7121 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, no_observations, not_indexed, ordering_unknown, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress
+Last synchronized: 2026-12-03T06:04:35Z; generation 2273477
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+Refresh evidence with cubrid-tcc sync-data, or select an explicit --since/--until window.

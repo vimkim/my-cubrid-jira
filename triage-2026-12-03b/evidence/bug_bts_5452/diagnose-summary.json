@@ -1,0 +1,69 @@
+{
+  "classification": "flaky",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": []
+  },
+  "commit": null,
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "recommended_action": "RERUN",
+  "evidence": {
+    "fails": 3,
+    "passes": 1498,
+    "fail_rate": 0.002,
+    "recent_fails": 3,
+    "recent_passes": 680,
+    "recent_fail_rate": 0.0044,
+    "runs": 2,
+    "pr_count": 1,
+    "prs": [
+      {
+        "number": 8795,
+        "author": "soheejung-cs",
+        "head_ref": "CBRD-28234",
+        "url": "https://github.com/CUBRID/cubrid/pull/8795"
+      }
+    ],
+    "flaky_groups": 1,
+    "pass_runs_on_fail_sha": 1,
+    "first_seen": "2026-12-01T06:58:31Z",
+    "last_seen": "2026-12-02T21:53:41Z",
+    "sample_runs": [
+      {
+        "run_id": 46915272743,
+        "suite": "shell",
+        "shard": "42",
+        "completed_at": "2026-12-02T21:53:41Z",
+        "engine_sha": "c524092d8a",
+        "pr_number": null,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46915272743"
+      },
+      {
+        "run_id": 46582332906,
+        "suite": "shell",
+        "shard": "43",
+        "completed_at": "2026-12-01T06:58:31Z",
+        "engine_sha": "1ba2860400",
+        "pr_number": 8795,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46582332906"
+      }
+    ],
+    "direct_shas": [
+      "c524092d8add90d6b632595580c5a6528feb6b1c"
+    ]
+  }
+}

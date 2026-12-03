@@ -1,0 +1,48 @@
+#jdbc.url=jdbc:cubrid:59.108.93.92:33000:xdb:::
+jdbc.usr=dba
+jdbc.pwd=
+
+
+jdbc.url=jdbc:cubrid:localhost:13091:db_5452:::
++ cd scenario
++ javac src/com/nhncorp/cubrid/r40/CommonUtils.java src/com/nhncorp/cubrid/r40/MyThread.java src/com/nhncorp/cubrid/r40/Scenario.java -d bin
++ '[' Linux = Linux ']'
++ cd ..
++ java -cp bin:/home/CUBRID/jdbc/cubrid_jdbc.jar com.nhncorp.cubrid.r40.Scenario 10
++ sleep 300
++ cubrid broker status -f
+++ cat broker.log
+++ grep -v grep
+++ grep db_5452
+++ wc -l
++ cnt_broker=0
++ '[' 0 -eq 10 ']'
++ write_nok broker.log
++ '[' -z broker.log ']'
++ '[' -f broker.log ']'
++ echo '----------------- 1 : NOK'
+----------------- 1 : NOK
++ echo 'bug_bts_5452-1 : NOK'
++ cat broker.log
++ let 'case_no = case_no + 1'
++ '[' Linux == Windows_NT ']'
+++ ps -u root -f
+++ grep -v grep
+++ grep java
+++ grep com.nhncorp.cubrid.r40.Scenario
+++ awk '{print $2}'
++ pid_scenario=14952
++ kill -9 14952
+++ cat test.log
+++ grep -v grep
+++ grep cubrid.jdbc.driver.CUBRIDException
+++ grep 'Cannot connect to a broker'
+++ wc -l
++ cnt_java=0
++ '[' 0 -eq 0 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 2 : OK'
+----------------- 2 : OK
++ echo 'bug_bts_5452-2 : OK'
++ let 'case_no = case_no + 1'

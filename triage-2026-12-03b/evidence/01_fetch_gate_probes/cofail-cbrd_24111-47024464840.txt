@@ -1,0 +1,32 @@
+{'classname': 'sql/_13_issues/_21_2h/cases', 'name': 'sql/_13_issues/_21_2h/cases/cbrd_24111.sql', 'file': 'cubrid-testcases/sql/_13_issues/_21_2h/cases/cbrd_24111.sql', 'time': '0.037'}
+failure {'message': 'unexpected result', 'type': 'UnexpectedResult'}
+** Testcase : sql/_13_issues/_21_2h/cases/cbrd_24111.sql - https://github.com/CUBRID/cubrid-testcases/blob/761c40a71a66518ed6ed10c0618210a0adc7f939/sql/_13_issues/_21_2h/cases/cbrd_24111.sql
+** Expected : sql/_13_issues/_21_2h/answers/cbrd_24111.answer - https://github.com/CUBRID/cubrid-testcases/blob/761c40a71a66518ed6ed10c0618210a0adc7f939/sql/_13_issues/_21_2h/answers/cbrd_24111.answer
+
+[Query]
+select count(*) from v1 a, v1 b where (@newincr:=@newincr+1) <= 5;
+
+[Diff]
+--- answer
++++ actual
+@@ -15,19 +15,6 @@
+ Query stmt:
+ (select ? from tb? a, tb? bb where (a.a=bb.a))
+ Query plan:
+-nl-join (inner join)
+-    edge:  term[?]
+-    outer: sscan
+-               class: b node[?]
+-               cost:  ? card ?
+-    inner: sscan
+-               class: bb node[?]
+-               sargs: term[?]
+-               cost:  ? card ?
+-    cost:  ? card ?
+-Query stmt:
+-(select ? from tb? b, tb? bb where (b.a=bb.a))
+-Query plan:
+ nl-join (cross join)
+     outer: sscan
+                class: a node[?]
+

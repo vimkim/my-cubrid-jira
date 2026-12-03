@@ -1,0 +1,115 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "shell/_06_issues/_11_1h/bug_bts_5452/cases/bug_bts_5452.sh",
+  "commit": null,
+  "id": "shell:shell/_06_issues/_11_1h/bug_bts_5452/cases/bug_bts_5452.sh",
+  "repository": "CUBRID/cubrid-testcases-private-ex",
+  "suite": "shell",
+  "path": "shell/_06_issues/_11_1h/bug_bts_5452/cases/bug_bts_5452.sh",
+  "short_name": "bug_bts_5452",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_06_issues/_11_1h/bug_bts_5452/cases/bug_bts_5452.sh",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases-private-ex",
+    "path": "shell/_06_issues/_11_1h/bug_bts_5452/cases/bug_bts_5452.sh",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_06_issues/_11_1h/bug_bts_5452/cases/bug_bts_5452.sh",
+    "source": "github_graphql",
+    "commit_sha": "ba4223f7aaf380314f82c754ca3e49ae75368957",
+    "commit_short_sha": "ba4223f7aa",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/commit/ba4223f7aaf380314f82c754ca3e49ae75368957",
+    "commit_title": "[CUBRIDQA-3] import shell test cases",
+    "date": "2016-03-24T08:22:13Z",
+    "author_login": "xkyu",
+    "author_name": "xkyu",
+    "author_url": "https://github.com/xkyu",
+    "via_bot": null,
+    "pr": null,
+    "engine_pr": null
+  },
+  "classification": "flaky",
+  "recommended_action": "RERUN",
+  "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Strict Flaky TC입니다 (최근 14일 혼재 1건, 실패 3회 / 통과 1498회, 실패율 0.2%, 1개 PR).",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": []
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 3,
+    "passes": 1498,
+    "fail_rate": 0.002,
+    "recent_fails": 3,
+    "recent_passes": 680,
+    "recent_fail_rate": 0.0044,
+    "runs": 2,
+    "pr_count": 1,
+    "prs": [
+      {
+        "number": 8795,
+        "author": "soheejung-cs",
+        "head_ref": "CBRD-28234",
+        "url": "https://github.com/CUBRID/cubrid/pull/8795"
+      }
+    ],
+    "flaky_groups": 1,
+    "pass_runs_on_fail_sha": 1,
+    "first_seen": "2026-12-01T06:58:31Z",
+    "last_seen": "2026-12-02T21:53:41Z",
+    "sample_runs": [
+      {
+        "run_id": 46915272743,
+        "suite": "shell",
+        "shard": "42",
+        "completed_at": "2026-12-02T21:53:41Z",
+        "engine_sha": "c524092d8a",
+        "pr_number": null,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46915272743"
+      },
+      {
+        "run_id": 46582332906,
+        "suite": "shell",
+        "shard": "43",
+        "completed_at": "2026-12-01T06:58:31Z",
+        "engine_sha": "1ba2860400",
+        "pr_number": 8795,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46582332906"
+      }
+    ],
+    "direct_shas": [
+      "c524092d8add90d6b632595580c5a6528feb6b1c"
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-12-03T06:39:03Z",
+    "duration_ms": 17757,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-03T06:02:45Z",
+    "tcc_mtime": "2026-12-03T06:04:35Z",
+    "tcr_mtime": "2026-12-03T06:17:49Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-03T06:12:55Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 39,
+    "tc_history_total": 360,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 360
+  }
+}

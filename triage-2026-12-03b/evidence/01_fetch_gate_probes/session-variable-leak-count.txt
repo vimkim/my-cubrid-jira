@@ -1,0 +1,103 @@
+# Session variables left behind (assigned, never deallocated) by TCs that sort before sql/_36_guava/cbrd_27510/cases/01_fetch_gate_probes.sql
+# Scanner: /mnt/nvme/data-5/tmp/claude-1000/-home-vimkim-gh-my-cubrid-jira-triage-2026-12-03b/d3b49fe7-8821-4fe8-9106-d412d392a06e/scratchpad/fgp/../leak.py (regex: set @x = / @x := minus deallocate|drop variable), TC revision c354e536dda2 (run 47003959098)
+# Session limit: src/session/session.c:81 MAX_SESSION_VARIABLES_COUNT 20; -1071 = ER_SES_TOO_MANY_VARIABLES, -1070 = ER_SES_VARIABLE_NOT_FOUND
+# TC's own variables created before 'set @p = 0.5': v w (already leaked names) + a b n tmp u z (6 new)
+
+## FAIL rerun set (run 46941393818, 2391 cases incl. 2009 sql/_13_issues): union=14 leaked -> 14 + 6 = 20 -> set @p raises -1071
+1 sql/_13_issues/_24_2h/cases/cbrd_25567.sql ['v']
+5 sql/_13_issues/_26_2h/cases/cbrd_28426.sql ['v_a', 'v_b', 'v_c', 'v_e', 'v_ord']
+1 sql/_36_guava/cbrd_26104/cases/cbrd_26104.sql ['v']
+2 sql/_36_guava/cbrd_26486/cases/01_uuid_basic.sql ['u7_first', 'u7_second']
+1 sql/_36_guava/cbrd_26486/cases/07_uuid_merge_trigger.sql ['t_before']
+3 sql/_36_guava/cbrd_26486/cases/12_uuid_replace.sql ['u1_before', 'u2_before', 'u3_before']
+1 sql/_36_guava/cbrd_26486/cases/13_uuid_truncate.sql ['max_u_before']
+1 sql/_36_guava/cbrd_26707/cases/cbrd_26707.sql ['v']
+1 sql/_36_guava/cbrd_27329/cases/cbrd_27329.sql ['w']
+
+## PASS rerun set (run 46347145258, 2026-11-30, 2317 cases incl. 1984 sql/_13_issues, before cbrd_28426.sql existed): union=9 -> 9 + 6 = 15
+1 sql/_13_issues/_24_2h/cases/cbrd_25567.sql ['v']
+MISSING sql/_13_issues/_26_2h/cases/cbrd_28222.sql
+1 sql/_36_guava/cbrd_26104/cases/cbrd_26104.sql ['v']
+2 sql/_36_guava/cbrd_26486/cases/01_uuid_basic.sql ['u7_first', 'u7_second']
+1 sql/_36_guava/cbrd_26486/cases/07_uuid_merge_trigger.sql ['t_before']
+3 sql/_36_guava/cbrd_26486/cases/12_uuid_replace.sql ['u1_before', 'u2_before', 'u3_before']
+1 sql/_36_guava/cbrd_26486/cases/13_uuid_truncate.sql ['max_u_before']
+1 sql/_36_guava/cbrd_26707/cases/cbrd_26707.sql ['v']
+1 sql/_36_guava/cbrd_27329/cases/cbrd_27329.sql ['w']
+
+## cases in FAIL set and not in PASS set
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_27138.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_27483_dummy_join.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_27483_on_reads_across_cross_join.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_27483_outer_join.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_27483_right_join.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_27483_semi_anti_join.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_27606.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_27771.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28040.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28082.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28197.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28224.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28228.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28249.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28283.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28365.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28372.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28413.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28426.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28452.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28455.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28500.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28532.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28549.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28551.sql
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28552.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_25237/cases/cbrd_25237.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_alt_duplicate.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_alt_merge.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_alt_replace.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_bigone.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_chunk_boundaries.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_constraints.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_delete.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_dml_forms.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_fk_actions.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_insert_select.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_large_keys.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_lob_copy.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_lob_maxcols.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_partition.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_policy_syntax.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_read_paths.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_read_relations.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_record_boundaries.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_representation.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_schema_materialize.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_schema_rewrites.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_schema.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_storage_policy.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_string_compression.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_transactions.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_triggers.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_update.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_vot_many_attributes.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_26746/cases/cbrd_26746.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_27037/cases/cbrd_27037.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_27126/cases/cbrd_27126.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_27251/cases/cbrd_27251.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_27351/cases/cbrd_27351_not_shared.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_27351/cases/cbrd_27351_shared.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_27351/cases/cbrd_27351_wrong_result.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_28032/cases/cbrd_28032_batch_join_row_path.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_28205/cases/cbrd_28205.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_28206/cases/cbrd_28206.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_28207/cases/cbrd_28207.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_28210/cases/cbrd_28210.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_28219/cases/cbrd_28219.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_28225/cases/cbrd_28225.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_28390/cases/cbrd_28390.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_28454/cases/cbrd_28454_2.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_28454/cases/cbrd_28454.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_28470/cases/cbrd_28470.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_28471/cases/cbrd_28471.sql
+/home/cubrid-testcases/sql/_36_guava/cbrd_28481/cases/cbrd_28481.sql

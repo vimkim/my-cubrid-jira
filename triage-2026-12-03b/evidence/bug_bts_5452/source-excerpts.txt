@@ -1,0 +1,35 @@
+# develop 909ed2225b source excerpts for the broker status NUL-byte race
+## src/broker/cas.c:1396 (CAS clears log_msg at the end of each request, then strcpy's the next function name at cas.c:1241)
+      strcpy (as_info->log_msg, "fn_not_supported");
+      server_fn = fn_not_supported;
+    }
+  else
+    {
+      strcpy (as_info->log_msg, server_func_name[func_code - 1]);
+      server_fn = server_fn_table[func_code - 1];
+    }
+
+  as_info->log_msg[0] = '\0';
+  if (as_info->con_status == CON_STATUS_IN_TRAN)
+## src/broker/broker_monitor.c:1168-1171 (monitor prints the live shared-memory string without a copy)
+  if (as_info_p->uts_status == UTS_STATUS_BUSY)
+    {
+      str_out ("SQL: %s", as_info_p->log_msg);
+      print_newline ();
+## src/broker/broker_monitor.c:441-456 str_out -> vprintf (strlen, then copy: a NUL written in between lands in the output)
+str_out (const char *fmt, ...)
+{
+  va_list ap;
+  char out_buf[1024];
+
+  va_start (ap, fmt);
+  if (refresh_sec > 0 && !tty_mode)
+    {
+      vsprintf (out_buf, fmt, ap);
+      str_to_screen (out_buf);
+    }
+  else
+    {
+      vprintf (fmt, ap);
+    }
+  va_end (ap);

@@ -1,0 +1,1 @@
+후속 이슈 안내: #8251(CBRD-27761)이 `heap_alloc_new_pages`에 인자를 하나 추가한 뒤, 그 전에 rebase한 PR #8841이 그대로 병합되었습니다. 그래서 OOS vacuum 단위 시험 2개 파일이 `UNIT_TEST_OOS` 빌드에서 컴파일되지 않습니다. 이 문제는 CBRD-28605에서 다루고, 수정은 PR #8895(https://github.com/CUBRID/cubrid/pull/8895)입니다. 이 이슈의 엔진 수정(#8841)에는 영향이 없습니다.

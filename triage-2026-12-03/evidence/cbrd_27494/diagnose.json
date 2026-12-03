@@ -1,0 +1,234 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "shell/_06_issues/_26_2h/cbrd_27494/cases/cbrd_27494.sh",
+  "commit": null,
+  "id": "shell:shell/_06_issues/_26_2h/cbrd_27494/cases/cbrd_27494.sh",
+  "repository": "CUBRID/cubrid-testcases-private-ex",
+  "suite": "shell",
+  "path": "shell/_06_issues/_26_2h/cbrd_27494/cases/cbrd_27494.sh",
+  "short_name": "cbrd_27494",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_06_issues/_26_2h/cbrd_27494/cases/cbrd_27494.sh",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases-private-ex",
+    "path": "shell/_06_issues/_26_2h/cbrd_27494/cases/cbrd_27494.sh",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_06_issues/_26_2h/cbrd_27494/cases/cbrd_27494.sh",
+    "source": "github_graphql",
+    "commit_sha": "aa56869891e005efa9445c1662ffb8c29ce4151d",
+    "commit_short_sha": "aa56869891",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/commit/aa56869891e005efa9445c1662ffb8c29ce4151d",
+    "commit_title": "[CBRD-27494] Add a shell TC: cub_master no longer crashes when the he…",
+    "date": "2026-12-03T01:11:22Z",
+    "author_login": "swi0110",
+    "author_name": "Song won-ryong",
+    "author_url": "https://github.com/swi0110",
+    "via_bot": null,
+    "pr": {
+      "number": 5320,
+      "title": "[CBRD-27494] Add a shell TC: cub_master no longer crashes when the heartbeat shutdown cleans up the cluster under a running cluster job (11.5)",
+      "url": "https://github.com/CUBRID/cubrid-testcases-private-ex/pull/5320",
+      "state": "merged",
+      "merged_at": "2026-12-03T01:11:22Z",
+      "head_ref": "add_CBRD-27494_11.5"
+    },
+    "engine_pr": null
+  },
+  "classification": "untriaged_repeated",
+  "recommended_action": "TRIAGE_AND_REGISTER",
+  "summary": "TCR 미등록 상시·고빈도 실패입니다. 최근 14일간 서로 다른 12개 PR에서 16회 실패 / 0회 통과(실패율 100.0%)로 공용 장애 가능성이 높아 원인 확인과 TCR 등록을 검토해야 합니다.",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [
+      {
+        "id": 74,
+        "testcase_id": 63,
+        "body": "TC 결함(엔진 무관). 2026-12-03 머지 직후부터 CI 러너에서 결정적 실패: verdict 1·2·4·5·6·8 NOK, 3·7 OK (10회, 러너 호스트 무관). gdb가 cluster worker를 정상적으로 붙잡은 뒤(MARK_WORKER_PAUSED) 붙잡힌 스레드에서 inferior call 'set $r = (int) usleep (100000)'을 하다 'Couldn't write extended state status: Bad address'로 gdb 스크립트가 중단되고 detach됨 → 판정 마커가 안 나와 NOK. 수정 #8167(196a2a76a)은 2026-10-21에 develop에 있음. 추정 원인: rl8.10 이미지의 gdb 8.2가 XSAVE 영역이 큰 러너 CPU(AMX 등)에서 레지스터 복원 실패(미확인). 조치: TC가 inferior call 없이 대기하도록 수정(non-stop 모드 + gdb 'shell sleep' 폴링 등) 또는 새 gdb 사용 — 작성자 swi0110.",
+        "refs": [
+          "https://github.com/CUBRID/cubrid-testcases-private-ex/pull/5320"
+        ],
+        "actor": "vimkim",
+        "created_at": "2026-12-03T06:04:35Z",
+        "reason": null
+      }
+    ],
+    "issue_links": []
+  },
+  "when_fixed": {
+    "readiness": "ANALYZED",
+    "unblock_action": "WATCH",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 16,
+    "passes": 0,
+    "fail_rate": 1.0,
+    "recent_fails": 16,
+    "recent_passes": 0,
+    "recent_fail_rate": 1.0,
+    "runs": 15,
+    "pr_count": 12,
+    "prs": [
+      {
+        "number": 8894,
+        "author": "soheejung-cs",
+        "head_ref": "CBRD-28564",
+        "url": "https://github.com/CUBRID/cubrid/pull/8894"
+      },
+      {
+        "number": 8891,
+        "author": "soheejung-cs",
+        "head_ref": "CBRD-28563",
+        "url": "https://github.com/CUBRID/cubrid/pull/8891"
+      },
+      {
+        "number": 8878,
+        "author": "cubrid-submodule-bot[bot]",
+        "head_ref": "bump/cubridmanager",
+        "url": "https://github.com/CUBRID/cubrid/pull/8878"
+      },
+      {
+        "number": 8864,
+        "author": "YeunjunLee",
+        "head_ref": "CBRD-28280",
+        "url": "https://github.com/CUBRID/cubrid/pull/8864"
+      },
+      {
+        "number": 8836,
+        "author": "childyouth",
+        "head_ref": "CBRD-27353",
+        "url": "https://github.com/CUBRID/cubrid/pull/8836"
+      },
+      {
+        "number": 8822,
+        "author": "kwangsoochae",
+        "head_ref": "CBRD-28491_merge-using-subquery-alias-lost",
+        "url": "https://github.com/CUBRID/cubrid/pull/8822"
+      },
+      {
+        "number": 8815,
+        "author": "kangmin5505",
+        "head_ref": "feature/sensitivity-label",
+        "url": "https://github.com/CUBRID/cubrid/pull/8815"
+      },
+      {
+        "number": 8780,
+        "author": "hornetmj",
+        "head_ref": "CBRD-27194-pgbuf-mutex-lifecycle",
+        "url": "https://github.com/CUBRID/cubrid/pull/8780"
+      },
+      {
+        "number": 8756,
+        "author": "hornetmj",
+        "head_ref": "CBRD-28392-backup-step-comments",
+        "url": "https://github.com/CUBRID/cubrid/pull/8756"
+      },
+      {
+        "number": 8703,
+        "author": "kwangsoochae",
+        "head_ref": "CBRD-28162_trigger_correlation_compiler",
+        "url": "https://github.com/CUBRID/cubrid/pull/8703"
+      },
+      {
+        "number": 8688,
+        "author": "childyouth",
+        "head_ref": "feature/default_expr",
+        "url": "https://github.com/CUBRID/cubrid/pull/8688"
+      },
+      {
+        "number": 8525,
+        "author": "youngjinj",
+        "head_ref": "CBRD-28060",
+        "url": "https://github.com/CUBRID/cubrid/pull/8525"
+      }
+    ],
+    "flaky_groups": 0,
+    "pass_runs_on_fail_sha": 0,
+    "first_seen": "2026-12-03T01:58:39Z",
+    "last_seen": "2026-12-03T06:00:27Z",
+    "sample_runs": [
+      {
+        "run_id": 47029250057,
+        "suite": "shell",
+        "shard": "21",
+        "completed_at": "2026-12-03T04:47:43Z",
+        "engine_sha": "d9c745e0d3",
+        "pr_number": 8780,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47029250057"
+      },
+      {
+        "run_id": 47028626392,
+        "suite": "shell",
+        "shard": "20",
+        "completed_at": "2026-12-03T04:46:16Z",
+        "engine_sha": "90e6ae0205",
+        "pr_number": 8756,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47028626392"
+      },
+      {
+        "run_id": 47028235139,
+        "suite": "shell",
+        "shard": "21",
+        "completed_at": "2026-12-03T04:24:17Z",
+        "engine_sha": "723f2d92d3",
+        "pr_number": 8703,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47028235139"
+      },
+      {
+        "run_id": 47026779611,
+        "suite": "shell",
+        "shard": "46",
+        "completed_at": "2026-12-03T04:11:40Z",
+        "engine_sha": "5759292626",
+        "pr_number": 8894,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47026779611"
+      },
+      {
+        "run_id": 47026548505,
+        "suite": "shell",
+        "shard": "46",
+        "completed_at": "2026-12-03T04:03:48Z",
+        "engine_sha": "8dfc4845b3",
+        "pr_number": 8891,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47026548505"
+      },
+      {
+        "run_id": 47015204791,
+        "suite": "shell",
+        "shard": "34",
+        "completed_at": "2026-12-03T02:51:56Z",
+        "engine_sha": "3e316879c8",
+        "pr_number": 8878,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47015204791"
+      }
+    ],
+    "direct_shas": []
+  },
+  "meta": {
+    "generated_at": "2026-12-03T06:10:29Z",
+    "duration_ms": 10779,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-03T06:02:45Z",
+    "tcc_mtime": "2026-12-03T06:04:35Z",
+    "tcr_mtime": "2026-12-03T06:04:35Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-03T05:16:43Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 38,
+    "tc_history_total": 360,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 360
+  }
+}

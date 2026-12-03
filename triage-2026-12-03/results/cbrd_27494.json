@@ -1,0 +1,25 @@
+{
+  "id": "cbrd_27494",
+  "suite": "shell",
+  "bucket": "untriaged_repeated",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_26_2h/cbrd_27494/cases/cbrd_27494.sh",
+  "verdict": "draft_subtask",
+  "origin_issue": "CBRD-27494",
+  "summary": "[TC][seems-broken] cbrd_27494.sh: CI에서 gdb가 붙잡은 cub_master 스레드에서 함수를 호출하지 못해 판정 8개 중 6개가 매번 NOK가 된다",
+  "draft_file": "issues/seems-broken-2026-12-cbrd_27494.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "gdb inferior call usleep() in held cub_master worker fails: Couldn't write extended state status: Bad address (verdicts 1,2,4,5,6,8 NOK; 3,7 OK)",
+  "relates_with": ["cbrd_27139 (CBRD-28579, same gdb error)"],
+  "dup_candidates": ["CBRD-28579 (related: same gdb error on another TC, not a duplicate)"],
+  "proposed_commands": [
+    "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --summary <summary> --description-file issues/seems-broken-2026-12-cbrd_27494.md",
+    "cubrid-jira link <NEW> --type Relates --to CBRD-27494",
+    "cubrid-jira link <NEW> --type Relates --to CBRD-28579",
+    "cubrid-jira link CBRD-28582 --type Relates --to CBRD-28579",
+    "cubrid-tcr link shell/_06_issues/_26_2h/cbrd_27494/cases/cbrd_27494.sh --suite shell --issue <NEW> --relation tracks"
+  ],
+  "evidence": ["triage-2026-12-03/evidence/cbrd_27494/diagnose.json", "triage-2026-12-03/evidence/cbrd_27494/dup.json"],
+  "notes": "User decided: Sub-task under CBRD-28582 with [seems-broken] tag instead of standalone Correct Error. All 16 failures identical; failing engines contain fix 196a2a76a (#8167). Author verified OK 8/8 in cubridci/cubridci:test_rl8.10 (gdb 8.2) on a different host."
+}

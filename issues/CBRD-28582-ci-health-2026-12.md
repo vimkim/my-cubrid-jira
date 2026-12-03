@@ -32,9 +32,9 @@
 - 매월 새 추적 이슈를 만들고 이전 달 이슈와 `relates`로 연결한다. 이미 열린 Sub-task가 있는 TC는 새로 만들지 않고 기존 Sub-task를 참조한다.
 - 담당자는 이 이슈의 담당자가 Sub-task별로 배분한다.
 
-## 하위 이슈 (Sub-task 16건)
+## 하위 이슈 (Sub-task 18건)
 
-트리아지 참고용 초기 분류: **엔진 의심**(5건, core/assert/Internal error·출력 오염 의심), **경계**(5건, 엔진·TC 원인 미확정), **TC 수정**(5건, TC 스크립트 결함 유력), **CI 환경 의심**(1건, CI 러너에서만 재현되는 실행 환경 문제 유력).
+트리아지 참고용 초기 분류: **엔진 의심**(5건, core/assert/Internal error·출력 오염 의심), **경계**(6건, 엔진·TC 원인 미확정), **TC 수정**(6건, TC 스크립트 결함 유력), **CI 환경 의심**(1건, CI 러너에서만 재현되는 실행 환경 문제 유력).
 
 | 이슈 | 유형 | 구분 | TC | 증상 |
 |---|---|---|---|---|
@@ -54,6 +54,8 @@
 | CBRD-28597 | flaky | TC 수정 | `code_coverage/2.sh` | 고정 sleep 뒤 두 번째 세션 csql이 아직 남아 있어 잠금 시나리오 하나가 Failed가 된다 |
 | CBRD-28598 | flaky | 경계 | `tran_info.sh` | loaddb 실행 중 트랜잭션 목록에 loaddb가 아닌 행이 섞여 판정이 실패한다 |
 | CBRD-28606 | seems-broken | CI 환경 의심 | `cbrd_27494.sh` | CI에서 gdb가 붙잡은 cub_master 스레드에서 함수를 호출하지 못해 판정 8개 중 6개가 매번 NOK가 된다 |
+| CBRD-28607 | flaky | TC 수정 | `01_fetch_gate_probes.sql` | 재실행 CI에서 앞선 TC들이 남긴 세션 변수가 20개 한도를 채워 set @p가 -1071로 실패한다 |
+| CBRD-28608 | flaky | 경계 | `bug_bts_5452.sh` | broker status 출력에 NUL 바이트가 섞이면 grep이 0건으로 세어 CAS 10개 확인이 NOK가 된다 |
 
 ## 기존 이슈로 대응 중인 TC (12건)
 
@@ -68,6 +70,8 @@ Sub-task를 만들지 않고 TC 레지스트리에 기존 이슈를 연결했다
 | CUBRIDQA-1136 | flaky | `bug_xdbms_sus1468.sh` | TC 회귀. TC #5331(2026-12-02)로 수정됨 |
 | CBRD-28579 | seems-broken | `cbrd_27139.sh` | CI에서 gdb inferior call이 `Couldn't write extended state status`로 실패한다. `cbrd_27494.sh`와 같은 오류 |
 
-## 추적 대상에서 뺀 TC (4건)
+## 추적 대상에서 뺀 TC (5건)
 
-`_016_insert.sql`, `_017_md5.sql`, `_018_space.sql`, `_019_elt.sql`: PR 기준 커밋이 오래되어, 새로 추가된 회귀 TC(`sql/_13_issues/_26_2h`)가 그 엔진 수정이 없는 PR 빌드에서 cub_server를 중단시켰고, 같은 shard의 이 TC들이 함께 실패했다. 해당 PR을 develop에 rebase하면 해소된다.
+`_016_insert.sql`, `_017_md5.sql`, `_018_space.sql`, `_019_elt.sql`: PR 기준 커밋이 오래되어, 새로 추가된 회귀 TC(`sql/_13_issues/_26_2h`)가 그 엔진 수정이 없는 PR 빌드에서 cub_server를 중단시켰고, 같은 shard의 이 TC들이 함께 실패했다. 해당 PR을 develop에 rebase하면 해소된다. 2026-12-03의 `_016_insert.sql` 실패(PR #8886)도 같은 방식으로, CBRD-28500 수정(#8872)이 없는 엔진에서 `cbrd_28500.sql`이 cub_server를 중단시킨 뒤 함께 실패했다.
+
+`cbrd_28271.sh`: TC 수정(cubrid-testcases-private-ex #5343, 2026-12-02) 전의 TC 커밋으로 실행한 CI에서만 `NOK page : free 1152`로 실패했다. 2026-12-02 밤의 실패는 수정 전 develop 커밋을 다시 검증한 실행이다. 수정 후 TC 커밋으로는 77개 엔진 커밋에서 86회 모두 통과했다. 원래 이슈 CBRD-28271은 해결됨.

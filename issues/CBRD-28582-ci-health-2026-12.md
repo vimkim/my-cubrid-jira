@@ -56,7 +56,7 @@
 | CBRD-28606 | seems-broken | CI 환경 의심 | `cbrd_27494.sh` | CI에서 gdb가 붙잡은 cub_master 스레드에서 함수를 호출하지 못해 판정 8개 중 6개가 매번 NOK가 된다 |
 | CBRD-28607 | flaky | TC 수정 | `01_fetch_gate_probes.sql` | 재실행 CI에서 앞선 TC들이 남긴 세션 변수가 20개 한도를 채워 set @p가 -1071로 실패한다 |
 | CBRD-28608 | flaky | 경계 | `bug_bts_5452.sh` | broker status 출력에 NUL 바이트가 섞이면 grep이 0건으로 세어 CAS 10개 확인이 NOK가 된다 |
-| CBRD-NEW8363 | flaky | TC 수정 | `bug_bts_8363.sh` | broker 로그 재생 뒤 broker1_1.sql.log에서 auto_commit 기록을 찾지 못해 간헐적으로 NOK가 된다 |
+| CBRD-28646 | flaky | TC 수정 | `bug_bts_8363.sh` | broker 로그 재생 뒤 broker1_1.sql.log에서 auto_commit 기록을 찾지 못해 간헐적으로 NOK가 된다 |
 
 ## 기존 이슈로 대응 중인 TC (15건)
 

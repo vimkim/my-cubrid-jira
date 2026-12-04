@@ -58,15 +58,15 @@
 | CBRD-28608 | flaky | 경계 | `bug_bts_5452.sh` | broker status 출력에 NUL 바이트가 섞이면 grep이 0건으로 세어 CAS 10개 확인이 NOK가 된다 |
 | CBRD-28646 | flaky | TC 수정 | `bug_bts_8363.sh` | broker 로그 재생 뒤 broker1_1.sql.log에서 auto_commit 기록을 찾지 못해 간헐적으로 NOK가 된다 |
 
-## 기존 이슈로 대응 중인 TC (15건)
+## 기존 이슈로 대응 중인 TC (16건)
 
-Sub-task를 만들지 않고 TC 레지스트리에 기존 이슈를 연결했다. 아직 열린 CBRD-28380, CBRD-27773, CBRD-28579, CBRD-28578, CBRD-27240은 이 이슈와 `relates`로 연결했다.
+Sub-task를 만들지 않고 TC 레지스트리에 기존 이슈를 연결했다. CBRD-28380, CBRD-27773, CBRD-28579, CBRD-28578, CBRD-27240은 이 이슈와 `relates`로 연결했다.
 
 | 대응 이슈 | 유형 | TC | 비고 |
 |---|---|---|---|
 | CBRD-28380 | flaky | `01_normal_grant_revoke.sql`, `07_permission_with_recursive.sql`, `12_db_stored_procedure_view_permission.sql`, `1061.sql`, `1009.sql`, `cbrd_27927.sql` | 같은 shard에서 먼저 실행된 cbrd_27742_02.sql이 cub_server를 중단시킨 뒤 함께 실패했다 |
 | CBRD-27773 | flaky | `cbrd_21506_dml_07.sh` | 같은 assert(0) 분기 |
-| CBRD-28426 | flaky | `cbrd_26431.sql`, `invisible_plcsql.sql` | 수정됨(2026-12-02). 실패한 엔진 커밋에는 수정이 없었다 |
+| CBRD-28426 | flaky | `cbrd_26431.sql`, `invisible_plcsql.sql`, `cbrd_27742_02.sql` | 수정됨(2026-12-02, 2026-12-04). 실패한 엔진 커밋에는 수정이 없었다. `cbrd_27742_02.sql`의 실패는 CBRD-28380으로 보고됐고, CBRD-28380은 이 이슈의 중복으로 해결됐다 |
 | CBRD-28288 | flaky | `cbrd_27650.sh` | TC 수정(2026-11-26) 후 423회 통과, 실패 0회 |
 | CUBRIDQA-1136 | flaky | `bug_xdbms_sus1468.sh` | TC 회귀. TC #5331(2026-12-02)로 수정됨. 2026-12-04 실패(PR #8404)는 수정 전에 만든 PR별 TC 브랜치에서 실행된 것이다 |
 | CBRD-28579 | seems-broken | `cbrd_27139.sh` | CI에서 gdb inferior call이 `Couldn't write extended state status`로 실패한다. `cbrd_27494.sh`와 같은 오류 |

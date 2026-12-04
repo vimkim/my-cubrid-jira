@@ -1,0 +1,20 @@
+#0  0x00007ff2f468556f in raise () from /lib64/libc.so.6
+#1  0x00007ff2f466fee5 in abort () from /lib64/libc.so.6
+#2  0x000056352686e9dc in abort_handler (signo=6, siginfo=<optimized out>, 
+#3  <signal handler called>
+#4  0x00007ff2f468556f in raise () from /lib64/libc.so.6
+#5  0x00007ff2f466fee5 in abort () from /lib64/libc.so.6
+#6  0x00007ff2f466fdb9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+#7  0x00007ff2f467dc66 in __assert_fail () from /lib64/libc.so.6
+#8  0x00007ff2f67b6dbd in pgbuf_fix_debug (
+#9  0x00007ff2f672c156 in file_alloc (thread_p=thread_p@entry=0x7ff2f24e3ff8, 
+#10 0x00007ff2f6795d12 in oos_file_alloc_new (vpid_out=..., oos_vfid=..., 
+#11 oos_alloc_page_with_reclaim (thread_p=0x7ff2f24e3ff8, oos_vfid=..., 
+#12 0x00007ff2f6797226 in oos_find_best_page (thread_p=0x7ff2f24e3ff8, 
+#13 0x00007ff2f6798311 in oos_insert_single_page_batch (
+#14 oos_insert_many (thread_p=thread_p@entry=0x7ff2f24e3ff8, oos_vfid=..., 
+#15 0x00007ff2f67895d9 in heap_oos_insert_serialized_values (
+#16 0x00007ff2f678b9c7 in heap_oos_finalize_record (
+#17 0x00007ff2f6809052 in locator_finalize_oos_record (
+#18 0x00007ff2f6826d2c in locator_insert_force (thread_p=0x7ff2f24e3ff8, 
+#19 0x00007ff2f682236b in locator_attribute_info_force (

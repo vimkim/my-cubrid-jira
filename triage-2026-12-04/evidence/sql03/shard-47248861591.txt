@@ -1,0 +1,50 @@
+# run https://github.com/CUBRID/cubrid/actions/runs/47248861591
+# source: http://192.168.1.48:30080/runs/47248861591/sql/shard/<shard>/{build.read,summary_info,artifacts/ctp_log.tgz}
+sha=efdeb6432db25131ea3d69c35e97fa8d5272c90c
+mode=debug
+ns=pr
+run_id=47248861591
+run_attempt=1
+built_at=1796350258
+recipe=cubridci/cubridci:develop|-m optdebug
+workflow=gha-ci
+
+## main.info
+build:11.5.0.3554-efdeb64
+version:64bit
+os:linux
+category:sql
+elapse_time:609992
+success:2964
+fail:18
+total:2982
+execute_case:2982
+totalTime:609992
+end_time:2026-12-04 12:01:52
+result_path:/home/cubrid-testtools/CTP/sql/result/y2026/m12/schedule_linux_sql_64bit_041151276_11.5.0.3554-efdeb64
+cubrid_rel:CUBRID 11.5.0 (11.5.0.3554-efdeb64) (64bit optdebug build for Linux) (Dec  4 2026 11:07:31)
+user:root
+machine:10.233.111.150
+
+## failed TCs in execution order (result-file mtimes; ctp keeps only failed TC files)
+11:54:50 _13_issues/_20_2h/cbrd_23749.result
+11:55:20 _13_issues/_23_1h/cbrd_24906_1.result
+11:55:21 _13_issues/_23_1h/cbrd_24906_2.result
+11:58:02 _13_issues/_26_2h/cbrd_27594.result
+11:58:19 _13_issues/_26_2h/cbrd_27598.result
+11:58:30 _13_issues/_26_2h/cbrd_27651.result
+12:00:40 _13_issues/_26_2h/cbrd_28237.result
+12:00:48 _13_issues/_26_2h/cbrd_28426.result <-- .err: core.1060 [cub_server] Core dumped in eval_pred at src/query/query_evaluator.c:2242
+12:00:54 _13_issues/_26_2h/cbrd_28452.result
+12:00:54 _13_issues/_26_2h/cbrd_28455.result
+12:00:54 _13_issues/_26_2h/cbrd_28500.result
+12:00:54 _13_issues/_26_2h/cbrd_28532.result
+12:00:55 _13_issues/_26_2h/cbrd_28549.result
+12:00:55 _13_issues/_26_2h/cbrd_28551.result
+12:00:55 _13_issues/_26_2h/cbrd_28552.result
+12:00:56 _14_mysql_compatibility_2/_01_string_functions/_014_repeat.result
+12:00:57 _14_mysql_compatibility_2/_01_string_functions/_015_substring_index.result
+12:00:58 _14_mysql_compatibility_2/_01_string_functions/_016_insert.result
+
+## all .err files with cores
+_13_issues/_26_2h/cbrd_28426.err: core.1060 [cub_server] Core dumped in eval_pred at src/query/query_evaluator.c:2242

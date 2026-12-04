@@ -1,0 +1,62 @@
+{
+  "id": "cbrd_27240",
+  "suite": "shell",
+  "bucket": "untriaged_repeated",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_26_2h/cbrd_27240/cases/cbrd_27240.sh",
+  "verdict": "tc_ahead_of_engine",
+  "origin_issue": "CBRD-27240",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/comment-CBRD-27240.md",
+  "existing_issue": "CBRD-27240",
+  "failure_signature": "Engine without the CBRD-27240 fix (PR #8886, OPEN): scenario 1 'expected [prepared 1], actual [prepared 11]', -1428 refusal missing, 'All transaction descriptors(11) are in use' on connect/restart, c27240_p4 start fails; debug abort in er_log on -831 FATAL (logtb_allocate_tran_index, log_tran_table.c:999) -> CoreDump verdict (= CBRD-28623 stack). Identical NOK list in every failing run.",
+  "relates_with": [
+    "cbrd_26111 (shell/_40_guava/cbrd_26111/cases/cbrd_26111.sh, not in this queue): same TC PR #5352 added 'max_prepared_transactions' lines to 5 answers; 44 of its 47 failing runs since 2026-12-03T07:50Z are cbrd_27240 failing runs. It also has an older unrelated '-p, --dba-password' usage diff (20 failing runs before #5352)."
+  ],
+  "dup_candidates": [
+    "CBRD-28623 (Resolved/Duplicate of CBRD-27240: QA daily core from this TC)"
+  ],
+  "proposed_commands": [
+    "cubrid-jira comment CBRD-27240 --body-file /home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/comment-CBRD-27240.md --yes",
+    "cubrid-tcr link shell/_06_issues/_26_2h/cbrd_27240/cases/cbrd_27240.sh --suite shell --issue CBRD-27240 --relation origin",
+    "cubrid-tcr blocker add CBRD-27240 --title 'cbrd_27240 TC (tc#5352) merged before engine PR #8886; reverted by tc#5404, stale tc/pr-N branches still fail' --culprit tc#5352 --culprit-confidence confirmed --culprit-note 'TC and cbrd_26111 answers need engine PR #8886 (max_prepared_transactions); reverted by tc#5404 2026-12-04T01:18Z' --fix-issue CBRD-27240 --pr-optional tc#5404 --pr-optional engine#8886",
+    "(alternative to blocker add if the lead prefers a note) cubrid-tcr note shell/_06_issues/_26_2h/cbrd_27240/cases/cbrd_27240.sh --suite shell --reason resolved --ref tc#5404 --body 'TC added by tc#5352 before engine PR #8886; reverted by tc#5404 (2026-12-04T01:18Z). Remaining failures come from tc/pr-N branches cut before the revert (PRs 8672 8783 8811 8832 8851 8911 8914 8915): they stop once those branches merge TC develop.'",
+    "cubrid-tcr link shell/_40_guava/cbrd_26111/cases/cbrd_26111.sh --suite shell --issue CBRD-27240 --relation suspected"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/cbrd_26111-cofailure.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/cbrd_26111-failure-run-47090622668.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/comment-CBRD-27240.dryrun.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/comment-CBRD-27240.md",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/diagnose.err",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/diagnose.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/engine-fix-ancestry.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/engine-pr-8886.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/jira-CBRD-27240-comments.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/jira-CBRD-27240-comments.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/jira-CBRD-27240.md",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/jira-CBRD-28623-comments.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/jira-CBRD-28623-comments.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/jira-CBRD-28623.md",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/occurrences-table.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/run-46858138284-pr8886-PASS-junit.xml",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/run-47065547192-pr8909-junit.xml",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/run-47090622668-cbrd_26111-shard-junit.xml",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/run-47090622668-pr8900-junit.xml",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/run-47139708304-develop-failed.list",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/run-47243427089-pr8886-PASS-junit.xml",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/run-47254158849-pr8525-junit.xml",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/tc-pr-8886-branch.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/tc-pr-branch-heads-status.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/tc-pr-branch-heads.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/tc-prs-5352-5404.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/tc-sha-ancestry.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/tc5352-cbrd_26111-answer-diff.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/tcc-history-cbrd_26111.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/tcc-history.err",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/tcc-history.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/cbrd_27240/tcr-show.txt"
+  ],
+  "notes": "Answers to brief: (1) Failures began 2026-12-03T12:30Z, the first non-8886 shell run after TC PR cubrid-testcases-private-ex#5352 (merge 54c519247c, 2026-12-03T07:50Z) landed while engine PR CUBRID/cubrid#8886 is still OPEN; develop has no CBRD-27240 commit and no max_prepared_transactions parameter; PR #8886 head c0257fddec is not an ancestor of develop-run engines 4dc5fb3223/fd397a53e5 (engine-fix-ancestry.txt). All 44 failing runs (38 PR runs over 29 PRs + 6 develop-commit runs; 50 observations incl. duplicates) used a TC sha containing #5352 and not the revert (tc-sha-ancestry.txt). All 4 passes are PR #8886's own runs (engine with the fix) -> tc_ahead_of_engine, not real_defect, not flaky (0 flaky groups). (2) Every failure is the same CoreDump/NOK list (junit excerpts run-47065547192, -47090622668, -47254158849); the one 'FAIL' develop run 47139708304 has only failed.list (results_unavailable/count_mismatch/incomplete_shard are tcc diagnostics of that partial shard, not a different symptom). (3) The TC was reverted by tc#5404 (06ee767e66, 2026-12-04T01:18Z) after CBRD-28623 (QA daily core, resolved Duplicate of CBRD-27240) was analysed. 5 failures after the revert (PRs 8783 8914 8916 8915 8525) ran on tc/pr-N branches cut before the revert. Current tc/pr-N heads still holding the TC (16:15 KST): 8672 8783 8811 8832 8851 8911 8914 8915 (tc-pr-branch-heads-status.txt); expect a few more failures there until they merge TC develop. tc/pr-8886 keeps the revised TC + cbrd_26111 answers, so it will re-land with the engine merge. CBRD-28579/CBRD-28606 are unrelated gdb-in-CI TCs, not tracking issues for this. CBRD-27240 has no comments yet (analysis lives on CBRD-28623), so the comment records CI impact + remaining stale tc/pr branches on the origin issue; posting it is optional if the lead finds the CBRD-28623 thread sufficient. Why it shows 'analysis needed': no TCR link/note/blocker exists for this TC; diagnose origin=unknown."
+}

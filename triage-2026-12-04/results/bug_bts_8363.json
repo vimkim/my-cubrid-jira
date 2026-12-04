@@ -1,0 +1,37 @@
+{
+  "id": "bug_bts_8363",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_12_2h/bug_bts_8363/cases/bug_bts_8363.sh",
+  "verdict": "draft_subtask",
+  "origin_issue": null,
+  "summary": "[TC][flaky] bug_bts_8363.sh: broker 로그 재생 뒤 broker1_1.sql.log에서 auto_commit 기록을 찾지 못해 간헐적으로 NOK가 된다",
+  "draft_file": "issues/flaky-2026-12-bug_bts_8363.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "bug_bts_8363-1 NOK: after broker_log_runner replay, grep auto_commit broker1_1.sql.log and query_editor_1.sql.log both count 0 (sum1=0 sum2=0); no Internal Error in server .err",
+  "relates_with": [],
+  "dup_candidates": [
+    "none covering this TC; nearest are other broker flaky Sub-tasks CBRD-28608 (bug_bts_5452), CBRD-28585 (bug_bts_5492), CBRD-28592 (cbrd_26896_b) - different TCs and mechanisms"
+  ],
+  "proposed_commands": [
+    "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --summary \"[TC][flaky] bug_bts_8363.sh: broker 로그 재생 뒤 broker1_1.sql.log에서 auto_commit 기록을 찾지 못해 간헐적으로 NOK가 된다\" --description-file issues/flaky-2026-12-bug_bts_8363.md",
+    "cubrid-tcr link shell/_06_issues/_12_2h/bug_bts_8363/cases/bug_bts_8363.sh --suite shell --issue <NEW> --relation tracks"
+  ],
+  "evidence": [
+    "triage-2026-12-04/evidence/bug_bts_8363/diagnose.json",
+    "triage-2026-12-04/evidence/bug_bts_8363/tcr-show.txt",
+    "triage-2026-12-04/evidence/bug_bts_8363/tcc-history-fail.txt",
+    "triage-2026-12-04/evidence/bug_bts_8363/tcc-history-same-engine.txt",
+    "triage-2026-12-04/evidence/bug_bts_8363/tcc-history-pr8826.txt",
+    "triage-2026-12-04/evidence/bug_bts_8363/evidence-files-2runs.txt",
+    "triage-2026-12-04/evidence/bug_bts_8363/junit-234201.xml",
+    "triage-2026-12-04/evidence/bug_bts_8363/junit-142115.xml",
+    "triage-2026-12-04/evidence/bug_bts_8363/tc-bug_bts_8363.sh",
+    "triage-2026-12-04/evidence/bug_bts_8363/tc-Test_Hold_1.java",
+    "triage-2026-12-04/evidence/bug_bts_8363/dup.json",
+    "triage-2026-12-04/evidence/bug_bts_8363/jira-search-bug_bts_8363.txt"
+  ],
+  "notes": "True strict flaky, not collateral: (1) run 47250794012 (PR #8826, base develop, engine c890b56189, TC d044d0e58e) failed and run 47264821256 with the same engine+TC passed 8 min later; in the failing run this was the only failed TC in the whole suite. (2) run 45361896291 (PR #7374 feature/CBRD-26246-develop -> base develop, engine d6a7b95c2b) had 21 shell failures across many shards, but shell shards are separate containers and shard 17 failed only this TC, with the identical sum1=0/sum2=0 symptom; no other run of that engine is indexed, so it does not by itself prove flakiness but matches the same mechanism. Rate is very low: 2 FAIL / ~1568 PASS in 14 days (0.13%); TC unchanged since 2016. Both PRs are unrelated to broker SQL logging. Mechanism hypothesis (unverified, sql_log files not retained): the TC deletes $CUBRID/log/broker/sql_log/* while CAS processes are alive; CAS opens its SQL log once at start (src/broker/cas.c:632 cas_log_open) and keeps writing to the open fd, and Test_Hold_1 leaves 2 connections unclosed, so whether the replay's auto_commit line lands in a fresh broker1_1.sql.log depends on CAS assignment/restart timing. If the lead considers 2 failures in 14 days too few to file, the alternative is hold (no reason) until a third failure; the draft is ready either way."
+}

@@ -1,0 +1,48 @@
+{
+  "id": "cbrd_28413",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_13_issues/_26_2h/cases/cbrd_28413.sql",
+  "verdict": "pr_caused",
+  "origin_issue": "CBRD-28413",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "On PR engines without CBRD-28413 fix #8791 (86811ab6d2) the debug cub_server aborts in expr_k_hostvar (expr_compile.c:1451) running this TC; later failures are collateral -581/-493 after a cbrd_28394 core",
+  "relates_with": [
+    "_014_repeat",
+    "_015_substring_index",
+    "_016_insert",
+    "cbrd_28532",
+    "cbrd_28426",
+    "cbrd_28452",
+    "cbrd_28455",
+    "cbrd_28549",
+    "cbrd_28551",
+    "cbrd_28552"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28413.sql --suite sql --issue CBRD-28413 --relation origin",
+    "cubrid-tcr signature add sql/_13_issues/_26_2h/cases/cbrd_28413.sql --suite sql --id cbrd_28413-expr-k-hostvar-core --label 'cub_server core in expr_k_hostvar (expr_compile.c:1451) running cbrd_28413.sql; engine lacks CBRD-28413 fix #8791 (86811ab6d2)' --frames expr_k_hostvar",
+    "cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28413.sql --suite sql --issue CBRD-28413 --relation tracks --signature cbrd_28413-expr-k-hostvar-core",
+    "cubrid-tcr blocker add CBRD-28413 --title 'cbrd_28413.sql aborts cub_server (expr_k_hostvar) on PR engines without CBRD-28413 fix CUBRID/cubrid#8791 (merged 2026-12-02 04:50Z); later TCs in sql shard 03 fail collaterally' --fix-issue CBRD-28413 --pr engine#8791 --target-branch develop --signature cbrd_28413-expr-k-hostvar-core   # optional: no own crash since 2026-12-02 14:50Z",
+    "cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28413.sql --suite sql --reason collateral --ref run:47040810609 --body 'No new JIRA issue (CBRD-28582 sweep 2026-12-04): not flaky. In runs 46844322978, 46847984677 and 46879264308 (PRs #8885, #8754, #8889; engines 7c8c3b966a, 98a60c1964, d8ddca3888) cbrd_28413 aborted cub_server in expr_k_hostvar. Those engines lack the CBRD-28413 fix 86811ab6d2 (#8791). The 2026-12-03 failures (runs 47034509086 and 47040810609, PRs #8903 and #8900) are collateral -581/-493 after a cbrd_28394 core. Those engines lack the CBRD-28394 fix 825613235c, but have 86811ab6d2. Action: rebase the PR onto develop; a rerun alone may pass only because the server restarts in time.'"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/crasher-table.md",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/fix-ancestry.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/failing-runs-map.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/mixed-sha-groups.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/rerun-47086909488.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/tcr-show.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/shard-47034509086.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/shard-47040810609.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/diagnose-cbrd_28413.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/h-cbrd_28413.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/hall-cbrd_28413.json"
+  ],
+  "notes": "Q4: cbrd_28413 is a crasher on stale bases. The .err of cbrd_28413 holds a core in expr_k_hostvar, the assert CBRD-28413 fixes, in 46844322978, 46847984677 and 46879264308. All three engines lack 86811ab6d2, and each run's first core was cbrd_28040, also on an engine without its fix 11af1ecdd9. The TC (515bca214c, 2026-12-02T04:49Z) merged right after the engine fix (2026-12-02 13:50 KST = 04:50Z), so this is not tc_ahead_of_engine. The latest two failures (47034509086, 47040810609) are pure collateral after the cbrd_28394 core; those engines contain 86811ab6d2. No failure since 2026-12-03 08:39Z (in run 47248861591 cbrd_28413 is not in the NOK list; it runs right before cbrd_28426). Strict-flaky group = PR #8900 rerun artifact (rerun-47086909488.txt)."
+}

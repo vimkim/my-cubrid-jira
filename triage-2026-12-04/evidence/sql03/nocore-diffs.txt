@@ -1,0 +1,75 @@
+===== run 46849796390 cbrd_28426
+179c179
+< 2     
+---
+> 1     
+186c186
+< 4     
+---
+> 2     
+196c196
+< 99900     49850100     
+---
+> 99914     49864174     
+219d218
+<         ORDERBY (time: ?, sort: true, page: ?, ioread: ?)
+226c225
+< 6     
+---
+> 7     
+249c248
+<     sargs: term[?]
+---
+>     filtr: term[?]
+273,279c272,275
+< temp(order by)
+===== run 46849796390 cbrd_28532
+8c8
+< Error:-920
+---
+> 0
+11c11
+< 0     
+---
+> 1     
+18c18
+< Error:-920
+---
+> 0
+21c21
+< 0     
+---
+> 1     
+43c43
+< dba.t28532_4     CREATE TABLE [t28532_4] ([b] INTEGER NOT NULL, [c] CHARACTER VARYING(10) NOT NULL, [x] INTEGER, [y] CHARACTER VARYING(10),  CONSTRAINT [pk_t28532_4_b_c] PRIMARY KEY  ([b], [c]),  CONSTRAINT [fk_t28532_4_x_y] FOREIGN KEY  ([x], [y]) REFERENCES [dba.t28532_4] ([b], [c]) ON DELETE RESTRICT ON UPDATE RESTRICT) REUSE_OID, COLLATE utf8_bin     
+---
+> dba.t28532_4     CREATE TABLE [t28532_4] ([b] INTEGER NOT NULL, [c] CHARACTER VARYING(10) NOT NULL, [x] INTEGER, [y] CHARACTER VARYING(10),  CONSTRAINT [pk_t28532_4_b_c] PRIMARY KEY  ([b], [c]),  CONSTRAINT [fk_t28532_4_x_y] FOREIGN KEY  ([y], [x]) REFERENCES [dba.t28532_4] ([b], [c]) ON DELETE RESTRICT ON UPDATE RESTRICT) REUSE_OID, COLLATE utf8_bin     
+52c52
+< 1
+---
+> Error:-922
+===== run 46863051590 cbrd_28455
+19c19
+< 2     
+---
+> 0     
+23,24d22
+< 1.0     
+< 2.0     
+32c30
+< 2     
+---
+> 0     
+36,37d33
+< 1.0     
+< 2.0     
+45c41
+< 2     
+---
+> 0     
+49,50d44
+< 1.0     
+< 2.0     
+58c52
+< 2     
+---

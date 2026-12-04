@@ -1,0 +1,60 @@
+# Fetching CBRD-28578 from https://jira.cubrid.org ...
+Fetching CBRD-28578 (depth 0)...
+  Saved -> /home/vimkim/.local/share/cubrid-jira/issues/CBRD-28578.md
+# [CBRD-28578] [OOS] OOS 값을 INSERT하다가 새 OOS 파일 페이지를 할당할 때 cub_server가 pgbuf_fix NEW_PAGE assertion으로 비정상 종료한다
+
+<https://jira.cubrid.org/browse/CBRD-28578>
+
+## Metadata
+
+| Field | Value |
+|---|---|
+| Status | Confirmed |
+| Priority | Minor |
+| Type | Sub-task |
+| Assignee | Daehyun Kim |
+| Reporter | Daehyun Kim |
+| Resolution | Unresolved |
+| Affects Version | guava |
+| Planned Version | guava |
+| Created | 2026-12-03 |
+| Updated | 2026-12-03 |
+
+## Description
+
+# []{#oos-oos-값을-insert하다가-새-oos-파일-페이지를-할당할-때-cub_server가-pgbuf_fix-new_page-assertion으로-비정상-종료한다}\[OOS\] OOS 값을 INSERT하다가 새 OOS 파일 페이지를 할당할 때 cub_server가 pgbuf_fix NEW_PAGE assertion으로 비정상 종료한다
+
+**한 줄 요약**: develop CI(PR #8895, unit test만 바꾼 PR)의 SQL 회귀 테스트에서 OOS 키를 가진 테이블에 처음 INSERT할 때 cub_server가 `pgbuf_fix_debug` 의 NEW_PAGE assertion으로 죽었다. 새로 할당받은 OOS 데이터 페이지가 이전에 쓰이던 내용으로 버퍼에 남아 있었던 원인을 찾고 고쳐야 한다.
+
+## []{#issue-triage}Issue Triage
+
+**이슈 수행 목적**: OOS 값을 INSERT하다가 OOS 파일에 새 페이지를 할당할 때, 이미 버퍼에 남아 있던 이전 페이지 이미지를 받는 일이 없어야 한다. 그래서 debug 빌드에서는 assertion으로 서버가 죽지 않고, release 빌드에서는 잘못된 페이지 상태를 쓰지 않아야 한다.
+
+**이슈 수행 이유**: 2026-12-02 develop 기반 CI run에서 `sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_fk_actions.sql` 을 실행하던 cub_server가 `page_buffer.c:2633` 의 `assert (fetch_mode != NEW_PAGE \|\| pgbuf_is_lsa_temporary (pgptr))` 에서 종료했다. 호출 경로는 `file_alloc` ← `oos_file_alloc_new` ← OOS INSERT다. 이 assertion은 새로 할당받은 페이지가 이전 용도의 페이지 타입과 영구 LSA를 가진 채 버퍼에 남아 있을 때만 걸린다. 따라서 페이지 할당·해제와 버퍼 정리 사이의 불변식이 깨졌을 가능성이 있다.
+
+**영향**: 확인된 범위는 debug 빌드 CI의 서버 비정상 종료 1회와, 그로 인한 SQL 회귀 테스트 실패다. 같은 develop 커밋을 포함한 다른 두 PR에서는 같은 케이스가 통과했고, 이 케이스는 이전 CI 153회 실행에서 실패하지 않았다. 그래서 간헐적으로 발생하는 문제로 본다. debug 빌드에서는 서버가 죽어 해당 시점의 트랜잭션이 끊기고, CI 결과가 PR과 무관하게 빨갛게 나온다. release 빌드에서는 assertion이 없으므로, 남아 있던 페이지 이미지가 새 페이지로 쓰일 때 데이터나 복구에 어떤 결과가 생기는지 아직 모른다. 이것이 ANALYSIS에서 확인할 가장 중요한 질문이다.
+
+**이슈 수행 방안**: TBD - ANALYSIS 단계에서 해결 방안과 구현 범위를 결정한다.
+
+------------------------------------------------------------------------
+
+## []{#ai-generated-context}AI-Generated Context
+
+## []{#description}Description
+
+### []{#발생-상황}발생 상황
+
+-   CI: CUBRID/cubrid PR #8895, GitHub Actions run 46882227666 attempt 1, job `sql / shard sql 09`, 2026-12-02T14:53:58Z
+
+-   엔진: `59128a630c51e095cbcdfc2c92d6227592c34fde`. develop `fc874e82ad` 에 unit test 파일 2개만 바꾼 커밋이다. 서버 소스(`src/`)는 develop `fc874e82ad` 와 같다.
+
+-   빌드: CI `optdebug` 빌드 (`cubridci/cubridci:develop`, `-m optdebug`)
+
+-   테스트케이스: `sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_fk_actions.sql` (cubrid-testcases `a86a99543dc7229ca87a15f5df9ffbdf9b19cd22`)
+
+-   같은 shard에서 바로 앞에 같은 DB로 실행된 OOS 케이스 8개(`cbrd_26659_oos_alt_duplicate` 부터 `cbrd_26659_oos_dml_forms` 까지)는 모두 통과했다.
+
+서버는 이 테스트케이스의 첫 INSERT에서 종료했다. 5107바이트 `BIT VARYING` 키를 가진 두 행을 FK 부모 테이블에 넣는 문장이다. 이 값은 OOS(out-of-row storage)로 저장된다.
+
+``` sql
+insert into t_fk_parent values

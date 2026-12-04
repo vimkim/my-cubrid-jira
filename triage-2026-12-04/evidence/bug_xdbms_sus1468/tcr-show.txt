@@ -1,0 +1,30 @@
+shell shell/_05_addition/bug_xdbms_sus1468/cases/bug_xdbms_sus1468.sh
+history: UNKNOWN, 15 failures and 1891 passes indexed, freshness FRESH, window all
+  first failure 2026-11-30T19:37:18Z, last failure 2026-12-04T06:15:01Z
+  by branch: develop 14, unknown 1
+  by signature: unknown 14, sus1468-rows2-2000 1
+  2026-12-04T06:15:01Z  PR #8404  develop              FAIL  run 47262994469 attempt null (unresolved) shard 21 engine 648d4c0623 signature unknown
+  2026-12-01T18:04:32Z  PR #8776  develop              FAIL  run 46709456534 attempt null (unresolved) shard 00 engine f10855befd signature unknown
+  2026-12-01T17:45:51Z  PR #8255  develop              FAIL  run 46669942835 attempt null (unresolved) shard 34 engine 0ce835e510 signature unknown
+  2026-12-01T16:46:11Z  PR #8776  develop              FAIL  run 46652043951 attempt null (unresolved) shard 25 engine f10855befd signature unknown
+  2026-12-01T14:44:32Z  PR #8863  develop              FAIL  run 46630508569 attempt null (unresolved) shard 15 engine 5fa02e7204 signature unknown
+  2026-12-01T13:17:58Z  PR #8404  develop              FAIL  run 46608757003 attempt null (unresolved) shard 43 engine 002fa405d9 signature unknown
+  2026-12-01T09:31:06Z  PR #8731  develop              FAIL  run 46599819546 attempt null (unresolved) shard 41 engine 7280450ef6 signature unknown
+  2026-12-01T06:59:07Z  PR #8795  develop              FAIL  run 46582332906 attempt null (unresolved) shard 22 engine 1ba2860400 signature unknown
+  2026-12-01T06:59:07Z  PR #8795  develop              FAIL  run 46582332906 attempt null (unresolved) shard 22 engine 1ba2860400 signature unknown
+  2026-12-01T05:15:14Z  PR #8855  develop              FAIL  run 46574661342 attempt null (unresolved) shard 29 engine ec6a16d5fc signature unknown
+  2026-12-01T02:53:39Z  PR #8856  develop              FAIL  run 46557689513 attempt null (unresolved) shard 15 engine 9aba415eca signature unknown
+  2026-12-01T01:34:42Z  PR #8848  develop              FAIL  run 46506186435 attempt null (unresolved) shard 20 engine 372a66a978 signature sus1468-rows2-2000
+  2026-11-30T19:37:18Z  no PR     unknown              FAIL  run 46449869022 attempt null (unresolved) shard 02 engine 18607263cc signature unknown
+  None  PR #8677  develop              FAIL  run 46601813122 attempt null (unresolved) shard 39 engine 173fbeeca8 signature unknown
+  None  PR #8677  develop              FAIL  run 46601813122 attempt null (unresolved) shard 39 engine 173fbeeca8 signature unknown
+  coverage is stale. Refresh with: cubrid-tcc sync-data --missing --since 2026-11-20T07:18:20Z --until 2026-11-25T01:56:09Z --suite shell
+issues: none
+signatures:
+  sus1468-rows2-2000: case 2 ss_int insert stops at exactly 2000 rows (rows_2=2000) []
+blockers: none
+rules: none
+notes:
+  2026-12-03T05:51:56Z vimkim [resolved]: No new JIRA issue: TC regression from d18fb37d5 fixed by TC 89a8bd639 (#5331); no failure since. See note 56.
+  2026-12-02T19:25:01Z claude: TC regression, already fixed (CBRD-28582 sweep, 2026-12-03): introduced by TC d18fb37d5 [CUBRIDQA-1136] (#5256, 2026-11-30), fixed by TC 89a8bd639 [CUBRIDQA-1136] (#5331, 2026-12-02). Fixed TC blob a4497ff90c: 58 PASS / 0 FAIL. Action: rebase or sync the TC branch.
+  2026-12-02T13:07:05Z claude-cbrd-27791: Fails deterministically since TC d18fb37d5 (CUBRIDQA-1136) across many unrelated PRs and a no-PR run: rows_2=2000. ss_int.java prepares a new statement per row without closing and swallows exceptions; the stop at exactly 2000 suggests a prepared-statement limit. Not engine-PR related.

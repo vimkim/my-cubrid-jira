@@ -1,0 +1,21 @@
+SEEN_BEFORE: 2 earlier failure snapshots; 3 distinct failed engine commits in this result
+Testcase: CUBRID/cubrid-testcases / sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_insert_select.sql; variant unknown
+Target: run 47088681090 / snapshot 224256 / latest_indexed_failure
+  PR #8853; author @hgryoo; title: [CBRD-28520] Move last_analyzed and statistics_strategy from _db_class to class statistics; base: develop; head: CBRD-28520; https://github.com/CUBRID/cubrid/pull/8853
+Scope: all indexed branches; prior verified executions: 2
+Window: 2026-11-20T00:00:00Z through 2026-12-04T07:00:07Z UTC
+Coverage: partial; 3574 enumerated runs; 9560 complete / 8692 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, execution_inventory_unknown, failure_list_only, incomplete_shard, no_observations, not_indexed, ordering_unknown, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress
+Last synchronized: 2026-12-04T07:04:58Z; generation 2492718
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+Completed UTC         Engine        TC revision   Outcome  Run / snapshot
+2026-12-03T14:25:52Z  94919ad8c300  6aa7e6b19ba8  FAIL     47088681090 / 224256
+  PR #8853; author @hgryoo; title: [CBRD-28520] Move last_analyzed and statistics_strategy from _db_class to class statistics; base: develop; head: CBRD-28520; https://github.com/CUBRID/cubrid/pull/8853
+  http://192.168.1.48:30080/runs/47088681090/sql/shard/09/summary_info
+2026-12-03T12:34:06Z  70ffe573bba0  68d56dec88ad  FAIL     47070152093 / 222773
+  PR #8908; author @ctshim; title: [CBRD-28488] issue of member hierarchy flattening; base: develop; head: CBRD-28488_issue-of-member-hierarchy-flattening; https://github.com/CUBRID/cubrid/pull/8908
+  http://192.168.1.48:30080/runs/47070152093/sql/shard/09/summary_info
+2026-12-03T09:59:01Z  6e99148e14f9  c76a6f9a070b  FAIL     47046909028 / 220423
+  PR #8853; author @hgryoo; title: [CBRD-28520] Move last_analyzed and statistics_strategy from _db_class to class statistics; base: develop; head: CBRD-28520; https://github.com/CUBRID/cubrid/pull/8853
+  http://192.168.1.48:30080/runs/47046909028/sql/shard/09/summary_info

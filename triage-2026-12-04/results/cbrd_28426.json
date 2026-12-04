@@ -1,0 +1,51 @@
+{
+  "id": "cbrd_28426",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_13_issues/_26_2h/cases/cbrd_28426.sql",
+  "verdict": "pr_caused",
+  "origin_issue": "CBRD-28426",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "On PR engines without CBRD-28426 fix #8887 (81da1ce21e), Cases 16-19 (testcases 35e2caffcc) return wrong rows (Case 16) and the debug cub_server aborts in eval_pred via eval_key_filter (query_evaluator.c:2242, Case 17); earlier: pre-fix plan/result diffs without #8782 or collateral -581/-493 after a cbrd_28394/cbrd_28413 core",
+  "relates_with": [
+    "_014_repeat",
+    "_015_substring_index",
+    "_016_insert",
+    "cbrd_28532",
+    "cbrd_28413",
+    "cbrd_28452",
+    "cbrd_28455",
+    "cbrd_28549",
+    "cbrd_28551",
+    "cbrd_28552"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28426.sql --suite sql --issue CBRD-28426 --relation origin",
+    "cubrid-tcr signature add sql/_13_issues/_26_2h/cases/cbrd_28426.sql --suite sql --id cbrd_28426-eval-pred-keyfilter-core --label 'cub_server core in eval_pred via eval_key_filter (query_evaluator.c:2242) running cbrd_28426.sql Case 17; engine lacks CBRD-28426 fix #8887 (81da1ce21e)' --frames eval_pred,eval_pred,eval_key_filter",
+    "cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28426.sql --suite sql --issue CBRD-28426 --relation tracks --signature cbrd_28426-eval-pred-keyfilter-core",
+    "cubrid-tcr blocker add CBRD-28426 --title 'cbrd_28426.sql Cases 16-19 give wrong rows and abort cub_server (eval_pred in a key filter) on PR engines without CBRD-28426 fix CUBRID/cubrid#8887 (merged 2026-12-03 17:57Z); later TCs in sql shard 03 fail collaterally (-581/-493)' --fix-issue CBRD-28426 --pr engine#8887 --pr-optional engine#8782 --target-branch develop --signature cbrd_28426-eval-pred-keyfilter-core",
+    "cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28426.sql --suite sql --reason collateral --ref run:47248861591 --body 'No new JIRA issue (CBRD-28582 sweep 2026-12-04): not flaky. Latest failure run 47248861591 (PR #8052, engine efdeb6432d, develop merge-base 2026-12-04 00:58 KST): the TC branch tc/pr-8052 already has Cases 16-19 (testcases 35e2caffcc, merged with the engine fix), but the engine lacks the second CBRD-28426 fix 81da1ce21e (#8887, 2026-12-04 02:57 KST). Case 16 returned wrong rows and Case 17 aborted cub_server (eval_pred assert in a key filter); 10 later TCs in shard sql/03 failed with -581/-493. Earlier failures: own pre-fix answers without 2c48c513d8 (#8782) or collateral after cbrd_28394/cbrd_28413 cores. Every failing engine lacks the relevant fix. Action: rebase the PR onto develop; a rerun alone may pass only because the server restarts in time.'"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/crasher-table.md",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/fix-ancestry.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/failing-runs-map.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/mixed-sha-groups.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/rerun-47086909488.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/tcr-show.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/shard-47034509086.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/shard-47040810609.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/shard-47248861591.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/diagnose-cbrd_28426.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/h-cbrd_28426.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/hall-cbrd_28426.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/nocore-diffs.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/victim-errors-47248861591.txt"
+  ],
+  "notes": "Q4: cbrd_28426 is itself a crasher, but only on stale PR bases. Run 47248861591 is the newest sql/03 failure: shard-47248861591.txt shows cbrd_28426 as the first core (core.1060 eval_pred at query_evaluator.c:2242, frame #6 eval_key_filter). victim-errors-47248861591.txt shows the diff: Case 16 aggregates return 0/100000 where the answer has 1000/2000/96900 (the parallel-worker srlist bug #8887 fixes). Case 17 then aborts (the folded-predicate key-filter path #8887 fixes). tc-ancestry.txt: tc/pr-8052 60abc65b8b is ahead of testcases 35e2caffcc (Cases 16-19), so the run has the new cases. fix-ancestry.txt: efdeb6432d has 2c48c513d8 but lacks 81da1ce21e. The TC and engine fix merged within a minute of each other (35e2caffcc 2026-12-03T17:56Z, 81da1ce21e 17:57Z), so this is not tc_ahead_of_engine: develop itself is consistent, and only PR heads that branched before 17:57Z fail. Older failures: 46849796390 (PR #8688, no core) shows the TC's own pre-fix plan/result diffs on an engine without 2c48c513d8. 46844322978/46847984677/46879264308 are collateral after cbrd_28040/cbrd_28413 cores on engines lacking those fixes. 47034509086/47040810609 are collateral after a cbrd_28394 core; those engines have 2c48c513d8, and their TC shas predate Cases 16-19. Strict-flaky group fff09de167/29fb3f6d01: the PR #8900 rerun 47086909488 passed because the different shard layout let the server restart before this TC ran (rerun-47086909488.txt). PR #8052 rebased past 81da1ce21e cures it. Other PR heads that branched between 2026-12-02 and 2026-12-03 17:57Z can hit the same crash once their tc/pr branch syncs develop, so a blocker is the durable record. Note: TCR has no stale-base reason; collateral is the closest."
+}

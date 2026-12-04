@@ -1,0 +1,37 @@
+{
+  "id": "bug_xdbms_sus1468",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_05_addition/bug_xdbms_sus1468/cases/bug_xdbms_sus1468.sh",
+  "verdict": "resolved",
+  "origin_issue": null,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "sus1468-rows2-2000: case 2 ss_int insert stops at exactly 2000 rows (rows_2=2000)",
+  "relates_with": [],
+  "dup_candidates": [
+    "none in CBRD (fixed under CUBRIDQA-1136, TC PR #5331)"
+  ],
+  "proposed_commands": [
+    "cubrid-tcr note shell/_05_addition/bug_xdbms_sus1468/cases/bug_xdbms_sus1468.sh --suite shell --reason resolved --ref run:47262994469 --ref tc#5331 --body \"Still resolved (2026-12-04 recheck): the only failure after note 70 is run 47262994469 (PR #8404, 2026-12-04T06:15Z) on stale TC branch tc/pr-8404 at da3462d4, which contains regression d18fb37d5 and lacks fix 89a8bd639 (#5331). All 11 TC revisions that failed since 2026-11-20 lack the fix; no failure on any revision with the fix. Action for PR #8404: resync its TC branch onto TC develop.\"",
+    "cubrid-tcr blocker add tc-5331 --title \"bug_xdbms_sus1468 rows_2=2000 on TC branches without TC fix 89a8bd639 (#5331)\" --culprit-repo CUBRID/cubrid-testcases-private-ex --culprit-commit d18fb37d595f --culprit-pr 5256 --culprit-confidence confirmed --pr-optional https://github.com/CUBRID/cubrid-testcases-private-ex/pull/5331 --signature sus1468-rows2-2000   (optional; check that the PR ref resolves to cubrid-testcases-private-ex, since 'tc#N' may mean cubrid-testcases; keeps the TC out of 'needs analysis' when another stale tc/pr-N branch fails, which a note cannot)"
+  ],
+  "evidence": [
+    "triage-2026-12-04/evidence/bug_xdbms_sus1468/diagnose.json",
+    "triage-2026-12-04/evidence/bug_xdbms_sus1468/tcr-show.txt",
+    "triage-2026-12-04/evidence/bug_xdbms_sus1468/tcc-history-fail.txt",
+    "triage-2026-12-04/evidence/bug_xdbms_sus1468/tcc-history-since-fix.json",
+    "triage-2026-12-04/evidence/bug_xdbms_sus1468/tcc-history-since-1120.json",
+    "triage-2026-12-04/evidence/bug_xdbms_sus1468/tc-sha-outcomes.tsv",
+    "triage-2026-12-04/evidence/bug_xdbms_sus1468/tc-sha-outcomes-since-1120.txt",
+    "triage-2026-12-04/evidence/bug_xdbms_sus1468/failing-tc-shas.txt",
+    "triage-2026-12-04/evidence/bug_xdbms_sus1468/ancestry-failing-tc-shas.tsv",
+    "triage-2026-12-04/evidence/bug_xdbms_sus1468/ancestry-tc-fix.txt",
+    "triage-2026-12-04/evidence/bug_xdbms_sus1468/junit-236366.xml",
+    "triage-2026-12-04/evidence/bug_xdbms_sus1468/jira-search-sus1468.txt"
+  ],
+  "notes": "Why back in the queue: TCR note 70 (reason=resolved, 2026-12-03T05:51Z) expired because the TC failed again at 2026-12-04T06:15:01Z (run 47262994469, PR #8404 CBRD-27929, base develop, engine 648d4c0623, shard 21) with the same rows_2=2000 signature. That run used TC branch tc/pr-8404 at da3462d427, which is diverged from fix 89a8bd639 (13 ahead / 16 behind via GitHub compare) and descends from regression d18fb37d5: it lacks the fix. PR #8404 already failed on the same TC sha on 2026-12-01 (run 46608757003). Ancestry of all 11 TC revisions with a failure since 2026-11-20: every one contains d18fb37d5 and none contains 89a8bd639. Since the fix merged (2026-12-02T01:44Z), 204 distinct TC revisions were observed and da3462d is the only one with a failure. The note's conclusion holds; the failure is a stale TC branch, not the engine. Side observation: on unfixed TC revisions the regression is not fully deterministic (e.g. da3462d 1 PASS run 47015293320 / 2 FAIL runs; 5 other revisions 1 PASS / 1 FAIL), which is why the dashboard calls it flaky. Already listed in the CBRD-28582 EPIC draft as CUBRIDQA-1136."
+}

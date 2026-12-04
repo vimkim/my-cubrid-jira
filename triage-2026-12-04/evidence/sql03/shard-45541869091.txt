@@ -1,0 +1,39 @@
+# run https://github.com/CUBRID/cubrid/actions/runs/45541869091
+# source: http://192.168.1.48:30080/runs/45541869091/sql/shard/<shard>/{build.read,summary_info,artifacts/ctp_log.tgz}
+sha=b4c3d84ba88166e8104dcd3cfcf898b03a4c4415
+mode=debug
+ns=pr
+run_id=45541869091
+run_attempt=1
+built_at=1795578446
+recipe=cubridci/cubridci:develop|-m optdebug
+workflow=gha-ci
+
+## main.info
+build:11.5.0.3060-b4c3d84
+version:64bit
+os:linux
+category:sql
+elapse_time:573559
+success:2918
+fail:8
+total:2926
+execute_case:2926
+totalTime:573559
+end_time:2026-11-25 13:53:48
+result_path:/home/cubrid-testtools/CTP/sql/result/y2026/m11/schedule_linux_sql_64bit_2513440690_11.5.0.3060-b4c3d84
+cubrid_rel:CUBRID 11.5.0 (11.5.0.3060-b4c3d84) (64bit optdebug build for Linux) (Nov 25 2026 12:44:40)
+user:root
+machine:10.233.111.86
+
+## failed TCs in execution order (result-file mtimes; ctp keeps only failed TC files)
+13:44:50 _13_issues/_12_1h/bug_bts_6597.result
+13:44:53 _13_issues/_12_1h/bug_bts_6761.result
+13:45:01 _13_issues/_12_1h/bug_bts_7124.result
+13:45:16 _13_issues/_12_2h/bug_bts_10185.result
+13:46:06 _13_issues/_13_2h/bug_bts_12608_string.result
+13:46:53 _13_issues/_14_1h/bug_bts_8015.result
+13:47:19 _13_issues/_17_1h/cbrd_21331.result
+13:52:59 _14_mysql_compatibility_2/_01_string_functions/_016_insert.result
+
+## all .err files with cores

@@ -1,0 +1,47 @@
+# run https://github.com/CUBRID/cubrid/actions/runs/45938510576
+# source: http://192.168.1.48:30080/runs/45938510576/sql/shard/<shard>/{build.read,summary_info,artifacts/ctp_log.tgz}
+sha=d03cff27d1dda344984c2df364155636496f98f0
+mode=debug
+ns=pr
+run_id=45938510576
+run_attempt=1
+built_at=1795752986
+recipe=cubridci/cubridci:develop|-m optdebug
+workflow=gha-ci
+
+## main.info
+build:11.5.0.3070-d03cff2
+version:64bit
+os:linux
+category:sql
+elapse_time:575031
+success:2934
+fail:15
+total:2949
+execute_case:2949
+totalTime:575031
+end_time:2026-11-27 14:34:41
+result_path:/home/cubrid-testtools/CTP/sql/result/y2026/m11/schedule_linux_sql_64bit_2714244687_11.5.0.3070-d03cff2
+cubrid_rel:CUBRID 11.5.0 (11.5.0.3070-d03cff2) (64bit optdebug build for Linux) (Nov 27 2026 13:13:55)
+user:root
+machine:10.233.104.100
+
+## failed TCs in execution order (result-file mtimes; ctp keeps only failed TC files)
+14:31:41 _13_issues/_26_2h/cbrd_27611.result
+14:33:31 _13_issues/_26_2h/cbrd_28137.result <-- .err: core.1060 [cub_server] Core dumped in btree_select_visible_object_for_range_scan at src/storage/btree.c:32165
+14:33:41 _13_issues/_26_2h/cbrd_28138.result
+14:33:42 _13_issues/_26_2h/cbrd_28153.result
+14:33:42 _13_issues/_26_2h/cbrd_28154.result
+14:33:42 _13_issues/_26_2h/cbrd_28155.result
+14:33:42 _13_issues/_26_2h/cbrd_28174.result
+14:33:42 _13_issues/_26_2h/cbrd_28202.result
+14:33:42 _13_issues/_26_2h/cbrd_28247.result
+14:33:43 _13_issues/_26_2h/cbrd_28295.result
+14:33:43 _13_issues/_26_2h/cbrd_28321.result
+14:33:44 _14_mysql_compatibility_2/_01_string_functions/_014_repeat.result
+14:33:45 _14_mysql_compatibility_2/_01_string_functions/_015_substring_index.result
+14:33:47 _14_mysql_compatibility_2/_01_string_functions/_016_insert.result
+14:33:47 _14_mysql_compatibility_2/_01_string_functions/_017_md5.result
+
+## all .err files with cores
+_13_issues/_26_2h/cbrd_28137.err: core.1060 [cub_server] Core dumped in btree_select_visible_object_for_range_scan at src/storage/btree.c:32165

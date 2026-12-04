@@ -1,0 +1,35 @@
+# run https://github.com/CUBRID/cubrid/actions/runs/46849796390
+# source: http://192.168.1.48:30080/runs/46849796390/sql/shard/<shard>/{build.read,summary_info,artifacts/ctp_log.tgz}
+sha=21e8194c8228239688f50ca0509cda286b1eba49
+mode=debug
+ns=pr
+run_id=46849796390
+run_attempt=1
+built_at=1796203452
+recipe=cubridci/cubridci:develop|-m optdebug
+workflow=gha-ci
+
+## main.info
+build:11.5.0.3216-21e8194
+version:64bit
+os:linux
+category:sql
+elapse_time:568225
+success:2970
+fail:4
+total:2974
+execute_case:2974
+totalTime:568225
+end_time:2026-12-02 19:27:14
+result_path:/home/cubrid-testtools/CTP/sql/result/y2026/m12/schedule_linux_sql_64bit_0219173763_11.5.0.3216-21e8194
+cubrid_rel:CUBRID 11.5.0 (11.5.0.3216-21e8194) (64bit optdebug build for Linux) (Dec  2 2026 18:20:52)
+user:root
+machine:10.233.111.116
+
+## failed TCs in execution order (result-file mtimes; ctp keeps only failed TC files)
+19:25:30 _13_issues/_26_2h/cbrd_27771.result
+19:26:18 _13_issues/_26_2h/cbrd_28372.result
+19:26:20 _13_issues/_26_2h/cbrd_28426.result
+19:26:20 _13_issues/_26_2h/cbrd_28532.result
+
+## all .err files with cores

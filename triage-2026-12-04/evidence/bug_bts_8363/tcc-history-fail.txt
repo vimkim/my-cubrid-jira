@@ -1,0 +1,18 @@
+SEEN_BEFORE: 1 earlier failure snapshots; 2 distinct failed engine commits in this result
+Testcase: CUBRID/cubrid-testcases-private-ex / shell/_06_issues/_12_2h/bug_bts_8363/cases/bug_bts_8363.sh; variant unknown
+Target: run 47250794012 / snapshot 234201 / latest_indexed_failure
+  PR #8826; author @kangmin5505; title: [CBRD-28469] Keep DDL times in the class record and change updated_time only on the objects a DDL names; base: develop; head: cbrd-27913; https://github.com/CUBRID/cubrid/pull/8826
+Scope: all indexed branches; prior verified executions: 1
+Window: 2026-11-20T00:00:00Z through 2026-12-04T07:00:07Z UTC
+Coverage: partial; 3574 enumerated runs; 45155 complete / 58354 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, execution_inventory_unknown, failure_list_only, incomplete_shard, no_observations, not_indexed, ordering_unknown, parse_unsupported, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress, size_limit_exceeded, source_unreachable
+Last synchronized: 2026-12-04T07:04:58Z; generation 2492718
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+Completed UTC         Engine        TC revision   Outcome  Run / snapshot
+2026-12-04T04:08:22Z  c890b561896e  d044d0e58ef3  FAIL     47250794012 / 234201
+  PR #8826; author @kangmin5505; title: [CBRD-28469] Keep DDL times in the class record and change updated_time only on the objects a DDL names; base: develop; head: cbrd-27913; https://github.com/CUBRID/cubrid/pull/8826
+  http://192.168.1.48:30080/runs/47250794012/shell/shard/20/test-results/linux_shell_64bit_optdebug.xml
+2026-11-24T12:59:36Z  d6a7b95c2bab  f9cd84414ad7  FAIL     45361896291 / 142115
+  PR #7374; author @youngjun9072; title: [CBRD-26246] Add HA replication option support; base: develop; head: feature/CBRD-26246-develop; https://github.com/CUBRID/cubrid/pull/7374
+  http://192.168.1.48:30080/runs/45361896291/shell/shard/17/test-results/linux_shell_64bit_optdebug.xml

@@ -1,0 +1,146 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "sql/_13_issues/_26_2h/cases/cbrd_28551.sql",
+  "commit": null,
+  "id": "sql:sql/_13_issues/_26_2h/cases/cbrd_28551.sql",
+  "repository": "CUBRID/cubrid-testcases",
+  "suite": "sql",
+  "path": "sql/_13_issues/_26_2h/cases/cbrd_28551.sql",
+  "short_name": "cbrd_28551",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_13_issues/_26_2h/cases/cbrd_28551.sql",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases",
+    "path": "sql/_13_issues/_26_2h/cases/cbrd_28551.sql",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_13_issues/_26_2h/cases/cbrd_28551.sql",
+    "source": "github_graphql",
+    "commit_sha": "4beee8cd336e86a8c53b1cd0ba5bbfb543949920",
+    "commit_short_sha": "4beee8cd33",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases/commit/4beee8cd336e86a8c53b1cd0ba5bbfb543949920",
+    "commit_title": "[CBRD-28551] Add sql testcase for MIN/MAX at the bound of an index wh…",
+    "date": "2026-12-02T10:54:39Z",
+    "author_login": "",
+    "author_name": "SOHEE_JUNG",
+    "author_url": null,
+    "via_bot": "cubrid-tc-sync-bot[bot]",
+    "pr": {
+      "number": 4614,
+      "title": "[CBRD-28551] Add sql testcase for MIN/MAX at the bound of an index whose first column is NULL",
+      "url": "https://github.com/CUBRID/cubrid-testcases/pull/4614",
+      "state": "merged",
+      "merged_at": "2026-12-02T10:54:39Z",
+      "head_ref": "tc/pr-8869"
+    },
+    "engine_pr": {
+      "number": 8869,
+      "repository": "CUBRID/cubrid",
+      "url": "https://github.com/CUBRID/cubrid/pull/8869"
+    }
+  },
+  "classification": "flaky",
+  "recommended_action": "RERUN",
+  "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Strict Flaky TC입니다 (최근 14일 혼재 1건, 실패 3회 / 통과 168회, 실패율 1.8%, 3개 PR).",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": [],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 3,
+    "passes": 168,
+    "fail_rate": 0.0175,
+    "recent_fails": 3,
+    "recent_passes": 166,
+    "recent_fail_rate": 0.0178,
+    "runs": 3,
+    "pr_count": 3,
+    "prs": [
+      {
+        "number": 8903,
+        "author": "vimkim",
+        "head_ref": "CBRD-28578",
+        "url": "https://github.com/CUBRID/cubrid/pull/8903"
+      },
+      {
+        "number": 8900,
+        "author": "hgryoo",
+        "head_ref": "CBRD-28581",
+        "url": "https://github.com/CUBRID/cubrid/pull/8900"
+      },
+      {
+        "number": 8052,
+        "author": "youngjun9072",
+        "head_ref": "feature/CBRD-27508-parallel-applylogdb-writeset",
+        "url": "https://github.com/CUBRID/cubrid/pull/8052"
+      }
+    ],
+    "flaky_groups": 1,
+    "pass_runs_on_fail_sha": 1,
+    "first_seen": "2026-12-03T05:43:22Z",
+    "last_seen": "2026-12-04T03:02:08Z",
+    "sample_runs": [
+      {
+        "run_id": 47248861591,
+        "suite": "sql",
+        "shard": "03",
+        "completed_at": "2026-12-04T03:02:08Z",
+        "engine_sha": "efdeb6432d",
+        "pr_number": 8052,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47248861591"
+      },
+      {
+        "run_id": 47040810609,
+        "suite": "sql",
+        "shard": "03",
+        "completed_at": "2026-12-03T08:39:02Z",
+        "engine_sha": "fff09de167",
+        "pr_number": 8900,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47040810609"
+      },
+      {
+        "run_id": 47034509086,
+        "suite": "sql",
+        "shard": "03",
+        "completed_at": "2026-12-03T05:43:22Z",
+        "engine_sha": "100f0d65cf",
+        "pr_number": 8903,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47034509086"
+      }
+    ],
+    "direct_shas": []
+  },
+  "meta": {
+    "generated_at": "2026-12-04T07:12:42Z",
+    "duration_ms": 40349,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-04T07:03:46Z",
+    "tcc_mtime": "2026-12-04T07:04:56Z",
+    "tcr_mtime": "2026-12-03T06:55:35Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-03T06:51:45Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 46,
+    "tc_history_total": 473,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 473
+  }
+}

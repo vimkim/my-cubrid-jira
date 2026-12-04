@@ -1,0 +1,39 @@
+# run https://github.com/CUBRID/cubrid/actions/runs/45580684694
+# source: http://192.168.1.48:30080/runs/45580684694/sql/shard/<shard>/{build.read,summary_info,artifacts/ctp_log.tgz}
+sha=5fc0f13199188cb8987518f9503c0820848e505e
+mode=debug
+ns=pr
+run_id=45580684694
+run_attempt=1
+built_at=1795597125
+recipe=cubridci/cubridci:develop|-m optdebug
+workflow=gha-ci
+
+## main.info
+build:11.5.0.3066-5fc0f13
+version:64bit
+os:linux
+category:sql
+elapse_time:574991
+success:2939
+fail:7
+total:2946
+execute_case:2946
+totalTime:574991
+end_time:2026-11-25 21:44:21
+result_path:/home/cubrid-testtools/CTP/sql/result/y2026/m11/schedule_linux_sql_64bit_2521343147_11.5.0.3066-5fc0f13
+cubrid_rel:CUBRID 11.5.0 (11.5.0.3066-5fc0f13) (64bit optdebug build for Linux) (Nov 25 2026 17:58:02)
+user:root
+machine:10.233.104.193
+
+## failed TCs in execution order (result-file mtimes; ctp keeps only failed TC files)
+21:43:15 _13_issues/_26_2h/cbrd_28321.result <-- .err: core.1060 [cub_server] Core dumped in qdata_check_output_column at src/query/query_opfunc.c:529
+21:43:22 _14_mysql_compatibility_2/_01_string_functions/_014_repeat.result
+21:43:23 _14_mysql_compatibility_2/_01_string_functions/_015_substring_index.result
+21:43:25 _14_mysql_compatibility_2/_01_string_functions/_016_insert.result
+21:43:25 _14_mysql_compatibility_2/_01_string_functions/_017_md5.result
+21:43:26 _14_mysql_compatibility_2/_01_string_functions/_018_space.result
+21:43:26 _14_mysql_compatibility_2/_01_string_functions/_019_elt.result
+
+## all .err files with cores
+_13_issues/_26_2h/cbrd_28321.err: core.1060 [cub_server] Core dumped in qdata_check_output_column at src/query/query_opfunc.c:529

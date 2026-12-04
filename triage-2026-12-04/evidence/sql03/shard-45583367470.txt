@@ -1,0 +1,44 @@
+# run https://github.com/CUBRID/cubrid/actions/runs/45583367470
+# source: http://192.168.1.48:30080/runs/45583367470/sql/shard/<shard>/{build.read,summary_info,artifacts/ctp_log.tgz}
+sha=9cf692a080bc9cc5ee4fa1b927c1fe3eec0162a3
+mode=debug
+ns=pr
+run_id=45583367470
+run_attempt=1
+built_at=1795598169
+recipe=cubridci/cubridci:develop|-m optdebug
+workflow=gha-ci
+
+## main.info
+build:11.5.0.3064-9cf692a
+version:64bit
+os:linux
+category:sql
+elapse_time:576659
+success:2936
+fail:12
+total:2948
+execute_case:2948
+totalTime:576659
+end_time:2026-11-25 22:33:14
+result_path:/home/cubrid-testtools/CTP/sql/result/y2026/m11/schedule_linux_sql_64bit_2522231832_11.5.0.3064-9cf692a
+cubrid_rel:CUBRID 11.5.0 (11.5.0.3064-9cf692a) (64bit optdebug build for Linux) (Nov 25 2026 18:15:11)
+user:root
+machine:10.233.111.95
+
+## failed TCs in execution order (result-file mtimes; ctp keeps only failed TC files)
+22:32:04 _13_issues/_26_2h/cbrd_28137.result <-- .err: core.1061 [cub_server] Core dumped in btree_select_visible_object_for_range_scan at src/storage/btree.c:32165
+22:32:14 _13_issues/_26_2h/cbrd_28138.result
+22:32:15 _13_issues/_26_2h/cbrd_28153.result
+22:32:15 _13_issues/_26_2h/cbrd_28154.result
+22:32:15 _13_issues/_26_2h/cbrd_28155.result
+22:32:16 _13_issues/_26_2h/cbrd_28174.result
+22:32:16 _13_issues/_26_2h/cbrd_28202.result
+22:32:16 _13_issues/_26_2h/cbrd_28247.result
+22:32:16 _13_issues/_26_2h/cbrd_28295.result
+22:32:16 _13_issues/_26_2h/cbrd_28321.result
+22:32:18 _14_mysql_compatibility_2/_01_string_functions/_014_repeat.result
+22:32:19 _14_mysql_compatibility_2/_01_string_functions/_015_substring_index.result
+
+## all .err files with cores
+_13_issues/_26_2h/cbrd_28137.err: core.1061 [cub_server] Core dumped in btree_select_visible_object_for_range_scan at src/storage/btree.c:32165

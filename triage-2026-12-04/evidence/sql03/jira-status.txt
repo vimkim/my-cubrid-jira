@@ -1,0 +1,18 @@
+# [CBRD-28394] 순서 의존 select(@r := @r + 1)를 파생 테이블로 감싸고 ORDER BY 컬럼을 select에 두지 않으면 11.2부터 의미 오류, develop에서는 assert로 종료한다
+| Status | Resolved |
+| Resolution | Fixed |
+# [CBRD-28426] Page dead-latch (LATCH TIMEDOUT, debug abort) when a scan runs a subquery or stored function while holding a heap or B-tree page
+| Status | Resolved |
+| Resolution | Fixed |
+# [CBRD-28413] 준비문의 IN 부질의가 semi join 으로 바뀌며 CASE 에 대입된 호스트 변수가 식 컴파일에서 NULL 도메인으로 남아 expr_k_hostvar () 의 도메인 assert 로 abort 함
+| Status | Resolved |
+| Resolution | Fixed |
+# [CBRD-28040] 뷰 INSERT ... SELECT DISTINCT 가 생략 컬럼의 SYS_GUID() DEFAULT 때문에 중복 행을 넣음
+| Status | Resolved |
+| Resolution | Fixed |
+# [CBRD-28532] CREATE TABLE의 self-referencing FK가 참조 컬럼을 검사하지 않아, PK가 아닌 컬럼을 참조해도 생성되고 복합 FK의 컬럼 순서가 바뀐다
+| Status | Closed |
+| Resolution | Fixed |
+# [CBRD-28455] [Regression] OR 의 첫 피연산자가 빈 범위로 접히는 IN·= ANY 부질의이면 WHERE 전체가 거짓으로 접혀 0행이 나옴
+| Status | Closed |
+| Resolution | Fixed |

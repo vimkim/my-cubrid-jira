@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="75" failures="1" errors="0" skipped="0" time="2269.642">
+  <testsuite name="shell" tests="75" failures="1" errors="0" skipped="0" time="2269.642" timestamp="2026-12-04T05:36:58" hostname="cubrid-arc-586zc-runner-4cm8k-workflow">
+    <properties>
+      <property name="ctp_version" value="0.9.2.003"/>
+      <property name="category" value="shell"/>
+      <property name="os" value="linux"/>
+      <property name="cubrid_build" value="11.5.0.3212-648d4c0"/>
+      <property name="bits" value="64bits"/>
+      <property name="testcase_branch" value="develop"/>
+    </properties>
+    <testcase classname="shell/_01_utility/_16_restoredb/itrack_10008/cases" name="shell/_01_utility/_16_restoredb/itrack_10008/cases/itrack_10008.sh" file="cubrid-testcases-private-ex/shell/_01_utility/_16_restoredb/itrack_10008/cases/itrack_10008.sh" time="23.441"></testcase>
+    <testcase classname="shell/_01_utility/_19_loaddb_parameter/with_class_header_para_t/cases" name="shell/_01_utility/_19_loaddb_parameter/with_class_header_para_t/cases/with_class_header_para_t.sh" file="cubrid-testcases-private-ex/shell/_01_utility/_19_loaddb_parameter/with_class_header_para_t/cases/with_class_header_para_t.sh" time="20.278"></testcase>
+    <testcase classname="shell/_01_utility/_38_csql/csql_read/cases" name="shell/_01_utility/_38_csql/csql_read/cases/csql_read.sh" file="cubrid-testcases-private-ex/shell/_01_utility/_38_csql/csql_read/cases/csql_read.sh" time="12.765"></testcase>
+    <testcase classname="shell/_03_itrack/itrack_1002718/cases" name="shell/_03_itrack/itrack_1002718/cases/itrack_1002718.sh" file="cubrid-testcases-private-ex/shell/_03_itrack/itrack_1002718/cases/itrack_1002718.sh" time="16.882"></testcase>
+    <testcase classname="shell/_05_addition/bug_xdbms_sus1468/cases" name="shell/_05_addition/bug_xdbms_sus1468/cases/bug_xdbms_sus1468.sh" file="cubrid-testcases-private-ex/shell/_05_addition/bug_xdbms_sus1468/cases/bug_xdbms_sus1468.sh" time="67.069">
+      <failure message="Test failed" type="TestFailure"><![CDATA[
+EnvIdentify: EnvId=local[parallel-21]
+Hostname: cubrid-arc-586zc-runner-4cm8k-workflow
+bug_xdbms_sus1468-1 : NOK rows_1=10000 rows_2=2000 idx_1=1 idx_2=1 elapse_time_1=104 ms elapse_time_2=23 ms background_archiving=n/y, expected 10000 rows, 1 index each, times as numbers, and background_archiving n/y in paramdump
+14:39:21----/home/cubrid-testcases-private-ex/shell/_05_addition/bug_xdbms_sus1468/cases--- time=66
+============================= CONSOLE OUTPUT =============================
++ . /home/cubrid-testtools/CTP/shell/init_path/init.sh
+++ set -x
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Fri Dec  4 14:38:15 KST 2026)'
+[INFO] TEST START (Fri Dec  4 14:38:15 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_05_addition/bug_xdbms_sus1468/cases
++ cd /home/cubrid-testcases-private-ex/shell/_05_addition/bug_xdbms_sus1468/cases
++ case_no=1
++ full_name=bug_xdbms_sus1468.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1796362695
+++ echo 1796362695
++ begin_time=1796362695
+++ date +%Y-%m-%d
++ date_str=2026-12-04
+++ date +%H:%M:%S
++ time_str=14:38:15
++ echo 14:38:15----/home/cubrid-testcases-private-ex/shell/_05_addition/bug_xdbms_sus1468/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_05_addition/bug_xdbms_sus1468/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo bug_xdbms_sus1468
++ case_name=bug_xdbms_sus1468
++ result_file=bug_xdbms_sus1468.result
++ '[' -f bug_xdbms_sus1468.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f bug_xdbms_sus1468.result ']'
++ rm bug_xdbms_sus1468.result
++ touch bug_xdbms_sus1468.result
++ export OS
++ javac ss_int.java
++ javac TestBackground.java
++ change_db_parameter checkpoint_every_npages=100
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ cp /home/CUBRID/conf/cubrid.conf /home/CUBRID/conf/cubrid.conf.org
++ change_parameter /home/CUBRID/conf/cubrid.conf checkpoint_every_npages=100
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=checkpoint_every_npages=100
++ key=checkpoint_every_npages
++ value=100
+++ echo checkpoint_every_npages
+++ sed 's/^ *//g'
++ key=checkpoint_every_npages
+++ echo checkpoint_every_npages
+++ sed 's/ *$//g'
++ key=checkpoint_every_npages
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' checkpoint_every_npages '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^checkpoint_every_npages *='
++ echo checkpoint_every_npages=100
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ change_db_parameter background_archiving=no
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf background_archiving=no
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=background_archiving=no
++ key=background_archiving
++ value=no
+++ echo background_archiving
+++ sed 's/^ *//g'
++ key=background_archiving
+++ echo background_archiving
+++ sed 's/ *$//g'
++ key=background_archiving
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' background_archiving '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^background_archiving *='
++ echo background_archiving=no
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ cubrid server stop testdb
+@ cubrid server stop: testdb
+++ cubrid server 'testdb' is not running.
+The 'checkpoint_every_npages' parameter at line 53 in file '/home/CUBRID/conf/cubrid.conf' : Deprecated parameter
+Could not connect to master server on localhost
++ cubrid deletedb testdb
+The 'checkpoint_every_npages' parameter at line 53 in file '/home/CUBRID/conf/cubrid.conf' : Deprecated parameter
+The 'checkpoint_every_npages' parameter at line 53 in file '/home/CUBRID/conf/cubrid.conf' : Deprecated parameter
+Database "testdb" is unknown, or the file "databases.txt" cannot be accessed.
++ cubrid_createdb -r -p 122880 testdb
++ csql -S -u dba testdb -c 'create class xoo(a char(1000), b char(1000),c char(1000))'
+The 'checkpoint_every_npages' parameter at line 53 in file '/home/CUBRID/conf/cubrid.conf' : Deprecated parameter
+The 'checkpoint_every_npages' parameter at line 53 in file '/home/CUBRID/conf/cubrid.conf' : Deprecated parameter
+Execute OK. (0.002124 sec) Committed. (0.000087 sec) 
++ cubrid server start testdb
++ cubrid_broker start
+++ cubrid broker status -b
+++ grep broker1
+++ awk '{print $4}'
+The 'checkpoint_every_npages' parameter at line 53 in file '/home/CUBRID/conf/cubrid.conf' : Deprecated parameter
++ port=13091
++ echo '#######################generate data ############################'
+#######################generate data ############################
++ java ss_int 13091
+++ count_rows
+++ csql -u dba testdb -c 'select count(*) from xoo'
+++ awk '/^ *[0-9]+ *$/ {print $1}'
++ rows_1=10000
++ echo '#######################Case 1############################'
+#######################Case 1############################
++ java TestBackground 13091
+++ tr -d '\r'
+++ tail -n 1
++ elapse_time_1=104
+++ count_index
+++ csql -u dba testdb -c 'select count(*) from db_index where index_name = '\''idx_xoo'\'''
+++ awk '/^ *[0-9]+ *$/ {print $1}'
++ idx_1=1
+++ get_param
+++ cubrid paramdump testdb
+++ sed -n 's/^\[.*\] background_archiving=\([yn]\) .*/\1/p'
+The 'checkpoint_every_npages' parameter at line 53 in file '/home/CUBRID/conf/cubrid.conf' : Deprecated parameter
++ param_1=n
++ echo 'rows_1=10000 idx_1=1 elapse_time_1=104 background_archiving=n'
+rows_1=10000 idx_1=1 elapse_time_1=104 background_archiving=n
++ csql -u dba testdb -c 'drop table xoo'
+Execute OK. (0.009465 sec) Committed. (0.000366 sec) 
++ echo '#########################################################'
+#########################################################
++ cubrid server stop testdb
++ change_db_parameter background_archiving=yes
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf background_archiving=yes
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=background_archiving=yes
++ key=background_archiving
++ value=yes
+++ echo background_archiving
+++ sed 's/^ *//g'
++ key=background_archiving
+++ echo background_archiving
+++ sed 's/ *$//g'
++ key=background_archiving
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' background_archiving '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^background_archiving *='
++ echo background_archiving=yes
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ cubrid server start testdb
++ cubrid_broker start
++ echo '#######################Case 2############################'
+#######################Case 2############################
++ echo '#######################generate data ############################'
+#######################generate data ############################
++ csql -u dba testdb -c 'create class xoo(a char(1000), b char(1000),c char(1000))'
+Execute OK. (0.003955 sec) Committed. (0.000233 sec) 
++ java ss_int 13091
+++ count_rows
+++ csql -u dba testdb -c 'select count(*) from xoo'
+++ awk '/^ *[0-9]+ *$/ {print $1}'
++ rows_2=2000
++ java TestBackground 13091
+++ tr -d '\r'
+++ tail -n 1
++ elapse_time_2=23
+++ count_index
+++ csql -u dba testdb -c 'select count(*) from db_index where index_name = '\''idx_xoo'\'''
+++ awk '/^ *[0-9]+ *$/ {print $1}'
++ idx_2=1
+++ get_param
+++ cubrid paramdump testdb
+++ sed -n 's/^\[.*\] background_archiving=\([yn]\) .*/\1/p'
+The 'checkpoint_every_npages' parameter at line 53 in file '/home/CUBRID/conf/cubrid.conf' : Deprecated parameter
++ param_2=y
++ echo '#########################################################'
+#########################################################
++ echo 'rows_2=2000 idx_2=1 elapse_time_2=23 background_archiving=y'
+rows_2=2000 idx_2=1 elapse_time_2=23 background_archiving=y
++ '[' 10000 -eq 10000 ']'
++ '[' 2000 -eq 10000 ']'
++ write_nok 'rows_1=10000 rows_2=2000 idx_1=1 idx_2=1 elapse_time_1=104 ms elapse_time_2=23 ms background_archiving=n/y, expected 10000 rows, 1 index each, times as numbers, and background_archiving n/y in paramdump'
++ '[' -z 'rows_1=10000 rows_2=2000 idx_1=1 idx_2=1 elapse_time_1=104 ms elapse_time_2=23 ms background_archiving=n/y, expected 10000 rows, 1 index each, times as numbers, and background_archiving n/y in paramdump' ']'
++ '[' -f 'rows_1=10000 rows_2=2000 idx_1=1 idx_2=1 elapse_time_1=104 ms elapse_time_2=23 ms background_archiving=n/y, expected 10000 rows, 1 index each, times as numbers, and background_archiving n/y in paramdump' ']'
++ echo '----------------- 1 : NOK' rows_1=10000 rows_2=2000 idx_1=1 idx_2=1 elapse_time_1=104 ms elapse_time_2=23 ms background_archiving=n/y, expected 10000 rows, 1 index each, times as numbers, and background_archiving n/y in paramdump
+----------------- 1 : NOK rows_1=10000 rows_2=2000 idx_1=1 idx_2=1 elapse_time_1=104 ms elapse_time_2=23 ms background_archiving=n/y, expected 10000 rows, 1 index each, times as numbers, and background_archiving n/y in paramdump
++ echo 'bug_xdbms_sus1468-1 : NOK' rows_1=10000 rows_2=2000 idx_1=1 idx_2=1 elapse_time_1=104 ms elapse_time_2=23 ms background_archiving=n/y, expected 10000 rows, 1 index each, times as numbers, and background_archiving n/y in paramdump
++ let 'case_no = case_no + 1'
++ cubrid server stop testdb
++ cubrid deletedb testdb
++ rm -f ss_int.class TestBackground.class 'testdb*' record1.txt record2.txt
++ delete_ini
++ '[' Linux = Windows_NT ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
++ finish
++ rm -f 'userver.err.*'
++ rm -f 'uclient.err.*'
++ rm -f 'client.err.*'
++ rm -rf ./lob
++ cubrid service stop
+@ cubrid broker stop
+++ cubrid broker stop: success
+@ cubrid manager server stop
+++ cubrid manager server is not running.
+@ cubrid master stop
+++ cubrid master stop: success
++ pkill cub
++ '[' 1 -eq 1 ']'
++ count_time
+++ get_curr_second
++++ date +%s
+++ str=1796362761
+++ echo 1796362761
++ end_time=1796362761
++ duration=66
+++ date +%Y-%m-%d
++ date_str=2026-12-04
+++ date +%H:%M:%S
++ time_str=14:39:21
++ echo 14:39:21----/home/cubrid-testcases-private-ex/shell/_05_addition/bug_xdbms_sus1468/cases--- time=66
++ '[' 66 -gt 7200 ']'
++ '[' 66 -gt 3600 ']'
++ '[' 66 -gt 1800 ']'
++ '[' 66 -gt 600 ']'
++ release_broker_sharedmemory
++ '[' Linux == Linux -o Linux == AIX ']'
+++ ipcs
+++ grep root
+++ awk '{print $2}'
++ broker_sid=
++ '[' -n '' ']'
++ delete_ini
++ '[' Linux = Windows_NT ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
++ restore_all_conf
++ restore_db_conf
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
++ restore_broker_conf
++ '[' -f /home/CUBRID/conf/cubrid_broker.conf.org ']'
++ restore_gateway_conf
++ '[' -f /home/CUBRID/conf/cubrid_gateway.conf.org ']'
++ restore_ha_conf
++ '[' -f /home/CUBRID/conf/cubrid_ha.conf.org ']'
+++ date
++ echo '[INFO] TEST STOP (Fri Dec  4 14:39:21 KST 2026)'
+[INFO] TEST STOP (Fri Dec  4 14:39:21 KST 2026)
+]]></failure>
+    </testcase>
+    <testcase classname="shell/_05_addition/bug_xdbms_sus2105/cases" name="shell/_05_addition/bug_xdbms_sus2105/cases/bug_xdbms_sus2105.sh" file="cubrid-testcases-private-ex/shell/_05_addition/bug_xdbms_sus2105/cases/bug_xdbms_sus2105.sh" time="7.245"></testcase>
+    <testcase classname="shell/_05_addition/cubridsus3725/cases" name="shell/_05_addition/cubridsus3725/cases/cubridsus3725.sh" file="cubrid-testcases-private-ex/shell/_05_addition/cubridsus3725/cases/cubridsus3725.sh" time="37.384"></testcase>
+    <testcase classname="shell/_06_issues/_10_1h/bug_3734/cases" name="shell/_06_issues/_10_1h/bug_3734/cases/bug_3734.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_10_1h/bug_3734/cases/bug_3734.sh" time="36.844"></testcase>
+    <testcase classname="shell/_06_issues/_11_1h/bug_bts_2936/cases" name="shell/_06_issues/_11_1h/bug_bts_2936/cases/bug_bts_2936.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_2936/cases/bug_bts_2936.sh" time="19.180"></testcase>
+    <testcase classname="shell/_06_issues/_12_1h/bug_bts_7197/cases" name="shell/_06_issues/_12_1h/bug_bts_7197/cases/bug_bts_7197.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_1h/bug_bts_7197/cases/bug_bts_7197.sh" time="97.030"></testcase>
+    <testcase classname="shell/_06_issues/_12_1h/bug_bts_7532/cases" name="shell/_06_issues/_12_1h/bug_bts_7532/cases/bug_bts_7532.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_1h/bug_bts_7532/cases/bug_bts_7532.sh" time="10.533"></testcase>
+    <testcase classname="shell/_06_issues/_12_1h/bug_bts_7903/cases" name="shell/_06_issues/_12_1h/bug_bts_7903/cases/bug_bts_7903.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_1h/bug_bts_7903/cases/bug_bts_7903.sh" time="17.571"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_10225/cases" name="shell/_06_issues/_12_2h/bug_bts_10225/cases/bug_bts_10225.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_10225/cases/bug_bts_10225.sh" time="5.262"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_6603/cases" name="shell/_06_issues/_12_2h/bug_bts_6603/cases/bug_bts_6603.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_6603/cases/bug_bts_6603.sh" time="1.374"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_7424/cases" name="shell/_06_issues/_12_2h/bug_bts_7424/cases/bug_bts_7424.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_7424/cases/bug_bts_7424.sh" time="7.233"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_7869/cases" name="shell/_06_issues/_12_2h/bug_bts_7869/cases/bug_bts_7869.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_7869/cases/bug_bts_7869.sh" time="8.587"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_8505/cases" name="shell/_06_issues/_12_2h/bug_bts_8505/cases/bug_bts_8505.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_8505/cases/bug_bts_8505.sh" time="11.373"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_9152/cases" name="shell/_06_issues/_12_2h/bug_bts_9152/cases/bug_bts_9152.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_9152/cases/bug_bts_9152.sh" time="10.943"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_9233/cases" name="shell/_06_issues/_12_2h/bug_bts_9233/cases/bug_bts_9233.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_9233/cases/bug_bts_9233.sh" time="10.931"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_9393/cases" name="shell/_06_issues/_12_2h/bug_bts_9393/cases/bug_bts_9393.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_9393/cases/bug_bts_9393.sh" time="20.606"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_9602_2/cases" name="shell/_06_issues/_12_2h/bug_bts_9602_2/cases/bug_bts_9602_2.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_9602_2/cases/bug_bts_9602_2.sh" time="5.023"></testcase>
+    <testcase classname="shell/_06_issues/_13_1h/bug_bts_10053/cases" name="shell/_06_issues/_13_1h/bug_bts_10053/cases/bug_bts_10053.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_13_1h/bug_bts_10053/cases/bug_bts_10053.sh" time="419.570"></testcase>
+    <testcase classname="shell/_06_issues/_13_1h/bug_bts_10519/cases" name="shell/_06_issues/_13_1h/bug_bts_10519/cases/bug_bts_10519.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_13_1h/bug_bts_10519/cases/bug_bts_10519.sh" time="13.107"></testcase>
+    <testcase classname="shell/_06_issues/_13_1h/bug_bts_10851/cases" name="shell/_06_issues/_13_1h/bug_bts_10851/cases/bug_bts_10851.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_13_1h/bug_bts_10851/cases/bug_bts_10851.sh" time="49.963"></testcase>
+    <testcase classname="shell/_06_issues/_13_1h/bug_bts_11550/cases" name="shell/_06_issues/_13_1h/bug_bts_11550/cases/bug_bts_11550.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_13_1h/bug_bts_11550/cases/bug_bts_11550.sh" time="5.244"></testcase>
+    <testcase classname="shell/_06_issues/_13_2h/bug_bts_11612/cases" name="shell/_06_issues/_13_2h/bug_bts_11612/cases/bug_bts_11612.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_13_2h/bug_bts_11612/cases/bug_bts_11612.sh" time="10.312"></testcase>
+    <testcase classname="shell/_06_issues/_14_1h/bug_bts_12920/cases" name="shell/_06_issues/_14_1h/bug_bts_12920/cases/bug_bts_12920.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_14_1h/bug_bts_12920/cases/bug_bts_12920.sh" time="58.089"></testcase>
+    <testcase classname="shell/_06_issues/_14_2h/bug_bts_13578/cases" name="shell/_06_issues/_14_2h/bug_bts_13578/cases/bug_bts_13578.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_14_2h/bug_bts_13578/cases/bug_bts_13578.sh" time="9.788"></testcase>
+    <testcase classname="shell/_06_issues/_14_2h/bug_bts_15330_1/cases" name="shell/_06_issues/_14_2h/bug_bts_15330_1/cases/bug_bts_15330_1.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_14_2h/bug_bts_15330_1/cases/bug_bts_15330_1.sh" time="124.178"></testcase>
+    <testcase classname="shell/_06_issues/_14_2h/bug_bts_15375/cases" name="shell/_06_issues/_14_2h/bug_bts_15375/cases/bug_bts_15375.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_14_2h/bug_bts_15375/cases/bug_bts_15375.sh" time="5.035"></testcase>
+    <testcase classname="shell/_06_issues/_14_2h/bug_bts_6680/cases" name="shell/_06_issues/_14_2h/bug_bts_6680/cases/bug_bts_6680.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_14_2h/bug_bts_6680/cases/bug_bts_6680.sh" time="6.703"></testcase>
+    <testcase classname="shell/_06_issues/_14_2h/bug_bts_9864/cases" name="shell/_06_issues/_14_2h/bug_bts_9864/cases/bug_bts_9864.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_14_2h/bug_bts_9864/cases/bug_bts_9864.sh" time="7.468"></testcase>
+    <testcase classname="shell/_06_issues/_15_1h/bug_bts_15156/cases" name="shell/_06_issues/_15_1h/bug_bts_15156/cases/bug_bts_15156.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_15_1h/bug_bts_15156/cases/bug_bts_15156.sh" time="25.088"></testcase>
+    <testcase classname="shell/_06_issues/_15_1h/bug_bts_15267/cases" name="shell/_06_issues/_15_1h/bug_bts_15267/cases/bug_bts_15267.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_15_1h/bug_bts_15267/cases/bug_bts_15267.sh" time="9.231"></testcase>
+    <testcase classname="shell/_06_issues/_15_1h/bug_bts_15959/cases" name="shell/_06_issues/_15_1h/bug_bts_15959/cases/bug_bts_15959.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_15_1h/bug_bts_15959/cases/bug_bts_15959.sh" time="12.356"></testcase>
+    <testcase classname="shell/_06_issues/_15_1h/bug_bts_16950/cases" name="shell/_06_issues/_15_1h/bug_bts_16950/cases/bug_bts_16950.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_15_1h/bug_bts_16950/cases/bug_bts_16950.sh" time="6.969"></testcase>
+    <testcase classname="shell/_06_issues/_17_1h/cbrd_20759/hide_utls_unloaddb_password/cases" name="shell/_06_issues/_17_1h/cbrd_20759/hide_utls_unloaddb_password/cases/hide_utls_unloaddb_password.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_17_1h/cbrd_20759/hide_utls_unloaddb_password/cases/hide_utls_unloaddb_password.sh" time="91.512"></testcase>
+    <testcase classname="shell/_06_issues/_17_1h/cbrd_21212/backup_restore_db/cases" name="shell/_06_issues/_17_1h/cbrd_21212/backup_restore_db/cases/backup_restore_db.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_17_1h/cbrd_21212/backup_restore_db/cases/backup_restore_db.sh" time="20.295"></testcase>
+    <testcase classname="shell/_06_issues/_19_2h/cbrd_22686/cases" name="shell/_06_issues/_19_2h/cbrd_22686/cases/cbrd_22686.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_19_2h/cbrd_22686/cases/cbrd_22686.sh" time="6.660"></testcase>
+    <testcase classname="shell/_06_issues/_20_1h/cbrd_21879/cases" name="shell/_06_issues/_20_1h/cbrd_21879/cases/cbrd_21879.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_20_1h/cbrd_21879/cases/cbrd_21879.sh" time="16.408"></testcase>
+    <testcase classname="shell/_06_issues/_24_1h/cbrd_24474/cases" name="shell/_06_issues/_24_1h/cbrd_24474/cases/cbrd_24474.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_24_1h/cbrd_24474/cases/cbrd_24474.sh" time="27.368"></testcase>
+    <testcase classname="shell/_06_issues/_24_2h/cbrd_25209/cases" name="shell/_06_issues/_24_2h/cbrd_25209/cases/cbrd_25209.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_24_2h/cbrd_25209/cases/cbrd_25209.sh" time="13.510"></testcase>
+    <testcase classname="shell/_06_issues/_25_1h/cbrd_25840/cases" name="shell/_06_issues/_25_1h/cbrd_25840/cases/cbrd_25840.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_25_1h/cbrd_25840/cases/cbrd_25840.sh" time="9.488"></testcase>
+    <testcase classname="shell/_06_issues/_25_2h/cbrd_26296/cases" name="shell/_06_issues/_25_2h/cbrd_26296/cases/cbrd_26296.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_25_2h/cbrd_26296/cases/cbrd_26296.sh" time="32.040"></testcase>
+    <testcase classname="shell/_06_issues/_26_1h/cbrd_26958/cbrd_26958_cubrid/cases" name="shell/_06_issues/_26_1h/cbrd_26958/cbrd_26958_cubrid/cases/cbrd_26958_cubrid.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26958/cbrd_26958_cubrid/cases/cbrd_26958_cubrid.sh" time="15.274"></testcase>
+    <testcase classname="shell/_06_issues/_26_2h/cbrd_27107_cleanup/cases" name="shell/_06_issues/_26_2h/cbrd_27107_cleanup/cases/cbrd_27107_cleanup.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27107_cleanup/cases/cbrd_27107_cleanup.sh" time="7.522"></testcase>
+    <testcase classname="shell/_06_issues/_26_2h/cbrd_27393/cases" name="shell/_06_issues/_26_2h/cbrd_27393/cases/cbrd_27393.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27393/cases/cbrd_27393.sh" time="14.662"></testcase>
+    <testcase classname="shell/_06_issues/_26_2h/cbrd_28257/cases" name="shell/_06_issues/_26_2h/cbrd_28257/cases/cbrd_28257.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28257/cases/cbrd_28257.sh" time="11.269"></testcase>
+    <testcase classname="shell/_08_shard/_50_cubridsus/bug_bts_10443/cases" name="shell/_08_shard/_50_cubridsus/bug_bts_10443/cases/bug_bts_10443.sh" file="cubrid-testcases-private-ex/shell/_08_shard/_50_cubridsus/bug_bts_10443/cases/bug_bts_10443.sh" time="12.485"></testcase>
+    <testcase classname="shell/_11_codecoverage/system_parameter/broker_file1/cases" name="shell/_11_codecoverage/system_parameter/broker_file1/cases/broker_file1.sh" file="cubrid-testcases-private-ex/shell/_11_codecoverage/system_parameter/broker_file1/cases/broker_file1.sh" time="6.283"></testcase>
+    <testcase classname="shell/_12_javasp/case_log/cases" name="shell/_12_javasp/case_log/cases/case_log.sh" file="cubrid-testcases-private-ex/shell/_12_javasp/case_log/cases/case_log.sh" time="7.712"></testcase>
+    <testcase classname="shell/_21_xa/_09_ora_sample/cases" name="shell/_21_xa/_09_ora_sample/cases/_09_ora_sample.sh" file="cubrid-testcases-private-ex/shell/_21_xa/_09_ora_sample/cases/_09_ora_sample.sh" time="32.550"></testcase>
+    <testcase classname="shell/_23_mysql_compatibility/_01_config/load_unload/cases" name="shell/_23_mysql_compatibility/_01_config/load_unload/cases/load_unload.sh" file="cubrid-testcases-private-ex/shell/_23_mysql_compatibility/_01_config/load_unload/cases/load_unload.sh" time="14.957"></testcase>
+    <testcase classname="shell/_28_features_844/issue_10755_checkdb/_06_checkdb_input_class_negative/cases" name="shell/_28_features_844/issue_10755_checkdb/_06_checkdb_input_class_negative/cases/_06_checkdb_input_class_negative.sh" file="cubrid-testcases-private-ex/shell/_28_features_844/issue_10755_checkdb/_06_checkdb_input_class_negative/cases/_06_checkdb_input_class_negative.sh" time="42.562"></testcase>
+    <testcase classname="shell/_29_features_920/issue_10987_volume/_03_volume_config/cases" name="shell/_29_features_920/issue_10987_volume/_03_volume_config/cases/_03_volume_config.sh" file="cubrid-testcases-private-ex/shell/_29_features_920/issue_10987_volume/_03_volume_config/cases/_03_volume_config.sh" time="46.073"></testcase>
+    <testcase classname="shell/_30_banana_qa/issue_14183_make_tz/make_tz_test/02_add_remove_zone/cases" name="shell/_30_banana_qa/issue_14183_make_tz/make_tz_test/02_add_remove_zone/cases/02_add_remove_zone.sh" file="cubrid-testcases-private-ex/shell/_30_banana_qa/issue_14183_make_tz/make_tz_test/02_add_remove_zone/cases/02_add_remove_zone.sh" time="16.954"></testcase>
+    <testcase classname="shell/_30_banana_qa/issue_20399_create_default/_01_create_default/cases" name="shell/_30_banana_qa/issue_20399_create_default/_01_create_default/cases/_01_create_default.sh" file="cubrid-testcases-private-ex/shell/_30_banana_qa/issue_20399_create_default/_01_create_default/cases/_01_create_default.sh" time="6.755"></testcase>
+    <testcase classname="shell/_35_cherry/issue_21654_server_side_loaddb/cbrd_23338_monetary/cases" name="shell/_35_cherry/issue_21654_server_side_loaddb/cbrd_23338_monetary/cases/cbrd_23338_monetary.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/cbrd_23338_monetary/cases/cbrd_23338_monetary.sh" time="9.580"></testcase>
+    <testcase classname="shell/_35_cherry/issue_21654_server_side_loaddb/cbrd_23375/cases" name="shell/_35_cherry/issue_21654_server_side_loaddb/cbrd_23375/cases/cbrd_23375.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/cbrd_23375/cases/cbrd_23375.sh" time="6.977"></testcase>
+    <testcase classname="shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_01_utility/_17_loaddb/_enhance_1006/cases" name="shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_01_utility/_17_loaddb/_enhance_1006/cases/_enhance_1006.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_01_utility/_17_loaddb/_enhance_1006/cases/_enhance_1006.sh" time="8.023"></testcase>
+    <testcase classname="shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_05_addition/bug_xdbms_sus1433/cases" name="shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_05_addition/bug_xdbms_sus1433/cases/bug_xdbms_sus1433.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_05_addition/bug_xdbms_sus1433/cases/bug_xdbms_sus1433.sh" time="7.203"></testcase>
+    <testcase classname="shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_06_issues/_17_1h/cbrd_20759/hide_utls_cub_admin_loaddb_password/cases" name="shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_06_issues/_17_1h/cbrd_20759/hide_utls_cub_admin_loaddb_password/cases/hide_utls_cub_admin_loaddb_password.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_06_issues/_17_1h/cbrd_20759/hide_utls_cub_admin_loaddb_password/cases/hide_utls_cub_admin_loaddb_password.sh" time="145.949"></testcase>
+    <testcase classname="shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_35_cherry/issue_21506_online_index/cbrd_22477_unload/cases" name="shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_35_cherry/issue_21506_online_index/cbrd_22477_unload/cases/cbrd_22477_unload.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_35_cherry/issue_21506_online_index/cbrd_22477_unload/cases/cbrd_22477_unload.sh" time="152.242"></testcase>
+    <testcase classname="shell/_35_cherry/issue_21654_server_side_loaddb/with_ddl_2/cases" name="shell/_35_cherry/issue_21654_server_side_loaddb/with_ddl_2/cases/with_ddl_2.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/with_ddl_2/cases/with_ddl_2.sh" time="42.278"></testcase>
+    <testcase classname="shell/_35_cherry/issue_22015_QEWC/cci_api/cases" name="shell/_35_cherry/issue_22015_QEWC/cci_api/cases/cci_api.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_22015_QEWC/cci_api/cases/cci_api.sh" time="11.460"></testcase>
+    <testcase classname="shell/_35_cherry/issue_22044/cases" name="shell/_35_cherry/issue_22044/cases/issue_22044.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_22044/cases/issue_22044.sh" time="13.476"></testcase>
+    <testcase classname="shell/_36_damson/cbrd_23608_tde/utility_06/cases" name="shell/_36_damson/cbrd_23608_tde/utility_06/cases/utility_06.sh" file="cubrid-testcases-private-ex/shell/_36_damson/cbrd_23608_tde/utility_06/cases/utility_06.sh" time="2.532"></testcase>
+    <testcase classname="shell/_36_damson/cbrd_23608_tde/utility_09/cases" name="shell/_36_damson/cbrd_23608_tde/utility_09/cases/utility_09.sh" file="cubrid-testcases-private-ex/shell/_36_damson/cbrd_23608_tde/utility_09/cases/utility_09.sh" time="2.802"></testcase>
+    <testcase classname="shell/_37_elderberry/cbrd_23841_flashback/cbrd_24133/cbrd_24133_01/cases" name="shell/_37_elderberry/cbrd_23841_flashback/cbrd_24133/cbrd_24133_01/cases/cbrd_24133_01.sh" file="cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23841_flashback/cbrd_24133/cbrd_24133_01/cases/cbrd_24133_01.sh" time="15.996"></testcase>
+    <testcase classname="shell/_37_elderberry/cbrd_23845_synonym/cbrd_24060/cases" name="shell/_37_elderberry/cbrd_23845_synonym/cbrd_24060/cases/cbrd_24060.sh" file="cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23845_synonym/cbrd_24060/cases/cbrd_24060.sh" time="28.551"></testcase>
+    <testcase classname="shell/_40_guava/cbrd_26610/cases" name="shell/_40_guava/cbrd_26610/cases/cbrd_26610.sh" file="cubrid-testcases-private-ex/shell/_40_guava/cbrd_26610/cases/cbrd_26610.sh" time="33.517"></testcase>
+    <testcase classname="shell/_40_guava/cbrd_26955/cbrd_26955_normal/cases" name="shell/_40_guava/cbrd_26955/cbrd_26955_normal/cases/cbrd_26955_normal.sh" file="cubrid-testcases-private-ex/shell/_40_guava/cbrd_26955/cbrd_26955_normal/cases/cbrd_26955_normal.sh" time="11.737"></testcase>
+    <testcase classname="shell/_40_guava/cbrd_27186_partial_selfref/cases" name="shell/_40_guava/cbrd_27186_partial_selfref/cases/cbrd_27186_partial_selfref.sh" file="cubrid-testcases-private-ex/shell/_40_guava/cbrd_27186_partial_selfref/cases/cbrd_27186_partial_selfref.sh" time="6.479"></testcase>
+    <testcase classname="shell/_40_guava/cbrd_27379/cases" name="shell/_40_guava/cbrd_27379/cases/cbrd_27379.sh" file="cubrid-testcases-private-ex/shell/_40_guava/cbrd_27379/cases/cbrd_27379.sh" time="10.307"></testcase>
+    <testcase classname="shell/_40_guava/cbrd_27547/cbrd_27547_ddl_1/cases" name="shell/_40_guava/cbrd_27547/cbrd_27547_ddl_1/cases/cbrd_27547_ddl_1.sh" file="cubrid-testcases-private-ex/shell/_40_guava/cbrd_27547/cbrd_27547_ddl_1/cases/cbrd_27547_ddl_1.sh" time="72.096"></testcase>
+  </testsuite>
+</testsuites>

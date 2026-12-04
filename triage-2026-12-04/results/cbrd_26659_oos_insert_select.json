@@ -1,0 +1,44 @@
+{
+  "id": "cbrd_26659_oos_insert_select",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_insert_select.sql",
+  "verdict": "existing",
+  "origin_issue": "CBRD-26659",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": "CBRD-28578",
+  "failure_signature": "Error:-581 (ER_DB_NO_MODIFICATIONS)/-493 right after cbrd_26659_oos_fk_actions crashes cub_server (assert pgbuf_fix_debug NEW_PAGE <- file_alloc <- oos_file_alloc_new) in the same sql/09 shard",
+  "relates_with": [
+    "cbrd_26659_oos_large_keys",
+    "cbrd_26659_oos_fk_actions (already tracks CBRD-28578)"
+  ],
+  "dup_candidates": [
+    "CBRD-28578 (covers the crash; open, fix PR #8903 not merged)"
+  ],
+  "proposed_commands": [
+    "cubrid-tcr link sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_insert_select.sql --suite sql --issue CBRD-28578 --relation tracks",
+    "cubrid-jira link CBRD-28582 --type Relates --to CBRD-28578   (once for the pair; then list CBRD-28578 under '기존 이슈로 대응 중인 TC' in the EPIC)"
+  ],
+  "evidence": [
+    "triage-2026-12-04/evidence/cbrd_26659_oos_insert_select/diagnose.json",
+    "triage-2026-12-04/evidence/cbrd_26659_oos_insert_select/tcr-show.txt",
+    "triage-2026-12-04/evidence/cbrd_26659_oos_insert_select/tcc-explain-47070152093.txt",
+    "triage-2026-12-04/evidence/cbrd_26659_oos_insert_select/tcc-explain-47088681090.txt",
+    "triage-2026-12-04/evidence/cbrd_26659_oos_insert_select/tcc-explain-47046909028.txt",
+    "triage-2026-12-04/evidence/cbrd_26659_oos_insert_select/tcc-status.txt",
+    "triage-2026-12-04/evidence/cbrd_26659_oos_insert_select/tcc-history-fail.txt",
+    "triage-2026-12-04/evidence/cbrd_26659_oos_insert_select/evidence-files-3runs.txt",
+    "triage-2026-12-04/evidence/cbrd_26659_oos_insert_select/summary_info-222773.txt",
+    "triage-2026-12-04/evidence/cbrd_26659_oos_insert_select/summary_info-224256.txt",
+    "triage-2026-12-04/evidence/cbrd_26659_oos_insert_select/summary_info-220423.txt",
+    "triage-2026-12-04/evidence/cbrd_26659_oos_insert_select/summary_info-236114-pass.txt",
+    "triage-2026-12-04/evidence/cbrd_26659_oos_insert_select/ctp-log-excerpts-3runs.txt",
+    "triage-2026-12-04/evidence/cbrd_26659_oos_insert_select/core-stack-47070152093.txt",
+    "triage-2026-12-04/evidence/cbrd_26659_oos_insert_select/pr-files-oos-check.txt",
+    "triage-2026-12-04/evidence/cbrd_26659_oos_insert_select/jira-CBRD-28578.txt"
+  ],
+  "notes": "Collateral of the CBRD-28578 cub_server crash, not TC flakiness. In all 3 failing runs (shard sql/09; PR #8853 x2, PR #8908; all base develop, optdebug), the preceding case cbrd_26659_oos_fk_actions.sql runs ~6.2-6.6 s (vs 0.57 s on a pass) and its .err holds 'core.N [cub_server] Core dumped in pgbuf_fix_debug at page_buffer.c:2527' with stack pgbuf_fix_debug <- file_alloc <- oos_file_alloc_new <- oos_alloc_page_with_reclaim <- oos_find_best_page <- oos_insert_many <- heap_oos_insert_serialized_values <- locator_insert_force: the CBRD-28578 signature (fk_actions already tracks CBRD-28578 in TCR). The next cases then get Error:-581 (ER_DB_NO_MODIFICATIONS) / -493 and some run 0 ms while the server restarts; the nok cascade covers 2 cases (run 47070152093), 11 cases (47088681090) or 18 cases (47046909028) after fk_actions, so insert_select and large_keys (alphabetically next) are hit every time. Neither PR touches OOS/page buffer/file manager/vacuum code; all 3 engines contain develop fc874e82 (the base of the first CBRD-28578 crash, run 46882227666). Fix PR #8903 ([CBRD-28578] Drop stale OOS bestspace hints of a destroyed file) is open, not merged, so every develop engine is exposed. Strict-flaky marker on the dashboard comes from run 47070152093: same engine 70ffe573 + TC 68d56dec FAIL (snapshot 222773) then PASS on rerun (snapshot 233100), which matches the intermittent crash. Why 'needs analysis': no TCR link/note on these two TCs; only fk_actions was linked to CBRD-28578. Prefer a 'tracks' link over a collateral note, because a note expires on the next crash and the crash recurs until #8903 merges. Optional: other cbrd_26659 cases in the same cascade (lob_copy .. update) failed in 1-2 of these runs and may enter the queue later; they could get the same link. cubrid-oos-context not consulted: the verdict does not depend on OOS spec behavior."
+}

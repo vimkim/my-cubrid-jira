@@ -1,0 +1,50 @@
+# run https://github.com/CUBRID/cubrid/actions/runs/46847984677
+# source: http://192.168.1.48:30080/runs/46847984677/sql/shard/<shard>/{build.read,summary_info,artifacts/ctp_log.tgz}
+sha=98a60c196427d6b8d08433c11855c5071b167af0
+mode=debug
+ns=pr
+run_id=46847984677
+run_attempt=1
+built_at=1796202823
+recipe=cubridci/cubridci:develop|-m optdebug
+workflow=gha-ci
+
+## main.info
+build:11.5.0.3148-98a60c1
+version:64bit
+os:linux
+category:sql
+elapse_time:627361
+success:2962
+fail:16
+total:2978
+execute_case:2978
+totalTime:627361
+end_time:2026-12-02 19:13:00
+result_path:/home/cubrid-testtools/CTP/sql/result/y2026/m12/schedule_linux_sql_64bit_021901496_11.5.0.3148-98a60c1
+cubrid_rel:CUBRID 11.5.0 (11.5.0.3148-98a60c1) (64bit optdebug build for Linux) (Dec  2 2026 18:10:13)
+user:root
+machine:10.233.111.6
+
+## failed TCs in execution order (result-file mtimes; ctp keeps only failed TC files)
+19:02:24 _13_issues/_12_1h/bug_6947_02_select.result
+19:02:24 _13_issues/_12_1h/bug_6947_02_select_dt.result
+19:06:04 _13_issues/_24_2h/cbrd_24795.result
+19:08:19 _13_issues/_26_2h/cbrd_27483_outer_join.result
+19:08:50 _13_issues/_26_2h/cbrd_27606.result
+19:10:13 _13_issues/_26_2h/cbrd_27771.result
+19:10:50 _13_issues/_26_2h/cbrd_28040.result <-- .err: core.1060 [cub_server] Core dumped in qdata_check_output_column at src/query/query_opfunc.c:529
+19:11:10 _13_issues/_26_2h/cbrd_28082.result
+19:11:27 _13_issues/_26_2h/cbrd_28228.result
+19:11:28 _13_issues/_26_2h/cbrd_28372.result
+19:11:31 _13_issues/_26_2h/cbrd_28413.result <-- .err: core.1863 [cub_server] Core dumped in expr_k_hostvar at src/query/expr_compile.c:1451
+19:11:38 _13_issues/_26_2h/cbrd_28426.result
+19:11:43 _13_issues/_26_2h/cbrd_28452.result
+19:11:46 _13_issues/_26_2h/cbrd_28500.result <-- .err: core.2116 [cub_server] Core dumped in qdata_copy_to_accumulator at src/compat/dbtype_function.i:2386
+19:11:51 _13_issues/_26_2h/cbrd_28532.result
+19:12:31 _14_mysql_compatibility_2/_04_table_related/_03_drop_triggers_with_table/_001_drop_simple_tables.result
+
+## all .err files with cores
+_13_issues/_26_2h/cbrd_28040.err: core.1060 [cub_server] Core dumped in qdata_check_output_column at src/query/query_opfunc.c:529
+_13_issues/_26_2h/cbrd_28413.err: core.1863 [cub_server] Core dumped in expr_k_hostvar at src/query/expr_compile.c:1451
+_13_issues/_26_2h/cbrd_28500.err: core.2116 [cub_server] Core dumped in qdata_copy_to_accumulator at src/compat/dbtype_function.i:2386

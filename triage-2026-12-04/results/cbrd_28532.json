@@ -1,0 +1,48 @@
+{
+  "id": "cbrd_28532",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_13_issues/_26_2h/cases/cbrd_28532.sql",
+  "verdict": "pr_caused",
+  "origin_issue": "CBRD-28532",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "Collateral -581/-493/-494 after another _26_2h TC (cbrd_28394 or cbrd_28426, earlier cbrd_28040/28413/28500) cored cub_server in shard sql/03 on a PR engine lacking that crasher's fix; the run engines contain this TC's own fix 34eda32fe0 except where noted",
+  "relates_with": [
+    "_014_repeat",
+    "_015_substring_index",
+    "_016_insert",
+    "cbrd_28426",
+    "cbrd_28413",
+    "cbrd_28452",
+    "cbrd_28455",
+    "cbrd_28549",
+    "cbrd_28551",
+    "cbrd_28552"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28532.sql --suite sql --reason collateral --ref run:47248861591 --body 'No new JIRA issue (CBRD-28582 sweep 2026-12-04): not flaky, collateral in shard sql/03. Latest failure run 47248861591 (PR #8052, engine efdeb6432d): cbrd_28426 Case 17 aborted cub_server; the engine lacks the second CBRD-28426 fix 81da1ce21e (#8887). This TC ran next and failed with -581/-493. In every failure since 2026-11-20 an earlier TC cored cub_server on a PR engine lacking the develop fix of that TC, or the engine lacked the fix for this TC itself. Run 46849796390 (PR #8688, engine 21e8194c82, no core) is its own pre-fix answer: the self-referencing FK is accepted instead of -920. That engine lacks 34eda32fe0. Action: rebase the PR onto develop; a rerun alone may pass only because the server restarts in time.'",
+    "cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28532.sql --suite sql --issue CBRD-28532 --relation origin   # optional: records the TC's origin issue"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/crasher-table.md",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/fix-ancestry.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/failing-runs-map.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/mixed-sha-groups.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/rerun-47086909488.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/tcr-show.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/shard-47034509086.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/shard-47040810609.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/shard-47248861591.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/diagnose-cbrd_28532.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/h-cbrd_28532.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/hall-cbrd_28532.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/nocore-diffs.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-04/triage-2026-12-04/evidence/sql03/victim-errors-47248861591.txt"
+  ],
+  "notes": "No TCR note exists. Failing runs since 2026-11-20 (9): 46844322978 (2026-12-02T09:06Z, PR #8885, engine 7c8c3b966a): cbrd_28040 core then cbrd_28413 core; engine lacks 11af1ecdd9 and 86811ab6d2; 46847984677 (2026-12-02T10:13Z, PR #8754, engine 98a60c1964): cbrd_28040, cbrd_28413, cbrd_28500 cores; engine lacks 11af1ecdd9, 86811ab6d2, 53e3c88a1e; 46849796390 (2026-12-02T10:27Z, PR #8688, engine 21e8194c82): no core; cbrd_28426/cbrd_28532 give their pre-fix answers; engine lacks 2c48c513d8 and 34eda32fe0; 46879264308 (2026-12-02T14:50Z, PR #8889, engine d8ddca3888): cbrd_28040 core then cbrd_28413 core; engine lacks 11af1ecdd9 and 86811ab6d2; 47005944428 (2026-12-03T01:04Z, PR #8886, engine 16ee410b04): cbrd_28500 core; engine lacks 53e3c88a1e; 47011436532 (2026-12-03T01:43Z, PR #8886, engine fcb1228157): cbrd_28500 core; engine lacks 53e3c88a1e; 47034509086 (2026-12-03T05:43Z, PR #8903, engine 100f0d65cf): cbrd_28394 core; engine lacks 825613235c (CBRD-28394); has every victim fix; 47040810609 (2026-12-03T08:39Z, PR #8900, engine fff09de167): cbrd_28394 core; engine lacks 825613235c; has every victim fix; 47248861591 (2026-12-04T03:02Z, PR #8052, engine efdeb6432d): cbrd_28426 Case 17 core (eval_pred); engine lacks 81da1ce21e (CBRD-28426 #8887); has every victim fix. Q4: not a crasher. No .err with a core belongs to this TC in any run (crasher-table.md). Its TC (08fcf36094 (#4602, 2026-12-02T03:14Z)) merged together with its engine fix 34eda32fe0 (#8861), and the engines of the 2026-12-03/04 failures contain that fix (fix-ancestry.txt), so the failures are collateral. Strict-flaky group fff09de167/29fb3f6d01 = PR #8900: FAIL in 47040810609 shard 03, PASS in its rerun 47086909488 shard 00, where cbrd_28394 cored again but the server was back before this TC ran (rerun-47086909488.txt)."
+}

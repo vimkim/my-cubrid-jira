@@ -1,0 +1,37 @@
+# run 47086909488 = rerun of 47040810609 (PR #8900, engine fff09de167); source http://192.168.1.48:30080/runs/47086909488/sql/shard/00/
+## build.read
+sha=fff09de1678ff2c5d1a0febbdb558d35ca767aa8
+mode=debug
+ns=pr
+run_id=47040810609
+run_attempt=1
+built_at=1796275140
+recipe=cubridci/cubridci:develop|-m optdebug
+workflow=gha-ci
+## summary_info head
+total:2694
+success:2693
+fail:1
+totalTime:585293ms
+SiteRunTimes:1times
+## outcomes of relevant TCs in summary_info
+/home/cubrid-testcases/sql/_14_mysql_compatibility_2/_01_string_functions/cases/_014_repeat.sql:ok    198ms
+/home/cubrid-testcases/sql/_14_mysql_compatibility_2/_01_string_functions/cases/_015_substring_index.sql:ok    261ms
+/home/cubrid-testcases/sql/_14_mysql_compatibility_2/_01_string_functions/cases/_016_insert.sql:ok    269ms
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28394.sql:nok    3333ms
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28413.sql:ok    67ms
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28426.sql:ok    1960ms
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28452.sql:ok    340ms
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28455.sql:ok    66ms
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28500.sql:ok    19ms
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28532.sql:ok    126ms
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28549.sql:ok    105ms
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28551.sql:ok    3260ms
+/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28552.sql:ok    124ms
+## cores
+core.1059 [cub_server] Core dumped in qfile_slot_get_column_data at src/compat/dbtype_function.i:2381
+## execution order hint: line numbers in summary_info
+1477:/home/cubrid-testcases/sql/_14_mysql_compatibility_2/_01_string_functions/cases/_014_repeat.sql:ok    198ms
+1721:/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28394.sql:nok    3333ms
+1722:/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28413.sql:ok    67ms
+1723:/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28426.sql:ok    1960ms

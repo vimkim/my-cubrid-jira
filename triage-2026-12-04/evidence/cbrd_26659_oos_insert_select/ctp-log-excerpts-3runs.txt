@@ -1,0 +1,207 @@
+===== run 47070152093
+--- fk_actions.err
+CORE_DIR:/home/CUBRID
+core.1059 [cub_server] Core dumped in pgbuf_fix_debug at src/storage/page_buffer.c:2527
+==================core.1059==================
+#0  0x00007ff2f468556f in raise () from /lib64/libc.so.6
+#1  0x00007ff2f466fee5 in abort () from /lib64/libc.so.6
+#2  0x000056352686e9dc in abort_handler (signo=6, siginfo=<optimized out>, 
+        __PRETTY_FUNCTION__ = "void abort_handler(int, siginfo_t*, void*)"
+#3  <signal handler called>
+#4  0x00007ff2f468556f in raise () from /lib64/libc.so.6
+#5  0x00007ff2f466fee5 in abort () from /lib64/libc.so.6
+#6  0x00007ff2f466fdb9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+#7  0x00007ff2f467dc66 in __assert_fail () from /lib64/libc.so.6
+#8  0x00007ff2f67b6dbd in pgbuf_fix_debug (
+    request_mode=request_mode@entry=PGBUF_LATCH_WRITE, 
+    condition=<optimized out>, condition@entry=PGBUF_UNCONDITIONAL_LATCH, 
+        pgbuf_hit = <optimized out>
+        __PRETTY_FUNCTION__ = "char* pgbuf_fix_debug(THREAD_ENTRY*, const VPID*, PAGE_FETCH_MODE, PGBUF_LATCH_MODE, PGBUF_LATCH_CONDITION, const char*, int, const char*)"
+        __func__ = "pgbuf_fix_debug"
+#9  0x00007ff2f672c156 in file_alloc (thread_p=thread_p@entry=0x7ff2f24e3ff8, 
+    f_init=f_init@entry=0x7ff2f678e7c0 <oos_vpid_init_new(THREAD_ENTRY*, PAGE_PTR, void*)>, f_init_args=f_init_args@entry=0x7ff1ce7f4d64, 
+        __PRETTY_FUNCTION__ = "int file_alloc(THREAD_ENTRY*, const VFID*, FILE_INIT_PAGE_FUNC, void*, VPID*, char**)"
+        __func__ = "file_alloc"
+#10 0x00007ff2f6795d12 in oos_file_alloc_new (vpid_out=..., oos_vfid=..., 
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3157
+        __func__ = "oos_file_alloc_new"
+--- insert_select diff
+2c2
+< 0
+---
+> Error:-581
+4c4
+< 0
+---
+> Error:-581
+6c6
+< 4
+---
+> Error:-493
+8c8
+< 0
+---
+> Error:-581
+10c10
+< 0
+---
+> Error:-581
+--- large_keys diff
+2c2
+< 0
+---
+> Error:-581
+4c4
+< 0
+---
+> Error:-581
+10c10
+< 0
+---
+> Error:-581
+12c12
+< 2
+---
+> Error:-493
+14,17c14
+< id    note    octet_length(k)    md5(k)    
+< 1     101     5107     f05f6d4dcd6495f577b8e3709cd416a4     
+< 2     202     5107     df966252cfee34d47005bbcfdbd263d6     
+===== run 47088681090
+--- fk_actions.err
+CORE_DIR:/home/CUBRID
+core.1061 [cub_server] Core dumped in pgbuf_fix_debug at src/storage/page_buffer.c:2527
+==================core.1061==================
+#0  0x00007f1cdf6a956f in raise () from /lib64/libc.so.6
+#1  0x00007f1cdf693ee5 in abort () from /lib64/libc.so.6
+#2  0x000055e14ffa09dc in abort_handler (signo=6, siginfo=<optimized out>, 
+        __PRETTY_FUNCTION__ = "void abort_handler(int, siginfo_t*, void*)"
+#3  <signal handler called>
+#4  0x00007f1cdf6a956f in raise () from /lib64/libc.so.6
+#5  0x00007f1cdf693ee5 in abort () from /lib64/libc.so.6
+#6  0x00007f1cdf693db9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+#7  0x00007f1cdf6a1c66 in __assert_fail () from /lib64/libc.so.6
+#8  0x00007f1ce17dae4d in pgbuf_fix_debug (
+    request_mode=request_mode@entry=PGBUF_LATCH_WRITE, 
+    condition=<optimized out>, condition@entry=PGBUF_UNCONDITIONAL_LATCH, 
+        pgbuf_hit = <optimized out>
+        __PRETTY_FUNCTION__ = "char* pgbuf_fix_debug(THREAD_ENTRY*, const VPID*, PAGE_FETCH_MODE, PGBUF_LATCH_MODE, PGBUF_LATCH_CONDITION, const char*, int, const char*)"
+        __func__ = "pgbuf_fix_debug"
+#9  0x00007f1ce17501e6 in file_alloc (thread_p=thread_p@entry=0x7f1cdd508ad8, 
+    f_init=f_init@entry=0x7f1ce17b2850 <oos_vpid_init_new(THREAD_ENTRY*, PAGE_PTR, void*)>, f_init_args=f_init_args@entry=0x7f1bc27f4d64, 
+        __PRETTY_FUNCTION__ = "int file_alloc(THREAD_ENTRY*, const VFID*, FILE_INIT_PAGE_FUNC, void*, VPID*, char**)"
+        __func__ = "file_alloc"
+#10 0x00007f1ce17b9da2 in oos_file_alloc_new (vpid_out=..., oos_vfid=..., 
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3157
+        __func__ = "oos_file_alloc_new"
+--- insert_select diff
+2c2
+< 0
+---
+> Error:-581
+4c4
+< 0
+---
+> Error:-581
+6c6
+< 4
+---
+> Error:-493
+8c8
+< 0
+---
+> Error:-581
+10c10
+< 0
+---
+> Error:-581
+--- large_keys diff
+2c2
+< 0
+---
+> Error:-581
+4c4
+< 0
+---
+> Error:-581
+10c10
+< 0
+---
+> Error:-581
+12c12
+< 2
+---
+> Error:-493
+14,17c14
+< id    note    octet_length(k)    md5(k)    
+< 1     101     5107     f05f6d4dcd6495f577b8e3709cd416a4     
+< 2     202     5107     df966252cfee34d47005bbcfdbd263d6     
+===== run 47046909028
+--- fk_actions.err
+CORE_DIR:/home/CUBRID
+core.1080 [cub_server] Core dumped in pgbuf_fix_debug at src/storage/page_buffer.c:2527
+==================core.1080==================
+#0  0x00007f0af94c856f in raise () from /lib64/libc.so.6
+#1  0x00007f0af94b2ee5 in abort () from /lib64/libc.so.6
+#2  0x00005612752429dc in abort_handler (signo=6, siginfo=<optimized out>, 
+        __PRETTY_FUNCTION__ = "void abort_handler(int, siginfo_t*, void*)"
+#3  <signal handler called>
+#4  0x00007f0af94c856f in raise () from /lib64/libc.so.6
+#5  0x00007f0af94b2ee5 in abort () from /lib64/libc.so.6
+#6  0x00007f0af94b2db9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+#7  0x00007f0af94c0c66 in __assert_fail () from /lib64/libc.so.6
+#8  0x00007f0afb5f954d in pgbuf_fix_debug (
+    request_mode=request_mode@entry=PGBUF_LATCH_WRITE, 
+    condition=<optimized out>, condition@entry=PGBUF_UNCONDITIONAL_LATCH, 
+        pgbuf_hit = <optimized out>
+        __PRETTY_FUNCTION__ = "char* pgbuf_fix_debug(THREAD_ENTRY*, const VPID*, PAGE_FETCH_MODE, PGBUF_LATCH_MODE, PGBUF_LATCH_CONDITION, const char*, int, const char*)"
+        __func__ = "pgbuf_fix_debug"
+#9  0x00007f0afb56e8e6 in file_alloc (thread_p=thread_p@entry=0x7f0af7327ad8, 
+    f_init=f_init@entry=0x7f0afb5d0f50 <oos_vpid_init_new(THREAD_ENTRY*, PAGE_PTR, void*)>, f_init_args=f_init_args@entry=0x7f09dfff7d64, 
+        __PRETTY_FUNCTION__ = "int file_alloc(THREAD_ENTRY*, const VFID*, FILE_INIT_PAGE_FUNC, void*, VPID*, char**)"
+        __func__ = "file_alloc"
+#10 0x00007f0afb5d84a2 in oos_file_alloc_new (vpid_out=..., oos_vfid=..., 
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3157
+        __func__ = "oos_file_alloc_new"
+--- insert_select diff
+2c2
+< 0
+---
+> Error:-581
+4c4
+< 0
+---
+> Error:-581
+6c6
+< 4
+---
+> Error:-493
+8c8
+< 0
+---
+> Error:-581
+10c10
+< 0
+---
+> Error:-581
+--- large_keys diff
+2c2
+< 0
+---
+> Error:-581
+4c4
+< 0
+---
+> Error:-581
+10c10
+< 0
+---
+> Error:-581
+12c12
+< 2
+---
+> Error:-493
+14,17c14
+< id    note    octet_length(k)    md5(k)    
+< 1     101     5107     f05f6d4dcd6495f577b8e3709cd416a4     
+< 2     202     5107     df966252cfee34d47005bbcfdbd263d6     

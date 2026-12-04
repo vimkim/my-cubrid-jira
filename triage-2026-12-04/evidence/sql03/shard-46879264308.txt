@@ -1,0 +1,49 @@
+# run https://github.com/CUBRID/cubrid/actions/runs/46879264308
+# source: http://192.168.1.48:30080/runs/46879264308/sql/shard/<shard>/{build.read,summary_info,artifacts/ctp_log.tgz}
+sha=d8ddca38888f8e3891d869aa145cb73ee73c2268
+mode=debug
+ns=pr
+run_id=46879264308
+run_attempt=1
+built_at=1796214042
+recipe=cubridci/cubridci:develop|-m optdebug
+workflow=gha-ci
+
+## main.info
+build:11.5.0.3158-d8ddca3
+version:64bit
+os:linux
+category:sql
+elapse_time:606106
+success:2962
+fail:16
+total:2978
+execute_case:2978
+totalTime:606106
+end_time:2026-12-02 23:50:36
+result_path:/home/cubrid-testtools/CTP/sql/result/y2026/m12/schedule_linux_sql_64bit_0223400517_11.5.0.3158-d8ddca3
+cubrid_rel:CUBRID 11.5.0 (11.5.0.3158-d8ddca3) (64bit optdebug build for Linux) (Dec  2 2026 21:17:14)
+user:root
+machine:10.233.104.25
+
+## failed TCs in execution order (result-file mtimes; ctp keeps only failed TC files)
+23:44:30 _13_issues/_24_2h/cbrd_24795.result
+23:47:16 _13_issues/_26_2h/cbrd_27606.result
+23:48:38 _13_issues/_26_2h/cbrd_27771.result
+23:49:08 _13_issues/_26_2h/cbrd_28040.result <-- .err: core.1061 [cub_server] Core dumped in qdata_check_output_column at src/query/query_opfunc.c:529
+23:49:19 _13_issues/_26_2h/cbrd_28044.result
+23:49:19 _13_issues/_26_2h/cbrd_28049.result
+23:49:20 _13_issues/_26_2h/cbrd_28066.result
+23:49:20 _13_issues/_26_2h/cbrd_28078.result
+23:49:21 _13_issues/_26_2h/cbrd_28082.result
+23:49:35 _13_issues/_26_2h/cbrd_28228.result
+23:49:39 _13_issues/_26_2h/cbrd_28413.result <-- .err: core.1857 [cub_server] Core dumped in expr_k_hostvar at src/query/expr_compile.c:1451
+23:49:45 _13_issues/_26_2h/cbrd_28426.result
+23:49:46 _13_issues/_26_2h/cbrd_28452.result
+23:49:46 _13_issues/_26_2h/cbrd_28500.result
+23:49:46 _13_issues/_26_2h/cbrd_28532.result
+23:50:16 _14_mysql_compatibility_2/_04_table_related/_03_drop_triggers_with_table/_001_drop_simple_tables.result
+
+## all .err files with cores
+_13_issues/_26_2h/cbrd_28040.err: core.1061 [cub_server] Core dumped in qdata_check_output_column at src/query/query_opfunc.c:529
+_13_issues/_26_2h/cbrd_28413.err: core.1857 [cub_server] Core dumped in expr_k_hostvar at src/query/expr_compile.c:1451

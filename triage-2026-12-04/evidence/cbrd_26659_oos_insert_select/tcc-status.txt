@@ -1,0 +1,20 @@
+UNKNOWN | flaky: UNKNOWN | data: FRESH
+Testcase: sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_insert_select.sql; variant unknown
+Latest observed completion: 2026-12-04T06:53:15Z
+Window: 2026-11-20T07:12:52Z through 2026-12-04T07:12:52Z UTC
+Scope: repository=CUBRID/cubrid, suite=sql
+345 observations in 336 runs; PASS=342, FAIL=3, ERROR=0, SKIP=0, NOT_RUN=0
+  PASS run 47266582443 / snapshot 236114 / engine 6d09f736a337
+  PR #8888; author @soheejung-cs; title: [CBRD-28561] Take a CASE or IF whose condition reads a column for no constant in partition pruning; base: develop; head: CBRD-28561; https://github.com/CUBRID/cubrid/pull/8888
+  Evidence: cubrid-tcc evidence --execution 236114
+Latest known failure: 2026-12-03T14:25:52Z / run 47088681090 / snapshot 224256; 3 runs with failures
+Flakiness: 0 comparable recorded contexts; 0 with independent PASS and FAIL/ERROR evidence.
+Flakiness limits: comparison_context_unknown, insufficient_comparable_executions, mixed_outcomes_do_not_establish_flakiness
+Status limits: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, no_observations, not_indexed, ordering_unknown, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress
+Window: 2026-11-20T07:12:52Z through 2026-12-04T07:12:52Z UTC
+Coverage: partial; 3478 enumerated runs; 9560 complete / 8692 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, no_observations, not_indexed, ordering_unknown, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress
+Last synchronized: 2026-12-04T07:04:58Z; generation 2492718
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+Refresh evidence with cubrid-tcc sync-data, or select an explicit --since/--until window.

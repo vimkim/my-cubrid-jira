@@ -1,0 +1,140 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_insert_select.sql",
+  "commit": null,
+  "id": "sql:sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_insert_select.sql",
+  "repository": "CUBRID/cubrid-testcases",
+  "suite": "sql",
+  "path": "sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_insert_select.sql",
+  "short_name": "cbrd_26659_oos_insert_select",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_insert_select.sql",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases",
+    "path": "sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_insert_select.sql",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_insert_select.sql",
+    "source": "github_graphql",
+    "commit_sha": "96fe5e0d287beaee62ad848c94789c9a72a436d2",
+    "commit_short_sha": "96fe5e0d28",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases/commit/96fe5e0d287beaee62ad848c94789c9a72a436d2",
+    "commit_title": "[CBRD-26659] Add sql testcases for OOS, the out-of-row storage of lar…",
+    "date": "2026-11-30T16:57:14Z",
+    "author_login": "vimkim",
+    "author_name": "Daehyun Kim",
+    "author_url": "https://github.com/vimkim",
+    "via_bot": "cubrid-tc-sync-bot[bot]",
+    "pr": {
+      "number": 3688,
+      "title": "[CBRD-26659] Add sql testcases for OOS, the out-of-row storage of large column values",
+      "url": "https://github.com/CUBRID/cubrid-testcases/pull/3688",
+      "state": "merged",
+      "merged_at": "2026-11-30T16:57:14Z",
+      "head_ref": "tc/pr-8128"
+    },
+    "engine_pr": {
+      "number": 8128,
+      "repository": "CUBRID/cubrid",
+      "url": "https://github.com/CUBRID/cubrid/pull/8128"
+    }
+  },
+  "classification": "flaky",
+  "recommended_action": "RERUN",
+  "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Strict Flaky TC입니다 (최근 14일 혼재 1건, 실패 3회 / 통과 334회, 실패율 0.9%, 2개 PR).",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": [],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 3,
+    "passes": 334,
+    "fail_rate": 0.0089,
+    "recent_fails": 3,
+    "recent_passes": 304,
+    "recent_fail_rate": 0.0098,
+    "runs": 3,
+    "pr_count": 2,
+    "prs": [
+      {
+        "number": 8908,
+        "author": "ctshim",
+        "head_ref": "CBRD-28488_issue-of-member-hierarchy-flattening",
+        "url": "https://github.com/CUBRID/cubrid/pull/8908"
+      },
+      {
+        "number": 8853,
+        "author": "hgryoo",
+        "head_ref": "CBRD-28520",
+        "url": "https://github.com/CUBRID/cubrid/pull/8853"
+      }
+    ],
+    "flaky_groups": 1,
+    "pass_runs_on_fail_sha": 1,
+    "first_seen": "2026-12-03T09:59:01Z",
+    "last_seen": "2026-12-03T14:25:52Z",
+    "sample_runs": [
+      {
+        "run_id": 47088681090,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-03T14:25:52Z",
+        "engine_sha": "94919ad8c3",
+        "pr_number": 8853,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47088681090"
+      },
+      {
+        "run_id": 47070152093,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-03T12:34:06Z",
+        "engine_sha": "70ffe573bb",
+        "pr_number": 8908,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47070152093"
+      },
+      {
+        "run_id": 47046909028,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-03T09:59:01Z",
+        "engine_sha": "6e99148e14",
+        "pr_number": 8853,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47046909028"
+      }
+    ],
+    "direct_shas": []
+  },
+  "meta": {
+    "generated_at": "2026-12-04T07:07:08Z",
+    "duration_ms": 21401,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-04T07:03:46Z",
+    "tcc_mtime": "2026-12-04T07:04:56Z",
+    "tcr_mtime": "2026-12-03T06:55:35Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": true,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-03T06:51:45Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 46,
+    "tc_history_total": 473,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 473
+  }
+}

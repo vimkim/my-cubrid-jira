@@ -1,0 +1,72 @@
+== 234201
+47250794012 20 1
+['build.read', 'failed.list', 'plan/expected', 'plan/plan.tsv', 'plan/shard.list', 'plan/split.meta', 'shard.done', 'tc.read', 'test-results/linux_shell_64bit_optdebug.xml', 'test_status.data']
+-- failed.list
+20	shell/_06_issues/_12_2h/bug_bts_8363/cases/bug_bts_8363.sh
+
+-- build.read
+sha=c890b561896e3a8accc23ccf64241d93ba1a42ab
+mode=debug
+ns=pr
+run_id=47250794012
+run_attempt=1
+built_at=1796351171
+recipe=cubridci/cubridci:develop|-m optdebug
+workflow=gha-ci
+
+-- tc.read
+tc_sha=d044d0e58ef3dcc4a21a7ef7a02990355f86e893
+tc_branch=tc/pr-8826
+
+-- shard.done
+suite=shell
+idx=20
+assigned=75
+test_rc=1
+
+== 142115
+45361896291 17 1
+['build.read', 'failed.list', 'plan/expected', 'plan/plan.tsv', 'plan/shard.list', 'plan/split.meta', 'shard.done', 'tc.read', 'test-results/linux_shell_64bit_optdebug.xml', 'test_status.data']
+-- failed.list
+01	shell/_06_issues/_26_1h/cbrd_25645/cases/cbrd_25645.sh
+02	shell/_10_plcsql/cbrd_24731/cbrd_24871/cbrd_24871_plcsql/cases/cbrd_24871_plcsql.sh
+05	shell/_10_plcsql/cbrd_25668/cases/cbrd_25668.sh
+08	shell/_40_guava/cbrd_26503/cases/cbrd_26503.sh
+12	shell/_06_issues/_17_1h/cbrd_20149_filter/cases/cbrd_20149_filter.sh
+13	shell/_37_elderberry/cbrd_23846_javasp/cbrd_23846_SA/cases/cbrd_23846_SA.sh
+14	shell/_24_apricot/_01_cursor_holdability/_01_cursor_functional/cases/_01_cursor_functional.sh
+17	shell/_06_issues/_12_2h/bug_bts_8363/cases/bug_bts_8363.sh
+19	shell/_06_issues/_26_2h/cbrd_28166/cases/cbrd_28166.sh
+20	shell/_40_guava/cbrd_27789/cases/cbrd_27789.sh
+21	shell/_06_issues/_26_1h/cbrd_26942/cases/cbrd_26942.sh
+23	shell/_39_fig_cake/cbrd_24479/cases/cbrd_24479.sh
+25	shell/_06_issues/_15_2h/bug_bts_17595/cases/bug_bts_17595.sh
+26	shell/_06_issues/_26_2h/cbrd_27486/cases/cbrd_27486.sh
+34	shell/_10_plcsql/cbrd_24731/plcsql_owners_rights/cbrd_25072_func/cases/cbrd_25072_func.sh
+38	shell/_37_elderberry/cbrd_23846_javasp/cbrd_23846_CS/cases/cbrd_23846_CS.sh
+40	shell/_40_guava/cbrd_27171/cases/cbrd_27171.sh
+43	shell/_40_guava/cbrd_26076/cbrd_26076_block/cases/cbrd_26076_block.sh
+45	shell/_06_issues/_26_2h/cbrd_28061/cases/cbrd_28061.sh
+46	shell/_30_banana_qa/issue_5765_timezone_support/04_jdbc_test/cases/04_jdbc_test.sh
+47	shell/_40_guava/cbrd_27752/cases/cbrd_27752.sh
+
+-- build.read
+sha=d6a7b95c2babbb2b40538ccc7520ab3e29eb9d56
+mode=debug
+ns=pr
+run_id=45361896291
+run_attempt=1
+built_at=1795511443
+recipe=cubridci/cubridci:develop|-m optdebug
+workflow=gha-ci
+
+-- tc.read
+tc_sha=f9cd84414ad763872bbc14018f91acd7385c5271
+tc_branch=tc/pr-7374
+
+-- shard.done
+suite=shell
+idx=17
+assigned=74
+test_rc=1
+

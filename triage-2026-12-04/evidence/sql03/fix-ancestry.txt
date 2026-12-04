@@ -1,0 +1,42 @@
+# git -C ~/gh/cb/develop; origin fetched + PR engine SHAs fetched by id (2026-12-04T07:15:12Z); origin/develop HEAD: d480ee4768
+# fixes:
+  e23905d89a CBRD-28321  2026-11-25T17:23:19+09:00 [CBRD-28321] Fix NUMERIC defects in conversion, index key comparison, DESC and ELT (
+  a5819390d3 CBRD-28137/28138  2026-11-25T18:00:55+09:00 [CBRD-28138] Replace a reused index scan OID buffer smaller than index_scan_oid_buff
+  ca39c2c6a4 CBRD-28255  2026-11-25T20:18:01+09:00 [CBRD-28255] Count default values and the key header in the multi-column key buffer 
+  7ac243883e CBRD-28298  2026-11-26T14:56:43+09:00 [CBRD-28298] Return NULL from TO_NUMBER when its format value is NULL instead of cra
+  11af1ecdd9 CBRD-28040  2026-12-01T17:26:26+09:00 [CBRD-28040] Keep the DEFAULTs of a view out of the source of an INSERT ... SELECT o
+  86811ab6d2 CBRD-28413  2026-12-02T13:50:19+09:00 [CBRD-28413] Plan a string position of a PREPARE from the domain its later value is 
+  2c48c513d8 CBRD-28426a  2026-12-02T13:13:24+09:00 [CBRD-28426] Page dead-latch (LATCH TIMEDOUT, debug abort) when a scan runs a subque
+  81da1ce21e CBRD-28426b  2026-12-04T02:57:48+09:00 [CBRD-28426] Page dead-latch (LATCH TIMEDOUT, debug abort) when a scan runs a subque
+  53e3c88a1e CBRD-28500  2026-12-02T17:01:56+09:00 [CBRD-28500] Resolve the data type of an expression again when typing it again turns
+  825613235c CBRD-28394  2026-12-03T09:29:41+09:00 [CBRD-28394] An order dependent select in a derived table fails when its ORDER BY co
+  34eda32fe0 CBRD-28532  2026-12-02T12:14:52+09:00 [CBRD-28532] Check a self-referencing FK's referenced columns against the primary ke
+  a586138f8c CBRD-28452  2026-12-01T11:16:42+09:00 [CBRD-28452] Self join by hash join binds function-index expressions of both tables 
+  9a1f70b2ab CBRD-28455  2026-12-02T19:35:04+09:00 [CBRD-28455] Keep the rest of an OR when IN or a quantified comparison over a subque
+  46be2767f2 CBRD-28549(27351)  2026-12-02T19:46:34+09:00 [CBRD-27351] Share one materialization when the same view is referenced multiple tim
+  0187c0908e CBRD-28551  2026-12-02T19:55:30+09:00 [CBRD-28551] Keep and clear the prefixed key of each slot that MIN/MAX at an index b
+  f08c159c31 CBRD-28552  2026-12-02T19:57:13+09:00 [CBRD-28552] Release on the scan's own thread the values index skip scan writes into
+
+run         engine       PR     mergebase_date            28321 28137/28138 28255 28298 28040 28413 28426a 28426b 28500 28394 28532 28452 28455 28549(27351) 28551 28552
+45343088601 7b59dcb0e5   8688   2026-11-24T13:29:15       - - - - - - - - - - - - - - - -   (mb=051a19c358)
+45541869091 b4c3d84ba8   8688   2026-11-24T13:29:15       - - - - - - - - - - - - - - - -   (mb=051a19c358)
+45580684694 5fc0f13199   8743   2026-11-25T17:12:53       - - - - - - - - - - - - - - - -   (mb=47692d49f2)
+45583367470 9cf692a080   8746   2026-11-25T16:34:32       - - - - - - - - - - - - - - - -   (mb=31d9098697)
+45603558494 fb05460a1f   8736   2026-11-25T20:07:31       Y Y - - - - - - - - - - - - - -   (mb=a5ab407ba0)
+45748441331 debc9b9061   8746   2026-11-25T16:34:32       - - - - - - - - - - - - - - - -   (mb=31d9098697)
+45751475179 5fc0f13199   8743   2026-11-25T17:12:53       - - - - - - - - - - - - - - - -   (mb=47692d49f2)
+45771146940 ac15960204   8723   2026-11-26T14:22:11       Y Y Y - - - - - - - - - - - - -   (mb=ca5c2153ed)
+45808408439 e02f4e9fa1   8770   2026-11-26T14:22:11       Y Y Y - - - - - - - - - - - - -   (mb=ca5c2153ed)
+45938510576 d03cff27d1   8749   2026-11-25T17:23:19       Y - - - - - - - - - - - - - - -   (mb=e23905d89a)
+46844322978 7c8c3b966a   8885   2026-12-01T14:19:28       Y Y Y Y - - - - - - - Y - - - -   (mb=752406c1e6)
+46847984677 98a60c1964   8754   2026-12-01T02:00:23       Y Y Y Y - - - - - - - - - - - -   (mb=a28b0c55f3)
+46849796390 21e8194c82   8688   2026-12-02T11:24:12       Y Y Y Y Y - - - - - - Y - - - -   (mb=31e2233116)
+46863051590 d9603f814c   8493   2026-12-02T19:19:53       Y Y Y Y Y Y Y - Y - Y Y - - - -   (mb=db2840352a)
+46879264308 d8ddca3888   8889   2026-12-01T15:27:38       Y Y Y Y - - - - - - - Y - - - -   (mb=95d0fdc4cc)
+47005944428 16ee410b04   8886   2026-12-02T15:10:20       Y Y Y Y Y Y Y - - - Y Y - - - -   (mb=9874899928)
+47011436532 fcb1228157   8886   2026-12-02T15:10:20       Y Y Y Y Y Y Y - - - Y Y - - - -   (mb=9874899928)
+47034509086 100f0d65cf   8903   2026-12-02T22:29:05       Y Y Y Y Y Y Y - Y - Y Y Y Y Y Y   (mb=09a34bf50c)
+47040810609 fff09de167   8900   2026-12-03T08:18:46       Y Y Y Y Y Y Y - Y - Y Y Y Y Y Y   (mb=f93cd9e238)
+47248861591 efdeb6432d   8052   2026-12-04T00:58:42       Y Y Y Y Y Y Y - Y Y Y Y Y Y Y Y   (mb=725093e876)
+
+legend: Y = engine contains fix, - = engine lacks fix; columns in fix order above

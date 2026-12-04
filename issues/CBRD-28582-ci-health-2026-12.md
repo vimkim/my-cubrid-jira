@@ -32,12 +32,13 @@
 - 매월 새 추적 이슈를 만들고 이전 달 이슈와 `relates`로 연결한다. 이미 열린 Sub-task가 있는 TC는 새로 만들지 않고 기존 Sub-task를 참조한다.
 - 담당자는 이 이슈의 담당자가 Sub-task별로 배분한다.
 
-## 하위 이슈 (Sub-task 19건)
+## 하위 이슈 (Sub-task 20건)
 
-트리아지 참고용 초기 분류: **엔진 의심**(5건, core/assert/Internal error·출력 오염 의심), **경계**(6건, 엔진·TC 원인 미확정), **TC 수정**(7건, TC 스크립트 결함 유력), **CI 환경 의심**(1건, CI 러너에서만 재현되는 실행 환경 문제 유력).
+트리아지 참고용 초기 분류: **엔진 의심**(5건, core/assert/Internal error·출력 오염 의심), **경계**(6건, 엔진·TC 원인 미확정), **TC 수정**(7건, TC 스크립트 결함 유력), **CI 환경 의심**(2건, CI 러너에서만 재현되는 실행 환경 문제 유력).
 
 | 이슈 | 유형 | 구분 | TC | 증상 |
 |---|---|---|---|---|
+| CBRD-28579 | seems-broken | CI 환경 의심 | `cbrd_27139.sh` | CI에서 gdb inferior call이 `Couldn't write extended state status`로 실패해 `qo_plan_cmp`를 호출하지 못하고, 모든 PR의 test_shell을 실패시킨다. `cbrd_27494.sh`(CBRD-28606)와 같은 오류 |
 | CBRD-28584 | flaky | 엔진 의심 | `24_error_viewtable_percent_type_parameter.sql` | PL/CSQL 프로시저의 둘째 DBMS_OUTPUT 줄에 첫째 줄의 문자열 리터럴이 간헐적으로 찍힌다 |
 | CBRD-28585 | flaky | 경계 | `bug_bts_5492.sh` | CAS가 1개인 브로커에서 실행 중 CAS가 재시작된 뒤 요청이 시간 초과되고 60초 동안 CAS가 다시 뜨지 않는다 |
 | CBRD-28586 | flaky | 엔진 의심 | `bug_bts_7452.sh` | CBRD-27581 이후 checkdb를 SIGINT로 중단하면 서버 로그에 인덱스 OID 개수 불일치 Internal error가 남는다 |
@@ -58,9 +59,9 @@
 | CBRD-28608 | flaky | 경계 | `bug_bts_5452.sh` | broker status 출력에 NUL 바이트가 섞이면 grep이 0건으로 세어 CAS 10개 확인이 NOK가 된다 |
 | CBRD-28646 | flaky | TC 수정 | `bug_bts_8363.sh` | broker 로그 재생 뒤 broker1_1.sql.log에서 auto_commit 기록을 찾지 못해 간헐적으로 NOK가 된다 |
 
-## 기존 이슈로 대응 중인 TC (16건)
+## 기존 이슈로 대응 중인 TC (15건)
 
-Sub-task를 만들지 않고 TC 레지스트리에 기존 이슈를 연결했다. CBRD-28380, CBRD-27773, CBRD-28579, CBRD-28578, CBRD-27240은 이 이슈와 `relates`로 연결했다.
+Sub-task를 만들지 않고 TC 레지스트리에 기존 이슈를 연결했다. CBRD-28380, CBRD-27773, CBRD-28578, CBRD-27240은 이 이슈와 `relates`로 연결했다. CBRD-28579는 처음에 기존 이슈로 연결했으나 2026-12-04에 이 이슈의 Sub-task로 옮겼다.
 
 | 대응 이슈 | 유형 | TC | 비고 |
 |---|---|---|---|
@@ -69,7 +70,6 @@ Sub-task를 만들지 않고 TC 레지스트리에 기존 이슈를 연결했다
 | CBRD-28426 | flaky | `cbrd_26431.sql`, `invisible_plcsql.sql`, `cbrd_27742_02.sql` | 수정됨(2026-12-02, 2026-12-04). 실패한 엔진 커밋에는 수정이 없었다. `cbrd_27742_02.sql`의 실패는 CBRD-28380으로 보고됐고, CBRD-28380은 이 이슈의 중복으로 해결됐다 |
 | CBRD-28288 | flaky | `cbrd_27650.sh` | TC 수정(2026-11-26) 후 423회 통과, 실패 0회 |
 | CUBRIDQA-1136 | flaky | `bug_xdbms_sus1468.sh` | TC 회귀. TC #5331(2026-12-02)로 수정됨. 2026-12-04 실패(PR #8404)는 수정 전에 만든 PR별 TC 브랜치에서 실행된 것이다 |
-| CBRD-28579 | seems-broken | `cbrd_27139.sh` | CI에서 gdb inferior call이 `Couldn't write extended state status`로 실패한다. `cbrd_27494.sh`와 같은 오류 |
 | CBRD-28578 | flaky | `cbrd_26659_oos_insert_select.sql`, `cbrd_26659_oos_large_keys.sql` | 같은 shard에서 먼저 실행된 `cbrd_26659_oos_fk_actions.sql`이 OOS 파일 페이지 할당 중 `pgbuf_fix` NEW_PAGE assert로 cub_server를 중단시킨 뒤 함께 실패했다. 수정 PR #8903 머지 전까지 재발할 수 있다 |
 | CBRD-27240 | seems-broken | `cbrd_27240.sh` | TC(cubrid-testcases-private-ex #5352)가 엔진 PR #8886보다 먼저 머지되어 수정 전 엔진에서 매번 실패했다. TC #5404(2026-12-04)로 되돌렸고, 되돌리기 전에 만든 PR별 TC 브랜치에서는 계속 실패할 수 있다 |
 

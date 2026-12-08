@@ -2,15 +2,15 @@
 set -euo pipefail
 
 # 02_hash_join_mode (draft_subtask)
-cubrid-tcr link sql/_36_guava/cbrd_27379/cases/02_hash_join_mode.sql --suite sql --issue <NEW_CBRD_02_hash_join_mode> --relation tracks
+cubrid-tcr link sql/_36_guava/cbrd_27379/cases/02_hash_join_mode.sql --suite sql --issue CBRD-28730 --relation tracks
 cubrid-tcr link sql/_36_guava/cbrd_27379/cases/02_hash_join_mode.sql --suite sql --issue CBRD-27379 --relation origin
 # 02_rebuild_lib (draft_subtask)
-cubrid-tcr link shell/_30_banana_qa/issue_5765_timezone_support/01_backup_restore/02_rebuild_lib/cases/02_rebuild_lib.sh --suite shell --issue <NEW_CBRD_02_rebuild_lib> --relation tracks
+cubrid-tcr link shell/_30_banana_qa/issue_5765_timezone_support/01_backup_restore/02_rebuild_lib/cases/02_rebuild_lib.sh --suite shell --issue CBRD-28733 --relation tracks
 # bug_bts_12516 (resolved)
 cubrid-tcr link shell/_06_issues/_13_2h/bug_bts_12516/cases/bug_bts_12516.sh --suite shell --issue CBRD-28520 --relation fixed_by
 cubrid-tcr note shell/_06_issues/_13_2h/bug_bts_12516/cases/bug_bts_12516.sh --suite shell --body "Fixed by cubrid-testcases-private-ex#5513 (CBRD-28520, merged 2026-12-07T04:05:18Z, commit df23da82e7); all 14 failures in the 14d window ran pre-#5513 testcase_sha (including tc/pr-8894 d4d07ae067 and tc/pr-8891 7b83adf03f, both behind_by=1), and 20/20 develop runs plus 104/104 runs after 2026-12-07T06:10Z passed." --ref "https://github.com/CUBRID/cubrid-testcases-private-ex/pull/5513" --reason resolved
 # cbrd_22509 (draft_subtask)
-cubrid-tcr link shell/_06_issues/_18_2h/cbrd_22509/cases/cbrd_22509.sh --suite shell --issue <NEW_CBRD_cbrd_22509> --relation tracks
+cubrid-tcr link shell/_06_issues/_18_2h/cbrd_22509/cases/cbrd_22509.sh --suite shell --issue CBRD-28731 --relation tracks
 # cbrd_26659_oos_read_relations (existing)
 cubrid-tcr link sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_read_relations.sql --suite sql --issue CBRD-28578 --relation tracks
 # cbrd_26659_oos_record_boundaries (existing)
@@ -71,7 +71,7 @@ cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28372.sql --suite sql --issue C
 cubrid-tcr note sql/_36_guava/cbrd_28390/cases/cbrd_28390.sql --suite sql --reason collateral --ref run:47601115546 --body "No new JIRA issue (CBRD-28582 sweep 2026-12-08): not flaky, collateral in shard sql/09 and sql/00. All 4 failures (47248861591 PR #8052, 47269076442 PR #8903, 47500858425 PR #8878, 47601115546 PR #8878) failed with -581/-493 after cbrd_28345_spill_exchange/cbrd_28237 cored cub_server (engines lack 19d436cc48/4f8ad702f2). Action: rebase PR onto develop."
 cubrid-tcr link sql/_36_guava/cbrd_28390/cases/cbrd_28390.sql --suite sql --issue CBRD-27351 --relation origin
 # cbrd_28403 (draft_subtask)
-cubrid-tcr link shell/_06_issues/_26_2h/cbrd_28403/cases/cbrd_28403.sh --suite shell --issue <NEW_CBRD_cbrd_28403> --relation tracks
+cubrid-tcr link shell/_06_issues/_26_2h/cbrd_28403/cases/cbrd_28403.sh --suite shell --issue CBRD-28729 --relation tracks
 # cbrd_28452 (pr_caused)
 cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28452.sql --suite sql --reason collateral --ref run:47969146800 --body "No new JIRA issue (CBRD-28582 sweep 2026-12-08): not flaky, collateral in shard sql/03. Returned after 2026-12-04 collateral note [83] because new stale-base PRs hit different crashers: run 47969146800 (PR #9022, 9b6de9969c) failed with -581/-493/-494 after cbrd_28451 cored cub_server in domain_unresolved_error (PR #9022 lacks CBRD-28451 fix d4b9862fef #8862); runs 47601115546/47465847937 (PR #8878, eebc7244fa) followed cbrd_28237/28426 cores (lacks 4f8ad702f2/81da1ce21e). Action: rebase PR onto develop."
 cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28452.sql --suite sql --issue CBRD-28452 --relation origin
@@ -82,7 +82,7 @@ cubrid-tcr link sql/_36_guava/cbrd_28454/cases/cbrd_28454.sql --suite sql --issu
 cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28455.sql --suite sql --reason collateral --ref run:47969146800 --body "No new JIRA issue (CBRD-28582 sweep 2026-12-08): not flaky, collateral in shard sql/03. Returned after 2026-12-04 collateral note [84] because new stale-base PRs hit different crashers: run 47969146800 (PR #9022, 9b6de9969c) failed with -581/-493/-995 after cbrd_28451 cored cub_server in domain_unresolved_error (PR #9022 lacks CBRD-28451 fix d4b9862fef #8862); run 47601115546 (PR #8878, eebc7244fa) followed cbrd_28237 core (lacks 4f8ad702f2 #8904). Action: rebase PR onto develop."
 cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28455.sql --suite sql --issue CBRD-28455 --relation origin
 # view03 (draft_subtask)
-cubrid-tcr link shell/_37_elderberry/cbrd_23842_cdc/ddl/view/view03/cases/view03.sh --suite shell --issue <NEW_CBRD_view03> --relation tracks
+cubrid-tcr link shell/_37_elderberry/cbrd_23842_cdc/ddl/view/view03/cases/view03.sh --suite shell --issue CBRD-28732 --relation tracks
 
 # Recurring stale-base crasher blockers (prevent collateral victims from returning until stale PRs rebase):
 cubrid-tcr blocker add CBRD-28237 --title 'cbrd_28237.sql qexec_execute_query core on stale bases lacking PR #8904' --fix-issue CBRD-28237 --pr engine#8904 --target-branch develop

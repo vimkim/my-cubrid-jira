@@ -1,5 +1,7 @@
 # [관리용] [EPIC] 2026년 12월 develop CI TC health 추적 (flaky·seems-broken)
 
+**현재 상태는 [develop TC P/F 현황 댓글](https://jira.cubrid.org/browse/CBRD-28582?focusedCommentId=4780196#comment-4780196)을 보세요.** 이 댓글은 매 근무일 갱신되며, TC별 해결 담당 이슈와 최근 14일·72시간 통과/실패 횟수를 담고 있습니다. 이 본문은 판정 기준과 Sub-task 등록·처리 기록이며, 등록 당시 내용이라 현재 상태와 다를 수 있습니다.
+
 **한 줄 요약**: develop CI에서 최근 14일 동안 간헐적으로 실패하거나(flaky) 여러 PR에서 반복해서 실패하지만(seems-broken) 대응 CBRD 이슈가 없는 테스트케이스를 TC별 Sub-task로 등록하고 이 이슈 아래에서 추적한다.
 
 ## Issue Triage

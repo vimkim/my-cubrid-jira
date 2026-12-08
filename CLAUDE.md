@@ -12,6 +12,7 @@ on the server.
   `CBRD-25356.md`). The slug after the key is for humans and is ignored by the
   uploader. Files named `CBRD-XXXXX-*.md` are drafts without a key yet — they
   cannot be uploaded until renamed with a real number.
+- `comments/*.md` — JIRA comment drafts (keyed `CBRD-<number>-<slug>.md`).
 - `cubrid-jira-upload.sh` — a thin adapter that derives the issue key from the
   filename and delegates reads, Markdown conversion, dry-run payload creation,
   and publication to the canonical `cubrid-jira` CLI. It supports dry-run,
@@ -75,6 +76,14 @@ Common commands:
   Unless the user explicitly asked you to upload, propose the exact `just`
   command and let them run it. Use `just fetch <KEY>` or `just upload-dry <file>`
   (both read-only) to compare local vs. server first.
+- **Never create top-level `CBRD-*` scratch or evidence directories here.**
+  Do not place per-ticket work folders (`CBRD-XXXXX/`), `plan.md`,
+  `HANDOFF.md`, build/ctest logs, reproduction scripts, or temporary DB
+  volumes in `my-cubrid-jira`. Keep JIRA issue descriptions in `issues/*.md`
+  and JIRA comment drafts in `comments/*.md`; put durable ticket analysis
+  and PR docs in `my-cubrid-docs/cbrd-XXXXX/` and disposable build/test/repro
+  artifacts outside this repository (e.g., `/tmp` or
+  `${XDG_STATE_HOME:-~/.local/state}`).
 - **Writing a new issue?** Use the `cubrid-jira-issue-write` skill (Korean body,
   English `##` headers) and save to `issues/`. Use `/jira CBRD-XXXXX` to pull an
   existing issue's context before editing.

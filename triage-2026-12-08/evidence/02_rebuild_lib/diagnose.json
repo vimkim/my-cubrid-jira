@@ -1,0 +1,136 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "shell/_30_banana_qa/issue_5765_timezone_support/01_backup_restore/02_rebuild_lib/cases/02_rebuild_lib.sh",
+  "commit": null,
+  "id": "shell:shell/_30_banana_qa/issue_5765_timezone_support/01_backup_restore/02_rebuild_lib/cases/02_rebuild_lib.sh",
+  "repository": "CUBRID/cubrid-testcases-private-ex",
+  "suite": "shell",
+  "path": "shell/_30_banana_qa/issue_5765_timezone_support/01_backup_restore/02_rebuild_lib/cases/02_rebuild_lib.sh",
+  "short_name": "02_rebuild_lib",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_30_banana_qa/issue_5765_timezone_support/01_backup_restore/02_rebuild_lib/cases/02_rebuild_lib.sh",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases-private-ex",
+    "path": "shell/_30_banana_qa/issue_5765_timezone_support/01_backup_restore/02_rebuild_lib/cases/02_rebuild_lib.sh",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_30_banana_qa/issue_5765_timezone_support/01_backup_restore/02_rebuild_lib/cases/02_rebuild_lib.sh",
+    "source": "github_graphql",
+    "commit_sha": "3d8c16f95e6df1477a0c742acd29a09561f4e22a",
+    "commit_short_sha": "3d8c16f95e",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/commit/3d8c16f95e6df1477a0c742acd29a09561f4e22a",
+    "commit_title": "[CBRD-20758] revise required by: update the lastest time zone databas…",
+    "date": "2017-03-30T10:24:40Z",
+    "author_login": "",
+    "author_name": "Man Cui",
+    "author_url": null,
+    "via_bot": null,
+    "pr": {
+      "number": 288,
+      "title": "[CBRD-20758] revise required by: update the lastest time zone database from IANA",
+      "url": "https://github.com/CUBRID/cubrid-testcases-private-ex/pull/288",
+      "state": "merged",
+      "merged_at": "2017-03-30T10:24:40Z",
+      "head_ref": "cuiman330"
+    },
+    "engine_pr": null
+  },
+  "classification": "flaky",
+  "recommended_action": "RERUN",
+  "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Strict Flaky TC입니다 (최근 14일 혼재 1건, 실패 3회 / 통과 1849회, 실패율 0.2%, 2개 PR).",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": [],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 3,
+    "passes": 1849,
+    "fail_rate": 0.0016,
+    "recent_fails": 3,
+    "recent_passes": 177,
+    "recent_fail_rate": 0.0167,
+    "runs": 3,
+    "pr_count": 2,
+    "prs": [
+      {
+        "number": 8938,
+        "author": "xmilex-git",
+        "head_ref": "CBRD-28629",
+        "url": "https://github.com/CUBRID/cubrid/pull/8938"
+      },
+      {
+        "number": 8052,
+        "author": "youngjun9072",
+        "head_ref": "feature/CBRD-27508-parallel-applylogdb-writeset",
+        "url": "https://github.com/CUBRID/cubrid/pull/8052"
+      }
+    ],
+    "flaky_groups": 1,
+    "pass_runs_on_fail_sha": 1,
+    "first_seen": "2026-12-06T09:23:59Z",
+    "last_seen": "2026-12-06T16:49:35Z",
+    "sample_runs": [
+      {
+        "run_id": 47671796379,
+        "suite": "shell",
+        "shard": "05",
+        "completed_at": "2026-12-06T16:49:35Z",
+        "engine_sha": "7ccc24eea3",
+        "pr_number": 8052,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47671796379"
+      },
+      {
+        "run_id": 47653296428,
+        "suite": "shell",
+        "shard": "05",
+        "completed_at": "2026-12-06T13:53:48Z",
+        "engine_sha": "7ccc24eea3",
+        "pr_number": 8052,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47653296428"
+      },
+      {
+        "run_id": 47629059345,
+        "suite": "shell",
+        "shard": "20",
+        "completed_at": "2026-12-06T09:23:59Z",
+        "engine_sha": "51750a8255",
+        "pr_number": 8938,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47629059345"
+      }
+    ],
+    "direct_shas": []
+  },
+  "meta": {
+    "generated_at": "2026-12-08T05:00:26Z",
+    "duration_ms": 167754,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-08T04:01:48Z",
+    "tcc_mtime": "2026-12-08T04:03:20Z",
+    "tcr_mtime": "2026-12-05T08:03:43Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": true,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-05T08:02:55Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 56,
+    "tc_history_total": 694,
+    "tc_history_fetched": 74,
+    "tc_history_cached": 620
+  }
+}

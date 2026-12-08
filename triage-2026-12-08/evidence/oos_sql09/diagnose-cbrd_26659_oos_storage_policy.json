@@ -1,0 +1,193 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_storage_policy.sql",
+  "commit": null,
+  "id": "sql:sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_storage_policy.sql",
+  "repository": "CUBRID/cubrid-testcases",
+  "suite": "sql",
+  "path": "sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_storage_policy.sql",
+  "short_name": "cbrd_26659_oos_storage_policy",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_storage_policy.sql",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases",
+    "path": "sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_storage_policy.sql",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_storage_policy.sql",
+    "source": "github_graphql",
+    "commit_sha": "96fe5e0d287beaee62ad848c94789c9a72a436d2",
+    "commit_short_sha": "96fe5e0d28",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases/commit/96fe5e0d287beaee62ad848c94789c9a72a436d2",
+    "commit_title": "[CBRD-26659] Add sql testcases for OOS, the out-of-row storage of lar…",
+    "date": "2026-11-30T16:57:14Z",
+    "author_login": "vimkim",
+    "author_name": "Daehyun Kim",
+    "author_url": "https://github.com/vimkim",
+    "via_bot": "cubrid-tc-sync-bot[bot]",
+    "pr": {
+      "number": 3688,
+      "title": "[CBRD-26659] Add sql testcases for OOS, the out-of-row storage of large column values",
+      "url": "https://github.com/CUBRID/cubrid-testcases/pull/3688",
+      "state": "merged",
+      "merged_at": "2026-11-30T16:57:14Z",
+      "head_ref": "tc/pr-8128"
+    },
+    "engine_pr": {
+      "number": 8128,
+      "repository": "CUBRID/cubrid",
+      "url": "https://github.com/CUBRID/cubrid/pull/8128"
+    }
+  },
+  "classification": "flaky",
+  "recommended_action": "RERUN",
+  "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Strict Flaky TC입니다 (최근 14일 혼재 2건, 실패 8회 / 통과 629회, 실패율 1.3%, 6개 PR).",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": [],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 8,
+    "passes": 629,
+    "fail_rate": 0.0126,
+    "recent_fails": 2,
+    "recent_passes": 184,
+    "recent_fail_rate": 0.0108,
+    "runs": 8,
+    "pr_count": 6,
+    "prs": [
+      {
+        "number": 8985,
+        "author": "youngjinj",
+        "head_ref": "CBRD-28638",
+        "url": "https://github.com/CUBRID/cubrid/pull/8985"
+      },
+      {
+        "number": 8913,
+        "author": "H2SU",
+        "head_ref": "CBRD-26939",
+        "url": "https://github.com/CUBRID/cubrid/pull/8913"
+      },
+      {
+        "number": 8912,
+        "author": "xmilex-git",
+        "head_ref": "CBRD-28243",
+        "url": "https://github.com/CUBRID/cubrid/pull/8912"
+      },
+      {
+        "number": 8853,
+        "author": "hgryoo",
+        "head_ref": "CBRD-28520",
+        "url": "https://github.com/CUBRID/cubrid/pull/8853"
+      },
+      {
+        "number": 8674,
+        "author": "hornetmj",
+        "head_ref": "CBRD-28200-2pc-unique-stats",
+        "url": "https://github.com/CUBRID/cubrid/pull/8674"
+      },
+      {
+        "number": 8128,
+        "author": "vimkim",
+        "head_ref": "CBRD-26659-oos-testcases-handover",
+        "url": "https://github.com/CUBRID/cubrid/pull/8128"
+      }
+    ],
+    "flaky_groups": 2,
+    "pass_runs_on_fail_sha": 2,
+    "first_seen": "2026-11-24T16:13:47Z",
+    "last_seen": "2026-12-07T22:48:34Z",
+    "sample_runs": [
+      {
+        "run_id": 47933763475,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-07T22:48:34Z",
+        "engine_sha": "4599d73a07",
+        "pr_number": 8985,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47933763475"
+      },
+      {
+        "run_id": 47535952846,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-05T17:38:57Z",
+        "engine_sha": "56656c8022",
+        "pr_number": null,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47535952846"
+      },
+      {
+        "run_id": 47325303149,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-04T17:20:20Z",
+        "engine_sha": "1da450681d",
+        "pr_number": 8913,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47325303149"
+      },
+      {
+        "run_id": 47143556343,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-03T21:42:48Z",
+        "engine_sha": "bf327f17af",
+        "pr_number": 8912,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47143556343"
+      },
+      {
+        "run_id": 47137843913,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-03T17:25:12Z",
+        "engine_sha": "8abccd8e94",
+        "pr_number": 8674,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47137843913"
+      },
+      {
+        "run_id": 47046909028,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-03T09:59:01Z",
+        "engine_sha": "6e99148e14",
+        "pr_number": 8853,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47046909028"
+      }
+    ],
+    "direct_shas": [
+      "56656c8022f0086141fd77c9f21e80183e2d1229"
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-12-08T05:00:26Z",
+    "duration_ms": 167754,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-08T04:01:48Z",
+    "tcc_mtime": "2026-12-08T04:03:20Z",
+    "tcr_mtime": "2026-12-05T08:03:43Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": true,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-05T08:02:55Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 56,
+    "tc_history_total": 694,
+    "tc_history_fetched": 74,
+    "tc_history_cached": 620
+  }
+}

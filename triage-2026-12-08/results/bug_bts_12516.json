@@ -1,0 +1,29 @@
+{
+  "id": "bug_bts_12516",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_13_2h/bug_bts_12516/cases/bug_bts_12516.sh",
+  "verdict": "resolved",
+  "origin_issue": "CBRD-28520",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": "CBRD-28520",
+  "failure_signature": "Verdict 2 fails to observe a new CAS LAST CONNECT TIME within 60 s after cubrid broker reset because 10 busy threads ran SELECT * FROM DB_CLASS 3-way join (taking ~100 s/query after CBRD-28520 / PR #8853).",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-28520 [Resolved] UPDATE STATISTICS 가 수집 시점의 데이터로 통계를 만들고 SQL 구문이 끝날 때 커밋한다"
+  ],
+  "proposed_commands": [
+    "cubrid-tcr link shell/_06_issues/_13_2h/bug_bts_12516/cases/bug_bts_12516.sh --suite shell --issue CBRD-28520 --relation fixed_by",
+    "cubrid-tcr note shell/_06_issues/_13_2h/bug_bts_12516/cases/bug_bts_12516.sh --suite shell --body \"Fixed by cubrid-testcases-private-ex#5513 (CBRD-28520, merged 2026-12-07T04:05:18Z, commit df23da82e7); all 14 failures in the 14d window ran pre-#5513 testcase_sha (including tc/pr-8894 d4d07ae067 and tc/pr-8891 7b83adf03f, both behind_by=1), and 20/20 develop runs plus 104/104 runs after 2026-12-07T06:10Z passed.\" --ref \"https://github.com/CUBRID/cubrid-testcases-private-ex/pull/5513\" --reason resolved"
+  ],
+  "evidence": [
+    "triage-2026-12-08/evidence/bug_bts_12516/snapshot.json",
+    "triage-2026-12-08/evidence/bug_bts_12516/cofailure.json",
+    "triage-2026-12-08/evidence/bug_bts_12516/diagnose.json",
+    "triage-2026-12-08/evidence/bug_bts_12516/tcc-status.json"
+  ],
+  "notes": "Fixed by CUBRID/cubrid-testcases-private-ex#5513 ([CBRD-28520], merged 2026-12-07T04:05:18Z, df23da82e7). All 14 TCC failures (13 runs in snapshot) used testcase_sha before #5513; the 2 failures completed after 04:05Z (exec 264686 at 05:53Z tc/pr-8894 d4d07ae067, exec 265806 at 06:10Z tc/pr-8891 7b83adf03f) were both behind_by=1 from df23da82e7 (merge base 0176cb4f71). Post-fix: 20/20 PASS on develop with #5513 and 104/104 PASS overall after 2026-12-07T06:10:14Z. Do not create a new Sub-task."
+}

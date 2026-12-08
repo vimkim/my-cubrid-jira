@@ -1,0 +1,478 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "sql/_13_issues/_26_2h/cases/cbrd_28239.sql",
+  "commit": null,
+  "id": "sql:sql/_13_issues/_26_2h/cases/cbrd_28239.sql",
+  "repository": "CUBRID/cubrid-testcases",
+  "suite": "sql",
+  "path": "sql/_13_issues/_26_2h/cases/cbrd_28239.sql",
+  "short_name": "cbrd_28239",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_13_issues/_26_2h/cases/cbrd_28239.sql",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases",
+    "path": "sql/_13_issues/_26_2h/cases/cbrd_28239.sql",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_13_issues/_26_2h/cases/cbrd_28239.sql",
+    "source": "github_graphql",
+    "commit_sha": "2d18e802e1527b185a7c0fd9cb2f0b5778504b22",
+    "commit_short_sha": "2d18e802e1",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases/commit/2d18e802e1527b185a7c0fd9cb2f0b5778504b22",
+    "commit_title": "[CBRD-28239] A host variable without a value is estimated by the hist…",
+    "date": "2026-12-04T07:13:19Z",
+    "author_login": "shparkcubrid",
+    "author_name": "shparkcubrid",
+    "author_url": "https://github.com/shparkcubrid",
+    "via_bot": "cubrid-tc-sync-bot[bot]",
+    "pr": {
+      "number": 4673,
+      "title": "[CBRD-28239] A host variable without a value is estimated by the histogram as the value 0: estimate it without a value, an equality by the column's NDV",
+      "url": "https://github.com/CUBRID/cubrid-testcases/pull/4673",
+      "state": "merged",
+      "merged_at": "2026-12-04T07:13:20Z",
+      "head_ref": "tc/pr-8911"
+    },
+    "engine_pr": {
+      "number": 8911,
+      "repository": "CUBRID/cubrid",
+      "url": "https://github.com/CUBRID/cubrid/pull/8911"
+    }
+  },
+  "classification": "untriaged_repeated",
+  "recommended_action": "TRIAGE_AND_REGISTER",
+  "summary": "TCR 미등록 상시·고빈도 실패입니다. 최근 14일간 서로 다른 130개 PR에서 265회 실패 / 7회 통과(실패율 97.4%)로 공용 장애 가능성이 높아 원인 확인과 TCR 등록을 검토해야 합니다.",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [
+      {
+        "id": "trace-hashjoin-vs-hash-probe",
+        "testcase_id": 82,
+        "label": "show trace answer expects HASHJOIN BUILD/PROBE, actual SCAN hash_probe + SUBQUERY HASH BUILD",
+        "frames": [],
+        "required_text": [
+          "SCAN (hash_probe:"
+        ],
+        "created_at": "2026-12-04T14:53:06Z"
+      }
+    ],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [
+      {
+        "id": 122,
+        "testcase_id": 82,
+        "body": "PR #8964 head ee54fcb653 (merge base develop 7c02f03bcb) run 47491206444 (2026-12-05, cubrid-ci-watch #211): same trace-hashjoin-vs-hash-probe drift in test_sql_by_cci shard 03 (validated) and test_sql shard 03 (raw; Chronicle occurrence 253429; test_sql collection_failed on shard 01 JUnit integrity, 19 PL/CSQL cases). Testcase b3e5202127 (case 95b248f8 / answer fea5351a). Chronicle 94 FAIL / 2 PASS on 52 PRs. Baseline unavailable (merge base has no exact-commit CI). cubrid-jira-dup: no tracking issue (nearest CBRD-26719/28112/28636 hash join items).",
+        "refs": [
+          "https://github.com/CUBRID/cubrid/actions/runs/47491206444"
+        ],
+        "actor": "vimkim",
+        "created_at": "2026-12-05T08:03:43Z",
+        "reason": null
+      },
+      {
+        "id": 120,
+        "testcase_id": 82,
+        "body": "PR #8955 head d18c8250ac (merge base develop 7c02f03bcb) run 47491120789 (2026-12-05, cubrid-ci-watch #210): same trace-hashjoin-vs-hash-probe drift in test_sql_by_cci shard 03 (validated) and test_sql shard 03 (raw; test_sql collection_failed on shard 01 JUnit integrity, 19 PL/CSQL cases). Testcase 72c1145de5 (case 95b248f8 / answer fea5351a, equal to develop 2d18e802e1). Chronicle 92 FAIL / 2 PASS on 51 PRs; develop push/dispatch failures on engines 9629301d02, 7ec8a510cd (ancestors of 7c02f03bcb). Merge base has no exact-commit CI (baseline unavailable). cubrid-jira-dup: no tracking issue.",
+        "refs": [
+          "https://github.com/CUBRID/cubrid/actions/runs/47491120789"
+        ],
+        "actor": "vimkim",
+        "created_at": "2026-12-05T07:45:15Z",
+        "reason": null
+      },
+      {
+        "id": 116,
+        "testcase_id": 82,
+        "body": "PR #8954 head b259dd393e (merge base develop 7c02f03bcb) run 47489357335 (2026-12-05, cubrid-ci-watch #209): same trace-hashjoin-vs-hash-probe drift in test_sql_by_cci shard 03 (validated) and test_sql shard 03 (raw; test_sql collection_failed on shard 01 JUnit integrity, 19 PL/CSQL cases). Testcase 70c65341ef. Merge base has no exact-commit CI (baseline unavailable). cubrid-jira-dup: no tracking issue.",
+        "refs": [
+          "https://github.com/CUBRID/cubrid/actions/runs/47489357335"
+        ],
+        "actor": "vimkim",
+        "created_at": "2026-12-05T07:41:47Z",
+        "reason": null
+      },
+      {
+        "id": 114,
+        "testcase_id": 82,
+        "body": "PR #8964 head d1356339bb (merge base = develop 7c02f03bcb, which contains #8911 9629301d02 and #8404 f584d6335b) run 47481792957: same trace-hashjoin-vs-hash-probe drift in test_sql_by_cci shard 03 (validated) and test_sql shard 03 (raw; test_sql collection_failed on shard 01 JUnit integrity). Testcase b3e5202127 (case 95b248f8 / answer fea5351a, equal to develop). Chronicle 89 FAIL / 2 PASS on 50 PRs; last pass 2026-12-04T06:51Z on #8911 pre-merge head ac281f1009. cubrid-jira-dup: no tracking issue.",
+        "refs": [
+          "https://github.com/CUBRID/cubrid/actions/runs/47481792957"
+        ],
+        "actor": "vimkim",
+        "created_at": "2026-12-05T06:12:57Z",
+        "reason": null
+      },
+      {
+        "id": 112,
+        "testcase_id": 82,
+        "body": "2026-12-05 PR #8956 head d9ceb9b22c run 47479004856 (testcase 67fc1561a8; case blob 95b248f8 / answer fea5351a unchanged): same trace-hashjoin-vs-hash-probe drift in test_sql_by_cci shard 03 (validated) and test_sql shard 03 (raw; test_sql collection_failed on shard 01 JUnit integrity, 19 PL/CSQL cases). Chronicle 85 FAIL / 2 PASS. Exact merge base 7c02f03bcb has no exact-commit CI (baseline unavailable). cubrid-jira-dup candidate-find: no tracking issue (nearest CBRD-28112, CBRD-27314 unrelated).",
+        "refs": [
+          "https://github.com/CUBRID/cubrid/actions/runs/47479004856"
+        ],
+        "actor": "cubrid-ci-analyze",
+        "created_at": "2026-12-05T05:55:02Z",
+        "reason": null
+      },
+      {
+        "id": 109,
+        "testcase_id": 82,
+        "body": "PR #8958 head 07b141210b run 47478533501 (2026-12-05): same trace-hashjoin-vs-hash-probe drift in test_sql_by_cci shard 03 (validated) and test_sql shard 03 (raw; test_sql collection_failed on shard 01 JUnit integrity). Chronicle: 85 FAIL / 2 PASS on 50 PRs since 2026-12-04T07:31Z, incl. develop push runs on 8af5558c64..7ec8a510cd (e.g. run 47364592004 on 9629301d02, the CBRD-28239 engine commit). Testcase blobs case 95b248f8 / answer fea5351a unchanged. cubrid-jira-dup found no tracking issue.",
+        "refs": [
+          "https://github.com/CUBRID/cubrid/actions/runs/47478533501"
+        ],
+        "actor": "cubrid-ci-analyze",
+        "created_at": "2026-12-05T05:35:17Z",
+        "reason": null
+      },
+      {
+        "id": 108,
+        "testcase_id": 82,
+        "body": "test_sql_by_cci: cbrd_28239.sql (added 2026-12-04 by CBRD-28239, testcases 2d18e802e) has no .answer_cci; show trace prints SCAN hash_probe + SUBQUERY HASH BUILD instead of the expected HASHJOIN BUILD/PROBE. Byte-identical diff on PRs 8903, 8954, 8967, 8369; raw test_sql (CSQL) shard 03 also lists it failed on develop ancestor 9506a1b8e2 run 47364580318 (unvalidated). Not PR-specific.",
+        "refs": [
+          "PR-8369 run 47475654984 sql_by_cci shard 03"
+        ],
+        "actor": "claude",
+        "created_at": "2026-12-05T05:04:22Z",
+        "reason": null
+      },
+      {
+        "id": 106,
+        "testcase_id": 82,
+        "body": "Correction to the 2026-12-05 PR #8967 note: Chronicle has 50 FAIL / 2 PASS occurrences, failures in 40 runs across 39 PRs (including #8967), not 40 PRs.",
+        "refs": [
+          "https://github.com/CUBRID/cubrid/actions/runs/47337186920"
+        ],
+        "actor": "vimkim",
+        "created_at": "2026-12-04T20:55:26Z",
+        "reason": null
+      },
+      {
+        "id": 105,
+        "testcase_id": 82,
+        "body": "2026-12-05 PR #8967 run 47337186920 (engine 6fee3dfbf6, testcase 517e5469e8): test_sql_by_cci shard 03 validated and test_sql shard 03 raw only (cubrid-ci rejected test_sql shard 01 JUnit integrity, same as #8964/#8963/#8369) show the same trace-hashjoin-vs-hash-probe diff (3 show trace statements). PR changes only parallel-scan OOS trace time (scan_manager.c, px_scan_trace_handler.cpp) and an OOS unit test, not plan selection. Case/answer blobs at 517e5469e8 equal origin/develop 8cb80a604. Chronicle 50+ FAIL / 2 PASS across 40 PRs. cubrid-jira-dup candidate-find (2026-12-05): no matching issue. Merge-base a76b0c0f68 run 47364552499 still queued.",
+        "refs": [
+          "https://github.com/CUBRID/cubrid/actions/runs/47337186920"
+        ],
+        "actor": "vimkim",
+        "created_at": "2026-12-04T20:54:41Z",
+        "reason": null
+      },
+      {
+        "id": 103,
+        "testcase_id": 82,
+        "body": "2026-12-05 PR #8964 run 47335748046 (engine 13caf84f89, testcase 4ddc5cb713): test_sql_by_cci shard 03 validated and test_sql shard 03 raw only (cubrid-ci rejected test_sql shard 01 JUnit integrity, same as #8963/#8369) show the same trace-hashjoin-vs-hash-probe diff (3 show trace statements). PR changes only vacuum/OOS/log_manager sysop code and OOS unit tests. Case/answer blobs at 4ddc5cb713 equal origin/develop 8cb80a604. Chronicle 49 FAIL / 2 PASS across 39 PRs. cubrid-jira-dup candidate-find (synced 2026-12-04T20:29Z): no matching issue. Merge-base a76b0c0f68 run 47364552499 still queued.",
+        "refs": [
+          "https://github.com/CUBRID/cubrid/actions/runs/47335748046"
+        ],
+        "actor": "claude-cubrid-ci-analyze",
+        "created_at": "2026-12-04T20:30:57Z",
+        "reason": null
+      },
+      {
+        "id": 102,
+        "testcase_id": 82,
+        "body": "2026-12-05 PR #8963 run 47334819845 (engine 179ecf35a1, testcase df5252a037): test_sql_by_cci shard 03 validated and test_sql shard 03 raw only (cubrid-ci rejected test_sql shard 01 JUnit integrity, as on PR #8369) show the same trace-hashjoin-vs-hash-probe diff. Merge base a76b0c0f68 contains #8911 (9629301d02). PR changes only spacedb OOS category output. cubrid-jira-dup candidate-find: no matching issue.",
+        "refs": [
+          "https://github.com/CUBRID/cubrid/actions/runs/47334819845"
+        ],
+        "actor": "claude",
+        "created_at": "2026-12-04T20:25:18Z",
+        "reason": null
+      },
+      {
+        "id": 99,
+        "testcase_id": 82,
+        "body": "Correction to the 2026-12-05 PR #8369 note: the diff has 3 show trace statements (not 4), same as other PRs.",
+        "refs": [
+          "https://github.com/CUBRID/cubrid/actions/runs/47334694146"
+        ],
+        "actor": "vimkim",
+        "created_at": "2026-12-04T20:06:47Z",
+        "reason": null
+      },
+      {
+        "id": 98,
+        "testcase_id": 82,
+        "body": "2026-12-05 PR #8369 analysis (run 47334694146, engine 1c88c9da61, testcase e8438f308e; test_sql_by_cci shard 03 validated, test_sql shard 03 raw only because cubrid-ci rejected test_sql shard 01 JUnit integrity): same trace-hashjoin-vs-hash-probe diff (4 show trace statements). PR changes only src/storage/heap_file.c (LOB copy helper). Chronicle 49 FAIL / 2 PASS across 39 PRs (passes only on #8911 engine ac281f1009). Case and answer blobs at e8438f308e equal origin/develop (8cb80a604). cubrid-jira-dup candidate-find (index synced 2026-12-04T20:04Z): no matching issue. Merge-base a76b0c0f68 run 47364552499 still running.",
+        "refs": [
+          "https://github.com/CUBRID/cubrid/actions/runs/47334694146"
+        ],
+        "actor": "vimkim",
+        "created_at": "2026-12-04T20:05:11Z",
+        "reason": null
+      },
+      {
+        "id": 96,
+        "testcase_id": 82,
+        "body": "2026-12-05 PR #8958 analysis (run 47331733525, engine 9e26fa7f27, testcase 62e0fb922f; test_sql_by_cci shard 03 validated, test_sql shard 03 raw only because cubrid-ci rejected test_sql shard 01 JUnit integrity): same trace-hashjoin-vs-hash-probe diff. PR changes only src/storage/oos_file.cpp and an OOS unit test. Chronicle 43 FAIL / 2 PASS across 34 PRs (passes only on #8911 engine ac281f1009). Case and answer blobs at 62e0fb922f equal the local origin/develop ref (8cb80a604). cubrid-jira-dup candidate-find (index synced 2026-12-04T19:16Z): no matching issue.",
+        "refs": [
+          "https://github.com/CUBRID/cubrid/actions/runs/47331733525"
+        ],
+        "actor": "claude-cubrid-ci-analyze",
+        "created_at": "2026-12-04T19:17:27Z",
+        "reason": null
+      },
+      {
+        "id": 95,
+        "testcase_id": 82,
+        "body": "2026-12-05 PR #8956 analysis (run 47331048661, shard 03, test_sql raw + test_sql_by_cci validated; engine 10af6e1583, testcase 5a6c37955200): same trace-hashjoin-vs-hash-probe diff (3 show trace statements). PR changes only heap/OOS/locator storage code and OOS unit tests. Chronicle: 37 FAIL / 2 PASS (passes only on #8911 engine ac281f1009) across 29 PRs. cubrid-jira-dup candidate-find 2026-12-05 (index synced 2026-12-04T18:53Z): still no matching issue.",
+        "refs": [
+          "https://github.com/CUBRID/cubrid/actions/runs/47331048661"
+        ],
+        "actor": "vimkim",
+        "created_at": "2026-12-04T18:54:44Z",
+        "reason": null
+      },
+      {
+        "id": 94,
+        "testcase_id": 82,
+        "body": "2026-12-05 PR #8955 analysis (run 47329982890, shard 03, test_sql raw + test_sql_by_cci validated): same trace-hashjoin-vs-hash-probe diff. New fact: the only 2 passes (runs 47280078480, 47282772480) are engine PR #8911 runs on engine ac281f1009; GitHub compare shows ac281f1009 is 1 behind / 23 behind-merge (diverged, merge base fd397a53e5) from #8911 merge commit 9629301d02, so the answer was generated on an engine without 23 develop commits merged before #8911 (2026-12-04 00:43Z-06:45Z). Suspect a semantic merge conflict with one of those commits; not bisected. cubrid-jira-dup candidate-find 2026-12-05: still no matching issue.",
+        "refs": [
+          "https://github.com/CUBRID/cubrid/actions/runs/47329982890"
+        ],
+        "actor": "vimkim",
+        "created_at": "2026-12-04T18:15:50Z",
+        "reason": null
+      },
+      {
+        "id": 92,
+        "testcase_id": 82,
+        "body": "Added 2026-12-04 07:13Z by cubrid-testcases#4673 (engine PR #8911). From 07:31Z the same day it fails in test_sql shard 03 (and test_sql_by_cci) on unrelated develop PRs: 8323 8688 8731 8741 8836 8891 8894 8903 8935 8936 8937 8938. Only #8911 passed. The show trace answer expects a HASHJOIN BUILD/PROBE tree. The actual output is SCAN hash_probe + SUBQUERY (uncorrelated) HASH BUILD. Merge base 9506a1b8e2 already contains #8911 (9629301d02). Suspect answer drift against develop. No JIRA issue found by cubrid-jira-dup on 2026-12-04.",
+        "refs": [
+          "https://github.com/CUBRID/cubrid/actions/runs/47301312724"
+        ],
+        "actor": "cubrid-ci-analyze",
+        "created_at": "2026-12-04T14:53:17Z",
+        "reason": null
+      }
+    ],
+    "issue_links": [],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "INVESTIGATE",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 265,
+    "passes": 7,
+    "fail_rate": 0.9743,
+    "recent_fails": 194,
+    "recent_passes": 5,
+    "recent_fail_rate": 0.9749,
+    "runs": 265,
+    "pr_count": 130,
+    "prs": [
+      {
+        "number": 9023,
+        "author": "ctshim",
+        "head_ref": "CBRD-26638_add-echo-argument-on-csql",
+        "url": "https://github.com/CUBRID/cubrid/pull/9023"
+      },
+      {
+        "number": 9022,
+        "author": "beyondykk9",
+        "head_ref": "CBRD-28653",
+        "url": "https://github.com/CUBRID/cubrid/pull/9022"
+      },
+      {
+        "number": 9021,
+        "author": "hgryoo",
+        "head_ref": "CBRD-28662",
+        "url": "https://github.com/CUBRID/cubrid/pull/9021"
+      },
+      {
+        "number": 9019,
+        "author": "airnet73",
+        "head_ref": "cbrd-28185",
+        "url": "https://github.com/CUBRID/cubrid/pull/9019"
+      },
+      {
+        "number": 9018,
+        "author": "shparkcubrid",
+        "head_ref": "CBRD-28604",
+        "url": "https://github.com/CUBRID/cubrid/pull/9018"
+      },
+      {
+        "number": 9017,
+        "author": "YeunjunLee",
+        "head_ref": "CBRD-28666",
+        "url": "https://github.com/CUBRID/cubrid/pull/9017"
+      },
+      {
+        "number": 9015,
+        "author": "YeunjunLee",
+        "head_ref": "CBRD-28667",
+        "url": "https://github.com/CUBRID/cubrid/pull/9015"
+      },
+      {
+        "number": 9013,
+        "author": "hgryoo",
+        "head_ref": "CBRD-28399",
+        "url": "https://github.com/CUBRID/cubrid/pull/9013"
+      },
+      {
+        "number": 9012,
+        "author": "youngjinj",
+        "head_ref": "CBRD-28465",
+        "url": "https://github.com/CUBRID/cubrid/pull/9012"
+      },
+      {
+        "number": 9011,
+        "author": "xmilex-git",
+        "head_ref": "CBRD-28684",
+        "url": "https://github.com/CUBRID/cubrid/pull/9011"
+      },
+      {
+        "number": 9010,
+        "author": "hgryoo",
+        "head_ref": "CBRD-28314",
+        "url": "https://github.com/CUBRID/cubrid/pull/9010"
+      },
+      {
+        "number": 9009,
+        "author": "beyondykk9",
+        "head_ref": "CBRD-28686",
+        "url": "https://github.com/CUBRID/cubrid/pull/9009"
+      },
+      {
+        "number": 9008,
+        "author": "airnet73",
+        "head_ref": "cbrd-27951",
+        "url": "https://github.com/CUBRID/cubrid/pull/9008"
+      },
+      {
+        "number": 9007,
+        "author": "hgryoo",
+        "head_ref": "CBRD-28375",
+        "url": "https://github.com/CUBRID/cubrid/pull/9007"
+      },
+      {
+        "number": 9006,
+        "author": "H2SU",
+        "head_ref": "CBRD-28560",
+        "url": "https://github.com/CUBRID/cubrid/pull/9006"
+      }
+    ],
+    "flaky_groups": 0,
+    "pass_runs_on_fail_sha": 0,
+    "first_seen": "2026-12-04T07:31:56Z",
+    "last_seen": "2026-12-08T04:59:05Z",
+    "sample_runs": [
+      {
+        "run_id": 47303600870,
+        "suite": "sql",
+        "shard": "03",
+        "completed_at": "2026-12-04T14:01:58Z",
+        "engine_sha": "6bcee3a57b",
+        "pr_number": 8836,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47303600870"
+      },
+      {
+        "run_id": 47297418261,
+        "suite": "sql",
+        "shard": "03",
+        "completed_at": "2026-12-04T12:56:01Z",
+        "engine_sha": "317b40eea9",
+        "pr_number": 8891,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47297418261"
+      },
+      {
+        "run_id": 47295485797,
+        "suite": "sql",
+        "shard": "03",
+        "completed_at": "2026-12-04T12:43:58Z",
+        "engine_sha": "33ca280b4f",
+        "pr_number": 8688,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47295485797"
+      },
+      {
+        "run_id": 47294973913,
+        "suite": "sql",
+        "shard": "03",
+        "completed_at": "2026-12-04T12:30:43Z",
+        "engine_sha": "82a3236f29",
+        "pr_number": 8323,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47294973913"
+      },
+      {
+        "run_id": 47291649900,
+        "suite": "sql",
+        "shard": "03",
+        "completed_at": "2026-12-04T12:19:16Z",
+        "engine_sha": "45f2ce95a9",
+        "pr_number": 8894,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47291649900"
+      },
+      {
+        "run_id": 47290386926,
+        "suite": "sql",
+        "shard": "03",
+        "completed_at": "2026-12-04T12:06:26Z",
+        "engine_sha": "14cf6ebd46",
+        "pr_number": 8741,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47290386926"
+      }
+    ],
+    "direct_shas": [
+      "087079f43baa8f5fb15db17d645a4ecb201ade0a",
+      "1c865001e95fdc88e9159a0bc08edad65d8a984f",
+      "2e6b2145ac4195eed198bd0767a8e8c908336fbb",
+      "4c95cb736ceec1a33965a4655c32a62f91efb5a5",
+      "5d064e71fa8a5b0e81ff34dd4c73eeef842e5d43",
+      "64f49d205457b91858c125c99513f1e372ef15ef",
+      "7b1239e7b15b97a76c1d498481cee4c1e22ccb47",
+      "7c02f03bcbb62165edde8970b5f4dce16ea41f6a",
+      "7c6ef070b19b908351ef10336bdb6436e7751db8",
+      "7c76e826b616c900b7ac2534dd9ded6f774c0ad1",
+      "7ccb5bc867707a637f8bd82ea8dbf30522b3466f",
+      "7e1790d6f0c6bfd7c7d19d3b343ea62a6990dd69",
+      "7ec8a510cd7a8b77ed49e4c95e1d8ea4f18df3bd",
+      "87306c1252966292ba7393cdd7b962b387077b05",
+      "8af5558c64ae102e2148f75e33bfb8a44797ff01",
+      "9506a1b8e2fdfbf7a4f508e9c448e4d6702c14b9",
+      "9629301d0298668f151c17f817158095c0a1c116",
+      "9fddbdc06020738e2289886841b4012ee69f7ae9",
+      "a76b0c0f689b3148eb70d63901817872bfbdd3ce",
+      "a78f27820f8a1deb5db27d1cce9e00a26cb29962",
+      "b8f2a28cf375569bc533427c6d8acb4f384ea731",
+      "bd3fa261c6524d31443d1522f2a85a51f82baf7e",
+      "c65764ad038fc1b1a36f699882d4a62560b2fe54",
+      "cb257f6ca6bfdf6da83dd40933abf7a70cc0e978",
+      "d4aef363ca9d83a841cbebee210405b77a050a8e",
+      "d4b9862fef4dc5ccfa06c57de746ffc87757b355",
+      "d921abce9da0a025a5e49b60e0defb33873a8ec2",
+      "d98e2cb8887c30293ae44da71b440473d1289ffa",
+      "e10041f59e758cc46e08e4581a9450acd2c457a8",
+      "e85f8a019bb2947dc9bf0fc97bc824bc3e1ded58",
+      "eb4b7a676a39345d71c8f18ecfd7179520506b68",
+      "ef1e76877b44d53b004f411f145d3eb3fd103112",
+      "f584d6335b9b6eaacdb6f5e0eaf9bc775782b6f5"
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-12-08T05:11:33Z",
+    "duration_ms": 94812,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-08T05:03:17Z",
+    "tcc_mtime": "2026-12-08T05:06:11Z",
+    "tcr_mtime": "2026-12-05T08:03:43Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-05T08:02:55Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 56,
+    "tc_history_total": 694,
+    "tc_history_fetched": 1,
+    "tc_history_cached": 693
+  }
+}

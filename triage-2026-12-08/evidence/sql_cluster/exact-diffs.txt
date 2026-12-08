@@ -1,0 +1,1036 @@
+
+=== cbrd_28371 run=45958031654 s09 | diff_lines=0 ===
+
+=== cbrd_28371 run=45954484090 s09 | diff_lines=138 ===
+--- cbrd_28371.answer
++++ cbrd_28371.result (45954484090)
+@@ -40,22 +40,22 @@
+ sscan
+     class: kc_v? node[?]
+-    sargs: term[?] AND term[?]
++    sargs: term[?] AND term[?] AND term[?]
+     cost:  ? card ?
+ Query stmt:
+-select kc_v?.mber_nm, kc_v?.esntl_id, kc_v?.mber_id, ( cast('GNR' as varchar(?))) from kc_g kc_v? where kc_v?.mber_nm like  cast(@p as varchar) and (kc_v?.mber_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.mber_nm< like_match_upper_bound( cast(@p as varchar)))
++select kc_v?.mber_nm, kc_v?.esntl_id, kc_v?.mber_id, ( cast('GNR' as varchar(?))) from kc_g kc_v? where kc_v?.mber_nm like  cast(@p as varchar) and (kc_v?.mber_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.mber_nm< like_match_upper_bound( cast(@p as varchar))) and (kc_v?.mber_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.mber_nm< like_match_upper_bound( cast(@p as varchar)))
+ Query plan:
+ sscan
+     class: kc_v? node[?]
+-    sargs: term[?] AND term[?]
++    sargs: term[?] AND term[?] AND term[?]
+     cost:  ? card ?
+ Query stmt:
+-select kc_v?.cmpny_nm, kc_v?.esntl_id, kc_v?.entrprs_mber_id, ( cast('ENT' as varchar(?))) from kc_e kc_v? where kc_v?.cmpny_nm like  cast(@p as varchar) and (kc_v?.cmpny_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.cmpny_nm< like_match_upper_bound( cast(@p as varchar)))
++select kc_v?.cmpny_nm, kc_v?.esntl_id, kc_v?.entrprs_mber_id, ( cast('ENT' as varchar(?))) from kc_e kc_v? where kc_v?.cmpny_nm like  cast(@p as varchar) and (kc_v?.cmpny_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.cmpny_nm< like_match_upper_bound( cast(@p as varchar))) and (kc_v?.cmpny_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.cmpny_nm< like_match_upper_bound( cast(@p as varchar)))
+ Query plan:
+ sscan
+     class: kc_v? node[?]
+-    sargs: term[?] AND term[?]
++    sargs: term[?] AND term[?] AND term[?]
+     cost:  ? card ?
+ Query stmt:
+-select kc_v?.user_nm, kc_v?.esntl_id, kc_v?.emplyr_id, ( cast('USR' as varchar(?))) from kc_u kc_v? where kc_v?.user_nm like  cast(@p as varchar) and (kc_v?.user_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.user_nm< like_match_upper_bound( cast(@p as varchar)))
++select kc_v?.user_nm, kc_v?.esntl_id, kc_v?.emplyr_id, ( cast('USR' as varchar(?))) from kc_u kc_v? where kc_v?.user_nm like  cast(@p as varchar) and (kc_v?.user_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.user_nm< like_match_upper_bound( cast(@p as varchar))) and (kc_v?.user_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.user_nm< like_match_upper_bound( cast(@p as varchar)))
+ Query plan:
+ sscan
+@@ -63,5 +63,5 @@
+     cost:  ? card ?
+ Query stmt:
+-select count(*) from ((select kc_v?.mber_nm, kc_v?.esntl_id, kc_v?.mber_id, ( cast('GNR' as varchar(?))) from kc_g kc_v? where kc_v?.mber_nm like  cast(@p as varchar) and (kc_v?.mber_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.mber_nm< like_match_upper_bound( cast(@p as varchar))) union all select kc_v?.cmpny_nm, kc_v?.esntl_id, kc_v?.entrprs_mber_id, ( cast('ENT' as varchar(?))) from kc_e kc_v? where kc_v?.cmpny_nm like  cast(@p as varchar) and (kc_v?.cmpny_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.cmpny_nm< like_match_upper_bound( cast(@p as varchar)))) union all select kc_v?.user_nm, kc_v?.esntl_id, kc_v?.emplyr_id, ( cast('USR' as varchar(?))) from kc_u kc_v? where kc_v?.user_nm like  cast(@p as varchar) and (kc_v?.user_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.user_nm< like_match_upper_bound( cast(@p as varchar)))) kc_v? (user_nm, esntl_id, user_id, user_se)
++select count(*) from ((select kc_v?.mber_nm, kc_v?.esntl_id, kc_v?.mber_id, ( cast('GNR' as varchar(?))) from kc_g kc_v? where kc_v?.mber_nm like  cast(@p as varchar) and (kc_v?.mber_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.mber_nm< like_match_upper_bound( cast(@p as varchar))) and (kc_v?.mber_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.mber_nm< like_match_upper_bound( cast(@p as varchar))) union all select kc_v?.cmpny_nm, kc_v?.esntl_id, kc_v?.entrprs_mber_id, ( cast('ENT' as varchar(?))) from kc_e kc_v? where kc_v?.cmpny_nm like  cast(@p as varchar) and (kc_v?.cmpny_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.cmpny_nm< like_match_upper_bound( cast(@p as varchar))) and (kc_v?.cmpny_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.cmpny_nm< like_match_upper_bound( cast(@p as varchar)))) union all select kc_v?.user_nm, kc_v?.esntl_id, kc_v?.emplyr_id, ( cast('USR' as varchar(?))) from kc_u kc_v? where kc_v?.user_nm like  cast(@p as varchar) and (kc_v?.user_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.user_nm< like_match_upper_bound( cast(@p as varchar))) and (kc_v?.user_nm>= like_match_lower_bound( cast(@p as varchar)) and kc_v?.user_nm< like_match_upper_bound( cast(@p as varchar)))) kc_v? (user_nm, esntl_id, user_id, user_se)
+ ===================================================
+ count(*)    
+@@ -71,22 +71,22 @@
+ sscan
+     class: kc_v? node[?]
+-    sargs: term[?] AND term[?]
++    sargs: term[?] AND term[?] AND term[?]
+     cost:  ? card ?
+ Query stmt:
+-select kc_v?.mber_nm, kc_v?.esntl_id, kc_v?.mber_id, ( cast('GNR' as varchar(?))) from kc_g kc_v? where kc_v?.mber_nm like  cast('%' as varchar)|| cast(@w as varchar)|| cast('%' as varchar) and (kc_v?.mber_nm>= like_match_lower_bound( cast('%' as varchar)|| cast(@w as varchar)|| cast('%' as varchar)) and kc_v?.mber_nm< like_match_upper_bound( cast('%' as varchar)|| cast(@w as varchar)|| cast('%' as varchar)))
++select kc_v?.mber_nm, kc_v?.esntl_id, kc_v?.mber_id, ( cast('GNR' as varchar(?))) from kc_g kc_v? where kc_v?.mber_nm like  cast('%' as varchar)|| cast(@w as varchar)|| cast('%' as varchar) and (kc_v?.mber_nm>= like_match_lower_bound( cast('%' as varchar)|| cast(@w as varchar)|| cast('%' as varchar)) and kc_v?.mber_nm< like_match_upper_bound( cast('%' as varchar)|| cast(@w as varchar)|| cast('%' as varchar))) and (kc_v?.mber_nm>= like_match_lower_bound( cast('%' as varchar)|| cast(@w as varchar)|| cast('%' as varchar)) and kc_v?.mber_nm< like_match_upper_bound( cast('%' as varchar)|| cast(@w as varchar)|| cast('%' as varchar)))
+ Query plan:
+ sscan
+     class: kc_v? node[?]
+-    sargs: term[?] AND term[?]
++    sargs: term[?] AND term[?] AND term[?]
+     cost:  ? card ?
+ Query stmt:
+-select kc_v?.cmpny_nm, kc_v?.esntl_id, kc_v?.entrprs_mber_id, ( cast('ENT' as varchar(?))) from kc_e kc_v? where kc_v?.cmpny_nm like  cast('%' as varchar)|| cast(@w as varchar)|| cast('%' as varchar) and (kc_v?.cmpny_nm>= like_match_lower_bound( cast('%' as varchar)|| cast(@w as varchar)|| cast('%' as varchar)) and kc_v?.cmpny_nm< like_match_upper_bound( cast('%' as varchar)|| cast(@w as varchar)|| cast('%' as varchar)))
++select kc_v?.cmpny_nm, kc_v?.esntl_id, kc_v?.entrprs_mber_id, ( cast('ENT' as varchar(?))) from kc_e kc_v? where kc_v?.cmpny_nm like  cast('%' as varchar)|| cast(@w as varchar)|| cast('%' as varchar) and (kc_v?.cmpny_nm>= like_match_lower_bound( cast('%' as varchar)|| cast(@w as varchar)|| cast('%' as varchar)) and kc_v?.cmpny_nm< like_match_upper_bound( cast('%' as varchar)|| cast(@w as varchar)|| cast('%' as varchar))) and (kc_v?.cmpny_nm>= like_match_lower_bound( cast('%' as varchar)|| cast(@w as varchar)|| cast('%' as varchar)) and kc_v?.cmpny_nm< like_match_upper_bound( cast('%' as varchar)|| cast(@w as varchar)|| cast('%' as varchar)))
+ Query plan:
+ sscan
+     class: kc_v? node[?]
+-    sargs: term[?] AND term[?]
+... (+78 more diff lines)
+
+=== cbrd_28371 run=46375429278 s09 | diff_lines=0 ===
+
+=== cbrd_28371 run=46386397986 s09 | diff_lines=0 ===
+
+=== cbrd_28371 run=46024608695 s09 | diff_lines=0 ===
+
+=== 02_hash_join_mode run=47704500962 s00 | diff_lines=15 ===
+--- 02_hash_join_mode.answer
++++ 02_hash_join_mode.result (47704500962)
+@@ -1604,8 +1604,8 @@
+     SCAN (table: dba.td), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+       SCAN (hash_probe: #?), (time: ?, readrows: ?, readkeys: ?, rows: ?)
+-           (spill: time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-      SUBQUERY (uncorrelated)
+-        HASH BUILD #? (time: ?, fetch: ?, fetch_time: ?, ioread: ?, rows: ?, method: hybrid)
+-          RUNTIME FILTER (keys: ?, rows: ?, dropped: ?, off after ? rows)
++           (spill: time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?, reversed: true)
++      SUBQUERY (uncorrelated)
++        HASH BUILD #? (time: ?, fetch: ?, fetch_time: ?, ioread: ?, rows: ?, method: hybrid)
++          RUNTIME FILTER (keys: ?, rows: ?, dropped: ?)
+           SCAN (table: dba.ta), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+      
+
+=== 02_hash_join_mode run=47499532362 s00 | diff_lines=15 ===
+--- 02_hash_join_mode.answer
++++ 02_hash_join_mode.result (47499532362)
+@@ -1604,8 +1604,8 @@
+     SCAN (table: dba.td), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+       SCAN (hash_probe: #?), (time: ?, readrows: ?, readkeys: ?, rows: ?)
+-           (spill: time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-      SUBQUERY (uncorrelated)
+-        HASH BUILD #? (time: ?, fetch: ?, fetch_time: ?, ioread: ?, rows: ?, method: hybrid)
+-          RUNTIME FILTER (keys: ?, rows: ?, dropped: ?, off after ? rows)
++           (spill: time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?, reversed: true)
++      SUBQUERY (uncorrelated)
++        HASH BUILD #? (time: ?, fetch: ?, fetch_time: ?, ioread: ?, rows: ?, method: hybrid)
++          RUNTIME FILTER (keys: ?, rows: ?, dropped: ?)
+           SCAN (table: dba.ta), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+      
+
+=== 02_hash_join_mode run=47495176740 s00 | diff_lines=15 ===
+--- 02_hash_join_mode.answer
++++ 02_hash_join_mode.result (47495176740)
+@@ -1604,8 +1604,8 @@
+     SCAN (table: dba.td), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+       SCAN (hash_probe: #?), (time: ?, readrows: ?, readkeys: ?, rows: ?)
+-           (spill: time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-      SUBQUERY (uncorrelated)
+-        HASH BUILD #? (time: ?, fetch: ?, fetch_time: ?, ioread: ?, rows: ?, method: hybrid)
+-          RUNTIME FILTER (keys: ?, rows: ?, dropped: ?, off after ? rows)
++           (spill: time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?, reversed: true)
++      SUBQUERY (uncorrelated)
++        HASH BUILD #? (time: ?, fetch: ?, fetch_time: ?, ioread: ?, rows: ?, method: hybrid)
++          RUNTIME FILTER (keys: ?, rows: ?, dropped: ?)
+           SCAN (table: dba.ta), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+      
+
+=== 02_hash_join_mode run=47468623816 s00 | diff_lines=71 ===
+--- 02_hash_join_mode.answer
++++ 02_hash_join_mode.result (47468623816)
+@@ -987,5 +987,5 @@
+     TABLE SCAN (dba.tb)
+ 
+-  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY NO_PARALLEL_HASH_JOIN */ count(*) from [dba.ta] [dba.ta] semi join [dba.tb] [dba.tb] on ([dba.tb].cb< cast([dba.ta].ca as integer)/?+?) and ([dba.tb].cb> cast([dba.ta].ca as integer)/?+?) and [dba.tb].ca=[dba.ta].ca
++  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY NO_PARALLEL_HASH_JOIN */ count(*) from [dba.ta] [dba.ta] semi join [dba.tb] [dba.tb] on ([dba.tb].cb> cast([dba.ta].ca as integer)/?+? and [dba.tb].cb< cast([dba.ta].ca as integer)/?+?) and [dba.tb].ca=[dba.ta].ca
+ 
+ Trace Statistics:
+@@ -1016,5 +1016,5 @@
+     TABLE SCAN (dba.tb)
+ 
+-  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY PARALLEL(?) */ count(*) from [dba.ta] [dba.ta] semi join [dba.tb] [dba.tb] on ([dba.tb].cb< cast([dba.ta].ca as integer)/?+?) and ([dba.tb].cb> cast([dba.ta].ca as integer)/?+?) and [dba.tb].ca=[dba.ta].ca
++  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY PARALLEL(?) */ count(*) from [dba.ta] [dba.ta] semi join [dba.tb] [dba.tb] on ([dba.tb].cb> cast([dba.ta].ca as integer)/?+? and [dba.tb].cb< cast([dba.ta].ca as integer)/?+?) and [dba.tb].ca=[dba.ta].ca
+ 
+ Trace Statistics:
+@@ -1050,5 +1050,5 @@
+     TABLE SCAN (dba.tb)
+ 
+-  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY NO_PARALLEL_HASH_JOIN */ count(*) from [dba.ta] [dba.ta] anti join [dba.tb] [dba.tb] on ([dba.tb].cb< cast([dba.ta].ca as integer)/?+?) and ([dba.tb].cb> cast([dba.ta].ca as integer)/?+?) and [dba.tb].ca=[dba.ta].ca
++  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY NO_PARALLEL_HASH_JOIN */ count(*) from [dba.ta] [dba.ta] anti join [dba.tb] [dba.tb] on ([dba.tb].cb> cast([dba.ta].ca as integer)/?+? and [dba.tb].cb< cast([dba.ta].ca as integer)/?+?) and [dba.tb].ca=[dba.ta].ca
+ 
+ Trace Statistics:
+@@ -1078,5 +1078,5 @@
+     TABLE SCAN (dba.tb)
+ 
+-  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY PARALLEL(?) */ count(*) from [dba.ta] [dba.ta] anti join [dba.tb] [dba.tb] on ([dba.tb].cb< cast([dba.ta].ca as integer)/?+?) and ([dba.tb].cb> cast([dba.ta].ca as integer)/?+?) and [dba.tb].ca=[dba.ta].ca
++  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY PARALLEL(?) */ count(*) from [dba.ta] [dba.ta] anti join [dba.tb] [dba.tb] on ([dba.tb].cb> cast([dba.ta].ca as integer)/?+? and [dba.tb].cb< cast([dba.ta].ca as integer)/?+?) and [dba.tb].ca=[dba.ta].ca
+ 
+ Trace Statistics:
+@@ -1111,5 +1111,5 @@
+     TABLE SCAN (dba.td)
+ 
+-  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY NO_PARALLEL_HASH_JOIN */ count(*) from [dba.tc] [dba.tc] semi join [dba.td] [dba.td] on ([dba.td].cb< cast([dba.tc].ca as integer)/?+?) and ([dba.td].cb> cast([dba.tc].ca as integer)/?) and [dba.td].ca=[dba.tc].ca
++  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY NO_PARALLEL_HASH_JOIN */ count(*) from [dba.tc] [dba.tc] semi join [dba.td] [dba.td] on ([dba.td].cb> cast([dba.tc].ca as integer)/? and [dba.td].cb< cast([dba.tc].ca as integer)/?+?) and [dba.td].ca=[dba.tc].ca
+ 
+ Trace Statistics:
+@@ -1140,5 +1140,5 @@
+     TABLE SCAN (dba.td)
+ 
+-  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY PARALLEL(?) */ count(*) from [dba.tc] [dba.tc] semi join [dba.td] [dba.td] on ([dba.td].cb< cast([dba.tc].ca as integer)/?+?) and ([dba.td].cb> cast([dba.tc].ca as integer)/?) and [dba.td].ca=[dba.tc].ca
++  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY PARALLEL(?) */ count(*) from [dba.tc] [dba.tc] semi join [dba.td] [dba.td] on ([dba.td].cb> cast([dba.tc].ca as integer)/? and [dba.td].cb< cast([dba.tc].ca as integer)/?+?) and [dba.td].ca=[dba.tc].ca
+ 
+ Trace Statistics:
+@@ -1174,5 +1174,5 @@
+     TABLE SCAN (dba.td)
+ 
+-  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY NO_PARALLEL_HASH_JOIN */ count(*) from [dba.tc] [dba.tc] anti join [dba.td] [dba.td] on ([dba.td].cb< cast([dba.tc].ca as integer)/?+?) and ([dba.td].cb> cast([dba.tc].ca as integer)/?) and [dba.td].ca=[dba.tc].ca
++  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY NO_PARALLEL_HASH_JOIN */ count(*) from [dba.tc] [dba.tc] anti join [dba.td] [dba.td] on ([dba.td].cb> cast([dba.tc].ca as integer)/? and [dba.td].cb< cast([dba.tc].ca as integer)/?+?) and [dba.td].ca=[dba.tc].ca
+ 
+ Trace Statistics:
+@@ -1202,5 +1202,5 @@
+     TABLE SCAN (dba.td)
+ 
+-  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY PARALLEL(?) */ count(*) from [dba.tc] [dba.tc] anti join [dba.td] [dba.td] on ([dba.td].cb< cast([dba.tc].ca as integer)/?+?) and ([dba.td].cb> cast([dba.tc].ca as integer)/?) and [dba.td].ca=[dba.tc].ca
++  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY PARALLEL(?) */ count(*) from [dba.tc] [dba.tc] anti join [dba.td] [dba.td] on ([dba.td].cb> cast([dba.tc].ca as integer)/? and [dba.td].cb< cast([dba.tc].ca as integer)/?+?) and [dba.td].ca=[dba.tc].ca
+ 
+ Trace Statistics:
+@@ -1604,8 +1604,8 @@
+     SCAN (table: dba.td), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+... (+11 more diff lines)
+
+=== 02_hash_join_mode run=47316871421 s09 | diff_lines=58 ===
+--- 02_hash_join_mode.answer
++++ 02_hash_join_mode.result (47316871421)
+@@ -987,5 +987,5 @@
+     TABLE SCAN (dba.tb)
+ 
+-  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY NO_PARALLEL_HASH_JOIN */ count(*) from [dba.ta] [dba.ta] semi join [dba.tb] [dba.tb] on ([dba.tb].cb< cast([dba.ta].ca as integer)/?+?) and ([dba.tb].cb> cast([dba.ta].ca as integer)/?+?) and [dba.tb].ca=[dba.ta].ca
++  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY NO_PARALLEL_HASH_JOIN */ count(*) from [dba.ta] [dba.ta] semi join [dba.tb] [dba.tb] on ([dba.tb].cb> cast([dba.ta].ca as integer)/?+? and [dba.tb].cb< cast([dba.ta].ca as integer)/?+?) and [dba.tb].ca=[dba.ta].ca
+ 
+ Trace Statistics:
+@@ -1016,5 +1016,5 @@
+     TABLE SCAN (dba.tb)
+ 
+-  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY PARALLEL(?) */ count(*) from [dba.ta] [dba.ta] semi join [dba.tb] [dba.tb] on ([dba.tb].cb< cast([dba.ta].ca as integer)/?+?) and ([dba.tb].cb> cast([dba.ta].ca as integer)/?+?) and [dba.tb].ca=[dba.ta].ca
++  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY PARALLEL(?) */ count(*) from [dba.ta] [dba.ta] semi join [dba.tb] [dba.tb] on ([dba.tb].cb> cast([dba.ta].ca as integer)/?+? and [dba.tb].cb< cast([dba.ta].ca as integer)/?+?) and [dba.tb].ca=[dba.ta].ca
+ 
+ Trace Statistics:
+@@ -1050,5 +1050,5 @@
+     TABLE SCAN (dba.tb)
+ 
+-  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY NO_PARALLEL_HASH_JOIN */ count(*) from [dba.ta] [dba.ta] anti join [dba.tb] [dba.tb] on ([dba.tb].cb< cast([dba.ta].ca as integer)/?+?) and ([dba.tb].cb> cast([dba.ta].ca as integer)/?+?) and [dba.tb].ca=[dba.ta].ca
++  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY NO_PARALLEL_HASH_JOIN */ count(*) from [dba.ta] [dba.ta] anti join [dba.tb] [dba.tb] on ([dba.tb].cb> cast([dba.ta].ca as integer)/?+? and [dba.tb].cb< cast([dba.ta].ca as integer)/?+?) and [dba.tb].ca=[dba.ta].ca
+ 
+ Trace Statistics:
+@@ -1078,5 +1078,5 @@
+     TABLE SCAN (dba.tb)
+ 
+-  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY PARALLEL(?) */ count(*) from [dba.ta] [dba.ta] anti join [dba.tb] [dba.tb] on ([dba.tb].cb< cast([dba.ta].ca as integer)/?+?) and ([dba.tb].cb> cast([dba.ta].ca as integer)/?+?) and [dba.tb].ca=[dba.ta].ca
++  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY PARALLEL(?) */ count(*) from [dba.ta] [dba.ta] anti join [dba.tb] [dba.tb] on ([dba.tb].cb> cast([dba.ta].ca as integer)/?+? and [dba.tb].cb< cast([dba.ta].ca as integer)/?+?) and [dba.tb].ca=[dba.ta].ca
+ 
+ Trace Statistics:
+@@ -1111,5 +1111,5 @@
+     TABLE SCAN (dba.td)
+ 
+-  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY NO_PARALLEL_HASH_JOIN */ count(*) from [dba.tc] [dba.tc] semi join [dba.td] [dba.td] on ([dba.td].cb< cast([dba.tc].ca as integer)/?+?) and ([dba.td].cb> cast([dba.tc].ca as integer)/?) and [dba.td].ca=[dba.tc].ca
++  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY NO_PARALLEL_HASH_JOIN */ count(*) from [dba.tc] [dba.tc] semi join [dba.td] [dba.td] on ([dba.td].cb> cast([dba.tc].ca as integer)/? and [dba.td].cb< cast([dba.tc].ca as integer)/?+?) and [dba.td].ca=[dba.tc].ca
+ 
+ Trace Statistics:
+@@ -1140,5 +1140,5 @@
+     TABLE SCAN (dba.td)
+ 
+-  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY PARALLEL(?) */ count(*) from [dba.tc] [dba.tc] semi join [dba.td] [dba.td] on ([dba.td].cb< cast([dba.tc].ca as integer)/?+?) and ([dba.td].cb> cast([dba.tc].ca as integer)/?) and [dba.td].ca=[dba.tc].ca
++  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY PARALLEL(?) */ count(*) from [dba.tc] [dba.tc] semi join [dba.td] [dba.td] on ([dba.td].cb> cast([dba.tc].ca as integer)/? and [dba.td].cb< cast([dba.tc].ca as integer)/?+?) and [dba.td].ca=[dba.tc].ca
+ 
+ Trace Statistics:
+@@ -1174,5 +1174,5 @@
+     TABLE SCAN (dba.td)
+ 
+-  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY NO_PARALLEL_HASH_JOIN */ count(*) from [dba.tc] [dba.tc] anti join [dba.td] [dba.td] on ([dba.td].cb< cast([dba.tc].ca as integer)/?+?) and ([dba.td].cb> cast([dba.tc].ca as integer)/?) and [dba.td].ca=[dba.tc].ca
++  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY NO_PARALLEL_HASH_JOIN */ count(*) from [dba.tc] [dba.tc] anti join [dba.td] [dba.td] on ([dba.td].cb> cast([dba.tc].ca as integer)/? and [dba.td].cb< cast([dba.tc].ca as integer)/?+?) and [dba.td].ca=[dba.tc].ca
+ 
+ Trace Statistics:
+@@ -1202,5 +1202,5 @@
+     TABLE SCAN (dba.td)
+ 
+-  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY PARALLEL(?) */ count(*) from [dba.tc] [dba.tc] anti join [dba.td] [dba.td] on ([dba.td].cb< cast([dba.tc].ca as integer)/?+?) and ([dba.td].cb> cast([dba.tc].ca as integer)/?) and [dba.td].ca=[dba.tc].ca
++  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY PARALLEL(?) */ count(*) from [dba.tc] [dba.tc] anti join [dba.td] [dba.td] on ([dba.td].cb> cast([dba.tc].ca as integer)/? and [dba.td].cb< cast([dba.tc].ca as integer)/?+?) and [dba.td].ca=[dba.tc].ca
+ 
+ Trace Statistics:
+
+=== 02_hash_join_mode run=47110367164 s09 | diff_lines=0 ===
+
+=== 02_hash_join_mode run=47340609604 s09 | diff_lines=0 ===
+
+=== 02_hash_join_mode run=47254158849 s09 | diff_lines=0 ===
+
+=== 02_hash_join_mode run=45979042835 s09 | diff_lines=1106 ===
+--- 02_hash_join_mode.answer
++++ 02_hash_join_mode.result (45979042835)
+@@ -61,10 +61,12 @@
+ Trace Statistics:
+   SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-    SCAN (table: dba.ta), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-      SCAN (hash_probe: #?), (time: ?, readrows: ?, readkeys: ?, rows: ?)
+-      SUBQUERY (uncorrelated)
+-        HASH BUILD #? (time: ?, fetch: ?, fetch_time: ?, ioread: ?, rows: ?, method: memory)
+-          RUNTIME FILTER (keys: ?, rows: ?, dropped: ?)
+-          SCAN (table: dba.tb), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++    SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++      HASHJOIN (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++        BUILD (time: ?, fetch: ?, ioread: ?, rows: ?, method: hybrid)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (table: dba.tb), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?) (batch skipped: no vectorizable filter term)
++        PROBE (time: ?, fetch: ?, ioread: ?, readrows: ?, readkeys: ?, rows: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (table: dba.ta), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?) (batch skipped: no vectorizable filter term)
+      
+ 
+@@ -89,11 +91,13 @@
+ Trace Statistics:
+   SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-    SCAN (table: dba.ta), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-      SCAN (hash_probe: #?), (time: ?, readrows: ?, readkeys: ?, rows: ?)
+-           (parallel workers: ?, time: ?..?, readrows: ?..?, rows: ?..?, input: exchange queue)
+-      SUBQUERY (uncorrelated)
+-        HASH BUILD #? (time: ?, fetch: ?, fetch_time: ?, ioread: ?, rows: ?, method: memory)
+-          RUNTIME FILTER (keys: ?, rows: ?, dropped: ?)
+-          SCAN (table: dba.tb), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++    SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++      HASHJOIN (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++        BUILD (time: ?, fetch: ?, ioread: ?, rows: ?, method: hybrid)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (table: dba.tb), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?) (batch skipped: no vectorizable filter term)
++        PROBE (time: ?, fetch: ?, ioread: ?, readrows: ?, readkeys: ?, rows: ?)
++              (parallel workers: ?, time: ?..?, readrows: ?..?, readkeys: ?..?, rows: ?..?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (table: dba.ta), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?) (batch skipped: no vectorizable filter term)
+      
+ 
+@@ -138,9 +142,12 @@
+ Trace Statistics:
+   SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-    SCAN (table: dba.ta), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-      SCAN (hash_probe: #?), (time: ?, readrows: ?, readkeys: ?, rows: ?)
+-      SUBQUERY (uncorrelated)
+-        HASH BUILD #? (time: ?, fetch: ?, fetch_time: ?, ioread: ?, rows: ?, method: memory)
+-          SCAN (table: dba.tb), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++    SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++      HASHJOIN (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++        BUILD (time: ?, fetch: ?, ioread: ?, rows: ?, method: hybrid)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (table: dba.tb), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?) (batch skipped: no vectorizable filter term)
++        PROBE (time: ?, fetch: ?, ioread: ?, readrows: ?, readkeys: ?, rows: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (table: dba.ta), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?) (batch skipped: no vectorizable filter term)
+      
+ 
+... (+1046 more diff lines)
+
+=== cbrd_28454 run=47011436532 s09 | diff_lines=305 ===
+--- cbrd_28454.answer
++++ cbrd_28454.result (47011436532)
+@@ -74,10 +74,10 @@
+ 
+ Query Plan:
+-  NESTED LOOPS (inner join)
+-    NESTED LOOPS (inner join)
+-      INDEX SCAN (z.pk_t?_dbm_src_nm) ()
+-      INDEX SCAN (c.pk_t?_code) (key range: z.sttus=c.codekey range: c.code_id= ?:? )
+-    INDEX SCAN (b.pk_t?_code) (key range: (z.dbms_knd=b.code)key range: b.code_id= ?:? )
+-  skip order by: true
++  SORT (order by)
++    HASH JOIN (inner join)
++      HASH JOIN (inner join)
++        TABLE SCAN (z)
++        INDEX SCAN (c.pk_t?_code) (key range: c.code_id= ?:? )
++      INDEX SCAN (b.pk_t?_code) (key range: b.code_id= ?:? )
+ 
+   rewritten query: select (orderby_num()), z.src_nm, z.server_nm, z.ceck_sql, z.mngr_email, ( to_char(z.upd_dt, 'YYYY-MM-DD HH?:MI:SS')), b.code_nm, c.code_nm from [dba.t?_dbm] z, [dba.t?_code] b, [dba.t?_code] c where (z.dbms_knd=b.code) and z.sttus=c.code and c.code_id= ?:?  and b.code_id= ?:?  order by ? for (orderby_num()) between  ?:? +? and  ?:? + ?:? 
+@@ -85,9 +85,27 @@
+ Trace Statistics:
+   SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-    SCAN (index: dba.t?_dbm.pk_t?_dbm_src_nm), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+-      SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+-      MEMOIZE (time: ?, hit: ?, miss: ?, size: ?KB, enabled: true)
+-        SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+-        MEMOIZE (time: ?, hit: ?, miss: ?, size: ?KB, enabled: true)
++    SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++    ORDERBY (time: ?, topnsort: true)
++      HASHJOIN (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++        BUILD (time: ?, fetch: ?, ioread: ?, rows: ?, method: memory)
++        PROBE (time: ?, fetch: ?, ioread: ?, readrows: ?, readkeys: ?, rows: ?)
++              (parallel workers: ?, time: ?..?, readrows: ?..?, readkeys: ?..?, rows: ?..?)
++        SUBQUERY (uncorrelated)
++                 (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++              HASHJOIN (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                BUILD (time: ?, fetch: ?, ioread: ?, rows: ?, method: memory)
++                PROBE (time: ?, fetch: ?, ioread: ?, readrows: ?, readkeys: ?, rows: ?)
++                      (parallel workers: ?, time: ?..?, readrows: ?..?, readkeys: ?..?, rows: ?..?)
++                SUBQUERY (uncorrelated)
++                         (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                    SCAN (table: dba.t?_dbm), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++                         (parallel workers: ?, heap time: ?..?, readrows: ?..?, rows: ?..?, gather: mergeable list)
++                  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                    SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+      
+ 
+@@ -126,10 +144,10 @@
+ 
+ Query Plan:
+-  NESTED LOOPS (inner join)
+-    NESTED LOOPS (inner join)
+-      INDEX SCAN (z.pk_t?_dbm_src_nm) ()
+-      INDEX SCAN (c.pk_t?_code) (key range: z.sttus=c.codekey range: c.code_id= ?:? )
+-    INDEX SCAN (b.pk_t?_code) (key range: (z.dbms_knd=b.code)key range: b.code_id= ?:? )
+... (+245 more diff lines)
+
+=== cbrd_28454 run=46858138284 s09 | diff_lines=305 ===
+--- cbrd_28454.answer
++++ cbrd_28454.result (46858138284)
+@@ -74,10 +74,10 @@
+ 
+ Query Plan:
+-  NESTED LOOPS (inner join)
+-    NESTED LOOPS (inner join)
+-      INDEX SCAN (z.pk_t?_dbm_src_nm) ()
+-      INDEX SCAN (c.pk_t?_code) (key range: z.sttus=c.codekey range: c.code_id= ?:? )
+-    INDEX SCAN (b.pk_t?_code) (key range: (z.dbms_knd=b.code)key range: b.code_id= ?:? )
+-  skip order by: true
++  SORT (order by)
++    HASH JOIN (inner join)
++      HASH JOIN (inner join)
++        TABLE SCAN (z)
++        INDEX SCAN (c.pk_t?_code) (key range: c.code_id= ?:? )
++      INDEX SCAN (b.pk_t?_code) (key range: b.code_id= ?:? )
+ 
+   rewritten query: select (orderby_num()), z.src_nm, z.server_nm, z.ceck_sql, z.mngr_email, ( to_char(z.upd_dt, 'YYYY-MM-DD HH?:MI:SS')), b.code_nm, c.code_nm from [dba.t?_dbm] z, [dba.t?_code] b, [dba.t?_code] c where (z.dbms_knd=b.code) and z.sttus=c.code and c.code_id= ?:?  and b.code_id= ?:?  order by ? for (orderby_num()) between  ?:? +? and  ?:? + ?:? 
+@@ -85,9 +85,27 @@
+ Trace Statistics:
+   SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-    SCAN (index: dba.t?_dbm.pk_t?_dbm_src_nm), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+-      SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+-      MEMOIZE (time: ?, hit: ?, miss: ?, size: ?KB, enabled: true)
+-        SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+-        MEMOIZE (time: ?, hit: ?, miss: ?, size: ?KB, enabled: true)
++    SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++    ORDERBY (time: ?, topnsort: true)
++      HASHJOIN (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++        BUILD (time: ?, fetch: ?, ioread: ?, rows: ?, method: memory)
++        PROBE (time: ?, fetch: ?, ioread: ?, readrows: ?, readkeys: ?, rows: ?)
++              (parallel workers: ?, time: ?..?, readrows: ?..?, readkeys: ?..?, rows: ?..?)
++        SUBQUERY (uncorrelated)
++                 (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++              HASHJOIN (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                BUILD (time: ?, fetch: ?, ioread: ?, rows: ?, method: memory)
++                PROBE (time: ?, fetch: ?, ioread: ?, readrows: ?, readkeys: ?, rows: ?)
++                      (parallel workers: ?, time: ?..?, readrows: ?..?, readkeys: ?..?, rows: ?..?)
++                SUBQUERY (uncorrelated)
++                         (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                    SCAN (table: dba.t?_dbm), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++                         (parallel workers: ?, heap time: ?..?, readrows: ?..?, rows: ?..?, gather: mergeable list)
++                  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                    SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+      
+ 
+@@ -126,10 +144,10 @@
+ 
+ Query Plan:
+-  NESTED LOOPS (inner join)
+-    NESTED LOOPS (inner join)
+-      INDEX SCAN (z.pk_t?_dbm_src_nm) ()
+-      INDEX SCAN (c.pk_t?_code) (key range: z.sttus=c.codekey range: c.code_id= ?:? )
+-    INDEX SCAN (b.pk_t?_code) (key range: (z.dbms_knd=b.code)key range: b.code_id= ?:? )
+... (+245 more diff lines)
+
+=== cbrd_28454 run=46847984677 s09 | diff_lines=305 ===
+--- cbrd_28454.answer
++++ cbrd_28454.result (46847984677)
+@@ -74,10 +74,10 @@
+ 
+ Query Plan:
+-  NESTED LOOPS (inner join)
+-    NESTED LOOPS (inner join)
+-      INDEX SCAN (z.pk_t?_dbm_src_nm) ()
+-      INDEX SCAN (c.pk_t?_code) (key range: z.sttus=c.codekey range: c.code_id= ?:? )
+-    INDEX SCAN (b.pk_t?_code) (key range: (z.dbms_knd=b.code)key range: b.code_id= ?:? )
+-  skip order by: true
++  SORT (order by)
++    HASH JOIN (inner join)
++      HASH JOIN (inner join)
++        TABLE SCAN (z)
++        INDEX SCAN (c.pk_t?_code) (key range: c.code_id= ?:? )
++      INDEX SCAN (b.pk_t?_code) (key range: b.code_id= ?:? )
+ 
+   rewritten query: select (orderby_num()), z.src_nm, z.server_nm, z.ceck_sql, z.mngr_email, ( to_char(z.upd_dt, 'YYYY-MM-DD HH?:MI:SS')), b.code_nm, c.code_nm from [dba.t?_dbm] z, [dba.t?_code] b, [dba.t?_code] c where (z.dbms_knd=b.code) and z.sttus=c.code and c.code_id= ?:?  and b.code_id= ?:?  order by ? for (orderby_num()) between  ?:? +? and  ?:? + ?:? 
+@@ -85,9 +85,27 @@
+ Trace Statistics:
+   SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-    SCAN (index: dba.t?_dbm.pk_t?_dbm_src_nm), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+-      SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+-      MEMOIZE (time: ?, hit: ?, miss: ?, size: ?KB, enabled: true)
+-        SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+-        MEMOIZE (time: ?, hit: ?, miss: ?, size: ?KB, enabled: true)
++    SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++    ORDERBY (time: ?, topnsort: true)
++      HASHJOIN (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++        BUILD (time: ?, fetch: ?, ioread: ?, rows: ?, method: memory)
++        PROBE (time: ?, fetch: ?, ioread: ?, readrows: ?, readkeys: ?, rows: ?)
++              (parallel workers: ?, time: ?..?, readrows: ?..?, readkeys: ?..?, rows: ?..?)
++        SUBQUERY (uncorrelated)
++                 (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++              HASHJOIN (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                BUILD (time: ?, fetch: ?, ioread: ?, rows: ?, method: memory)
++                PROBE (time: ?, fetch: ?, ioread: ?, readrows: ?, readkeys: ?, rows: ?)
++                      (parallel workers: ?, time: ?..?, readrows: ?..?, readkeys: ?..?, rows: ?..?)
++                SUBQUERY (uncorrelated)
++                         (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                    SCAN (table: dba.t?_dbm), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++                         (parallel workers: ?, heap time: ?..?, readrows: ?..?, rows: ?..?, gather: mergeable list)
++                  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                    SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+      
+ 
+@@ -126,10 +144,10 @@
+ 
+ Query Plan:
+-  NESTED LOOPS (inner join)
+-    NESTED LOOPS (inner join)
+-      INDEX SCAN (z.pk_t?_dbm_src_nm) ()
+-      INDEX SCAN (c.pk_t?_code) (key range: z.sttus=c.codekey range: c.code_id= ?:? )
+-    INDEX SCAN (b.pk_t?_code) (key range: (z.dbms_knd=b.code)key range: b.code_id= ?:? )
+... (+245 more diff lines)
+
+=== cbrd_28454 run=46844322978 s09 | diff_lines=305 ===
+--- cbrd_28454.answer
++++ cbrd_28454.result (46844322978)
+@@ -74,10 +74,10 @@
+ 
+ Query Plan:
+-  NESTED LOOPS (inner join)
+-    NESTED LOOPS (inner join)
+-      INDEX SCAN (z.pk_t?_dbm_src_nm) ()
+-      INDEX SCAN (c.pk_t?_code) (key range: z.sttus=c.codekey range: c.code_id= ?:? )
+-    INDEX SCAN (b.pk_t?_code) (key range: (z.dbms_knd=b.code)key range: b.code_id= ?:? )
+-  skip order by: true
++  SORT (order by)
++    HASH JOIN (inner join)
++      HASH JOIN (inner join)
++        TABLE SCAN (z)
++        INDEX SCAN (c.pk_t?_code) (key range: c.code_id= ?:? )
++      INDEX SCAN (b.pk_t?_code) (key range: b.code_id= ?:? )
+ 
+   rewritten query: select (orderby_num()), z.src_nm, z.server_nm, z.ceck_sql, z.mngr_email, ( to_char(z.upd_dt, 'YYYY-MM-DD HH?:MI:SS')), b.code_nm, c.code_nm from [dba.t?_dbm] z, [dba.t?_code] b, [dba.t?_code] c where (z.dbms_knd=b.code) and z.sttus=c.code and c.code_id= ?:?  and b.code_id= ?:?  order by ? for (orderby_num()) between  ?:? +? and  ?:? + ?:? 
+@@ -85,9 +85,27 @@
+ Trace Statistics:
+   SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-    SCAN (index: dba.t?_dbm.pk_t?_dbm_src_nm), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+-      SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+-      MEMOIZE (time: ?, hit: ?, miss: ?, size: ?KB, enabled: true)
+-        SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+-        MEMOIZE (time: ?, hit: ?, miss: ?, size: ?KB, enabled: true)
++    SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++    ORDERBY (time: ?, topnsort: true)
++      HASHJOIN (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++        BUILD (time: ?, fetch: ?, ioread: ?, rows: ?, method: memory)
++        PROBE (time: ?, fetch: ?, ioread: ?, readrows: ?, readkeys: ?, rows: ?)
++              (parallel workers: ?, time: ?..?, readrows: ?..?, readkeys: ?..?, rows: ?..?)
++        SUBQUERY (uncorrelated)
++                 (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++              HASHJOIN (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                BUILD (time: ?, fetch: ?, ioread: ?, rows: ?, method: memory)
++                PROBE (time: ?, fetch: ?, ioread: ?, readrows: ?, readkeys: ?, rows: ?)
++                      (parallel workers: ?, time: ?..?, readrows: ?..?, readkeys: ?..?, rows: ?..?)
++                SUBQUERY (uncorrelated)
++                         (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                    SCAN (table: dba.t?_dbm), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++                         (parallel workers: ?, heap time: ?..?, readrows: ?..?, rows: ?..?, gather: mergeable list)
++                  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                    SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+      
+ 
+@@ -126,10 +144,10 @@
+ 
+ Query Plan:
+-  NESTED LOOPS (inner join)
+-    NESTED LOOPS (inner join)
+-      INDEX SCAN (z.pk_t?_dbm_src_nm) ()
+-      INDEX SCAN (c.pk_t?_code) (key range: z.sttus=c.codekey range: c.code_id= ?:? )
+-    INDEX SCAN (b.pk_t?_code) (key range: (z.dbms_knd=b.code)key range: b.code_id= ?:? )
+... (+245 more diff lines)
+
+=== cbrd_28454 run=46879264308 s09 | diff_lines=305 ===
+--- cbrd_28454.answer
++++ cbrd_28454.result (46879264308)
+@@ -74,10 +74,10 @@
+ 
+ Query Plan:
+-  NESTED LOOPS (inner join)
+-    NESTED LOOPS (inner join)
+-      INDEX SCAN (z.pk_t?_dbm_src_nm) ()
+-      INDEX SCAN (c.pk_t?_code) (key range: z.sttus=c.codekey range: c.code_id= ?:? )
+-    INDEX SCAN (b.pk_t?_code) (key range: (z.dbms_knd=b.code)key range: b.code_id= ?:? )
+-  skip order by: true
++  SORT (order by)
++    HASH JOIN (inner join)
++      HASH JOIN (inner join)
++        TABLE SCAN (z)
++        INDEX SCAN (c.pk_t?_code) (key range: c.code_id= ?:? )
++      INDEX SCAN (b.pk_t?_code) (key range: b.code_id= ?:? )
+ 
+   rewritten query: select (orderby_num()), z.src_nm, z.server_nm, z.ceck_sql, z.mngr_email, ( to_char(z.upd_dt, 'YYYY-MM-DD HH?:MI:SS')), b.code_nm, c.code_nm from [dba.t?_dbm] z, [dba.t?_code] b, [dba.t?_code] c where (z.dbms_knd=b.code) and z.sttus=c.code and c.code_id= ?:?  and b.code_id= ?:?  order by ? for (orderby_num()) between  ?:? +? and  ?:? + ?:? 
+@@ -85,9 +85,27 @@
+ Trace Statistics:
+   SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+-    SCAN (index: dba.t?_dbm.pk_t?_dbm_src_nm), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+-      SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+-      MEMOIZE (time: ?, hit: ?, miss: ?, size: ?KB, enabled: true)
+-        SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+-        MEMOIZE (time: ?, hit: ?, miss: ?, size: ?KB, enabled: true)
++    SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++    ORDERBY (time: ?, topnsort: true)
++      HASHJOIN (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++        BUILD (time: ?, fetch: ?, ioread: ?, rows: ?, method: memory)
++        PROBE (time: ?, fetch: ?, ioread: ?, readrows: ?, readkeys: ?, rows: ?)
++              (parallel workers: ?, time: ?..?, readrows: ?..?, readkeys: ?..?, rows: ?..?)
++        SUBQUERY (uncorrelated)
++                 (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++              HASHJOIN (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                BUILD (time: ?, fetch: ?, ioread: ?, rows: ?, method: memory)
++                PROBE (time: ?, fetch: ?, ioread: ?, readrows: ?, readkeys: ?, rows: ?)
++                      (parallel workers: ?, time: ?..?, readrows: ?..?, readkeys: ?..?, rows: ?..?)
++                SUBQUERY (uncorrelated)
++                         (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                    SCAN (table: dba.t?_dbm), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++                         (parallel workers: ?, heap time: ?..?, readrows: ?..?, rows: ?..?, gather: mergeable list)
++                  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++                    SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
++          SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
++            SCAN (index: dba.t?_code.pk_t?_code), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?) (lookup time: ?, rows: ?)
+      
+ 
+@@ -126,10 +144,10 @@
+ 
+ Query Plan:
+-  NESTED LOOPS (inner join)
+-    NESTED LOOPS (inner join)
+-      INDEX SCAN (z.pk_t?_dbm_src_nm) ()
+-      INDEX SCAN (c.pk_t?_code) (key range: z.sttus=c.codekey range: c.code_id= ?:? )
+-    INDEX SCAN (b.pk_t?_code) (key range: (z.dbms_knd=b.code)key range: b.code_id= ?:? )
+... (+245 more diff lines)
+
+=== cbrd_28242 run=47035131162 s03 | diff_lines=127 ===
+--- cbrd_28242.answer
++++ cbrd_28242.result (47035131162)
+@@ -35,5 +35,5 @@
+ ===================================================
+ count(*)    
+-2     
++3     
+ 
+ ===================================================
+@@ -43,4 +43,5 @@
+ ===================================================
+ x    
++b     
+ b     
+ c     
+@@ -61,5 +62,5 @@
+ ===================================================
+ count(*)    
+-2     
++3     
+ 
+ ===================================================
+@@ -93,5 +94,5 @@
+ ===================================================
+ count(*)    
+-1     
++2     
+ 
+ ===================================================
+@@ -101,5 +102,5 @@
+ ===================================================
+ count(*)    
+-1     
++2     
+ 
+ ===================================================
+@@ -113,5 +114,9 @@
+ ===================================================
+ count(*)    
+-2     
++3     
++
++===================================================
++count(*)    
++3     
+ 
+ ===================================================
+@@ -125,9 +130,5 @@
+ ===================================================
+ count(*)    
+-1     
+-
+-===================================================
+-count(*)    
+-2     
++3     
+ 
+ ===================================================
+@@ -137,13 +138,13 @@
+ ===================================================
+... (+67 more diff lines)
+
+=== cbrd_28325 run=47035131162 s03 | diff_lines=735 ===
+--- cbrd_28325.answer
++++ cbrd_28325.result (47035131162)
+@@ -51,8 +51,28 @@
+ ===================================================
+ aid    did    
+-null     1000     
+-null     2000     
+-null     3000     
+-null     7000     
++1     1000     
++2     1000     
++3     1000     
++4     1000     
++5     1000     
++6     1000     
++1     2000     
++2     2000     
++3     2000     
++4     2000     
++5     2000     
++6     2000     
++1     3000     
++2     3000     
++3     3000     
++4     3000     
++5     3000     
++6     3000     
++1     7000     
++2     7000     
++3     7000     
++4     7000     
++5     7000     
++6     7000     
+ 
+ Query plan:
+@@ -68,9 +88,8 @@
+                                          outer: sscan
+                                                     class: a node[?]
+-                                                    sargs: term[?]
+                                                     cost:  ? card ?
+                                          inner: sscan
+                                                     class: c node[?]
+-                                                    sargs: term[?]
++                                                    sargs: term[?] AND term[?]
+                                                     cost:  ? card ?
+                                          cost:  ? card ?
+@@ -94,8 +113,28 @@
+ ===================================================
+ aid    did    
+-null     1000     
+-null     2000     
+-null     3000     
+-null     7000     
++1     1000     
++2     1000     
++3     1000     
++4     1000     
++5     1000     
++6     1000     
++1     2000     
+... (+675 more diff lines)
+
+=== cbrd_28242 run=47030004317 s03 | diff_lines=127 ===
+--- cbrd_28242.answer
++++ cbrd_28242.result (47030004317)
+@@ -35,5 +35,5 @@
+ ===================================================
+ count(*)    
+-2     
++3     
+ 
+ ===================================================
+@@ -43,4 +43,5 @@
+ ===================================================
+ x    
++b     
+ b     
+ c     
+@@ -61,5 +62,5 @@
+ ===================================================
+ count(*)    
+-2     
++3     
+ 
+ ===================================================
+@@ -93,5 +94,5 @@
+ ===================================================
+ count(*)    
+-1     
++2     
+ 
+ ===================================================
+@@ -101,5 +102,5 @@
+ ===================================================
+ count(*)    
+-1     
++2     
+ 
+ ===================================================
+@@ -113,5 +114,9 @@
+ ===================================================
+ count(*)    
+-2     
++3     
++
++===================================================
++count(*)    
++3     
+ 
+ ===================================================
+@@ -125,9 +130,5 @@
+ ===================================================
+ count(*)    
+-1     
+-
+-===================================================
+-count(*)    
+-2     
++3     
+ 
+ ===================================================
+@@ -137,13 +138,13 @@
+ ===================================================
+... (+67 more diff lines)
+
+=== cbrd_28325 run=47030004317 s03 | diff_lines=735 ===
+--- cbrd_28325.answer
++++ cbrd_28325.result (47030004317)
+@@ -51,8 +51,28 @@
+ ===================================================
+ aid    did    
+-null     1000     
+-null     2000     
+-null     3000     
+-null     7000     
++1     1000     
++2     1000     
++3     1000     
++4     1000     
++5     1000     
++6     1000     
++1     2000     
++2     2000     
++3     2000     
++4     2000     
++5     2000     
++6     2000     
++1     3000     
++2     3000     
++3     3000     
++4     3000     
++5     3000     
++6     3000     
++1     7000     
++2     7000     
++3     7000     
++4     7000     
++5     7000     
++6     7000     
+ 
+ Query plan:
+@@ -68,9 +88,8 @@
+                                          outer: sscan
+                                                     class: a node[?]
+-                                                    sargs: term[?]
+                                                     cost:  ? card ?
+                                          inner: sscan
+                                                     class: c node[?]
+-                                                    sargs: term[?]
++                                                    sargs: term[?] AND term[?]
+                                                     cost:  ? card ?
+                                          cost:  ? card ?
+@@ -94,8 +113,28 @@
+ ===================================================
+ aid    did    
+-null     1000     
+-null     2000     
+-null     3000     
+-null     7000     
++1     1000     
++2     1000     
++3     1000     
++4     1000     
++5     1000     
++6     1000     
++1     2000     
+... (+675 more diff lines)
+
+=== cbrd_28372 run=47026679628 s03 | diff_lines=9 ===
+--- cbrd_28372.answer
++++ cbrd_28372.result (47026679628)
+@@ -305,5 +305,5 @@
+ a    c1    k    my    
+ 1     1     1     5     
+-2     1     1     6     
++2     1     1     5     
+ 
+ ===================================================
+
+=== cbrd_28365 run=46915239972 s03 | diff_lines=64 ===
+--- cbrd_28365.answer
++++ cbrd_28365.result (46915239972)
+@@ -33,10 +33,10 @@
+ ===================================================
+ id    v    rn    
+-1     10     1     
+-2     20     2     
+-3     30     3     
+-4     40     4     
+-5     50     5     
+-6     60     6     
++1     10     4     
++2     20     5     
++3     30     1     
++4     40     2     
++5     50     6     
++6     60     3     
+ 
+ ===================================================
+@@ -46,7 +46,7 @@
+ ===================================================
+ id    v    rn    
+-1     10     1     
+-2     20     2     
+-3     30     3     
++3     30     1     
++4     40     2     
++6     60     3     
+ 
+ ===================================================
+@@ -56,10 +56,10 @@
+ ===================================================
+ id    v    rn    
+-1     10     1     
+-2     20     2     
+-3     30     3     
+-4     40     4     
+-5     50     5     
+-6     60     6     
++1     10     4     
++2     20     1     
++3     30     5     
++4     40     2     
++5     50     6     
++6     60     3     
+ 
+ ===================================================
+@@ -69,10 +69,10 @@
+ ===================================================
+ id    v    rn    
+-1     10     1     
+-2     20     2     
+-3     30     3     
+-4     40     4     
+-5     50     5     
+-6     60     6     
++1     10     4     
++2     20     1     
++3     30     5     
++4     40     2     
+... (+4 more diff lines)
+
+=== cbrd_28295 run=46606287597 s03 | diff_lines=16 ===
+--- cbrd_28295.answer
++++ cbrd_28295.result (46606287597)
+@@ -82,5 +82,5 @@
+ 
+ ===================================================
+-{ cast(c0 collate utf8_bin) as char(3))}    
++{ cast((c0 collate utf8_bin) as char(3))}    
+ a  ,     
+ 
+@@ -92,5 +92,5 @@
+ 0
+ ===================================================
+-{'x'+(coalesce('a',  ?:0 )) collate utf8_bin)}    
++{'x'+((coalesce('a',  ?:0 )) collate utf8_bin)}    
+ xa,     
+ 
+
+=== cbrd_28249 run=45553102165 s03 | diff_lines=217 ===
+--- cbrd_28249.answer
++++ cbrd_28249.result (45553102165)
+@@ -4,5 +4,5 @@
+ 0
+ ===================================================
+-6000
++5625
+ ===================================================
+ 0
+@@ -15,17 +15,17 @@
+ ===================================================
+ count(*)    sum(id)    
+-2000     5999665     
+-
+-===================================================
+-count(*)    sum(id)    
+-2667     8002666     
+-
+-===================================================
+-count(*)    sum(id)    
+-667     2000333     
+-
+-===================================================
+-count(*)    sum(id)    
+-667     2001667     
++1875     5273125     
++
++===================================================
++count(*)    sum(id)    
++2500     7031875     
++
++===================================================
++count(*)    sum(id)    
++625     1756250     
++
++===================================================
++count(*)    sum(id)    
++625     1757500     
+ 
+ ===================================================
+@@ -35,9 +35,9 @@
+ ===================================================
+ count(*)    sum(id)    
+-1333     3998667     
+-
+-===================================================
+-count(*)    sum(id)    
+-667     1999666     
++1250     3516250     
++
++===================================================
++count(*)    sum(id)    
++625     1755625     
+ 
+ ===================================================
+@@ -49,19 +49,19 @@
+ ===================================================
+ count(*)    sum(id)    
+-3429     10287429     
+-
+... (+157 more diff lines)

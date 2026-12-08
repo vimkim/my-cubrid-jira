@@ -1,0 +1,2905 @@
+
+EnvIdentify: EnvId=local[parallel-38]
+Hostname: cubrid-arc-586zc-runner-b2swj-workflow
+cbrd_28403-1 : OK
+cbrd_28403-2 : OK
+cbrd_28403-3 : OK
+cbrd_28403-4 : OK
+cbrd_28403-5 : OK
+cbrd_28403-6 : OK
+cbrd_28403-7 : OK
+cbrd_28403-8 : OK
+cbrd_28403-9 : OK
+cbrd_28403-10 : OK
+cbrd_28403-11 : OK
+cbrd_28403-12 : OK
+cbrd_28403-13 : OK
+cbrd_28403-14 : OK
+cbrd_28403-15 : OK
+cbrd_28403-16 : OK
+cbrd_28403-17 : OK
+cbrd_28403-18 : OK
+cbrd_28403-19 : OK
+cbrd_28403-20 : OK
+cbrd_28403-21 : OK
+cbrd_28403-22 : OK
+cbrd_28403-23 : NOK s2: 3 fallback runs came after the holder sent its rollback
+09:54:09----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28403/cases--- time=123
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Tue Dec  8 09:52:06 KST 2026)'
+[INFO] TEST START (Tue Dec  8 09:52:06 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28403/cases
++ cd /home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28403/cases
++ case_no=1
++ full_name=cbrd_28403.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1796691126
+++ echo 1796691126
++ begin_time=1796691126
+++ date +%Y-%m-%d
++ date_str=2026-12-08
+++ date +%H:%M:%S
++ time_str=09:52:06
++ echo 09:52:06----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28403/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28403/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo cbrd_28403
++ case_name=cbrd_28403
++ result_file=cbrd_28403.result
++ '[' -f cbrd_28403.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f cbrd_28403.result ']'
++ rm cbrd_28403.result
++ touch cbrd_28403.result
++ export OS
++ db=db28403
++ holder_pid=
++ waiter_pids=
++ errf=
++ rm -rf db28403
++ mkdir db28403
++ cd db28403
++ cubrid_createdb --db-volume-size=20M --log-volume-size=20M db28403
++ parse_build_version
+++ grep CUBRID
+++ cubrid_rel
+++ awk -F '(' '{print $2}'
+++ sed 's/)//g'
++ build_ver='11.5.0.3304-2491b5f '
++ cubrid_major=11
+++ echo 11.5.0.3304-2491b5f
+++ awk -F . '{print $2}'
++ cubrid_minor=5
+++ cubrid_rel
+++ grep debug
+++ wc -l
++ isDebug=1
++ '[' 1 -eq 1 ']'
++ IGNORE_TEST_PERFORMANCE=TRUE
++ '[' 11 -ge 9 -a 5 -gt 1 ']'
++ cubrid createdb --db-volume-size=20M --log-volume-size=20M db28403 en_US
+Creating database with 128.0M size using locale en_US. The total amount of disk space needed is 168.0M.
+
+CUBRID 11.5.0 (11.5.0.3304) (64 optdebug build)
+
++ cd ..
++ server_start
++ cubrid server start db28403
+++ head -1
+++ ls -t /home/CUBRID/log/server/db28403_20261208_0952.err /home/CUBRID/log/server/db28403_latest.err
++ errf=/home/CUBRID/log/server/db28403_20261208_0952.err
++ '[' -n /home/CUBRID/log/server/db28403_20261208_0952.err ']'
+++ pool
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c= 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ C=8
++ '[' 8 -ge 1 ']'
++ W=40
++ cubrid server stop db28403
++ change_db_parameter max_request_concurrency=8
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ cp /home/CUBRID/conf/cubrid.conf /home/CUBRID/conf/cubrid.conf.org
++ change_parameter /home/CUBRID/conf/cubrid.conf max_request_concurrency=8
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=max_request_concurrency=8
++ key=max_request_concurrency
++ value=8
+++ echo max_request_concurrency
+++ sed 's/^ *//g'
++ key=max_request_concurrency
+++ sed 's/ *$//g'
+++ echo max_request_concurrency
++ key=max_request_concurrency
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' max_request_concurrency '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^max_request_concurrency *='
++ echo max_request_concurrency=8
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ change_db_parameter max_clients=50
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf max_clients=50
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=max_clients=50
++ key=max_clients
++ value=50
+++ echo max_clients
+++ sed 's/^ *//g'
++ key=max_clients
+++ echo max_clients
+++ sed 's/ *$//g'
++ key=max_clients
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' max_clients '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^max_clients *='
++ echo max_clients=50
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ change_db_parameter deadlock_detection_interval_in_secs=0.1
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf deadlock_detection_interval_in_secs=0.1
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=deadlock_detection_interval_in_secs=0.1
++ key=deadlock_detection_interval_in_secs
++ value=0.1
+++ echo deadlock_detection_interval_in_secs
+++ sed 's/^ *//g'
++ key=deadlock_detection_interval_in_secs
+++ echo deadlock_detection_interval_in_secs
+++ sed 's/ *$//g'
++ key=deadlock_detection_interval_in_secs
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' deadlock_detection_interval_in_secs '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^deadlock_detection_interval_in_secs *='
++ echo deadlock_detection_interval_in_secs=0.1
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ change_db_parameter error_log_level=notification
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf error_log_level=notification
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=error_log_level=notification
++ key=error_log_level
++ value=notification
+++ echo error_log_level
+++ sed 's/^ *//g'
++ key=error_log_level
+++ echo error_log_level
+++ sed 's/ *$//g'
++ key=error_log_level
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' error_log_level '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^error_log_level *='
++ echo error_log_level=notification
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ server_start
++ cubrid server start db28403
+++ head -1
+++ ls -t /home/CUBRID/log/server/db28403_20261208_0952.err /home/CUBRID/log/server/db28403_latest.err
++ errf=/home/CUBRID/log/server/db28403_20261208_0952.err
++ '[' -n /home/CUBRID/log/server/db28403_20261208_0952.err ']'
+++ param max_request_concurrency
+++ csql -u dba db28403
+++ awk -F= -v n=max_request_concurrency '$1 == n { v = $2; gsub (/[[:space:]"]/, "", v); print v; exit }'
+++ param max_clients
+++ awk -F= -v n=max_clients '$1 == n { v = $2; gsub (/[[:space:]"]/, "", v); print v; exit }'
+++ csql -u dba db28403
+++ param deadlock_detection_interval_in_secs
+++ csql -u dba db28403
+++ awk -F= -v n=deadlock_detection_interval_in_secs '$1 == n { v = $2; gsub (/[[:space:]"]/, "", v); print v; exit }'
+++ param error_log_level
+++ csql -u dba db28403
+++ awk -F= -v n=error_log_level '$1 == n { v = $2; gsub (/[[:space:]"]/, "", v); print v; exit }'
++ got='8 50 0.100000 notification'
++ '[' '8 50 0.100000 notification' = '8 50 0.100000 notification' ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 1 : OK'
+----------------- 1 : OK
++ echo 'cbrd_28403-1 : OK'
++ let 'case_no = case_no + 1'
++ make_table t28403_1
++ csql -u dba db28403
++ grep -q ERROR make_t28403_1.log
++ make_table t28403_2
++ csql -u dba db28403
++ grep -q ERROR make_t28403_2.log
++ for r in 1 2 3
++ tag=s1r1
++ wait_until 60 at_start
++ local _wu_interval=1
++ '[' 60 = -i ']'
++ '[' 2 -ge 2 ']'
++ local _wu_deadline=67
++ shift
++ at_start
++ local workers slots
+++ pool 5
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
+++ csql -u dba db28403 -c 'show job queues'
++ workers=8
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 8 -eq 8 ']'
++ '[' 8 -eq 8 ']'
++ return 0
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 2 : OK'
+----------------- 2 : OK
++ echo 'cbrd_28403-2 : OK'
++ let 'case_no = case_no + 1'
++ holder_start s1r1 t28403_1
++ rm -f holder.fifo
++ mkfifo holder.fifo
++ holder_pid=31692
++ exec
++ csql -u dba --no-auto-commit db28403
++ echo 'select id from t28403_1 where id = 1 for update;'
++ wait_until 60 row_held t28403_1
++ local _wu_interval=1
++ '[' 60 = -i ']'
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=67
++ shift
++ row_held t28403_1
++ row_lock t28403_1
++ cubrid lockdb -o lockdb.out db28403
++ grep -q 'Total mode of holders = *X_LOCK'
++ grep -A 3 'Instance of class .* = dba\.t28403_1\.$' lockdb.out
++ return 0
+++ err_mark
+++ wc -l
++ mark=256
++ waiters_start s1r1 t28403_1 40
++ local i
++ waiter_pids=
+++ seq 1 40
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764 31767'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764 31767 31770'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764 31767 31770 31773'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764 31767 31770 31773 31776'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764 31767 31770 31773 31776 31779'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764 31767 31770 31773 31776 31779 31782'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764 31767 31770 31773 31776 31779 31782 31785'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764 31767 31770 31773 31776 31779 31782 31785 31788'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764 31767 31770 31773 31776 31779 31782 31785 31788 31791'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764 31767 31770 31773 31776 31779 31782 31785 31788 31791 31794'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764 31767 31770 31773 31776 31779 31782 31785 31788 31791 31794 31797'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764 31767 31770 31773 31776 31779 31782 31785 31788 31791 31794 31797 31800'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764 31767 31770 31773 31776 31779 31782 31785 31788 31791 31794 31797 31800 31803'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764 31767 31770 31773 31776 31779 31782 31785 31788 31791 31794 31797 31800 31803 31806'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764 31767 31770 31773 31776 31779 31782 31785 31788 31791 31794 31797 31800 31803 31806 31809'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764 31767 31770 31773 31776 31779 31782 31785 31788 31791 31794 31797 31800 31803 31806 31809 31812'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31706 31708 31710 31712 31714 31716 31718 31720 31722 31725 31728 31731 31734 31737 31740 31743 31746 31749 31752 31755 31758 31761 31764 31767 31770 31773 31776 31779 31782 31785 31788 31791 31794 31797 31800 31803 31806 31809 31812 31815'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ wait_until 120 all_in t28403_1 40
++ local _wu_interval=1
++ '[' 120 = -i ']'
++ '[' 4 -ge 2 ']'
++ local _wu_deadline=135
++ shift
++ all_in t28403_1 40
++ local waiting gone
+++ row_waiters t28403_1
+++ local n
++++ row_lock t28403_1
++++ cubrid lockdb -o lockdb.out db28403
++++ grep -o 'Num waiters= *[0-9]*'
++++ grep -o '[0-9]*$'
++++ grep -A 3 'Instance of class .* = dba\.t28403_1\.$' lockdb.out
+++ n=40
+++ echo 40
++ waiting=40
+++ ended
+++ local pid n=0
+++ for pid in $waiter_pids
+++ kill -0 31706
+++ for pid in $waiter_pids
+++ kill -0 31708
+++ for pid in $waiter_pids
+++ kill -0 31710
+++ for pid in $waiter_pids
+++ kill -0 31712
+++ for pid in $waiter_pids
+++ kill -0 31714
+++ for pid in $waiter_pids
+++ kill -0 31716
+++ for pid in $waiter_pids
+++ kill -0 31718
+++ for pid in $waiter_pids
+++ kill -0 31720
+++ for pid in $waiter_pids
+++ kill -0 31722
+++ for pid in $waiter_pids
+++ kill -0 31725
+++ for pid in $waiter_pids
+++ kill -0 31728
+++ for pid in $waiter_pids
+++ kill -0 31731
+++ for pid in $waiter_pids
+++ kill -0 31734
+++ for pid in $waiter_pids
+++ kill -0 31737
+++ for pid in $waiter_pids
+++ kill -0 31740
+++ for pid in $waiter_pids
+++ kill -0 31743
+++ for pid in $waiter_pids
+++ kill -0 31746
+++ for pid in $waiter_pids
+++ kill -0 31749
+++ for pid in $waiter_pids
+++ kill -0 31752
+++ for pid in $waiter_pids
+++ kill -0 31755
+++ for pid in $waiter_pids
+++ kill -0 31758
+++ for pid in $waiter_pids
+++ kill -0 31761
+++ for pid in $waiter_pids
+++ kill -0 31764
+++ for pid in $waiter_pids
+++ kill -0 31767
+++ for pid in $waiter_pids
+++ kill -0 31770
+++ for pid in $waiter_pids
+++ kill -0 31773
+++ for pid in $waiter_pids
+++ kill -0 31776
+++ for pid in $waiter_pids
+++ kill -0 31779
+++ for pid in $waiter_pids
+++ kill -0 31782
+++ for pid in $waiter_pids
+++ kill -0 31785
+++ for pid in $waiter_pids
+++ kill -0 31788
+++ for pid in $waiter_pids
+++ kill -0 31791
+++ for pid in $waiter_pids
+++ kill -0 31794
+++ for pid in $waiter_pids
+++ kill -0 31797
+++ for pid in $waiter_pids
+++ kill -0 31800
+++ for pid in $waiter_pids
+++ kill -0 31803
+++ for pid in $waiter_pids
+++ kill -0 31806
+++ for pid in $waiter_pids
+++ kill -0 31809
+++ for pid in $waiter_pids
+++ kill -0 31812
+++ for pid in $waiter_pids
+++ kill -0 31815
+++ echo 0
++ gone=0
++ '[' 40 -ge 40 ']'
++ return 0
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=41
++ '[' 41 -gt 8 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 3 : OK'
+----------------- 3 : OK
++ echo 'cbrd_28403-3 : OK'
++ let 'case_no = case_no + 1'
++ holder_rollback
++ echo 'rollback;'
++ exec
++ holder_wait s1r1 60
++ wait_until 60 holder_ended
++ local _wu_interval=1
++ '[' 60 = -i ']'
++ '[' 2 -ge 2 ']'
++ local _wu_deadline=75
++ shift
++ holder_ended
++ kill -0 31692
++ '[' 15 -gt 75 ']'
++ sleep 1
++ holder_ended
++ kill -0 31692
++ return 0
++ grep -q '^Execute OK\.' s1r1_holder.log
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 4 : OK'
+----------------- 4 : OK
++ echo 'cbrd_28403-4 : OK'
++ let 'case_no = case_no + 1'
++ wait 31692
++ holder_pid=
++ waiters_wait s1r1 40 120
++ local pid
++ wait_until 120 all_ended 40
++ local _wu_interval=1
++ '[' 120 = -i ']'
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=136
++ shift
++ all_ended 40
++ local n
+++ ended
+++ local pid n=0
+++ for pid in $waiter_pids
+++ kill -0 31706
+++ n=1
+++ for pid in $waiter_pids
+++ kill -0 31708
+++ n=2
+++ for pid in $waiter_pids
+++ kill -0 31710
+++ n=3
+++ for pid in $waiter_pids
+++ kill -0 31712
+++ n=4
+++ for pid in $waiter_pids
+++ kill -0 31714
+++ n=5
+++ for pid in $waiter_pids
+++ kill -0 31716
+++ n=6
+++ for pid in $waiter_pids
+++ kill -0 31718
+++ n=7
+++ for pid in $waiter_pids
+++ kill -0 31720
+++ n=8
+++ for pid in $waiter_pids
+++ kill -0 31722
+++ n=9
+++ for pid in $waiter_pids
+++ kill -0 31725
+++ n=10
+++ for pid in $waiter_pids
+++ kill -0 31728
+++ n=11
+++ for pid in $waiter_pids
+++ kill -0 31731
+++ n=12
+++ for pid in $waiter_pids
+++ kill -0 31734
+++ n=13
+++ for pid in $waiter_pids
+++ kill -0 31737
+++ n=14
+++ for pid in $waiter_pids
+++ kill -0 31740
+++ n=15
+++ for pid in $waiter_pids
+++ kill -0 31743
+++ n=16
+++ for pid in $waiter_pids
+++ kill -0 31746
+++ n=17
+++ for pid in $waiter_pids
+++ kill -0 31749
+++ n=18
+++ for pid in $waiter_pids
+++ kill -0 31752
+++ n=19
+++ for pid in $waiter_pids
+++ kill -0 31755
+++ n=20
+++ for pid in $waiter_pids
+++ kill -0 31758
+++ n=21
+++ for pid in $waiter_pids
+++ kill -0 31761
+++ n=22
+++ for pid in $waiter_pids
+++ kill -0 31764
+++ n=23
+++ for pid in $waiter_pids
+++ kill -0 31767
+++ n=24
+++ for pid in $waiter_pids
+++ kill -0 31770
+++ n=25
+++ for pid in $waiter_pids
+++ kill -0 31773
+++ n=26
+++ for pid in $waiter_pids
+++ kill -0 31776
+++ n=27
+++ for pid in $waiter_pids
+++ kill -0 31779
+++ n=28
+++ for pid in $waiter_pids
+++ kill -0 31782
+++ n=29
+++ for pid in $waiter_pids
+++ kill -0 31785
+++ n=30
+++ for pid in $waiter_pids
+++ kill -0 31788
+++ n=31
+++ for pid in $waiter_pids
+++ kill -0 31791
+++ n=32
+++ for pid in $waiter_pids
+++ kill -0 31794
+++ n=33
+++ for pid in $waiter_pids
+++ kill -0 31797
+++ n=34
+++ for pid in $waiter_pids
+++ kill -0 31800
+++ n=35
+++ for pid in $waiter_pids
+++ kill -0 31803
+++ n=36
+++ for pid in $waiter_pids
+++ kill -0 31806
+++ n=37
+++ for pid in $waiter_pids
+++ kill -0 31809
+++ n=38
+++ for pid in $waiter_pids
+++ kill -0 31812
+++ n=39
+++ for pid in $waiter_pids
+++ kill -0 31815
+++ n=40
+++ echo 40
++ n=40
++ '[' 40 -eq 40 ']'
++ return 0
++ for pid in $waiter_pids
++ wait 31706
++ for pid in $waiter_pids
++ wait 31708
++ for pid in $waiter_pids
++ wait 31710
++ for pid in $waiter_pids
++ wait 31712
++ for pid in $waiter_pids
++ wait 31714
++ for pid in $waiter_pids
++ wait 31716
++ for pid in $waiter_pids
++ wait 31718
++ for pid in $waiter_pids
++ wait 31720
++ for pid in $waiter_pids
++ wait 31722
++ for pid in $waiter_pids
++ wait 31725
++ for pid in $waiter_pids
++ wait 31728
++ for pid in $waiter_pids
++ wait 31731
++ for pid in $waiter_pids
++ wait 31734
++ for pid in $waiter_pids
++ wait 31737
++ for pid in $waiter_pids
++ wait 31740
++ for pid in $waiter_pids
++ wait 31743
++ for pid in $waiter_pids
++ wait 31746
++ for pid in $waiter_pids
++ wait 31749
++ for pid in $waiter_pids
++ wait 31752
++ for pid in $waiter_pids
++ wait 31755
++ for pid in $waiter_pids
++ wait 31758
++ for pid in $waiter_pids
++ wait 31761
++ for pid in $waiter_pids
++ wait 31764
++ for pid in $waiter_pids
++ wait 31767
++ for pid in $waiter_pids
++ wait 31770
++ for pid in $waiter_pids
++ wait 31773
++ for pid in $waiter_pids
++ wait 31776
++ for pid in $waiter_pids
++ wait 31779
++ for pid in $waiter_pids
++ wait 31782
++ for pid in $waiter_pids
++ wait 31785
++ for pid in $waiter_pids
++ wait 31788
++ for pid in $waiter_pids
++ wait 31791
++ for pid in $waiter_pids
++ wait 31794
++ for pid in $waiter_pids
++ wait 31797
++ for pid in $waiter_pids
++ wait 31800
++ for pid in $waiter_pids
++ wait 31803
++ for pid in $waiter_pids
++ wait 31806
++ for pid in $waiter_pids
++ wait 31809
++ for pid in $waiter_pids
++ wait 31812
++ for pid in $waiter_pids
++ wait 31815
++ waiter_pids=
+++ got_row s1r1
+++ count s1r1 '^1 row selected\.'
+++ wc -l
+++ grep -lE '^1 row selected\.' s1r1_w10.log s1r1_w11.log s1r1_w12.log s1r1_w13.log s1r1_w14.log s1r1_w15.log s1r1_w16.log s1r1_w17.log s1r1_w18.log s1r1_w19.log s1r1_w1.log s1r1_w20.log s1r1_w21.log s1r1_w22.log s1r1_w23.log s1r1_w24.log s1r1_w25.log s1r1_w26.log s1r1_w27.log s1r1_w28.log s1r1_w29.log s1r1_w2.log s1r1_w30.log s1r1_w31.log s1r1_w32.log s1r1_w33.log s1r1_w34.log s1r1_w35.log s1r1_w36.log s1r1_w37.log s1r1_w38.log s1r1_w39.log s1r1_w3.log s1r1_w40.log s1r1_w4.log s1r1_w5.log s1r1_w6.log s1r1_w7.log s1r1_w8.log s1r1_w9.log
++ rows=40
+++ got_966 s1r1
+++ count s1r1 '^ERROR: Your transaction .* because of deadlock\.'
+++ grep -lE '^ERROR: Your transaction .* because of deadlock\.' s1r1_w10.log s1r1_w11.log s1r1_w12.log s1r1_w13.log s1r1_w14.log s1r1_w15.log s1r1_w16.log s1r1_w17.log s1r1_w18.log s1r1_w19.log s1r1_w1.log s1r1_w20.log s1r1_w21.log s1r1_w22.log s1r1_w23.log s1r1_w24.log s1r1_w25.log s1r1_w26.log s1r1_w27.log s1r1_w28.log s1r1_w29.log s1r1_w2.log s1r1_w30.log s1r1_w31.log s1r1_w32.log s1r1_w33.log s1r1_w34.log s1r1_w35.log s1r1_w36.log s1r1_w37.log s1r1_w38.log s1r1_w39.log s1r1_w3.log s1r1_w40.log s1r1_w4.log s1r1_w5.log s1r1_w6.log s1r1_w7.log s1r1_w8.log s1r1_w9.log
+++ wc -l
++ timeouts=0
++ '[' 40 -eq 40 ']'
++ '[' 0 -eq 0 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 5 : OK'
+----------------- 5 : OK
++ echo 'cbrd_28403-5 : OK'
++ let 'case_no = case_no + 1'
+++ err_since 256
+++ tail -n +257 /home/CUBRID/log/server/db28403_20261208_0952.err
+++ grep -c 'CODE = -674,'
++ n674=0
++ '[' 0 -eq 0 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 6 : OK'
+----------------- 6 : OK
++ echo 'cbrd_28403-6 : OK'
++ let 'case_no = case_no + 1'
++ for r in 1 2 3
++ tag=s1r2
++ wait_until 60 at_start
++ local _wu_interval=1
++ '[' 60 = -i ']'
++ '[' 2 -ge 2 ']'
++ local _wu_deadline=76
++ shift
++ at_start
++ local workers slots
+++ pool 5
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
+++ csql -u dba db28403 -c 'show job queues'
++ workers=42
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 16 -gt 76 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=42
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 17 -gt 76 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=42
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 18 -gt 76 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=42
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 20 -gt 76 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
+++ csql -u dba db28403 -c 'show job queues'
++ workers=42
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 21 -gt 76 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=42
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 22 -gt 76 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=42
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 23 -gt 76 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=42
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 24 -gt 76 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=42
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 25 -gt 76 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=8
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 8 -eq 8 ']'
++ '[' 8 -eq 8 ']'
++ return 0
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 7 : OK'
+----------------- 7 : OK
++ echo 'cbrd_28403-7 : OK'
++ let 'case_no = case_no + 1'
++ holder_start s1r2 t28403_1
++ rm -f holder.fifo
++ mkfifo holder.fifo
++ holder_pid=31921
++ exec
++ csql -u dba --no-auto-commit db28403
++ echo 'select id from t28403_1 where id = 1 for update;'
++ wait_until 60 row_held t28403_1
++ local _wu_interval=1
++ '[' 60 = -i ']'
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=86
++ shift
++ row_held t28403_1
++ row_lock t28403_1
++ cubrid lockdb -o lockdb.out db28403
++ grep -q 'Total mode of holders = *X_LOCK'
++ grep -A 3 'Instance of class .* = dba\.t28403_1\.$' lockdb.out
++ return 0
+++ err_mark
+++ wc -l
++ mark=832
++ waiters_start s1r2 t28403_1 40
++ local i
++ waiter_pids=
+++ seq 1 40
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993 31996'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993 31996 31999'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993 31996 31999 32002'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993 31996 31999 32002 32005'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993 31996 31999 32002 32005 32008'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993 31996 31999 32002 32005 32008 32011'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993 31996 31999 32002 32005 32008 32011 32014'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993 31996 31999 32002 32005 32008 32011 32014 32017'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993 31996 31999 32002 32005 32008 32011 32014 32017 32020'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993 31996 31999 32002 32005 32008 32011 32014 32017 32020 32023'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993 31996 31999 32002 32005 32008 32011 32014 32017 32020 32023 32026'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993 31996 31999 32002 32005 32008 32011 32014 32017 32020 32023 32026 32029'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993 31996 31999 32002 32005 32008 32011 32014 32017 32020 32023 32026 32029 32032'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993 31996 31999 32002 32005 32008 32011 32014 32017 32020 32023 32026 32029 32032 32035'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993 31996 31999 32002 32005 32008 32011 32014 32017 32020 32023 32026 32029 32032 32035 32038'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993 31996 31999 32002 32005 32008 32011 32014 32017 32020 32023 32026 32029 32032 32035 32038 32041'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 31935 31937 31939 31941 31944 31947 31949 31951 31953 31955 31957 31960 31963 31966 31969 31972 31975 31978 31981 31984 31987 31990 31993 31996 31999 32002 32005 32008 32011 32014 32017 32020 32023 32026 32029 32032 32035 32038 32041 32044'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ wait_until 120 all_in t28403_1 40
++ local _wu_interval=1
++ '[' 120 = -i ']'
++ '[' 4 -ge 2 ']'
++ local _wu_deadline=154
++ shift
++ all_in t28403_1 40
++ local waiting gone
+++ row_waiters t28403_1
+++ local n
++++ row_lock t28403_1
++++ grep -o 'Num waiters= *[0-9]*'
++++ cubrid lockdb -o lockdb.out db28403
++++ grep -o '[0-9]*$'
++++ grep -A 3 'Instance of class .* = dba\.t28403_1\.$' lockdb.out
+++ n=40
+++ echo 40
++ waiting=40
+++ ended
+++ local pid n=0
+++ for pid in $waiter_pids
+++ kill -0 31935
+++ for pid in $waiter_pids
+++ kill -0 31937
+++ for pid in $waiter_pids
+++ kill -0 31939
+++ for pid in $waiter_pids
+++ kill -0 31941
+++ for pid in $waiter_pids
+++ kill -0 31944
+++ for pid in $waiter_pids
+++ kill -0 31947
+++ for pid in $waiter_pids
+++ kill -0 31949
+++ for pid in $waiter_pids
+++ kill -0 31951
+++ for pid in $waiter_pids
+++ kill -0 31953
+++ for pid in $waiter_pids
+++ kill -0 31955
+++ for pid in $waiter_pids
+++ kill -0 31957
+++ for pid in $waiter_pids
+++ kill -0 31960
+++ for pid in $waiter_pids
+++ kill -0 31963
+++ for pid in $waiter_pids
+++ kill -0 31966
+++ for pid in $waiter_pids
+++ kill -0 31969
+++ for pid in $waiter_pids
+++ kill -0 31972
+++ for pid in $waiter_pids
+++ kill -0 31975
+++ for pid in $waiter_pids
+++ kill -0 31978
+++ for pid in $waiter_pids
+++ kill -0 31981
+++ for pid in $waiter_pids
+++ kill -0 31984
+++ for pid in $waiter_pids
+++ kill -0 31987
+++ for pid in $waiter_pids
+++ kill -0 31990
+++ for pid in $waiter_pids
+++ kill -0 31993
+++ for pid in $waiter_pids
+++ kill -0 31996
+++ for pid in $waiter_pids
+++ kill -0 31999
+++ for pid in $waiter_pids
+++ kill -0 32002
+++ for pid in $waiter_pids
+++ kill -0 32005
+++ for pid in $waiter_pids
+++ kill -0 32008
+++ for pid in $waiter_pids
+++ kill -0 32011
+++ for pid in $waiter_pids
+++ kill -0 32014
+++ for pid in $waiter_pids
+++ kill -0 32017
+++ for pid in $waiter_pids
+++ kill -0 32020
+++ for pid in $waiter_pids
+++ kill -0 32023
+++ for pid in $waiter_pids
+++ kill -0 32026
+++ for pid in $waiter_pids
+++ kill -0 32029
+++ for pid in $waiter_pids
+++ kill -0 32032
+++ for pid in $waiter_pids
+++ kill -0 32035
+++ for pid in $waiter_pids
+++ kill -0 32038
+++ for pid in $waiter_pids
+++ kill -0 32041
+++ for pid in $waiter_pids
+++ kill -0 32044
+++ echo 0
++ gone=0
++ '[' 40 -ge 40 ']'
++ return 0
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=41
++ '[' 41 -gt 8 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 8 : OK'
+----------------- 8 : OK
++ echo 'cbrd_28403-8 : OK'
++ let 'case_no = case_no + 1'
++ holder_rollback
++ echo 'rollback;'
++ exec
++ holder_wait s1r2 60
++ wait_until 60 holder_ended
++ local _wu_interval=1
++ '[' 60 = -i ']'
++ '[' 2 -ge 2 ']'
++ local _wu_deadline=94
++ shift
++ holder_ended
++ kill -0 31921
++ '[' 34 -gt 94 ']'
++ sleep 1
++ holder_ended
++ kill -0 31921
++ return 0
++ grep -q '^Execute OK\.' s1r2_holder.log
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 9 : OK'
+----------------- 9 : OK
++ echo 'cbrd_28403-9 : OK'
++ let 'case_no = case_no + 1'
++ wait 31921
++ holder_pid=
++ waiters_wait s1r2 40 120
++ local pid
++ wait_until 120 all_ended 40
++ local _wu_interval=1
++ '[' 120 = -i ']'
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=155
++ shift
++ all_ended 40
++ local n
+++ ended
+++ local pid n=0
+++ for pid in $waiter_pids
+++ kill -0 31935
+++ n=1
+++ for pid in $waiter_pids
+++ kill -0 31937
+++ n=2
+++ for pid in $waiter_pids
+++ kill -0 31939
+++ n=3
+++ for pid in $waiter_pids
+++ kill -0 31941
+++ n=4
+++ for pid in $waiter_pids
+++ kill -0 31944
+++ n=5
+++ for pid in $waiter_pids
+++ kill -0 31947
+++ n=6
+++ for pid in $waiter_pids
+++ kill -0 31949
+++ n=7
+++ for pid in $waiter_pids
+++ kill -0 31951
+++ n=8
+++ for pid in $waiter_pids
+++ kill -0 31953
+++ n=9
+++ for pid in $waiter_pids
+++ kill -0 31955
+++ n=10
+++ for pid in $waiter_pids
+++ kill -0 31957
+++ n=11
+++ for pid in $waiter_pids
+++ kill -0 31960
+++ n=12
+++ for pid in $waiter_pids
+++ kill -0 31963
+++ n=13
+++ for pid in $waiter_pids
+++ kill -0 31966
+++ n=14
+++ for pid in $waiter_pids
+++ kill -0 31969
+++ n=15
+++ for pid in $waiter_pids
+++ kill -0 31972
+++ n=16
+++ for pid in $waiter_pids
+++ kill -0 31975
+++ n=17
+++ for pid in $waiter_pids
+++ kill -0 31978
+++ n=18
+++ for pid in $waiter_pids
+++ kill -0 31981
+++ n=19
+++ for pid in $waiter_pids
+++ kill -0 31984
+++ n=20
+++ for pid in $waiter_pids
+++ kill -0 31987
+++ n=21
+++ for pid in $waiter_pids
+++ kill -0 31990
+++ n=22
+++ for pid in $waiter_pids
+++ kill -0 31993
+++ n=23
+++ for pid in $waiter_pids
+++ kill -0 31996
+++ n=24
+++ for pid in $waiter_pids
+++ kill -0 31999
+++ n=25
+++ for pid in $waiter_pids
+++ kill -0 32002
+++ n=26
+++ for pid in $waiter_pids
+++ kill -0 32005
+++ n=27
+++ for pid in $waiter_pids
+++ kill -0 32008
+++ n=28
+++ for pid in $waiter_pids
+++ kill -0 32011
+++ n=29
+++ for pid in $waiter_pids
+++ kill -0 32014
+++ n=30
+++ for pid in $waiter_pids
+++ kill -0 32017
+++ n=31
+++ for pid in $waiter_pids
+++ kill -0 32020
+++ n=32
+++ for pid in $waiter_pids
+++ kill -0 32023
+++ n=33
+++ for pid in $waiter_pids
+++ kill -0 32026
+++ n=34
+++ for pid in $waiter_pids
+++ kill -0 32029
+++ n=35
+++ for pid in $waiter_pids
+++ kill -0 32032
+++ n=36
+++ for pid in $waiter_pids
+++ kill -0 32035
+++ n=37
+++ for pid in $waiter_pids
+++ kill -0 32038
+++ n=38
+++ for pid in $waiter_pids
+++ kill -0 32041
+++ n=39
+++ for pid in $waiter_pids
+++ kill -0 32044
+++ n=40
+++ echo 40
++ n=40
++ '[' 40 -eq 40 ']'
++ return 0
++ for pid in $waiter_pids
++ wait 31935
++ for pid in $waiter_pids
++ wait 31937
++ for pid in $waiter_pids
++ wait 31939
++ for pid in $waiter_pids
++ wait 31941
++ for pid in $waiter_pids
++ wait 31944
++ for pid in $waiter_pids
++ wait 31947
++ for pid in $waiter_pids
++ wait 31949
++ for pid in $waiter_pids
++ wait 31951
++ for pid in $waiter_pids
++ wait 31953
++ for pid in $waiter_pids
++ wait 31955
++ for pid in $waiter_pids
++ wait 31957
++ for pid in $waiter_pids
++ wait 31960
++ for pid in $waiter_pids
++ wait 31963
++ for pid in $waiter_pids
++ wait 31966
++ for pid in $waiter_pids
++ wait 31969
++ for pid in $waiter_pids
++ wait 31972
++ for pid in $waiter_pids
++ wait 31975
++ for pid in $waiter_pids
++ wait 31978
++ for pid in $waiter_pids
++ wait 31981
++ for pid in $waiter_pids
++ wait 31984
++ for pid in $waiter_pids
++ wait 31987
++ for pid in $waiter_pids
++ wait 31990
++ for pid in $waiter_pids
++ wait 31993
++ for pid in $waiter_pids
++ wait 31996
++ for pid in $waiter_pids
++ wait 31999
++ for pid in $waiter_pids
++ wait 32002
++ for pid in $waiter_pids
++ wait 32005
++ for pid in $waiter_pids
++ wait 32008
++ for pid in $waiter_pids
++ wait 32011
++ for pid in $waiter_pids
++ wait 32014
++ for pid in $waiter_pids
++ wait 32017
++ for pid in $waiter_pids
++ wait 32020
++ for pid in $waiter_pids
++ wait 32023
++ for pid in $waiter_pids
++ wait 32026
++ for pid in $waiter_pids
++ wait 32029
++ for pid in $waiter_pids
++ wait 32032
++ for pid in $waiter_pids
++ wait 32035
++ for pid in $waiter_pids
++ wait 32038
++ for pid in $waiter_pids
++ wait 32041
++ for pid in $waiter_pids
++ wait 32044
++ waiter_pids=
+++ got_row s1r2
+++ count s1r2 '^1 row selected\.'
+++ grep -lE '^1 row selected\.' s1r2_w10.log s1r2_w11.log s1r2_w12.log s1r2_w13.log s1r2_w14.log s1r2_w15.log s1r2_w16.log s1r2_w17.log s1r2_w18.log s1r2_w19.log s1r2_w1.log s1r2_w20.log s1r2_w21.log s1r2_w22.log s1r2_w23.log s1r2_w24.log s1r2_w25.log s1r2_w26.log s1r2_w27.log s1r2_w28.log s1r2_w29.log s1r2_w2.log s1r2_w30.log s1r2_w31.log s1r2_w32.log s1r2_w33.log s1r2_w34.log s1r2_w35.log s1r2_w36.log s1r2_w37.log s1r2_w38.log s1r2_w39.log s1r2_w3.log s1r2_w40.log s1r2_w4.log s1r2_w5.log s1r2_w6.log s1r2_w7.log s1r2_w8.log s1r2_w9.log
+++ wc -l
++ rows=40
+++ got_966 s1r2
+++ count s1r2 '^ERROR: Your transaction .* because of deadlock\.'
+++ wc -l
+++ grep -lE '^ERROR: Your transaction .* because of deadlock\.' s1r2_w10.log s1r2_w11.log s1r2_w12.log s1r2_w13.log s1r2_w14.log s1r2_w15.log s1r2_w16.log s1r2_w17.log s1r2_w18.log s1r2_w19.log s1r2_w1.log s1r2_w20.log s1r2_w21.log s1r2_w22.log s1r2_w23.log s1r2_w24.log s1r2_w25.log s1r2_w26.log s1r2_w27.log s1r2_w28.log s1r2_w29.log s1r2_w2.log s1r2_w30.log s1r2_w31.log s1r2_w32.log s1r2_w33.log s1r2_w34.log s1r2_w35.log s1r2_w36.log s1r2_w37.log s1r2_w38.log s1r2_w39.log s1r2_w3.log s1r2_w40.log s1r2_w4.log s1r2_w5.log s1r2_w6.log s1r2_w7.log s1r2_w8.log s1r2_w9.log
++ timeouts=0
++ '[' 40 -eq 40 ']'
++ '[' 0 -eq 0 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 10 : OK'
+----------------- 10 : OK
++ echo 'cbrd_28403-10 : OK'
++ let 'case_no = case_no + 1'
+++ grep -c 'CODE = -674,'
+++ err_since 832
+++ tail -n +833 /home/CUBRID/log/server/db28403_20261208_0952.err
++ n674=0
++ '[' 0 -eq 0 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 11 : OK'
+----------------- 11 : OK
++ echo 'cbrd_28403-11 : OK'
++ let 'case_no = case_no + 1'
++ for r in 1 2 3
++ tag=s1r3
++ wait_until 60 at_start
++ local _wu_interval=1
++ '[' 60 = -i ']'
++ '[' 2 -ge 2 ']'
++ local _wu_deadline=95
++ shift
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=42
+++ pool 2
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
+++ csql -u dba db28403 -c 'show job queues'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 35 -gt 95 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=42
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 36 -gt 95 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=42
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 37 -gt 95 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=42
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 38 -gt 95 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=42
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 39 -gt 95 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=42
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 40 -gt 95 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=42
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 42 -gt 95 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
+++ csql -u dba db28403 -c 'show job queues'
++ workers=42
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 43 -gt 95 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=42
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 42 -eq 8 ']'
++ '[' 44 -gt 95 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=37
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 37 -eq 8 ']'
++ '[' 45 -gt 95 ']'
++ sleep 1
++ at_start
++ local workers slots
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=8
+++ pool 2
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=2 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ slots=8
++ '[' 8 -eq 8 ']'
++ '[' 8 -eq 8 ']'
++ return 0
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 12 : OK'
+----------------- 12 : OK
++ echo 'cbrd_28403-12 : OK'
++ let 'case_no = case_no + 1'
++ holder_start s1r3 t28403_1
++ rm -f holder.fifo
++ mkfifo holder.fifo
++ holder_pid=32157
++ exec
++ csql -u dba --no-auto-commit db28403
++ echo 'select id from t28403_1 where id = 1 for update;'
++ wait_until 60 row_held t28403_1
++ local _wu_interval=1
++ '[' 60 = -i ']'
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=106
++ shift
++ row_held t28403_1
++ row_lock t28403_1
++ cubrid lockdb -o lockdb.out db28403
++ grep -q 'Total mode of holders = *X_LOCK'
++ grep -A 3 'Instance of class .* = dba\.t28403_1\.$' lockdb.out
++ '[' 46 -gt 106 ']'
++ sleep 1
++ row_held t28403_1
++ row_lock t28403_1
++ cubrid lockdb -o lockdb.out db28403
++ grep -q 'Total mode of holders = *X_LOCK'
++ grep -A 3 'Instance of class .* = dba\.t28403_1\.$' lockdb.out
++ return 0
+++ err_mark
+++ wc -l
++ mark=1579
++ waiters_start s1r3 t28403_1 40
++ local i
++ waiter_pids=
+++ seq 1 40
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239 32242'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239 32242 32245'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239 32242 32245 32248'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239 32242 32245 32248 32251'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239 32242 32245 32248 32251 32254'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239 32242 32245 32248 32251 32254 32257'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239 32242 32245 32248 32251 32254 32257 32260'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239 32242 32245 32248 32251 32254 32257 32260 32263'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239 32242 32245 32248 32251 32254 32257 32260 32263 32266'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239 32242 32245 32248 32251 32254 32257 32260 32263 32266 32269'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239 32242 32245 32248 32251 32254 32257 32260 32263 32266 32269 32272'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239 32242 32245 32248 32251 32254 32257 32260 32263 32266 32269 32272 32275'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239 32242 32245 32248 32251 32254 32257 32260 32263 32266 32269 32272 32275 32278'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239 32242 32245 32248 32251 32254 32257 32260 32263 32266 32269 32272 32275 32278 32281'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239 32242 32245 32248 32251 32254 32257 32260 32263 32266 32269 32272 32275 32278 32281 32284'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239 32242 32245 32248 32251 32254 32257 32260 32263 32266 32269 32272 32275 32278 32281 32284 32287'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32181 32183 32185 32187 32189 32191 32193 32195 32197 32200 32203 32206 32209 32212 32215 32218 32221 32224 32227 32230 32233 32236 32239 32242 32245 32248 32251 32254 32257 32260 32263 32266 32269 32272 32275 32278 32281 32284 32287 32290'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_1 where id = 1 for update'
++ wait_until 120 all_in t28403_1 40
++ local _wu_interval=1
++ '[' 120 = -i ']'
++ '[' 4 -ge 2 ']'
++ local _wu_deadline=175
++ shift
++ all_in t28403_1 40
++ local waiting gone
+++ row_waiters t28403_1
+++ local n
++++ row_lock t28403_1
++++ grep -o 'Num waiters= *[0-9]*'
++++ cubrid lockdb -o lockdb.out db28403
++++ grep -o '[0-9]*$'
++++ grep -A 3 'Instance of class .* = dba\.t28403_1\.$' lockdb.out
+++ n=40
+++ echo 40
++ waiting=40
+++ ended
+++ local pid n=0
+++ for pid in $waiter_pids
+++ kill -0 32181
+++ for pid in $waiter_pids
+++ kill -0 32183
+++ for pid in $waiter_pids
+++ kill -0 32185
+++ for pid in $waiter_pids
+++ kill -0 32187
+++ for pid in $waiter_pids
+++ kill -0 32189
+++ for pid in $waiter_pids
+++ kill -0 32191
+++ for pid in $waiter_pids
+++ kill -0 32193
+++ for pid in $waiter_pids
+++ kill -0 32195
+++ for pid in $waiter_pids
+++ kill -0 32197
+++ for pid in $waiter_pids
+++ kill -0 32200
+++ for pid in $waiter_pids
+++ kill -0 32203
+++ for pid in $waiter_pids
+++ kill -0 32206
+++ for pid in $waiter_pids
+++ kill -0 32209
+++ for pid in $waiter_pids
+++ kill -0 32212
+++ for pid in $waiter_pids
+++ kill -0 32215
+++ for pid in $waiter_pids
+++ kill -0 32218
+++ for pid in $waiter_pids
+++ kill -0 32221
+++ for pid in $waiter_pids
+++ kill -0 32224
+++ for pid in $waiter_pids
+++ kill -0 32227
+++ for pid in $waiter_pids
+++ kill -0 32230
+++ for pid in $waiter_pids
+++ kill -0 32233
+++ for pid in $waiter_pids
+++ kill -0 32236
+++ for pid in $waiter_pids
+++ kill -0 32239
+++ for pid in $waiter_pids
+++ kill -0 32242
+++ for pid in $waiter_pids
+++ kill -0 32245
+++ for pid in $waiter_pids
+++ kill -0 32248
+++ for pid in $waiter_pids
+++ kill -0 32251
+++ for pid in $waiter_pids
+++ kill -0 32254
+++ for pid in $waiter_pids
+++ kill -0 32257
+++ for pid in $waiter_pids
+++ kill -0 32260
+++ for pid in $waiter_pids
+++ kill -0 32263
+++ for pid in $waiter_pids
+++ kill -0 32266
+++ for pid in $waiter_pids
+++ kill -0 32269
+++ for pid in $waiter_pids
+++ kill -0 32272
+++ for pid in $waiter_pids
+++ kill -0 32275
+++ for pid in $waiter_pids
+++ kill -0 32278
+++ for pid in $waiter_pids
+++ kill -0 32281
+++ for pid in $waiter_pids
+++ kill -0 32284
+++ for pid in $waiter_pids
+++ kill -0 32287
+++ for pid in $waiter_pids
+++ kill -0 32290
+++ echo 0
++ gone=0
++ '[' 40 -ge 40 ']'
++ return 0
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=41
++ '[' 41 -gt 8 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 13 : OK'
+----------------- 13 : OK
++ echo 'cbrd_28403-13 : OK'
++ let 'case_no = case_no + 1'
++ holder_rollback
++ echo 'rollback;'
++ exec
++ holder_wait s1r3 60
++ wait_until 60 holder_ended
++ local _wu_interval=1
++ '[' 60 = -i ']'
++ '[' 2 -ge 2 ']'
++ local _wu_deadline=115
++ shift
++ holder_ended
++ kill -0 32157
++ '[' 55 -gt 115 ']'
++ sleep 1
++ holder_ended
++ kill -0 32157
++ return 0
++ grep -q '^Execute OK\.' s1r3_holder.log
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 14 : OK'
+----------------- 14 : OK
++ echo 'cbrd_28403-14 : OK'
++ let 'case_no = case_no + 1'
++ wait 32157
++ holder_pid=
++ waiters_wait s1r3 40 120
++ local pid
++ wait_until 120 all_ended 40
++ local _wu_interval=1
++ '[' 120 = -i ']'
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=176
++ shift
++ all_ended 40
++ local n
+++ ended
+++ local pid n=0
+++ for pid in $waiter_pids
+++ kill -0 32181
+++ n=1
+++ for pid in $waiter_pids
+++ kill -0 32183
+++ n=2
+++ for pid in $waiter_pids
+++ kill -0 32185
+++ n=3
+++ for pid in $waiter_pids
+++ kill -0 32187
+++ n=4
+++ for pid in $waiter_pids
+++ kill -0 32189
+++ n=5
+++ for pid in $waiter_pids
+++ kill -0 32191
+++ n=6
+++ for pid in $waiter_pids
+++ kill -0 32193
+++ n=7
+++ for pid in $waiter_pids
+++ kill -0 32195
+++ n=8
+++ for pid in $waiter_pids
+++ kill -0 32197
+++ n=9
+++ for pid in $waiter_pids
+++ kill -0 32200
+++ n=10
+++ for pid in $waiter_pids
+++ kill -0 32203
+++ n=11
+++ for pid in $waiter_pids
+++ kill -0 32206
+++ n=12
+++ for pid in $waiter_pids
+++ kill -0 32209
+++ n=13
+++ for pid in $waiter_pids
+++ kill -0 32212
+++ n=14
+++ for pid in $waiter_pids
+++ kill -0 32215
+++ n=15
+++ for pid in $waiter_pids
+++ kill -0 32218
+++ n=16
+++ for pid in $waiter_pids
+++ kill -0 32221
+++ n=17
+++ for pid in $waiter_pids
+++ kill -0 32224
+++ n=18
+++ for pid in $waiter_pids
+++ kill -0 32227
+++ n=19
+++ for pid in $waiter_pids
+++ kill -0 32230
+++ n=20
+++ for pid in $waiter_pids
+++ kill -0 32233
+++ n=21
+++ for pid in $waiter_pids
+++ kill -0 32236
+++ n=22
+++ for pid in $waiter_pids
+++ kill -0 32239
+++ n=23
+++ for pid in $waiter_pids
+++ kill -0 32242
+++ n=24
+++ for pid in $waiter_pids
+++ kill -0 32245
+++ n=25
+++ for pid in $waiter_pids
+++ kill -0 32248
+++ n=26
+++ for pid in $waiter_pids
+++ kill -0 32251
+++ n=27
+++ for pid in $waiter_pids
+++ kill -0 32254
+++ n=28
+++ for pid in $waiter_pids
+++ kill -0 32257
+++ n=29
+++ for pid in $waiter_pids
+++ kill -0 32260
+++ n=30
+++ for pid in $waiter_pids
+++ kill -0 32263
+++ n=31
+++ for pid in $waiter_pids
+++ kill -0 32266
+++ n=32
+++ for pid in $waiter_pids
+++ kill -0 32269
+++ n=33
+++ for pid in $waiter_pids
+++ kill -0 32272
+++ n=34
+++ for pid in $waiter_pids
+++ kill -0 32275
+++ n=35
+++ for pid in $waiter_pids
+++ kill -0 32278
+++ n=36
+++ for pid in $waiter_pids
+++ kill -0 32281
+++ n=37
+++ for pid in $waiter_pids
+++ kill -0 32284
+++ n=38
+++ for pid in $waiter_pids
+++ kill -0 32287
+++ n=39
+++ for pid in $waiter_pids
+++ kill -0 32290
+++ n=40
+++ echo 40
++ n=40
++ '[' 40 -eq 40 ']'
++ return 0
++ for pid in $waiter_pids
++ wait 32181
++ for pid in $waiter_pids
++ wait 32183
++ for pid in $waiter_pids
++ wait 32185
++ for pid in $waiter_pids
++ wait 32187
++ for pid in $waiter_pids
++ wait 32189
++ for pid in $waiter_pids
++ wait 32191
++ for pid in $waiter_pids
++ wait 32193
++ for pid in $waiter_pids
++ wait 32195
++ for pid in $waiter_pids
++ wait 32197
++ for pid in $waiter_pids
++ wait 32200
++ for pid in $waiter_pids
++ wait 32203
++ for pid in $waiter_pids
++ wait 32206
++ for pid in $waiter_pids
++ wait 32209
++ for pid in $waiter_pids
++ wait 32212
++ for pid in $waiter_pids
++ wait 32215
++ for pid in $waiter_pids
++ wait 32218
++ for pid in $waiter_pids
++ wait 32221
++ for pid in $waiter_pids
++ wait 32224
++ for pid in $waiter_pids
++ wait 32227
++ for pid in $waiter_pids
++ wait 32230
++ for pid in $waiter_pids
++ wait 32233
++ for pid in $waiter_pids
++ wait 32236
++ for pid in $waiter_pids
++ wait 32239
++ for pid in $waiter_pids
++ wait 32242
++ for pid in $waiter_pids
++ wait 32245
++ for pid in $waiter_pids
++ wait 32248
++ for pid in $waiter_pids
++ wait 32251
++ for pid in $waiter_pids
++ wait 32254
++ for pid in $waiter_pids
++ wait 32257
++ for pid in $waiter_pids
++ wait 32260
++ for pid in $waiter_pids
++ wait 32263
++ for pid in $waiter_pids
++ wait 32266
++ for pid in $waiter_pids
++ wait 32269
++ for pid in $waiter_pids
++ wait 32272
++ for pid in $waiter_pids
++ wait 32275
++ for pid in $waiter_pids
++ wait 32278
++ for pid in $waiter_pids
++ wait 32281
++ for pid in $waiter_pids
++ wait 32284
++ for pid in $waiter_pids
++ wait 32287
++ for pid in $waiter_pids
++ wait 32290
++ waiter_pids=
+++ got_row s1r3
+++ count s1r3 '^1 row selected\.'
+++ wc -l
+++ grep -lE '^1 row selected\.' s1r3_w10.log s1r3_w11.log s1r3_w12.log s1r3_w13.log s1r3_w14.log s1r3_w15.log s1r3_w16.log s1r3_w17.log s1r3_w18.log s1r3_w19.log s1r3_w1.log s1r3_w20.log s1r3_w21.log s1r3_w22.log s1r3_w23.log s1r3_w24.log s1r3_w25.log s1r3_w26.log s1r3_w27.log s1r3_w28.log s1r3_w29.log s1r3_w2.log s1r3_w30.log s1r3_w31.log s1r3_w32.log s1r3_w33.log s1r3_w34.log s1r3_w35.log s1r3_w36.log s1r3_w37.log s1r3_w38.log s1r3_w39.log s1r3_w3.log s1r3_w40.log s1r3_w4.log s1r3_w5.log s1r3_w6.log s1r3_w7.log s1r3_w8.log s1r3_w9.log
++ rows=40
+++ got_966 s1r3
+++ count s1r3 '^ERROR: Your transaction .* because of deadlock\.'
+++ wc -l
+++ grep -lE '^ERROR: Your transaction .* because of deadlock\.' s1r3_w10.log s1r3_w11.log s1r3_w12.log s1r3_w13.log s1r3_w14.log s1r3_w15.log s1r3_w16.log s1r3_w17.log s1r3_w18.log s1r3_w19.log s1r3_w1.log s1r3_w20.log s1r3_w21.log s1r3_w22.log s1r3_w23.log s1r3_w24.log s1r3_w25.log s1r3_w26.log s1r3_w27.log s1r3_w28.log s1r3_w29.log s1r3_w2.log s1r3_w30.log s1r3_w31.log s1r3_w32.log s1r3_w33.log s1r3_w34.log s1r3_w35.log s1r3_w36.log s1r3_w37.log s1r3_w38.log s1r3_w39.log s1r3_w3.log s1r3_w40.log s1r3_w4.log s1r3_w5.log s1r3_w6.log s1r3_w7.log s1r3_w8.log s1r3_w9.log
++ timeouts=0
++ '[' 40 -eq 40 ']'
++ '[' 0 -eq 0 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 15 : OK'
+----------------- 15 : OK
++ echo 'cbrd_28403-15 : OK'
++ let 'case_no = case_no + 1'
+++ err_since 1579
+++ tail -n +1580 /home/CUBRID/log/server/db28403_20261208_0952.err
+++ grep -c 'CODE = -674,'
++ n674=0
++ '[' 0 -eq 0 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 16 : OK'
+----------------- 16 : OK
++ echo 'cbrd_28403-16 : OK'
++ let 'case_no = case_no + 1'
++ cubrid server stop db28403
++ change_db_parameter max_request_worker=16
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf max_request_worker=16
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=max_request_worker=16
++ key=max_request_worker
++ value=16
+++ echo max_request_worker
+++ sed 's/^ *//g'
++ key=max_request_worker
+++ echo max_request_worker
+++ sed 's/ *$//g'
++ key=max_request_worker
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' max_request_worker '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^max_request_worker *='
++ echo max_request_worker=16
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ server_start
++ cubrid server start db28403
+++ head -1
+++ ls -t /home/CUBRID/log/server/db28403_20261208_0952.err /home/CUBRID/log/server/db28403_20261208_0953.err /home/CUBRID/log/server/db28403_latest.err
++ errf=/home/CUBRID/log/server/db28403_20261208_0953.err
++ '[' -n /home/CUBRID/log/server/db28403_20261208_0953.err ']'
+++ param max_request_worker
+++ csql -u dba db28403
+++ awk -F= -v n=max_request_worker '$1 == n { v = $2; gsub (/[[:space:]"]/, "", v); print v; exit }'
++ got=16
++ '[' 16 = 16 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 17 : OK'
+----------------- 17 : OK
++ echo 'cbrd_28403-17 : OK'
++ let 'case_no = case_no + 1'
++ n=28
++ holder_start s2 t28403_2
++ rm -f holder.fifo
++ mkfifo holder.fifo
++ holder_pid=32428
++ exec
++ csql -u dba --no-auto-commit db28403
++ echo 'select id from t28403_2 where id = 1 for update;'
++ wait_until 60 row_held t28403_2
++ local _wu_interval=1
++ '[' 60 = -i ']'
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=119
++ shift
++ row_held t28403_2
++ row_lock t28403_2
++ cubrid lockdb -o lockdb.out db28403
++ grep -q 'Total mode of holders = *X_LOCK'
++ grep -A 3 'Instance of class .* = dba\.t28403_2\.$' lockdb.out
++ return 0
+++ err_mark
+++ wc -l
++ mark=76
++ waiters_start s2 t28403_2 28
++ local i
++ waiter_pids=
+++ seq 1 28
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464 32467'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464 32467 32470'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464 32467 32470 32472'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464 32467 32470 32472 32474'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464 32467 32470 32472 32474 32476'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464 32467 32470 32472 32474 32476 32478'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464 32467 32470 32472 32474 32476 32478 32480'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464 32467 32470 32472 32474 32476 32478 32480 32482'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464 32467 32470 32472 32474 32476 32478 32480 32482 32484'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464 32467 32470 32472 32474 32476 32478 32480 32482 32484 32486'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464 32467 32470 32472 32474 32476 32478 32480 32482 32484 32486 32488'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464 32467 32470 32472 32474 32476 32478 32480 32482 32484 32486 32488 32490'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464 32467 32470 32472 32474 32476 32478 32480 32482 32484 32486 32488 32490 32492'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464 32467 32470 32472 32474 32476 32478 32480 32482 32484 32486 32488 32490 32492 32494'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464 32467 32470 32472 32474 32476 32478 32480 32482 32484 32486 32488 32490 32492 32494 32496'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464 32467 32470 32472 32474 32476 32478 32480 32482 32484 32486 32488 32490 32492 32494 32496 32498'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
++ for i in $(seq 1 $3)
++ waiter_pids=' 32442 32444 32446 32448 32450 32452 32454 32456 32458 32461 32464 32467 32470 32472 32474 32476 32478 32480 32482 32484 32486 32488 32490 32492 32494 32496 32498 32500'
++ sleep 0.2
++ csql -u dba db28403 -c 'select id from t28403_2 where id = 1 for update'
+++ pool 5
+++ csql -u dba db28403 -c 'show job queues'
+++ awk -v c=5 'NF == 7 && $1 ~ /^[0-9]+$/ { s += $c; n++ } END { if (n) print (c ? s : n) }'
++ workers=12
++ '[' 12 = 12 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 18 : OK'
+----------------- 18 : OK
++ echo 'cbrd_28403-18 : OK'
++ let 'case_no = case_no + 1'
++ wait_until 60 fallback_ran 76
++ local _wu_interval=1
++ '[' 60 = -i ']'
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=162
++ shift
++ fallback_ran 76
++ local n
+++ err_since 76
+++ tail -n +77 /home/CUBRID/log/server/db28403_20261208_0953.err
+++ grep -c 'CODE = -674,'
++ n=7
++ '[' 7 -ge 1 ']'
++ return 0
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 19 : OK'
+----------------- 19 : OK
++ echo 'cbrd_28403-19 : OK'
++ let 'case_no = case_no + 1'
+++ err_mark
+++ wc -l
++ mark_rollback=274
++ holder_rollback
++ echo 'rollback;'
++ exec
++ holder_wait s2 300
++ wait_until 300 holder_ended
++ local _wu_interval=1
++ '[' 300 = -i ']'
++ '[' 2 -ge 2 ']'
++ local _wu_deadline=402
++ shift
++ holder_ended
++ kill -0 32428
++ '[' 102 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 103 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 104 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 105 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 106 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 107 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 108 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 109 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 110 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 111 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 112 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 113 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 114 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 115 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 116 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 117 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 118 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 119 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ '[' 120 -gt 402 ']'
++ sleep 1
++ holder_ended
++ kill -0 32428
++ return 0
++ grep -q '^Execute OK\.' s2_holder.log
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 20 : OK'
+----------------- 20 : OK
++ echo 'cbrd_28403-20 : OK'
++ let 'case_no = case_no + 1'
++ wait 32428
++ holder_pid=
++ waiters_wait s2 28 300
++ local pid
++ wait_until 300 all_ended 28
++ local _wu_interval=1
++ '[' 300 = -i ']'
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=421
++ shift
++ all_ended 28
++ local n
+++ ended
+++ local pid n=0
+++ for pid in $waiter_pids
+++ kill -0 32442
+++ n=1
+++ for pid in $waiter_pids
+++ kill -0 32444
+++ n=2
+++ for pid in $waiter_pids
+++ kill -0 32446
+++ n=3
+++ for pid in $waiter_pids
+++ kill -0 32448
+++ n=4
+++ for pid in $waiter_pids
+++ kill -0 32450
+++ n=5
+++ for pid in $waiter_pids
+++ kill -0 32452
+++ n=6
+++ for pid in $waiter_pids
+++ kill -0 32454
+++ n=7
+++ for pid in $waiter_pids
+++ kill -0 32456
+++ n=8
+++ for pid in $waiter_pids
+++ kill -0 32458
+++ n=9
+++ for pid in $waiter_pids
+++ kill -0 32461
+++ n=10
+++ for pid in $waiter_pids
+++ kill -0 32464
+++ n=11
+++ for pid in $waiter_pids
+++ kill -0 32467
+++ n=12
+++ for pid in $waiter_pids
+++ kill -0 32470
+++ n=13
+++ for pid in $waiter_pids
+++ kill -0 32472
+++ n=14
+++ for pid in $waiter_pids
+++ kill -0 32474
+++ n=15
+++ for pid in $waiter_pids
+++ kill -0 32476
+++ n=16
+++ for pid in $waiter_pids
+++ kill -0 32478
+++ n=17
+++ for pid in $waiter_pids
+++ kill -0 32480
+++ n=18
+++ for pid in $waiter_pids
+++ kill -0 32482
+++ n=19
+++ for pid in $waiter_pids
+++ kill -0 32484
+++ n=20
+++ for pid in $waiter_pids
+++ kill -0 32486
+++ n=21
+++ for pid in $waiter_pids
+++ kill -0 32488
+++ n=22
+++ for pid in $waiter_pids
+++ kill -0 32490
+++ n=23
+++ for pid in $waiter_pids
+++ kill -0 32492
+++ n=24
+++ for pid in $waiter_pids
+++ kill -0 32494
+++ n=25
+++ for pid in $waiter_pids
+++ kill -0 32496
+++ n=26
+++ for pid in $waiter_pids
+++ kill -0 32498
+++ n=27
+++ for pid in $waiter_pids
+++ kill -0 32500
+++ n=28
+++ echo 28
++ n=28
++ '[' 28 -eq 28 ']'
++ return 0
++ for pid in $waiter_pids
++ wait 32442
++ for pid in $waiter_pids
++ wait 32444
++ for pid in $waiter_pids
++ wait 32446
++ for pid in $waiter_pids
++ wait 32448
++ for pid in $waiter_pids
++ wait 32450
++ for pid in $waiter_pids
++ wait 32452
++ for pid in $waiter_pids
++ wait 32454
++ for pid in $waiter_pids
++ wait 32456
++ for pid in $waiter_pids
++ wait 32458
++ for pid in $waiter_pids
++ wait 32461
++ for pid in $waiter_pids
++ wait 32464
++ for pid in $waiter_pids
++ wait 32467
++ for pid in $waiter_pids
++ wait 32470
++ for pid in $waiter_pids
++ wait 32472
++ for pid in $waiter_pids
++ wait 32474
++ for pid in $waiter_pids
++ wait 32476
++ for pid in $waiter_pids
++ wait 32478
++ for pid in $waiter_pids
++ wait 32480
++ for pid in $waiter_pids
++ wait 32482
++ for pid in $waiter_pids
++ wait 32484
++ for pid in $waiter_pids
++ wait 32486
++ for pid in $waiter_pids
++ wait 32488
++ for pid in $waiter_pids
++ wait 32490
++ for pid in $waiter_pids
++ wait 32492
++ for pid in $waiter_pids
++ wait 32494
++ for pid in $waiter_pids
++ wait 32496
++ for pid in $waiter_pids
++ wait 32498
++ for pid in $waiter_pids
++ wait 32500
++ waiter_pids=
+++ got_row s2
+++ count s2 '^1 row selected\.'
+++ wc -l
+++ grep -lE '^1 row selected\.' s2_w10.log s2_w11.log s2_w12.log s2_w13.log s2_w14.log s2_w15.log s2_w16.log s2_w17.log s2_w18.log s2_w19.log s2_w1.log s2_w20.log s2_w21.log s2_w22.log s2_w23.log s2_w24.log s2_w25.log s2_w26.log s2_w27.log s2_w28.log s2_w2.log s2_w3.log s2_w4.log s2_w5.log s2_w6.log s2_w7.log s2_w8.log s2_w9.log
++ rows=18
+++ got_966 s2
+++ count s2 '^ERROR: Your transaction .* because of deadlock\.'
+++ wc -l
+++ grep -lE '^ERROR: Your transaction .* because of deadlock\.' s2_w10.log s2_w11.log s2_w12.log s2_w13.log s2_w14.log s2_w15.log s2_w16.log s2_w17.log s2_w18.log s2_w19.log s2_w1.log s2_w20.log s2_w21.log s2_w22.log s2_w23.log s2_w24.log s2_w25.log s2_w26.log s2_w27.log s2_w28.log s2_w2.log s2_w3.log s2_w4.log s2_w5.log s2_w6.log s2_w7.log s2_w8.log s2_w9.log
++ timeouts=10
++ '[' 10 -ge 1 ']'
++ '[' 28 -eq 28 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 21 : OK'
+----------------- 21 : OK
++ echo 'cbrd_28403-21 : OK'
++ let 'case_no = case_no + 1'
+++ err_since 76
+++ tail -n +77 /home/CUBRID/log/server/db28403_20261208_0953.err
+++ grep -o 'Current number of active threads is [0-9]*'
+++ grep -o '[0-9]*$'
+++ sort -n
+++ tail -1
++ threads=12
++ '[' -n 12 ']'
++ '[' 12 -le 12 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 22 : OK'
+----------------- 22 : OK
++ echo 'cbrd_28403-22 : OK'
++ let 'case_no = case_no + 1'
+++ err_since 274
+++ tail -n +275 /home/CUBRID/log/server/db28403_20261208_0953.err
+++ grep -c 'CODE = -674,'
++ n674=3
++ '[' 3 -le 2 ']'
++ write_nok 's2: 3 fallback runs came after the holder sent its rollback'
++ '[' -z 's2: 3 fallback runs came after the holder sent its rollback' ']'
++ '[' -f 's2: 3 fallback runs came after the holder sent its rollback' ']'
++ echo '----------------- 23 : NOK' s2: 3 fallback runs came after the holder sent its rollback
+----------------- 23 : NOK s2: 3 fallback runs came after the holder sent its rollback
++ echo 'cbrd_28403-23 : NOK' s2: 3 fallback runs came after the holder sent its rollback
++ let 'case_no = case_no + 1'
++ cleanup
++ local pid
++ exec
++ cubrid server stop db28403
++ cubrid deletedb db28403
++ rm -rf db28403
++ rm -f make_t28403_1.log make_t28403_2.log s1r1_holder.log s1r1_w10.log s1r1_w11.log s1r1_w12.log s1r1_w13.log s1r1_w14.log s1r1_w15.log s1r1_w16.log s1r1_w17.log s1r1_w18.log s1r1_w19.log s1r1_w1.log s1r1_w20.log s1r1_w21.log s1r1_w22.log s1r1_w23.log s1r1_w24.log s1r1_w25.log s1r1_w26.log s1r1_w27.log s1r1_w28.log s1r1_w29.log s1r1_w2.log s1r1_w30.log s1r1_w31.log s1r1_w32.log s1r1_w33.log s1r1_w34.log s1r1_w35.log s1r1_w36.log s1r1_w37.log s1r1_w38.log s1r1_w39.log s1r1_w3.log s1r1_w40.log s1r1_w4.log s1r1_w5.log s1r1_w6.log s1r1_w7.log s1r1_w8.log s1r1_w9.log s1r2_holder.log s1r2_w10.log s1r2_w11.log s1r2_w12.log s1r2_w13.log s1r2_w14.log s1r2_w15.log s1r2_w16.log s1r2_w17.log s1r2_w18.log s1r2_w19.log s1r2_w1.log s1r2_w20.log s1r2_w21.log s1r2_w22.log s1r2_w23.log s1r2_w24.log s1r2_w25.log s1r2_w26.log s1r2_w27.log s1r2_w28.log s1r2_w29.log s1r2_w2.log s1r2_w30.log s1r2_w31.log s1r2_w32.log s1r2_w33.log s1r2_w34.log s1r2_w35.log s1r2_w36.log s1r2_w37.log s1r2_w38.log s1r2_w39.log s1r2_w3.log s1r2_w40.log s1r2_w4.log s1r2_w5.log s1r2_w6.log s1r2_w7.log s1r2_w8.log s1r2_w9.log s1r3_holder.log s1r3_w10.log s1r3_w11.log s1r3_w12.log s1r3_w13.log s1r3_w14.log s1r3_w15.log s1r3_w16.log s1r3_w17.log s1r3_w18.log s1r3_w19.log s1r3_w1.log s1r3_w20.log s1r3_w21.log s1r3_w22.log s1r3_w23.log s1r3_w24.log s1r3_w25.log s1r3_w26.log s1r3_w27.log s1r3_w28.log s1r3_w29.log s1r3_w2.log s1r3_w30.log s1r3_w31.log s1r3_w32.log s1r3_w33.log s1r3_w34.log s1r3_w35.log s1r3_w36.log s1r3_w37.log s1r3_w38.log s1r3_w39.log s1r3_w3.log s1r3_w40.log s1r3_w4.log s1r3_w5.log s1r3_w6.log s1r3_w7.log s1r3_w8.log s1r3_w9.log s2_holder.log s2_w10.log s2_w11.log s2_w12.log s2_w13.log s2_w14.log s2_w15.log s2_w16.log s2_w17.log s2_w18.log s2_w19.log s2_w1.log s2_w20.log s2_w21.log s2_w22.log s2_w23.log s2_w24.log s2_w25.log s2_w26.log s2_w27.log s2_w28.log s2_w2.log s2_w3.log s2_w4.log s2_w5.log s2_w6.log s2_w7.log s2_w8.log s2_w9.log server_start.log lockdb.out holder.fifo csql.err
++ finish
++ rm -f 'userver.err.*'
++ rm -f 'uclient.err.*'
++ rm -f 'client.err.*'
++ rm -rf ./lob
++ cubrid service stop
+@ cubrid broker stop
+++ cubrid broker is not running.
+@ cubrid manager server stop
+++ cubrid manager server is not running.
+@ cubrid master stop
+++ cubrid master stop: success
++ pkill cub
++ '[' 1 -eq 1 ']'
++ count_time
+++ get_curr_second
++++ date +%s
+++ str=1796691249
+++ echo 1796691249
++ end_time=1796691249
++ duration=123
+++ date +%Y-%m-%d
++ date_str=2026-12-08
+++ date +%H:%M:%S
++ time_str=09:54:09
++ echo 09:54:09----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28403/cases--- time=123
++ '[' 123 -gt 7200 ']'
++ '[' 123 -gt 3600 ']'
++ '[' 123 -gt 1800 ']'
++ '[' 123 -gt 600 ']'
++ release_broker_sharedmemory
++ '[' Linux == Linux -o Linux == AIX ']'
+++ ipcs
+++ grep root
+++ awk '{print $2}'
++ broker_sid=
++ '[' -n '' ']'
++ delete_ini
++ '[' Linux = Windows_NT ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
++ restore_all_conf
++ restore_db_conf
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
++ restore_broker_conf
++ '[' -f /home/CUBRID/conf/cubrid_broker.conf.org ']'
++ restore_gateway_conf
++ '[' -f /home/CUBRID/conf/cubrid_gateway.conf.org ']'
++ restore_ha_conf
++ '[' -f /home/CUBRID/conf/cubrid_ha.conf.org ']'
+++ date
++ echo '[INFO] TEST STOP (Tue Dec  8 09:54:09 KST 2026)'
+[INFO] TEST STOP (Tue Dec  8 09:54:09 KST 2026)
+

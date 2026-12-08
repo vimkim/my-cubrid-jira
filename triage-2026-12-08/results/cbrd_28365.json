@@ -1,0 +1,38 @@
+{
+  "id": "cbrd_28365",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_13_issues/_26_2h/cases/cbrd_28365.sql",
+  "verdict": "pr_caused",
+  "origin_issue": "CBRD-28365",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "Collateral -581/-493 after cbrd_28237/28426 cored cub_server on stale PR bases, plus 1 pre-edc4a146f1 develop push run",
+  "relates_with": [
+    "cbrd_28242",
+    "cbrd_28249",
+    "cbrd_28255",
+    "cbrd_28283",
+    "cbrd_28295",
+    "cbrd_28298",
+    "cbrd_28321",
+    "cbrd_28325",
+    "cbrd_28372",
+    "cbrd_28452",
+    "cbrd_28455"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28365.sql --suite sql --reason collateral --ref run:47601115546 --body \"No new JIRA issue (CBRD-28582 sweep 2026-12-08): not flaky, collateral in shard sql/03 and sql/00. Runs 47601115546/47500858425 (PR #8878) and 47269076442 (PR #8903) failed with -581/-493 after cbrd_28237/28426 cored cub_server (engines lack 4f8ad702f2/81da1ce21e). Run 46915239972 tested develop commit 41a64fd187 before CBRD-28365 fix edc4a146f1 (#8790) against post-fix TC 38cd134f9f. Action: rebase PR onto develop.\"",
+    "cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28365.sql --suite sql --issue CBRD-28365 --relation origin"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/ctp-logs-scan.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/all-runs-collateral-check.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/exact-diffs.txt"
+  ],
+  "notes": "4 fails / 507 passes (2 PRs). 46915239972 (develop 41a64fd187) was pre-edc4a146f1 (unsorted row_number); Dec 4-6 runs are -581/-493 collateral."
+}

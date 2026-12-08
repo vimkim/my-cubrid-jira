@@ -1,0 +1,638 @@
+<testcase classname="shell/_06_issues/_18_2h/cbrd_22509/cases" name="shell/_06_issues/_18_2h/cbrd_22509/cases/cbrd_22509.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_18_2h/cbrd_22509/cases/cbrd_22509.sh" time="341.020">
+      <error message="core file or fatal error found" type="CoreDump">
+EnvIdentify: EnvId=local[parallel-11]
+Hostname: cubrid-arc-586zc-runner-2xjfq-workflow
+cbrd_22509-1 : NOK
+cbrd_22509-2 : OK
+ : NOK found core file on host 10.233.111.116(/home/ERROR_BACKUP/AUTO_11.5.0.3233-aee2050_20261204_183345)
+&lt;!--HTMLESCAPESTART--&gt;&lt;a class=SHELLCORE href="javascript:reportShellCoreIssue('/home/cubrid-testcases-private-ex/shell/_06_issues/_18_2h/cbrd_22509/cases/core.31191', 'AUTO_11.5.0.3233-aee2050_20261204_183345', '10.233.111.116', 'null', 'root', '11.5.0.3233-aee2050', ' SUMMARY : [Core dumped in vacuum_finalize at src/query/vacuum.c:1512]' ) "&gt;&lt;i&gt;&lt;font color=red&gt;REPORT ISSUE FOR BELOW CRASH&lt;/font&gt;&lt;/i&gt;&lt;/a&gt;&lt;!--HTMLESCAPEEND--&gt;
+=================================== CORE ANALYZER ===================================
+	CORE FILE   : [/home/cubrid-testcases-private-ex/shell/_06_issues/_18_2h/cbrd_22509/cases/core.31191]
+	HOME        : [/home]
+	JAVA_HOME   : [/usr/lib/jvm/java-1.8.0]
+	PROCESS NAME: [cub_server]
+	SUMMARY     : [Core dumped in vacuum_finalize at src/query/vacuum.c:1512]
+	DETAIL STACK:
+--------------------------------------------------------
+#0  0x00007f5a6a67456f in raise () from /lib64/libc.so.6
+#1  0x00007f5a6a65efae in abort () from /lib64/libc.so.6
+#2  0x00007f5a6a65edb9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+#3  0x00007f5a6a66cc66 in __assert_fail () from /lib64/libc.so.6
+#4  0x00007f5a6c60784e in vacuum_finalize (thread_p=0x7f5a698d7c18)
+    at /__w/cubrid/cubrid/cubrid/src/query/vacuum.c:1512
+#5  vacuum_finalize (thread_p=0x7f5a698d7c18)
+    at /__w/cubrid/cubrid/cubrid/src/query/vacuum.c:1478
+#6  0x00007f5a6c60bbb4 in vacuum_master_entry_manager::on_daemon_retire (
+    this=&lt;optimized out&gt;, context=...)
+    at /__w/cubrid/cubrid/cubrid/src/query/vacuum.c:808
+#7  0x00007f5a6c801782 in cubthread::entry_manager::retire_context (
+    this=&lt;optimized out&gt;, context=...)
+    at /__w/cubrid/cubrid/cubrid/src/thread/thread_entry_task.cpp:64
+#8  0x00007f5a6c7fc301 in cubthread::daemon::loop_with_context (
+    daemon_arg=0x5603310aae40, entry_manager_arg=0x560330cd9a50, 
+    exec_arg=0x560330eb7d00, name=&lt;optimized out&gt;)
+    at /__w/cubrid/cubrid/cubrid/src/thread/thread_daemon.cpp:241
+#9  0x00007f5a6ce7f5df in execute_native_thread_routine ()
+   from /home/CUBRID/lib/libcubrid.so.11.5
+#10 0x00007f5a6bd521ca in start_thread () from /lib64/libpthread.so.0
+#11 0x00007f5a6a73b7d3 in clone () from /lib64/libc.so.6
+--------------------------------------------------------
+	STACK DIGEST:
+#0	raise	&lt;EXTERNAL LIBRARY&gt;
+#1	abort	&lt;EXTERNAL LIBRARY&gt;
+#2	__assert_fail_base.cold.0	&lt;EXTERNAL LIBRARY&gt;
+#3	__assert_fail	&lt;EXTERNAL LIBRARY&gt;
+#4	vacuum_finalize	src/query/vacuum.c
+#5	vacuum_finalize	src/query/vacuum.c
+#6	vacuum_master_entry_manager::on_daemon_retire	src/query/vacuum.c
+#7	cubthread::entry_manager::retire_context	src/thread/thread_entry_task.cpp
+#8	cubthread::daemon::loop_with_context	src/thread/thread_daemon.cpp
+#9	execute_native_thread_routine	&lt;EXTERNAL LIBRARY&gt;
+#10	start_thread	&lt;EXTERNAL LIBRARY&gt;
+#11	clone	&lt;EXTERNAL LIBRARY&gt;
+&lt;END&gt;
+==&gt; Skip common properties initialization
+18:36:17----/home/cubrid-testcases-private-ex/shell/_06_issues/_18_2h/cbrd_22509/cases--- time=340
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Fri Dec  4 18:30:37 KST 2026)'
+[INFO] TEST START (Fri Dec  4 18:30:37 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_06_issues/_18_2h/cbrd_22509/cases
++ cd /home/cubrid-testcases-private-ex/shell/_06_issues/_18_2h/cbrd_22509/cases
++ case_no=1
++ full_name=cbrd_22509.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1796376637
+++ echo 1796376637
++ begin_time=1796376637
+++ date +%Y-%m-%d
++ date_str=2026-12-04
+++ date +%H:%M:%S
++ time_str=18:30:37
++ echo 18:30:37----/home/cubrid-testcases-private-ex/shell/_06_issues/_18_2h/cbrd_22509/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_06_issues/_18_2h/cbrd_22509/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@&lt;port&gt;[0-9]*&lt;/port&gt;@&lt;port&gt;13091&lt;/port&gt;@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo cbrd_22509
++ case_name=cbrd_22509
++ result_file=cbrd_22509.result
++ '[' -f cbrd_22509.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f cbrd_22509.result ']'
++ rm cbrd_22509.result
++ touch cbrd_22509.result
++ export OS
++ set -x
++ db=db22509
+++ pwd
++ path=/home/cubrid-testcases-private-ex/shell/_06_issues/_18_2h/cbrd_22509/cases
++ cubrid deletedb db22509
+Database "db22509" is unknown, or the file "databases.txt" cannot be accessed.
++ rm -rf db22509
++ mkdir db22509
++ cd db22509
++ cubrid_createdb db22509
++ parse_build_version
+++ cubrid_rel
+++ grep CUBRID
+++ awk -F '(' '{print $2}'
+++ sed 's/)//g'
++ build_ver='11.5.0.3233-aee2050 '
++ cubrid_major=11
+++ awk -F . '{print $2}'
+++ echo 11.5.0.3233-aee2050
++ cubrid_minor=5
+++ cubrid_rel
+++ grep debug
+++ wc -l
++ isDebug=1
++ '[' 1 -eq 1 ']'
++ IGNORE_TEST_PERFORMANCE=TRUE
++ '[' 11 -ge 9 -a 5 -gt 1 ']'
++ cubrid createdb db22509 en_US
+Creating database with 512.0M size using locale en_US. The total amount of disk space needed is 1.5G.
+
+CUBRID 11.5.0 (11.5.0.3233) (64 optdebug build)
+
++ cd /home/cubrid-testcases-private-ex/shell/_06_issues/_18_2h/cbrd_22509/cases
+++ find /home/cubrid-testcases-private-ex/shell/_06_issues/_18_2h/cbrd_22509/cases /home/CUBRID -name 'core.*'
+++ wc -l
++ cnt1=0
++ cubrid server start db22509
+@ cubrid master start
+++ cubrid master start: success
+@ cubrid server start: db22509
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3233) (64 optdebug build)
+
+++ cubrid server start: success
++ csql -udba db22509 -i init.sql
+Execute OK. (0.000501 sec) Committed. (0.000144 sec) 
+Execute OK. (0.004951 sec) Committed. (0.000354 sec) 
+80000 rows affected. (1.162566 sec) Committed. (0.000280 sec) 
+80000 rows affected. (1.354647 sec) Committed. (0.000116 sec) 
+80000 rows affected. (1.351924 sec) Committed. (0.000129 sec) 
+240000 rows affected. (3.666968 sec) Committed. (0.000020 sec) 
+480000 rows affected. (8.647904 sec) Committed. (0.000024 sec) 
+960000 rows affected. (18.827802 sec) Committed. (0.000017 sec) 
++ sleep 2
++ csql -udba db22509 -c 'create index idx on t1(a,b,c) with online;'
++ pkill cub_server
++ sleep 5
+
+In the command from line 1,
+
+ERROR: Server no longer responding.
+
++ cubrid server start db22509
+@ cubrid server start: db22509
+
+This may take a long time depending on the amount of recovery works to do.
+++ cubrid server start: fail
+Unable to restart/initialize the database server. Unable to mount disk volume "/home/cubrid-testcases-private-ex/shell/_06_issues/_18_2h/cbrd_22509/cases/db22509/db22509_lgat". The database "/home/cubrid-testcases-private-ex/shell/_06_issues/_18_2h/cbrd_22509/cases/db22509/db22509", to which the disk volume belongs, is in use by user root on process 31191 of host cubrid-arc-586zc-runner-2xjfq-workflow since Fri Dec  4 18:31:19 2026.
++ (( i=0 ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=0
++ '[' 0 -ne 1 ']'
++ sleep 3
++ (( i++ ))
++ (( i&lt;500 ))
+++ cubrid server status
+++ grep 'Server db22509 '
+++ wc -l
++ isdbstart=1
++ '[' 1 -ne 1 ']'
++ break
++ csql -udba db22509 -c 'create index idx on t1(a,b,c) with online;'
+Execute OK. (13.601561 sec) Committed. (0.000312 sec) 
++ csql -udba db22509 -c 'show index from t1;'
+++ find /home/cubrid-testcases-private-ex/shell/_06_issues/_18_2h/cbrd_22509/cases /home/CUBRID -name 'core.*'
+++ wc -l
++ cnt2=1
++ '[' 1 -gt 0 ']'
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 1 : NOK'
+----------------- 1 : NOK
++ echo 'cbrd_22509-1 : NOK'
+++ grep 'Internal Error' /home/CUBRID/log/server/db22509_20261204_1830.err /home/CUBRID/log/server/db22509_20261204_1831.err /home/CUBRID/log/server/db22509_20261204_1833.err /home/CUBRID/log/server/db22509_latest.err
+++ wc -l
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
+++ grep idx index.log
+++ wc -l
++ cnt3=3
++ '[' 3 -eq 3 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 2 : OK'
+----------------- 2 : OK
++ echo 'cbrd_22509-2 : OK'
++ let 'case_no = case_no + 1'
++ cubrid service stop
+@ cubrid broker stop
+++ cubrid broker is not running.
+@ cubrid manager server stop
+++ cubrid manager server is not running.
+@ cubrid master stop
+++ cubrid master stop: success
++ cubrid deletedb db22509
++ rm -rf db22509
++ finish
++ rm -f 'userver.err.*'
++ rm -f 'uclient.err.*'
++ rm -f 'client.err.*'
++ rm -rf ./lob
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ '[' 1 -eq 1 ']'
++ count_time
+++ get_curr_second
++++ date +%s
+++ str=1796376977
+++ echo 1796376977
++ end_time=1796376977
++ duration=340
+++ date +%Y-%m-%d
++ date_str=2026-12-04
+++ date +%H:%M:%S
++ time_str=18:36:17
++ echo 18:36:17----/home/cubrid-testcases-private-ex/shell/_06_issues/_18_2h/cbrd_22509/cases--- time=340
++ '[' 340 -gt 7200 ']'
++ '[' 340 -gt 3600 ']'
++ '[' 340 -gt 1800 ']'
++ '[' 340 -gt 600 ']'
++ release_broker_sharedmemory
++ '[' Linux == Linux -o Linux == AIX ']'
+++ ipcs
+++ grep root
+++ awk '{print $2}'
++ broker_sid=
++ '[' -n '' ']'
++ delete_ini
++ '[' Linux = Windows_NT ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
+cp: cannot stat '/home/CUBRID/conf/cubrid.conf.org': No such file or directory
++ restore_all_conf
++ restore_db_conf
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ restore_broker_conf
++ '[' -f /home/CUBRID/conf/cubrid_broker.conf.org ']'
++ restore_gateway_conf
++ '[' -f /home/CUBRID/conf/cubrid_gateway.conf.org ']'
++ restore_ha_conf
++ '[' -f /home/CUBRID/conf/cubrid_ha.conf.org ']'
+++ date
++ echo '[INFO] TEST STOP (Fri Dec  4 18:36:17 KST 2026)'
+[INFO] TEST STOP (Fri Dec  4 18:36:17 KST 2026)
+</error>
+    </testcase>
+    

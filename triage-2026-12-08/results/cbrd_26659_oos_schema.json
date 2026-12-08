@@ -1,0 +1,58 @@
+{
+  "id": "cbrd_26659_oos_schema",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_schema.sql",
+  "verdict": "existing",
+  "origin_issue": "CBRD-26659",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": "CBRD-28578",
+  "failure_signature": "Collateral Error:-581 (ER_DB_NO_MODIFICATIONS)/-493/-494 right after cbrd_26659_oos_read_relations (8 runs) or cbrd_26659_oos_fk_actions (3 runs) crashes cub_server on CBRD-28578 pgbuf_fix_debug(NEW_PAGE) in sql/09; plus 1 PR-only DEFAULT expr failure (PR #8688, run 46849796390) and 1 pre-merge TC PR #8128 failure (run 45384316698)",
+  "relates_with": [
+    "cbrd_26659_oos_read_relations",
+    "cbrd_26659_oos_schema_materialize",
+    "cbrd_26659_oos_record_boundaries",
+    "cbrd_26659_oos_representation",
+    "cbrd_26659_oos_schema_rewrites",
+    "cbrd_26659_oos_storage_policy",
+    "cbrd_26659_oos_string_compression",
+    "cbrd_26659_oos_transactions",
+    "cbrd_26659_oos_triggers",
+    "cbrd_26659_oos_fk_actions (already tracks CBRD-28578)",
+    "cbrd_26659_oos_insert_select (already tracks CBRD-28578)",
+    "cbrd_26659_oos_large_keys (already tracks CBRD-28578)"
+  ],
+  "dup_candidates": [
+    "CBRD-28578 (open Sub-task under CBRD-26978, fix PR #8903 OPEN, already linked to CBRD-28582 via Relates)"
+  ],
+  "proposed_commands": [
+    "cubrid-tcr link sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_schema.sql --suite sql --issue CBRD-28578 --relation tracks"
+  ],
+  "evidence": [
+    "triage-2026-12-08/evidence/oos_sql09/diagnose-cbrd_26659_oos_schema.json",
+    "triage-2026-12-08/evidence/oos_sql09/tcr-show-all.txt",
+    "triage-2026-12-08/evidence/oos_sql09/core-stacks-all-runs.txt",
+    "triage-2026-12-08/evidence/oos_sql09/diff-matrix-and-excerpts.txt",
+    "triage-2026-12-08/evidence/oos_sql09/summary_info-timings.txt",
+    "triage-2026-12-08/evidence/oos_sql09/pr-files-check.txt",
+    "triage-2026-12-08/evidence/oos_sql09/jira-CBRD-28578.txt",
+    "triage-2026-12-08/evidence/oos_sql09/jira-CBRD-28582.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-279440.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-276946.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-274151.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-256693.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-246714.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-230845.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-229741.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-227679.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-224256.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-220423.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-202369.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-188483.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-146573.txt"
+  ],
+  "notes": "14d stats: 12 fails / 625 passes (9 PRs; 13 total indexed fails). No independent develop failure: 11 of 13 runs (47984081800, 47933763475, 47806017580, 47535952846, 47325303149, 47168016343, 47143556343, 47137843913, 47088681090, 47046909028, 46679835406) are pure post-crash collateral (Error:-581/-493/-494) immediately following cbrd_26659_oos_read_relations or cbrd_26659_oos_fk_actions dumping core on CBRD-28578. The remaining 2 runs are non-develop/PR-specific: run 46849796390 (PR #8688 [CBRD-26787] Allow EXPR in DEFAULT, OPEN) failed ALTER TABLE ... ADD grow_data DEFAULT cast(repeat(...) as bit varying) with Error:-494; run 45384316698 (2026-11-24, PR #8128 [CBRD-26659] Initialize OOS testcase review) was an early pre-merge TC review run (Error:-1046 vs -495). Prefer existing CBRD-28578 + tracks link over a collateral note (matching 2026-12-04 insert_select/large_keys precedent) because a note expires on the next crash and PR #8903 is still OPEN."
+}

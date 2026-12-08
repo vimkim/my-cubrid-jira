@@ -1,0 +1,38 @@
+{
+  "id": "cbrd_28298",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_13_issues/_26_2h/cases/cbrd_28298.sql",
+  "verdict": "pr_caused",
+  "origin_issue": "CBRD-28298",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "Collateral -581/-493 after cbrd_28237/28426/28283 cored cub_server, plus Nov 26 pre-7ac243883e db_to_number cores",
+  "relates_with": [
+    "cbrd_28242",
+    "cbrd_28249",
+    "cbrd_28255",
+    "cbrd_28283",
+    "cbrd_28295",
+    "cbrd_28321",
+    "cbrd_28325",
+    "cbrd_28365",
+    "cbrd_28372",
+    "cbrd_28452",
+    "cbrd_28455"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28298.sql --suite sql --reason collateral --ref run:47601115546 --body \"No new JIRA issue (CBRD-28582 sweep 2026-12-08): not flaky, stale-base/collateral in shard sql/03 and sql/00. Recent runs 47601115546/47500858425 (PR #8878) and 47269076442 (PR #8903) failed with -581/-493 after cbrd_28237/28426 cored cub_server (engines lack 4f8ad702f2/81da1ce21e). Earlier failures lacked CBRD-28298 fix 7ac243883e (#8709) or followed cbrd_28283 core (46377660111). Action: rebase PR onto develop.\"",
+    "cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28298.sql --suite sql --issue CBRD-28298 --relation origin"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/ctp-logs-scan.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/all-runs-collateral-check.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/exact-diffs.txt"
+  ],
+  "notes": "8 fails / 995 passes (7 PRs). 45768492767/45771146940/45808408439/46430814766 lacked 7ac243883e; 46377660111 collateral from cbrd_28283; 47269076442/47500858425/47601115546 collateral from cbrd_28237/28426."
+}

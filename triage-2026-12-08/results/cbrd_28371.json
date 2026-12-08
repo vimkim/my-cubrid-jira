@@ -1,0 +1,30 @@
+{
+  "id": "cbrd_28371",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_36_guava/cbrd_28371/cases/cbrd_28371.sql",
+  "verdict": "pr_caused",
+  "origin_issue": "CBRD-28371",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "59 Nov 27-30 runs lacked answer update c0c0ab9608 (#4535 adding bitmap heap scan) + 1 pre-446437aa63 PR (#8251); all 6 runs since Nov 30 17:58Z are collateral -581/-677 after shard 09/00 cores",
+  "relates_with": [
+    "cbrd_28454",
+    "cbrd_28390"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note sql/_36_guava/cbrd_28371/cases/cbrd_28371.sql --suite sql --reason collateral --ref run:47601115546 --body \"No new JIRA issue (CBRD-28582 sweep 2026-12-08): not flaky. Of 65 failing runs, 59 (Nov 27-30) were stale TC branches lacking c0c0ab9608 (cubrid-testcases#4535 adding bitmap heap scan to answer) and 1 (45954484090, PR #8251) lacked engine fix 446437aa63 (#8738). All 6 failures since 2026-11-30T17:58Z (46430814766, 46566825271, 47248861591, 47269076442, 47500858425, 47601115546) are -581/-493/-677 collateral after cbrd_28232/28206/28345_spill_exchange/28237 cored cub_server on stale PR bases. Action: rebase PR onto develop.\"",
+    "cubrid-tcr link sql/_36_guava/cbrd_28371/cases/cbrd_28371.sql --suite sql --issue CBRD-28371 --relation origin"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/ctp-logs-scan.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/all-runs-collateral-check.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/exact-diffs.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/cbrd_28371/diagnose.json"
+  ],
+  "notes": "65 fails / 787 passes (39 PRs, 7.6%). Verified c0c0ab9608 added '(bitmap heap scan)' on 2026-11-27T12:37Z; 45958031654/46375429278/46386397986/46024608695 had 0 diff vs current develop answer while their tc_shas lacked c0c0ab9608. Latest 6 runs (Nov 30 17:58Z - Dec 6) are all collateral server-crash errors (-581/-677), 0 fails in last 48h."
+}

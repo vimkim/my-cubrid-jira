@@ -1,0 +1,34 @@
+{
+  "id": "02_rebuild_lib",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_30_banana_qa/issue_5765_timezone_support/01_backup_restore/02_rebuild_lib/cases/02_rebuild_lib.sh",
+  "verdict": "draft_subtask",
+  "origin_issue": "CBRD-20758",
+  "summary": "[TC][flaky] 02_rebuild_lib.sh: 백그라운드 backupdb 대기 루프의 PID grep 결함으로 비교와 복구가 경쟁 상태로 실패한다",
+  "draft_file": "issues/flaky-2026-12-02_rebuild_lib.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "ps ux | grep $pid | grep -v grep | wc -l returns 2 so [ \"$cnt\" -eq 1 ] breaks out of the cubrid backupdb -S wait loop immediately, causing empty backup2.log (02_rebuild_lib-5) and database-in-use on restoredb (02_rebuild_lib-6); separate PR #8052 runs fail checkdb in vacuum_check_not_vacuumed_rec_header.",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-28589 [Resolved] [TC][flaky] cbrd_23768.sh: PID 부분 문자열 grep이 다른 프로세스와 맞아 Test 1.2가 잠금 경합으로 오판한다",
+    "CBRD-28597 [Resolved] [TC][flaky] code_coverage/2.sh: 고정 sleep 뒤 두 번째 세션 csql이 아직 남아 있어 잠금 시나리오 하나가 Failed가 된다"
+  ],
+  "proposed_commands": [
+    "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --summary \"[TC][flaky] 02_rebuild_lib.sh: 백그라운드 backupdb 대기 루프의 PID grep 결함으로 비교와 복구가 경쟁 상태로 실패한다\" --description-file issues/flaky-2026-12-02_rebuild_lib.md --output json",
+    "cubrid-jira link <NEW_KEY> --type Relates --to CBRD-28589 --yes",
+    "cubrid-tcr link shell/_30_banana_qa/issue_5765_timezone_support/01_backup_restore/02_rebuild_lib/cases/02_rebuild_lib.sh --suite shell --issue <NEW_KEY> --relation tracks"
+  ],
+  "evidence": [
+    "triage-2026-12-08/evidence/02_rebuild_lib/snapshot.json",
+    "triage-2026-12-08/evidence/02_rebuild_lib/cofailure.json",
+    "triage-2026-12-08/evidence/02_rebuild_lib/diagnose.json",
+    "triage-2026-12-08/evidence/02_rebuild_lib/exec-259122-tc.txt",
+    "triage-2026-12-08/evidence/02_rebuild_lib/exec-259342-tc.txt",
+    "triage-2026-12-08/evidence/02_rebuild_lib/exec-259578-tc.txt",
+    "triage-2026-12-08/evidence/02_rebuild_lib/dup-candidates.json"
+  ],
+  "notes": "14d 1849P/3F (72h 177P/3F). Two distinct failure modes: (1) PR #8938 exec 259122 (strict flaky group: same engine 51750a8255 passed in exec 259030) hit genuine TC wait-loop bug where cnt=2 broke out of [ \"$cnt\" -eq 1 ] loop immediately while cubrid backupdb before -S was still running. CBRD-28589 analysis & QA review explicitly called out 02_rebuild_lib as a sibling TC with this ps|grep $pid pattern needing follow-up. (2) PR #8052 exec 259342/259578 (feature/CBRD-27508-parallel-applylogdb-writeset) passed steps 1-11,13 and crashed at step 12 checkdb in vacuum_check_not_vacuumed_rec_header (src/query/vacuum.c:7860), which is PR-specific."
+}

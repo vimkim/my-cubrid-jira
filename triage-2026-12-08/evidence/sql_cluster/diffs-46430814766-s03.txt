@@ -1,0 +1,313 @@
+--- result/y2026/m12/schedule_linux_sql_64bit_0102365433_11.5.0.3082-2f355d6/sql/_13_issues/_26_2h/cbrd_28283.err ---
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1747 [cub_server] Core dumped in cubbase::restrack_assert at src/base/resource_tracker.hpp:455
+
+==================core.1747==================
+#0  0x00007f6d24e2856f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#1  0x00007f6d24e12ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#2  0x00007f6d24e12db9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+No symbol table info available.
+#3  0x00007f6d24e20c66 in __assert_fail () from /lib64/libc.so.6
+No symbol table info available.
+#4  0x00007f6d26f607cc in cubbase::restrack_assert (cond=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/base/resource_tracker.hpp:455
+        __PRETTY_FUNCTION__ = "void cubbase::restrack_assert(bool)"
+#5  cubbase::resource_tracker<void const*>::pop_track (this=0x5582334e2590)
+    at /__w/cubrid/cubrid/cubrid/src/base/resource_tracker.hpp:414
+        map = <optimized out>
+#6  0x00007f6d26f5ea28 in cubthread::entry::pop_resource_tracks (
+    this=this@entry=0x7f6d22c89440)
+    at /__w/cubrid/cubrid/cubrid/src/thread/thread_entry.cpp:449
+No locals.
+#7  0x00007f6d26a86c70 in net_server_request (thread_p=0x7f6d22c89440, 
+    rid=65768, request=<optimized out>, size=<optimized out>, 
+    buffer=0x7f6d18582368 "\030\232ԥQ4a\206\366|\212\070M;\222P\f8.}k\r\266a") at /__w/cubrid/cubrid/cubrid/src/communication/network_sr.c:985
+        func = 0x7f6d26a70c40
+     <sqmgr_execute_query(cubthread::entry*, unsigned int, char*, int)>
+        status = 0
+        error_code = <optimized out>
+        lost_tran_index = <optimized out>
+        conn = 0x558222b6bc98
+        __PRETTY_FUNCTION__ = "int net_server_request(THREAD_ENTRY*, unsigned int, int, int, char*)"
+#8  0x00007f6d26ade749 in css_internal_request_handler (conn_ref=..., 
+    thread_ref=...)
+    at /__w/cubrid/cubrid/cubrid/src/connection/server_support.c:565
+        rid = 232
+        request = 100
+        buffer = 0x7f6d18582368 "\030\232ԥQ4a\206\366|\212\070M;\222P\f8.}k\r\266a"
+        local_tran_index = -1
+        status = 1
+        eid = 65768
+        rc = <optimized out>
+        size = 96
+        rid = <optimized out>
+        eid = <optimized out>
+        request = <optimized out>
+        rc = <optimized out>
+        size = <optimized out>
+        buffer = <optimized out>
+        local_tran_index = <optimized out>
+        status = <optimized out>
+        __PRETTY_FUNCTION__ = "int css_internal_request_handler(THREAD_ENTRY&, CSS_CONN_ENTRY&)"
+#9  css_server_task::execute (this=0x7f6b28001e20, thread_ref=...)
+    at /__w/cubrid/cubrid/cubrid/src/connection/server_support.c:2199
+        session_p = <optimized out>
+        __PRETTY_FUNCTION__ = "virtual void css_server_task::execute(cubthread::task<cubthread::entry>::context_type&)"
+#10 0x00007f6d26ae7d85 in cubthread::worker_pool_impl<(cubthread::stats_t)1>::wrapped_task::execute (this=0x558237161b78, thread_ref=...)
+    at /__w/cubrid/cubrid/cubrid/src/thread/thread_worker_pool_impl.hpp:2095
+        __PRETTY_FUNCTION__ = "void cubthread::worker_pool_impl<Stats>::wrapped_task::execute(cubthread::worker_pool::context_type&) [with cubthread::stats_t Stats = (cubthread::stats_t)1; cubthread::worker_pool::context_type = cub"...
+#11 cubthread::worker_pool_impl<(cubthread::stats_t)1>::core_impl::worker_impl::execute_current_task (this=this@entry=0x558237161b60)
+    at /__w/cubrid/cubrid/cubrid/src/thread/thread_worker_pool_impl.hpp:1853
+        __PRETTY_FUNCTION__ = "void cubthread::worker_pool_impl<Stats>::core_impl::worker_impl::execute_current_task() [with cubthread::stats_t Stats = (cubthread::stats_t)1]"
+#12 0x00007f6d26ae82c8 in cubthread::worker_pool_impl<(cubthread::stats_t)1>::core_impl::worker_impl::run (this=<optimized out>)
+    at /opt/rh/devtoolset-8/root/usr/include/c++/8/optional:1207
+        __PRETTY_FUNCTION__ = "void cubthread::worker_pool_impl<Stats>::core_impl::worker_impl::run() [with cubthread::stats_t Stats = (cubthread::stats_t)1]"
+#13 cubthread::worker_poo
+--- result/y2026/m12/schedule_linux_sql_64bit_0102365433_11.5.0.3082-2f355d6/sql/_13_issues/_26_2h/cbrd_28283.result ---
+===================================================
+0
+===================================================
+0
+===================================================
+2000
+===================================================
+0
+===================================================
+0
+===================================================
+0
+===================================================
+    
+Case 1: MIN and MAX over an IN list, covering; result = ignore index     
+
+===================================================
+min(cb)    max(cb)    
+1     1     
+
+===================================================
+trace    
+
+Query Plan:
+  INDEX SCAN (dba.ta.i_ta_cb_cc) (key range: (([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? ))key range: ([dba.ta].cc> ?:? ), covered: true)
+
+  rewritten query: select min([dba.ta].cb), max([dba.ta].cb) from [dba.ta] [dba.ta] where (([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? )) and ([dba.ta].cc> ?:? )
+
+Trace Statistics:
+  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+    SCAN (index: dba.ta.i_ta_cb_cc), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?, covered: true, min_max_only: true)
+     
+
+===================================================
+min(cb)    max(cb)    
+1     9     
+
+===================================================
+    
+Case 2: Case 1 with the USE_DESC_IDX hint; result = ignore index     
+
+===================================================
+min(cb)    max(cb)    
+1     1     
+
+===================================================
+trace    
+
+Query Plan:
+  INDEX SCAN (dba.ta.i_ta_cb_cc) (key range: (([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? ))key range: ([dba.ta].cc> ?:? ), covered: true, desc_index forced: true)
+
+  rewritten query: select /*+ USE_DESC_IDX */ min([dba.ta].cb), max([dba.ta].cb) from [dba.ta] [dba.ta] where (([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? )) and ([dba.ta].cc> ?:? )
+
+Trace Statistics:
+  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+    SCAN (index: dba.ta.i_ta_cb_cc), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?, covered: true, min_max_only: true)
+     
+
+===================================================
+min(cb)    max(cb)    
+1     9     
+
+===================================================
+    
+Case 3: MIN and MAX over an OR of ranges, not covering; result = ignore index     
+
+===================================================
+min(cb)    max(cb)    
+1     2     
+
+===================================================
+trace    
+
+Query Plan:
+  INDEX SCAN (dba.ta.i_ta_cb_cc) (key range: (([dba.ta].cb>= ?:?  and [dba.ta].cb<= ?:? ) or ([dba.ta].cb>= ?:?  and [dba.ta].cb<= ?:? )))
+
+  rewritten query: select min([dba.ta].cb), max([dba.ta].cb) from [dba.ta] [dba.ta] where (([dba.ta].cb>= ?:?  and [dba.ta].cb<= ?:? ) or ([dba.ta].cb>= ?:?  and [dba.ta].cb<= ?:? )) and [dba.ta].cd= ?:? 
+
+Trace Statistics:
+  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+    SCAN (index: dba.ta.i_ta_cb_cc), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?, min_max_only: true) (lookup time: ?, rows: ?)
+     
+
+===================================================
+min(cb)    max(cb)    
+1     8     
+
+===================================================
+    
+Case 4: MAX alone over an IN list; result = ignore index     
+
+===================================================
+max(cb)    
+1     
+
+===================================================
+trace    
+
+Query Plan:
+  INDEX SCAN (dba.ta.i_ta_cb_cc) (key range: (([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? ))key range: ([dba.ta].cc> ?:? ), covered: true)
+
+  rewritten query: select max([dba.ta].cb) from [dba.ta] [dba.ta] where (([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? )) and ([dba.ta].cc> ?:? )
+
+Trace Statistics:
+  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+    SCAN (index: dba.ta.i_ta_cb_cc), (btree time: ?, fetch: ?, ioread: ?, re
+--- result/y2026/m12/schedule_linux_sql_64bit_0102365433_11.5.0.3082-2f355d6/sql/_13_issues/_26_2h/cbrd_28298.err ---
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.2014 [cub_server] Core dumped in db_to_number at src/query/string_opfunc.c:16689
+
+==================core.2014==================
+#0  0x00007f048e3e875c in __strlen_evex () from /lib64/libc.so.6
+No symbol table info available.
+#1  0x00007f04901ec207 in db_to_number (src_str=0x7f03480b6790, 
+    format_str=0x7f03480b6848, number_lang=<optimized out>, 
+    result_num=0x7f03480b6718)
+    at /__w/cubrid/cubrid/cubrid/src/query/string_opfunc.c:16689
+        dflt_format_str = 0x7f0490bc0b10 '9' <repeats 38 times>
+        error_status = <optimized out>
+        cs = 0x7f03a27f9fd0 "12"
+        last_cs = <optimized out>
+        format_str_ptr = 0x0
+        last_format = <optimized out>
+        next_fsp = 0xe0 <error: Cannot access memory at address 0xe0>
+        token_length = 1207961888
+        count_format = 0
+        cur_format = <optimized out>
+        precision = 0
+        scale = 0
+        loopvar = <optimized out>
+        met_decptr = 0
+        first_cs_for_error = <optimized out>
+        first_format_str_for_error = <optimized out>
+        stack_buf_str = "12\000\000\063", '\000' <repeats 11 times>, "[\000\000\000w", '\000' <repeats 20 times>, "\303̬\200)\237\070\377\377\377\377\000\000\000\000U\000\000\000\000\000\000"
+        stack_buf_format = "\200\203\bH\003\177\000\000@\000\000\000\000\000\000\000p\203\bH\003\177\000\000ݶ\005\220\004\177", '\000' <repeats 26 times>, "T\241\177\242\003\177\000"
+        initial_buf_str = 0x7f03a27f9fd0 "12"
+        initial_buf_format = 0x0
+        do_free_buf_str = false
+        do_free_buf_format = false
+        digit_grouping_symbol = 44 ','
+        fraction_symbol = 46 '.'
+        has_user_format = true
+        dummy = false
+        number_lang_id = 0
+        domain = <optimized out>
+        format_codeset = INTL_CODESET_NONE
+        __PRETTY_FUNCTION__ = "int db_to_number(const DB_VALUE*, const DB_VALUE*, const DB_VALUE*, DB_VALUE*)"
+#2  0x00007f049007dbd1 in fetch_op_to_number (thread_p=<optimized out>, 
+    a=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/query/fetch_arith_ops.c:3174
+        arithptr = <optimized out>
+        peek_left = <optimized out>
+        peek_right = <optimized out>
+        peek_third = <optimized out>
+        domain = <optimized out>
+#3  0x00007f0490159383 in expr_k_generic (step=0x7f034806ca58, 
+    ctx=0x7f03a27fa460)
+    at /__w/cubrid/cubrid/cubrid/src/query/expr_compile.c:1623
+        a = {regu_var = 0x7f03480b65e8, arithptr = 0x7f03480b66a0, 
+          vd = 0x7f03a27fad50, obj_oid = 0x0, tplrec = 0x0, 
+          peek_left = 0x7f03480b6790, peek_right = 0x7f03480b6848, 
+          peek_third = 0x7f03480b68c0, peek_fourth = 0x0, 
+          domain = 0x7f0491206d60 <tp_Numeric_domain>, 
+          arith_domain = 0x7f0491206d60 <tp_Numeric_domain>}
+        skip = <optimized out>
+        rc = 0
+        __PRETTY_FUNCTION__ = "int expr_k_generic(EXPR_STEP*, EXPR_EVAL_CTX*)"
+#4  0x00007f0490152a8c in expr_run_range (ctx=<optimized out>, 
+    end=<optimized out>, start=<optimized out>, prog=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/query/expr_compile.c:1259
+        i = 1
+        rc = <optimized out>
+        i = <optimized out>
+        rc = <optimized out>
+#5  expr_run_range (prog=0x7f0348026070, start=<optimized out>, end=2, 
+    ctx=0x7f03a27fa460)
+    at /__w/cubrid/cubrid/cubrid/src/query/expr_compile.c:1249
+        i = <optimized out>
+        rc = <optimized out>
+#6  0x00007f049015d3c7 in expr_prog_eval (prog=prog@entry=0x7f0348026070, 
+    thread_p=thread_p@entry=0x7f048c12eed8, vd=vd@entry=0x7f03a27fad50, 
+    obj_oid=obj_oid@entry=0x0, tpl=tpl@entry=0x0)
+    at /__w/cubrid/cubrid/cubrid/src/query/expr_compile.c:7814
+        ctx = {thread_p = 0x7f048c12eed8, vd = 0x7f03a27fad50, obj_oid = 0x0, 
+          tpl = 0x0, prog = 0x7f0348026070, jump = -1866809552, 
+          checked = false, check_outer = 1, check_limit = 400}
+        error = <optimized out>
+#7  0x00007f049016debd in qdata_valptr_prog_ensure (
+    
+--- result/y2026/m12/schedule_linux_sql_64bit_0102365433_11.5.0.3082-2f355d6/sql/_13_issues/_26_2h/cbrd_28298.result ---
+===================================================
+0
+===================================================
+0
+===================================================
+4
+===================================================
+    
+Case 1: a NULL format column gives NULL     
+
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+

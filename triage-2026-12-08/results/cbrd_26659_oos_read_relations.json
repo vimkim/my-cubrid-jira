@@ -1,0 +1,59 @@
+{
+  "id": "cbrd_26659_oos_read_relations",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_read_relations.sql",
+  "verdict": "existing",
+  "origin_issue": "CBRD-26659",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": "CBRD-28578",
+  "failure_signature": "cub_server core dump in pgbuf_fix_debug(NEW_PAGE) <- file_alloc <- oos_file_alloc_new <- oos_alloc_page_with_reclaim <- oos_find_best_page <- oos_insert_single_page_batch <- oos_insert_many <- heap_oos_insert_serialized_values (CBRD-28578, 11 runs), plus 3 runs collateral Error:-581/-493/-494 after cbrd_26659_oos_fk_actions hits the same CBRD-28578 crash",
+  "relates_with": [
+    "cbrd_26659_oos_schema",
+    "cbrd_26659_oos_schema_materialize",
+    "cbrd_26659_oos_record_boundaries",
+    "cbrd_26659_oos_representation",
+    "cbrd_26659_oos_schema_rewrites",
+    "cbrd_26659_oos_storage_policy",
+    "cbrd_26659_oos_string_compression",
+    "cbrd_26659_oos_transactions",
+    "cbrd_26659_oos_triggers",
+    "cbrd_26659_oos_fk_actions (already tracks CBRD-28578)",
+    "cbrd_26659_oos_insert_select (already tracks CBRD-28578)",
+    "cbrd_26659_oos_large_keys (already tracks CBRD-28578)"
+  ],
+  "dup_candidates": [
+    "CBRD-28578 (open Sub-task under CBRD-26978, fix PR #8903 OPEN, already linked to CBRD-28582 via Relates)"
+  ],
+  "proposed_commands": [
+    "cubrid-tcr link sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_read_relations.sql --suite sql --issue CBRD-28578 --relation tracks"
+  ],
+  "evidence": [
+    "triage-2026-12-08/evidence/oos_sql09/diagnose-cbrd_26659_oos_read_relations.json",
+    "triage-2026-12-08/evidence/oos_sql09/tcr-show-all.txt",
+    "triage-2026-12-08/evidence/oos_sql09/core-stacks-all-runs.txt",
+    "triage-2026-12-08/evidence/oos_sql09/diff-matrix-and-excerpts.txt",
+    "triage-2026-12-08/evidence/oos_sql09/summary_info-timings.txt",
+    "triage-2026-12-08/evidence/oos_sql09/pr-files-check.txt",
+    "triage-2026-12-08/evidence/oos_sql09/jira-CBRD-28578.txt",
+    "triage-2026-12-08/evidence/oos_sql09/jira-CBRD-28582.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-279440.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-276946.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-274151.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-268442.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-267796.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-256693.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-246714.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-230845.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-229741.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-227679.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-224256.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-220423.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-220483.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-188483.txt"
+  ],
+  "notes": "14d stats: 13 fails / 624 passes (10 PRs; 14 total indexed fails). Not TC flakiness: directly triggers CBRD-28578 in 11 sql/09 runs (47984081800, 47933763475, 47762833340, 47749491440, 47535952846, 47325303149, 47168016343, 47143556343, 47137843913, 47046281623, 46679835406). In every one of those 11 runs, cbrd_26659_oos_read_relations.err holds core [cub_server] Core dumped in pgbuf_fix_debug (fetch_mode=NEW_PAGE) <- file_alloc <- oos_file_alloc_new <- oos_alloc_page_with_reclaim <- oos_find_best_page <- oos_insert_single_page_batch <- oos_insert_many <- heap_oos_insert_serialized_values (identical CBRD-28578 stale OOS bestspace hint assertion), with runtime 5.1-6.5 s (vs ~0.28 s pass) and Error:-21019/-677/-190. In the other 3 runs (47806017580, 47088681090, 47046909028), cbrd_26659_oos_fk_actions crashed first with the exact same CBRD-28578 stack and read_relations failed downstream as collateral. None of the failing PRs (#8894, #8985, #9019, #9005, #8999, #8913, #8525, #8912, #8674, #8887, #8853) caused this; CBRD-28578 fix PR #8903 is still OPEN. Use existing CBRD-28578 + tracks link."
+}

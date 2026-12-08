@@ -1,0 +1,568 @@
+{
+ "schema": "cubrid-jira-dup/candidates/1",
+ "query": {
+  "source": "draft",
+  "key": null,
+  "title": "[TC] cbrd_28239.sql: show trace HASHJOIN vs SCAN hash_probe + SUBQUERY HASH BUILD",
+  "time": "2026-12-08T14:16:24.060907+09:00",
+  "time_reference": "now"
+ },
+ "k": 20,
+ "started_at": "2026-12-08T14:16:24.060907+09:00",
+ "finished_at": "2026-12-08T14:16:26.805149+09:00",
+ "complete": true,
+ "errors": [],
+ "index": {
+  "path": "/home/vimkim/.cache/cubrid-jira-dup",
+  "issues": 8708,
+  "synced_at": "2026-12-08T05:16:13.005952+00:00",
+  "last_sync_attempt": "2026-12-08T05:16:13.005952+00:00",
+  "complete": true
+ },
+ "method": {
+  "name": "hybrid",
+  "config": {
+   "name": "hybrid",
+   "weights": {
+    "L": 2,
+    "D": 1,
+    "T": 1,
+    "TD": 1,
+    "S": 4
+   },
+   "recency": 2.0,
+   "rrf_k": 10,
+   "depth": 200,
+   "recency_days": 7.0,
+   "stack_frames": 2,
+   "model": "intfloat/multilingual-e5-small",
+   "lexical": "lucene bm25 as in bm25s, k1 1.5, b 0.75, text.tokenize tokens, repeated query tokens count",
+   "fusion": "sum(w / (rrf_k + rank)) + recency / (1 + age_days / recency_days) / (rrf_k + 1)"
+  }
+ },
+ "timings_ms": {
+  "sync": 43.5,
+  "load": 241.1,
+  "model_load": 2298.5,
+  "embed": 101.6,
+  "search": 59.4,
+  "total": 2744.2
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "key": "CBRD-28112",
+   "url": "https://jira.cubrid.org/browse/CBRD-28112",
+   "summary": "A hash join reads its whole probe side when the build side is empty (LEFT OUTER JOIN from a primary-key lookup that finds no row)",
+   "issuetype": "Correct Error",
+   "status": "Confirmed",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": null,
+   "components": [
+    "Query Executor"
+   ],
+   "created": "2026-11-14T09:38:27+09:00",
+   "signals": {
+    "lexical_rank": 8,
+    "semantic_rank": 7,
+    "title_rank": 17,
+    "title_semantic_rank": 15,
+    "stack_rank": null,
+    "created_days_before": 24.2,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 2,
+   "key": "CBRD-28345",
+   "url": "https://jira.cubrid.org/browse/CBRD-28345",
+   "summary": "Hash join writes both inputs and its result to temporary list files (TPC-H Q9 forced to hash joins: 8.35G -> 16.31G instructions)",
+   "issuetype": "Improve Function/Performance",
+   "status": "Resolved",
+   "resolution": "Fixed",
+   "fix_versions": [
+    "guava"
+   ],
+   "parent_key": null,
+   "components": [],
+   "created": "2026-11-25T10:07:19+09:00",
+   "signals": {
+    "lexical_rank": 1,
+    "semantic_rank": null,
+    "title_rank": 86,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 13.2,
+    "shared_identifiers": [
+     "hash_probe",
+     "cbrd_28239"
+    ],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 3,
+   "key": "CBRD-26719",
+   "url": "https://jira.cubrid.org/browse/CBRD-26719",
+   "summary": "Improve hash join probe phase with parallel execution support",
+   "issuetype": "Sub-task",
+   "status": "Closed",
+   "resolution": "Done",
+   "fix_versions": [
+    "guava"
+   ],
+   "parent_key": "CBRD-23836",
+   "components": [
+    "CUBRID",
+    "QP",
+    "Query Executor"
+   ],
+   "created": "2026-04-20T10:41:50+09:00",
+   "signals": {
+    "lexical_rank": 3,
+    "semantic_rank": 139,
+    "title_rank": 4,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 232.1,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 4,
+   "key": "CBRD-27598",
+   "url": "https://jira.cubrid.org/browse/CBRD-27598",
+   "summary": "[parallel scan] The server crashes when trace is on and a subquery contains a hash join or a set operation",
+   "issuetype": "Correct Error",
+   "status": "Closed",
+   "resolution": "Fixed",
+   "fix_versions": [
+    "guava"
+   ],
+   "parent_key": null,
+   "components": [
+    "Query Executor",
+    "Scan Manager"
+   ],
+   "created": "2026-10-11T06:19:00+09:00",
+   "signals": {
+    "lexical_rank": 71,
+    "semantic_rank": 125,
+    "title_rank": 1,
+    "title_semantic_rank": 2,
+    "stack_rank": null,
+    "created_days_before": 58.3,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 5,
+   "key": "CBRD-28239",
+   "url": "https://jira.cubrid.org/browse/CBRD-28239",
+   "summary": "값이 묶이지 않은 호스트 변수 등호 조건의 선택도를 빈 바인드 슬롯 값으로 히스토그램에서 어림한다: NDV 로 어림해야 함",
+   "issuetype": "Correct Error",
+   "status": "Resolved",
+   "resolution": "Fixed",
+   "fix_versions": [
+    "guava"
+   ],
+   "parent_key": null,
+   "components": [],
+   "created": "2026-11-19T11:02:36+09:00",
+   "signals": {
+    "lexical_rank": 2,
+    "semantic_rank": null,
+    "title_rank": null,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 19.1,
+    "shared_identifiers": [
+     "cbrd_28239.sql",
+     "cbrd_28239"
+    ],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 6,
+   "key": "CBRD-28237",
+   "url": "https://jira.cubrid.org/browse/CBRD-28237",
+   "summary": "[parallel scan] 파티션 테이블 병렬 스캔에서 조인으로 된 상관 EXISTS를 NL 세미조인으로 평가하면 리스트 파일 하나가 남아 m_qlist_count assert로 서버가 종료한다",
+   "issuetype": "Correct Error",
+   "status": "Resolved",
+   "resolution": "Fixed",
+   "fix_versions": [
+    "guava"
+   ],
+   "parent_key": null,
+   "components": [],
+   "created": "2026-11-19T10:53:52+09:00",
+   "signals": {
+    "lexical_rank": 5,
+    "semantic_rank": 20,
+    "title_rank": null,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 19.1,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 7,
+   "key": "CBRD-28634",
+   "url": "https://jira.cubrid.org/browse/CBRD-28634",
+   "summary": "Batch hash build leaks the compression buffer of each long VARCHAR build value",
+   "issuetype": "Correct Error",
+   "status": "Resolved",
+   "resolution": "Fixed",
+   "fix_versions": [
+    "guava"
+   ],
+   "parent_key": null,
+   "components": [
+    "CUBRID",
+    "QP"
+   ],
+   "created": "2026-12-04T12:22:54+09:00",
+   "signals": {
+    "lexical_rank": 42,
+    "semantic_rank": null,
+    "title_rank": 11,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 4.1,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 8,
+   "key": "CBRD-28689",
+   "url": "https://jira.cubrid.org/browse/CBRD-28689",
+   "summary": "[Regression] A LIMIT query on a parallel hash join holds a heap page and stalls a concurrent UPDATE until the latch timeout",
+   "issuetype": "Correct Error",
+   "status": "Confirmed",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": null,
+   "components": [
+    "CUBRID",
+    "QP"
+   ],
+   "created": "2026-12-07T16:55:27+09:00",
+   "signals": {
+    "lexical_rank": 66,
+    "semantic_rank": null,
+    "title_rank": 188,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 0.9,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 9,
+   "key": "CBRD-28725",
+   "url": "https://jira.cubrid.org/browse/CBRD-28725",
+   "summary": "[LOB] savepoint 뒤에 지운 LOB 파일은 그 savepoint로 롤백해도 커밋 때 지워져, 복원된 행의 BLOB, CLOB 데이터가 사라진다",
+   "issuetype": "Correct Error",
+   "status": "Open",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": null,
+   "components": [
+    "CUBRID"
+   ],
+   "created": "2026-12-08T13:40:23+09:00",
+   "signals": {
+    "lexical_rank": null,
+    "semantic_rank": 198,
+    "title_rank": null,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 0.0,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 10,
+   "key": "CBRD-28636",
+   "url": "https://jira.cubrid.org/browse/CBRD-28636",
+   "summary": "Run a nullable NOT IN / <> ALL subquery as a null-aware anti hash join instead of a per-row filter",
+   "issuetype": "Improve Function/Performance",
+   "status": "Open",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": null,
+   "components": [],
+   "created": "2026-12-04T14:14:06+09:00",
+   "signals": {
+    "lexical_rank": null,
+    "semantic_rank": null,
+    "title_rank": 61,
+    "title_semantic_rank": 8,
+    "stack_rank": null,
+    "created_days_before": 4.0,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 11,
+   "key": "CBRD-28222",
+   "url": "https://jira.cubrid.org/browse/CBRD-28222",
+   "summary": "A view over a constant-false CTE or derived table stores it as '(null)', so every query of the view fails with a syntax error",
+   "issuetype": "Correct Error",
+   "status": "Resolved",
+   "resolution": "Fixed",
+   "fix_versions": [
+    "guava"
+   ],
+   "parent_key": null,
+   "components": [],
+   "created": "2026-11-19T10:39:48+09:00",
+   "signals": {
+    "lexical_rank": 17,
+    "semantic_rank": 6,
+    "title_rank": null,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 19.2,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 12,
+   "key": "CBRD-28607",
+   "url": "https://jira.cubrid.org/browse/CBRD-28607",
+   "summary": "[TC][flaky] 01_fetch_gate_probes.sql: 재실행 CI에서 앞선 TC들이 남긴 세션 변수가 20개 한도를 채워 set @p가 -1071로 실패한다",
+   "issuetype": "Sub-task",
+   "status": "Open",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-03T15:52:07+09:00",
+   "signals": {
+    "lexical_rank": 23,
+    "semantic_rank": null,
+    "title_rank": 143,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 4.9,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 13,
+   "key": "CBRD-28454",
+   "url": "https://jira.cubrid.org/browse/CBRD-28454",
+   "summary": "A ROWNUM BETWEEN host-variable paging query over an ordered join view no longer stops early on the ordered index: full scan + top-N sort, 4.5 -> 192 ms from 11.5.0.3073",
+   "issuetype": "Correct Error",
+   "status": "Resolved",
+   "resolution": "Fixed",
+   "fix_versions": [
+    "guava"
+   ],
+   "parent_key": null,
+   "components": [],
+   "created": "2026-11-27T14:56:52+09:00",
+   "signals": {
+    "lexical_rank": 13,
+    "semantic_rank": 54,
+    "title_rank": null,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 11.0,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 14,
+   "key": "CBRD-28582",
+   "url": "https://jira.cubrid.org/browse/CBRD-28582",
+   "summary": "[관리용] [EPIC] 2026년 12월 develop CI TC health 추적 (flaky·seems-broken)",
+   "issuetype": "Task",
+   "status": "Confirmed",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": null,
+   "components": [],
+   "created": "2026-12-03T04:01:20+09:00",
+   "signals": {
+    "lexical_rank": 19,
+    "semantic_rank": null,
+    "title_rank": null,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 5.4,
+    "shared_identifiers": [
+     "cbrd_28239.sql",
+     "cbrd_28239"
+    ],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 15,
+   "key": "CBRD-25717",
+   "url": "https://jira.cubrid.org/browse/CBRD-25717",
+   "summary": "Support PARALLEL HASH JOIN",
+   "issuetype": "Sub-task",
+   "status": "Closed",
+   "resolution": "Fixed",
+   "fix_versions": [
+    "guava"
+   ],
+   "parent_key": "CBRD-23836",
+   "components": [
+    "CUBRID",
+    "QP"
+   ],
+   "created": "2024-12-03T15:59:00+09:00",
+   "signals": {
+    "lexical_rank": 4,
+    "semantic_rank": null,
+    "title_rank": 32,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 734.9,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 16,
+   "key": "CBRD-27696",
+   "url": "https://jira.cubrid.org/browse/CBRD-27696",
+   "summary": "Price the nested-loop inner index probe against the hash join probe so the hash join is chosen where it is faster",
+   "issuetype": "Improve Function/Performance",
+   "status": "Resolved",
+   "resolution": "Won't Do",
+   "fix_versions": [],
+   "parent_key": null,
+   "components": [],
+   "created": "2026-10-19T18:40:22+09:00",
+   "signals": {
+    "lexical_rank": 24,
+    "semantic_rank": null,
+    "title_rank": 2,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 49.8,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 17,
+   "key": "CBRD-28224",
+   "url": "https://jira.cubrid.org/browse/CBRD-28224",
+   "summary": "A subquery folded by a constant-false operand or to an empty one is stored in a view definition so that it cannot be parsed again or reads back wrong: a set operation loses its parentheses, and IN/EXISTS over an empty subquery is stored as 'null'",
+   "issuetype": "Correct Error",
+   "status": "Resolved",
+   "resolution": "Fixed",
+   "fix_versions": [
+    "guava"
+   ],
+   "parent_key": null,
+   "components": [],
+   "created": "2026-11-19T10:39:51+09:00",
+   "signals": {
+    "lexical_rank": 20,
+    "semantic_rank": 11,
+    "title_rank": null,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 19.2,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 18,
+   "key": "CBRD-28412",
+   "url": "https://jira.cubrid.org/browse/CBRD-28412",
+   "summary": "병렬 부질의 워커에서 도는 병렬 해시 조인의 probe 오류가 맨 위 메인 스레드로 옮겨져, probe_execute () 가 오류 없이 오류 경로에 이르러 서버가 abort 함",
+   "issuetype": "Correct Error",
+   "status": "Resolved",
+   "resolution": "Duplicate",
+   "fix_versions": [],
+   "parent_key": null,
+   "components": [
+    "CUBRID"
+   ],
+   "created": "2026-11-26T15:29:43+09:00",
+   "signals": {
+    "lexical_rank": 44,
+    "semantic_rank": 12,
+    "title_rank": null,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 11.9,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 19,
+   "key": "CBRD-28011",
+   "url": "https://jira.cubrid.org/browse/CBRD-28011",
+   "summary": "[OOS] SQL trace에서 heap 읽기와 OOS 읽기 비용을 구분한다",
+   "issuetype": "Sub-task",
+   "status": "Resolved",
+   "resolution": "Fixed",
+   "fix_versions": [],
+   "parent_key": "CBRD-26978",
+   "components": [],
+   "created": "2026-11-10T17:48:29+09:00",
+   "signals": {
+    "lexical_rank": 10,
+    "semantic_rank": null,
+    "title_rank": 111,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 27.9,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 20,
+   "key": "CBRD-28127",
+   "url": "https://jira.cubrid.org/browse/CBRD-28127",
+   "summary": "serial cache 가 값을 미리 잡아 두면 information_schema.tables.auto_increment 와 db_serial.current_val 이 실제 값보다 크게 나온다",
+   "issuetype": "Correct Error",
+   "status": "Resolved",
+   "resolution": "Fixed",
+   "fix_versions": [
+    "guava"
+   ],
+   "parent_key": null,
+   "components": [
+    "Catalog"
+   ],
+   "created": "2026-11-16T13:43:40+09:00",
+   "signals": {
+    "lexical_rank": 16,
+    "semantic_rank": 37,
+    "title_rank": null,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 22.0,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  }
+ ]
+}

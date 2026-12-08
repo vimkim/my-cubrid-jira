@@ -1,0 +1,32 @@
+{
+  "id": "cbrd_28403",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_26_2h/cbrd_28403/cases/cbrd_28403.sh",
+  "verdict": "draft_subtask",
+  "origin_issue": "CBRD-28403",
+  "summary": "[TC][flaky] cbrd_28403.sh: S2에서 holder 롤백 뒤 비상 경로가 3~6회 실행되어 cbrd_28403-23이 간헐적으로 실패한다",
+  "draft_file": "issues/flaky-2026-12-cbrd_28403.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "cbrd_28403-23 : NOK s2: N fallback runs came after the holder sent its rollback (N=3, 4, or 6; threshold <= 2) while cbrd_28403-1..22 all pass",
+  "relates_with": [],
+  "dup_candidates": [
+    "No duplicate tracking issue found (cubrid-jira-dup top hits are unrelated CBRD-28582 subtasks: CBRD-28588, CBRD-28593, CBRD-28594; JQL hits only CBRD-28403, CBRD-28402, CBRD-28582)"
+  ],
+  "proposed_commands": [
+    "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --summary \"[TC][flaky] cbrd_28403.sh: S2에서 holder 롤백 뒤 비상 경로가 3~6회 실행되어 cbrd_28403-23이 간헐적으로 실패한다\" --description-file issues/flaky-2026-12-cbrd_28403.md --yes --output json",
+    "cubrid-tcr link shell/_06_issues/_26_2h/cbrd_28403/cases/cbrd_28403.sh --suite shell --issue <NEW_KEY> --relation tracks"
+  ],
+  "evidence": [
+    "triage-2026-12-08/evidence/cbrd_28403/diagnose.json",
+    "triage-2026-12-08/evidence/cbrd_28403/eid-279161.log",
+    "triage-2026-12-08/evidence/cbrd_28403/eid-278454.log",
+    "triage-2026-12-08/evidence/cbrd_28403/eid-277797.log",
+    "triage-2026-12-08/evidence/cbrd_28403/dup-candidates.json",
+    "triage-2026-12-08/evidence/cbrd_28403/pr-5448.json",
+    "triage-2026-12-08/evidence/cbrd_28403/pr-8770.json"
+  ],
+  "notes": "Classification: 경계 (boundary between TC S2 queue depth/threshold <= 2 on 8-core CI runners and engine css_get_queued_transaction_request_core() selection). Added 2026-12-07T06:17:51Z via cubrid-testcases-private-ex#5448 (engine fix CBRD-28403 / PR #8770 merged 2026-11-27). Snapshot stats: 27 FAIL / 39 PASS (40.9%, 19 PRs + 6 direct develop runs, 3 strict flaky groups: PR #8741 2491b5fd88, PR #8741 47dd7d2d66, PR #8996 d27b01e064). Inspected all 29 failure records (27 unique runs) in cofailure-index.json: 100% run with C=8 cores, pass checks 1..22, and fail exclusively on check 23 with 's2: N fallback runs came after the holder sent its rollback' (N=3 in 21 rows, N=4 in 5 rows, N=6 in 3 rows). In S2, C=8 gives max_request_worker=16 (12 regular workers across 8 cores, 1-2 per core) while 28 waiters are queued 0.2s apart before holder_rollback; holder's rollback lands behind already-queued waiters on its core FIFO queue (and pool 5 csql query runs right before mark_rollback), plus css_get_queued_transaction_request_core() picks the first conn in css_Active_conn_anchor with in_transaction && has_pending_request(). All 5 draft checks and cubrid-jira dry-run passed."
+}

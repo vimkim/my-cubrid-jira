@@ -1,0 +1,38 @@
+{
+  "id": "cbrd_28255",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_13_issues/_26_2h/cases/cbrd_28255.sql",
+  "verdict": "pr_caused",
+  "origin_issue": "CBRD-28255",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "Collateral -581/-493 after cbrd_28237/28426/28137 cored cub_server on stale PR bases lacking develop fixes, plus 1 pre-fix PR #8736 crash",
+  "relates_with": [
+    "cbrd_28242",
+    "cbrd_28249",
+    "cbrd_28283",
+    "cbrd_28295",
+    "cbrd_28298",
+    "cbrd_28321",
+    "cbrd_28325",
+    "cbrd_28365",
+    "cbrd_28372",
+    "cbrd_28452",
+    "cbrd_28455"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28255.sql --suite sql --reason collateral --ref run:47601115546 --body \"No new JIRA issue (CBRD-28582 sweep 2026-12-08): not flaky, collateral in shard sql/03 and sql/00. Recent runs 47601115546/47500858425 (PR #8878, eebc7244fa) and 47269076442 (PR #8903, ca121b8a96) failed with -581/-493 after cbrd_28237/28426 cored cub_server (engines lack 4f8ad702f2/81da1ce21e). Earlier runs were 45603558494 (own pre-ca39c2c6a4 crash) and 45737221159/45753049092 (cbrd_28137 collateral). Action: rebase PR onto develop.\"",
+    "cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28255.sql --suite sql --issue CBRD-28255 --relation origin"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/ctp-logs-scan.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/all-runs-collateral-check.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/exact-diffs.txt"
+  ],
+  "notes": "6 fails / 1040 passes (5 PRs). Run 45603558494 (PR #8736) crashed in cbrd_28255 itself on pre-ca39c2c6a4 engine; 45737221159/45753049092 collateral from cbrd_28137; 47269076442/47500858425/47601115546 collateral from cbrd_28237/28426."
+}

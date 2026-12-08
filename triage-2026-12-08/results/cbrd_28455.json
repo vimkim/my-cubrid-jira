@@ -1,0 +1,38 @@
+{
+  "id": "cbrd_28455",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_13_issues/_26_2h/cases/cbrd_28455.sql",
+  "verdict": "pr_caused",
+  "origin_issue": "CBRD-28455",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "Collateral -581/-493/-995 after cbrd_28451 (run 47969146800 PR #9022), cbrd_28237 (run 47601115546 PR #8878), or cbrd_28426/28394 cored cub_server on stale PR bases",
+  "relates_with": [
+    "cbrd_28242",
+    "cbrd_28249",
+    "cbrd_28255",
+    "cbrd_28283",
+    "cbrd_28295",
+    "cbrd_28298",
+    "cbrd_28321",
+    "cbrd_28325",
+    "cbrd_28365",
+    "cbrd_28372",
+    "cbrd_28452"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28455.sql --suite sql --reason collateral --ref run:47969146800 --body \"No new JIRA issue (CBRD-28582 sweep 2026-12-08): not flaky, collateral in shard sql/03. Returned after 2026-12-04 collateral note [84] because new stale-base PRs hit different crashers: run 47969146800 (PR #9022, 9b6de9969c) failed with -581/-493/-995 after cbrd_28451 cored cub_server in domain_unresolved_error (PR #9022 lacks CBRD-28451 fix d4b9862fef #8862); run 47601115546 (PR #8878, eebc7244fa) followed cbrd_28237 core (lacks 4f8ad702f2 #8904). Action: rebase PR onto develop.\"",
+    "cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28455.sql --suite sql --issue CBRD-28455 --relation origin"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/ctp-logs-scan.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/all-runs-collateral-check.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/exact-diffs.txt"
+  ],
+  "notes": "6 fails / 503 passes (6 PRs). Post-Dec-4 return explained: 47601115546 (PR #8878, cbrd_28237 core) and 47969146800 (PR #9022, cbrd_28451 core in domain_unresolved_error; 9b6de9969c lacks d4b9862fef)."
+}

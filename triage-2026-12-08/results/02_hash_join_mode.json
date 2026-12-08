@@ -1,0 +1,35 @@
+{
+  "id": "02_hash_join_mode",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_36_guava/cbrd_27379/cases/02_hash_join_mode.sql",
+  "verdict": "draft_subtask",
+  "origin_issue": "CBRD-27379",
+  "summary": "[TC][flaky] 02_hash_join_mode.sql: 재실행 CI의 TC 3-3-1에서 런타임 필터 유지와 Phase 2 역할 반전이 간헐적으로 바뀐다",
+  "draft_file": "issues/flaky-2026-12-02_hash_join_mode.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "TC 3-3-1 (ta JOIN td) intermittently keeps runtime filter on (no 'off after ? rows') and triggers Phase 2 role reversal ('reversed: true') in sql/00 par=1 incremental reruns while passing on the same engine/TC SHAs in shard 09",
+  "relates_with": [
+    "01_fetch_gate_probes"
+  ],
+  "dup_candidates": [
+    "CBRD-28607 (related: 01_fetch_gate_probes.sql sql/00 par=1 sequential rerun interaction; different failure)"
+  ],
+  "proposed_commands": [
+    "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --summary \"[TC][flaky] 02_hash_join_mode.sql: 재실행 CI의 TC 3-3-1에서 런타임 필터 유지와 Phase 2 역할 반전이 간헐적으로 바뀐다\" --description-file /home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/issues/flaky-2026-12-02_hash_join_mode.md --yes --output json",
+    "cubrid-tcr link sql/_36_guava/cbrd_27379/cases/02_hash_join_mode.sql --suite sql --issue <NEW_KEY> --relation tracks",
+    "cubrid-tcr link sql/_36_guava/cbrd_27379/cases/02_hash_join_mode.sql --suite sql --issue CBRD-27379 --relation origin",
+    "cubrid-jira link <NEW_KEY> --type Relates --to CBRD-28607 --yes"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/02_hash_join_mode/diagnose.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/02_hash_join_mode/tcc-status.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/02_hash_join_mode/tcc-history-dec4.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/02_hash_join_mode/dup-candidates.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/exact-diffs.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/ctp-logs-scan.txt"
+  ],
+  "notes": "14 fails / 1890 passes (11 PRs); 72h 5 fails. 10 of 14 runs are explained separately: 6 pre-CBRD-28345 (19d436cc48) stale PR bases (45979042835, 47248861591, 47269076442, 47465847937, 47500858425, 47601115546), 3 pre-cubrid-testcases#4605 (548b7a3d26) stale TC branches (47110367164, 47254158849, 47340609604; diff=0 vs current answer), and 1 PR #8948 own ON-term order change (47316871421). The remaining 4 runs (47468623816 PR #8948 s00, 47495176740 PR #8960 s00, 47499532362 PR #8937 s00, 47704500962 PR #8990 s00) all have 19d436cc48 and 548b7a3d26, and all fail identically on TC 3-3-1 (ta JOIN td): missing ', off after ? rows' on RUNTIME FILTER + adding ', reversed: true' on spill. Exact same-SHA PASS/FAIL on PR #8937 (783dfe29d2 / tc d6caf4fef7: 47499532362 s00 FAIL vs 47507045914 s09 PASS), plus same-engine PASS/FAIL on PR #8960 (44a7729dd9) and PR #8990 (24f5232780)."
+}

@@ -1,0 +1,20 @@
+UNKNOWN | flaky: UNKNOWN | data: FRESH
+Testcase: sql/_36_guava/cbrd_28371/cases/cbrd_28371.sql; variant unknown
+Latest observed completion: 2026-12-08T05:02:38Z
+Window: 2026-11-24T05:09:04Z through 2026-12-08T05:09:04Z UTC
+Scope: repository=CUBRID/cubrid, suite=sql
+874 observations in 852 runs; PASS=807, FAIL=67, ERROR=0, SKIP=0, NOT_RUN=0
+  PASS run 47984075967 / snapshot 279501 / engine 04214c9f8217
+  PR #9009; author @beyondykk9; title: [CBRD-28686] Show distributed (2PC) transactions with cubrid tranlist --global; base: develop; head: CBRD-28686; https://github.com/CUBRID/cubrid/pull/9009
+  Evidence: cubrid-tcc evidence --execution 279501
+Latest known failure: 2026-12-06T03:35:50Z / run 47601115546 / snapshot 258584; 65 runs with failures
+Flakiness: 0 comparable recorded contexts; 0 with independent PASS and FAIL/ERROR evidence.
+Flakiness limits: comparison_context_unknown, insufficient_comparable_executions, mixed_outcomes_do_not_establish_flakiness
+Status limits: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, no_observations, not_indexed, ordering_unknown, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress
+Window: 2026-11-24T05:09:04Z through 2026-12-08T05:09:04Z UTC
+Coverage: partial; 3890 enumerated runs; 12690 complete / 11918 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, no_observations, not_indexed, ordering_unknown, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress
+Last synchronized: 2026-12-08T05:06:53Z; generation 3012826
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+Refresh evidence with cubrid-tcc sync-data, or select an explicit --since/--until window.

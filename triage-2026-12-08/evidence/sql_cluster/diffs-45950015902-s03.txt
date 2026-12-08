@@ -1,0 +1,208 @@
+--- result/y2026/m11/schedule_linux_sql_64bit_2717551369_11.5.0.3066-da8e272/sql/_13_issues/_26_2h/cbrd_28321.err ---
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1060 [cub_server] Core dumped in qdata_check_output_column at src/query/query_opfunc.c:529
+
+==================core.1060==================
+#0  0x00007f204570e56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#1  0x00007f20456f8ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#2  0x00007f20456f8db9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+No symbol table info available.
+#3  0x00007f2045706c66 in __assert_fail () from /lib64/libc.so.6
+No symbol table info available.
+#4  0x00007f20475a6fff in qdata_check_output_column (
+    regu_var_p=regu_var_p@entry=0x7f1ee1102d98, domain=<optimized out>, 
+    value=value@entry=0x7f1ee0eff580)
+    at /__w/cubrid/cubrid/cubrid/src/query/query_opfunc.c:529
+        dom_type = <optimized out>
+        val_type = <optimized out>
+        __PRETTY_FUNCTION__ = "void qdata_check_output_column(const REGU_VARIABLE*, const TP_DOMAIN*, const DB_VALUE*)"
+#5  0x00007f20475ae583 in qdata_get_dbval_from_constant_regu_variable (
+    val_desc_p=<optimized out>, regu_var_p=<optimized out>, 
+    thread_p=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/query/query_opfunc.c:5524
+        peek_value_p = 0x0
+        peek_value_p = <optimized out>
+        __PRETTY_FUNCTION__ = "DB_VALUE* qdata_get_dbval_from_constant_regu_variable(THREAD_ENTRY*, REGU_VARIABLE*, VAL_DESCR*)"
+#6  qdata_collect_tuple_values<true> (type_list=0x7f1ee1102c98, 
+    tuple_desc_p=0x7f1ee1102d10, val_desc_p=0x7f1f34ff7d50, 
+    valptr_list_p=0x7f1ee1102d50, thread_p=0x7f204356e238)
+    at /__w/cubrid/cubrid/cubrid/src/query/query_opfunc.c:830
+        reg_var_p = 0x7f1ee1102d90
+        regu_var_p = 0x7f1ee1102d98
+        value = <optimized out>
+        i = 0
+        has_null = false
+        eval_prog = 0x7f1ee453a150
+        values_size = 0
+        prog_error = 0
+        __PRETTY_FUNCTION__ = "QPROC_TPLDESCR_STATUS qdata_collect_tuple_values(THREAD_ENTRY*, valptr_list_node*, val_descr*, qfile_tuple_descriptor*, const qfile_tuple_value_type_list*) [with bool size_values = true; THREAD_ENTRY "...
+        reg_var_p = <optimized out>
+        regu_var_p = <optimized out>
+        value = <optimized out>
+        i = <optimized out>
+        values_size = <optimized out>
+        has_null = <optimized out>
+        eval_prog = <optimized out>
+        prog_error = <optimized out>
+#7  qdata_generate_tuple_desc_for_valptr_list (
+    thread_p=thread_p@entry=0x7f204356e238, 
+    valptr_list_p=valptr_list_p@entry=0x7f1ee1102d50, 
+    val_desc_p=val_desc_p@entry=0x7f1f34ff7d50, list_id=0x7f1ee1102c98)
+    at /__w/cubrid/cubrid/cubrid/src/query/query_opfunc.c:887
+        status = <optimized out>
+        __PRETTY_FUNCTION__ = "QPROC_TPLDESCR_STATUS qdata_generate_tuple_desc_for_valptr_list(THREAD_ENTRY*, valptr_list_node*, val_descr*, qfile_list_id*)"
+#8  0x00007f204756428a in qexec_generate_tuple_descriptor (vd=0x7f1f34ff7d50, 
+    outptr_list=0x7f1ee1102d50, list_id=<optimized out>, 
+    thread_p=0x7f204356e238)
+    at /__w/cubrid/cubrid/cubrid/src/query/query_executor.c:1307
+No locals.
+#9  qexec_end_one_iteration (thread_p=thread_p@entry=0x7f204356e238, 
+    xasl=xasl@entry=0x7f1ee11025c8, 
+    xasl_state=xasl_state@entry=0x7f1f34ff7d50, 
+    tplrec=tplrec@entry=0x7f1f34ff7ae0)
+    at /__w/cubrid/cubrid/cubrid/src/query/query_executor.c:1526
+        tpldescr_status = <optimized out>
+        topn_stauts = TOPN_SUCCESS
+        ret = 0
+        output_tuple = true
+        __PRETTY_FUNCTION__ = "int qexec_end_one_iteration(THREAD_ENTRY*, XASL_NODE*, XASL_STATE*, QFILE_TUPLE_RECORD*)"
+#10 0x00007f204756b1d4 in qexec_intprt_fnc (thread_p=0x7f204356e238, 
+    xasl=<optimized out>, xasl_state=0x7f1f34ff7d50, tplrec=0x7f1f34ff7ae0, 
+    next_scan_fnc=0x55ae29ccaa08)
+    at /__w/cubrid/cubrid/cubrid/src/query/query_executor.c:15327
+        cte_offset_read_tuple = 0
+        cte_curr_scan_tplno = -1
+        xptr = <optimized out>
+        xs_scan = <optimized out>
+        xb_scan = S_E
+--- result/y2026/m11/schedule_linux_sql_64bit_2717551369_11.5.0.3066-da8e272/sql/_13_issues/_26_2h/cbrd_28321.result ---
+===================================================
+0
+===================================================
+    
+Case 1: INSERT SELECT of an integer into NUMERIC of a negative scale or of a scale above its precision     
+
+===================================================
+0
+===================================================
+0
+===================================================
+1
+===================================================
+Error:-427
+===================================================
+Error:-427
+===================================================
+1
+===================================================
+a    
+0     
+
+===================================================
+Error:-427
+===================================================
+count(*)    
+1     
+
+===================================================
+0
+===================================================
+1
+===================================================
+Error:-427
+===================================================
+a    
+0.00000     
+
+===================================================
+    
+Case 2: BIGINT to NUMERIC keeps the target precision and raises an overflow     
+
+===================================================
+0
+===================================================
+1
+===================================================
+Error:-21019
+===================================================
+cast(b as numeric(2,0))    typeof( cast(b as numeric(2,0)))    
+10     numeric (2, 0)     
+
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+===================================================
+Error:-190
+

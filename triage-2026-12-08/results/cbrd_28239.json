@@ -1,0 +1,34 @@
+{
+  "id": "cbrd_28239",
+  "suite": "sql",
+  "bucket": "untriaged_repeated",
+  "triage_stage": "analyze",
+  "path": "sql/_13_issues/_26_2h/cases/cbrd_28239.sql",
+  "verdict": "resolved",
+  "origin_issue": "CBRD-28239",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": "CBRD-28239",
+  "failure_signature": "show trace answer expected pre-CBRD-28345 HASHJOIN BUILD/PROBE tree, actual output is SCAN (hash_probe: #?) + SUBQUERY (uncorrelated) HASH BUILD #? (3 show trace statements)",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-28239 (Resolved/Fixed; comment 2026-12-07 explicitly tracks cubrid-testcases#4673 and answer-fix PR #4755)",
+    "CBRD-28345 (Resolved/Fixed; PR #8863 changed hash join show trace format)"
+  ],
+  "proposed_commands": [
+    "cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28239.sql --suite sql --issue CBRD-28239 --relation fixed_by",
+    "cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28239.sql --suite sql --body \"Answer updated in cubrid-testcases#4755 (0d5b10cb80, merged 2026-12-08T04:53:41Z) to match CBRD-28345 (PR #8863) hash join trace. Retained result from run 47988959058 (EID 279246) matches 0d5b10cb80 answer byte-for-byte, and PRs #8960/#8938/#8978 already passed with identical answer blob 647a387491. Failure at 2026-12-08T04:59:05Z (run 47988959058) ran on pre-#4755 tc/pr-8936 (06b1999543); remaining un-synced tc/pr-* branches may fail until re-synced.\" --ref \"https://github.com/CUBRID/cubrid-testcases/pull/4755\" --reason resolved"
+  ],
+  "evidence": [
+    "triage-2026-12-08/evidence/cbrd_28239/diagnose.json",
+    "triage-2026-12-08/evidence/cbrd_28239/eid-279246.diff",
+    "triage-2026-12-08/evidence/cbrd_28239/vs-pr4755.diff",
+    "triage-2026-12-08/evidence/cbrd_28239/pr4755.answer",
+    "triage-2026-12-08/evidence/cbrd_28239/pr-4673.json",
+    "triage-2026-12-08/evidence/cbrd_28239/pr-4755.json",
+    "triage-2026-12-08/evidence/cbrd_28239/pr-8911.json",
+    "triage-2026-12-08/evidence/cbrd_28239/pr-8863.json"
+  ],
+  "notes": "14d snapshot stats: 258 fails / 7 passes (97.4%, 129 PRs; diagnose 265F/7P, TCC 323F/9P). Root cause was answer drift, NOT an engine hash-join regression: CUBRID/cubrid#8863 (CBRD-28345, 19d436cc48, merged 2026-12-04T00:25:45Z) changed hash join trace output from SCAN temp -> HASHJOIN -> BUILD/PROBE to SCAN table -> SCAN hash_probe + SUBQUERY (uncorrelated) -> HASH BUILD. Engine PR #8911 (CBRD-28239, pre-merge head ac281f1009, 1 ahead / 8 behind 19d436cc48) merged at 2026-12-04T07:14:25Z (9629301d02) together with TC PR #4673 (2d18e802e1, merged 07:13:20Z) carrying the pre-#8863 answer blob (fea5351ae1). Of the 9 passes in TCC: 2 were #8911 pre-merge head ac281f1009 (before #8863), and 7 were PRs #8978/#8938/#8960 whose tc/pr-* branches (12f99a7070, 193fe205a0, 6e69841261) already contained the updated answer blob (647a387491). Answer-fix PR cubrid-testcases#4755 merged on 2026-12-08T04:53:41Z (0d5b10cb80), 7 minutes before snapshot generation. Verified diff between origin/develop:sql/_13_issues/_26_2h/answers/cbrd_28239.answer and retained cbrd_28239.result from run 47988959058 (EID 279246) is 0 bytes (byte-identical). Note: run 47988959058 completed at 04:59:05Z on pre-#4755 tc/pr-8936 (06b1999543); no new JIRA issue needed, link CBRD-28239 (fixed_by) and record resolved note."
+}

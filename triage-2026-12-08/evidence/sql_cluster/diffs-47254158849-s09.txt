@@ -1,0 +1,126 @@
+--- result/y2026/m12/schedule_linux_sql_64bit_0413185389_11.5.0.3285-bf34da9/sql/_36_guava/cbrd_27379/02_hash_join_mode.result ---
+===================================================
+0
+===================================================
+0
+===================================================
+0
+===================================================
+30000
+===================================================
+1
+===================================================
+0
+===================================================
+30000
+===================================================
+1
+===================================================
+0
+===================================================
+80000
+===================================================
+1
+===================================================
+0
+===================================================
+80000
+===================================================
+1
+===================================================
+0
+===================================================
+80000
+===================================================
+1
+===================================================
+0
+===================================================
+0
+===================================================
+    
+TC 1-1: ta SEMI JOIN tb     
+
+===================================================
+    
+TC 1-1-1: SINGLE mode, result and trace     
+
+===================================================
+count(*)    
+6000     
+
+===================================================
+trace    
+
+Query Plan:
+  HASH JOIN (semi join)
+    TABLE SCAN (dba.ta)
+    TABLE SCAN (dba.tb)
+
+  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY NO_PARALLEL_HASH_JOIN */ count(*) from [dba.ta] [dba.ta] semi join [dba.tb] [dba.tb] on [dba.tb].ca=[dba.ta].ca
+
+Trace Statistics:
+  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+    SCAN (table: dba.ta), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+      SCAN (hash_probe: #?), (time: ?, readrows: ?, readkeys: ?, rows: ?)
+      SUBQUERY (uncorrelated)
+        HASH BUILD #? (time: ?, fetch: ?, fetch_time: ?, ioread: ?, rows: ?, method: memory)
+          RUNTIME FILTER (keys: ?, rows: ?, dropped: ?)
+          SCAN (table: dba.tb), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+     
+
+===================================================
+    
+TC 1-1-2: PARALLEL_PROBE mode, result and trace     
+
+===================================================
+count(*)    
+6000     
+
+===================================================
+trace    
+
+Query Plan:
+  HASH JOIN (semi join)
+    TABLE SCAN (dba.ta)
+    TABLE SCAN (dba.tb)
+
+  rewritten query: select /*+ USE_HASH NO_PARALLEL_SCAN NO_PARALLEL_SUBQUERY PARALLEL(?) */ count(*) from [dba.ta] [dba.ta] semi join [dba.tb] [dba.tb] on [dba.tb].ca=[dba.ta].ca
+
+Trace Statistics:
+  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+    SCAN (table: dba.ta), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+      SCAN (hash_probe: #?), (time: ?, readrows: ?, readkeys: ?, rows: ?)
+           (parallel workers: ?, time: ?..?, readrows: ?..?, rows: ?..?, input: exchange queue)
+      SUBQUERY (uncorrelated)
+        HASH BUILD #? (time: ?, fetch: ?, fetch_time: ?, ioread: ?, rows: ?, method: memory)
+          RUNTIME FILTER (keys: ?, rows: ?, dropped: ?)
+          SCAN (table: dba.tb), (heap time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+     
+
+===================================================
+    
+TC 1-1-3: rows in the SINGLE mode result EXCEPT ALL the PARALLEL_PROBE mode result     
+
+===================================================
+single_minus_parallel_probe    
+0     
+
+===================================================
+    
+TC 1-1-4: rows in the PARALLEL_PROBE mode result EXCEPT ALL the SINGLE mode result     
+
+===================================================
+parallel_probe_minus_single    
+0     
+
+===================================================
+    
+TC 1-2: ta ANTI JOIN tb     
+
+===================================================
+    
+TC 1-2-1: SINGLE mode, result and trace     
+
+===================================================
+count(*

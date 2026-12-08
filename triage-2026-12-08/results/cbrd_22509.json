@@ -1,0 +1,36 @@
+{
+  "id": "cbrd_22509",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_18_2h/cbrd_22509/cases/cbrd_22509.sh",
+  "verdict": "draft_subtask",
+  "origin_issue": "CBRD-22509",
+  "summary": "[TC][flaky] cbrd_22509.sh: 온라인 인덱스 생성 중 서버 종료 시 vacuum_finalize에서 어서션 코어가 간헐 발생한다",
+  "draft_file": "issues/flaky-2026-12-cbrd_22509.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "Core dumped in vacuum_finalize at src/query/vacuum.c:1512 (assert(false) when !vacuum_Data.is_loaded with non-empty vacuum_Block_data_buffer during vacuum_master_entry_manager::on_daemon_retire after pkill cub_server).",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-28594 [Open] [TC][flaky] cbrd_27286.sh: 서버 기동 중 PL 서버 감시 상태 assert로 cub_server가 core를 남기고 기동에 실패한다",
+    "CBRD-23405 [Closed] [Regression] Core dumped in vacuum_finalize at src/query/vacuum.c:1362 (10.2)"
+  ],
+  "proposed_commands": [
+    "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --summary \"[TC][flaky] cbrd_22509.sh: 온라인 인덱스 생성 중 서버 종료 시 vacuum_finalize에서 어서션 코어가 간헐 발생한다\" --description-file issues/flaky-2026-12-cbrd_22509.md --output json",
+    "cubrid-tcr link shell/_06_issues/_18_2h/cbrd_22509/cases/cbrd_22509.sh --suite shell --issue <NEW_KEY> --relation tracks"
+  ],
+  "evidence": [
+    "triage-2026-12-08/evidence/cbrd_22509/snapshot.json",
+    "triage-2026-12-08/evidence/cbrd_22509/cofailure.json",
+    "triage-2026-12-08/evidence/cbrd_22509/diagnose.json",
+    "triage-2026-12-08/evidence/cbrd_22509/tcc-status.json",
+    "triage-2026-12-08/evidence/cbrd_22509/exec-279067-tc.txt",
+    "triage-2026-12-08/evidence/cbrd_22509/exec-274869-tc.txt",
+    "triage-2026-12-08/evidence/cbrd_22509/exec-274323-tc.txt",
+    "triage-2026-12-08/evidence/cbrd_22509/exec-271851-tc.txt",
+    "triage-2026-12-08/evidence/cbrd_22509/exec-239346-tc.txt",
+    "triage-2026-12-08/evidence/cbrd_22509/dup-candidates.json"
+  ],
+  "notes": "14d 1860P/6F (72h 176P/5F in snapshot; 1251P/8E in TCC up to 2026-12-08T05:02Z). All 8 failures (including develop run 47853816735 exec 274869 and Dec 4 PR #8892 exec 239346) hit the identical assert(false) in vacuum_finalize at src/query/vacuum.c:1512 during pkill cub_server shutdown while online index creation is running, followed by cubrid server start hitting db22509_lgat in-use error after sleep 5. Spiked sharply from 2026-12-07T12:52Z (7 failures in ~16h), though same crash occurred once on 2026-12-04. Same engine+TC passed and failed on PR #8823 (bf2177c00e) and PR #8892 (aee2050a46)."
+}

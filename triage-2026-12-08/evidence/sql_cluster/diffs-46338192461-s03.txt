@@ -1,0 +1,195 @@
+--- result/y2026/m11/schedule_linux_sql_64bit_3011073076_11.5.0.3123-c7a4cb6/sql/_13_issues/_26_2h/cbrd_28283.err ---
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1060 [cub_server] Core dumped in cubbase::restrack_assert at src/base/resource_tracker.hpp:455
+
+==================core.1060==================
+#0  0x00007f66c9fa556f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#1  0x00007f66c9f8fee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#2  0x000056508ae759dc in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+        local_clients_pid = 0x7f6579ad7570
+        i = <optimized out>
+        num_clients = <optimized out>
+        client_pid = <optimized out>
+        __PRETTY_FUNCTION__ = "void abort_handler(int, siginfo_t*, void*)"
+#3  <signal handler called>
+No symbol table info available.
+#4  0x00007f66c9fa556f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#5  0x00007f66c9f8fee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#6  0x00007f66c9f8fdb9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+No symbol table info available.
+#7  0x00007f66c9f9dc66 in __assert_fail () from /lib64/libc.so.6
+No symbol table info available.
+#8  0x00007f66cc0f69dc in cubbase::restrack_assert (cond=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/base/resource_tracker.hpp:455
+        __PRETTY_FUNCTION__ = "void cubbase::restrack_assert(bool)"
+#9  cubbase::resource_tracker<void const*>::pop_track (this=0x56509d880340)
+    at /__w/cubrid/cubrid/cubrid/src/base/resource_tracker.hpp:414
+        map = <optimized out>
+#10 0x00007f66cc0f4c38 in cubthread::entry::pop_resource_tracks (
+    this=this@entry=0x7f66c7e06098)
+    at /__w/cubrid/cubrid/cubrid/src/thread/thread_entry.cpp:450
+No locals.
+#11 0x00007f66cbc086bc in net_server_request (thread_p=0x7f66c7e06098, 
+    rid=79548, request=<optimized out>, size=<optimized out>, 
+    buffer=0x7f65c8330e48 "\030\232ԥQ4a\206\366|\212\070M;\222P\f8.}k\f\334i") at /__w/cubrid/cubrid/cubrid/src/communication/network_sr.c:1015
+        func = 0x7f66cbbf2610
+     <sqmgr_execute_query(cubthread::entry*, unsigned int, char*, int)>
+        status = 0
+        error_code = <optimized out>
+        lost_tran_index = <optimized out>
+        conn = 0x56508cf19db8
+        __PRETTY_FUNCTION__ = "int net_server_request(THREAD_ENTRY*, unsigned int, int, int, char*)"
+#12 0x00007f66cbc60369 in css_internal_request_handler (conn_ref=..., 
+    thread_ref=...)
+    at /__w/cubrid/cubrid/cubrid/src/connection/server_support.c:565
+        rid = 14012
+        request = 100
+        buffer = 0x7f65c8330e48 "\030\232ԥQ4a\206\366|\212\070M;\222P\f8.}k\f\334i"
+        local_tran_index = -1
+        status = 1
+        eid = 79548
+        rc = <optimized out>
+        size = 96
+        rid = <optimized out>
+        eid = <optimized out>
+        request = <optimized out>
+        rc = <optimized out>
+        size = <optimized out>
+        buffer = <optimized out>
+        local_tran_index = <optimized out>
+        status = <optimized out>
+        __PRETTY_FUNCTION__ = "int css_internal_request_handler(THREAD_ENTRY&, CSS_CONN_ENTRY&)"
+#13 css_server_task::execute (this=0x7f64dc00ed50, thread_ref=...)
+    at /__w/cubrid/cubrid/cubrid/src/connection/server_support.c:2204
+        session_p = <optimized out>
+        __PRETTY_FUNCTION__ = "virtual void css_server_task::execute(cubthread::task<cubthread::entry>::context_type&)"
+#14 0x00007f66cbc699a5 in cubthread::worker_pool_impl<(cubthread::stats_t)1>::wrapped_task::execute (this=0x56509f20a138, thread_ref=...)
+    at /__w/cubrid/cubrid/cubrid/src/thread/thread_worker_pool_impl.hpp:2095
+        __PRETTY_FUNCTION__ = "void cubthread::worker_pool_impl<Stats>::wrapped_task::execute(cubthread::worker_pool::context_type&) [with cubthread::stats_t Stats = (cubthread::stats_t)1; cubthread::worker_pool::context_type = cub"...
+#15 cubthread::worker_pool_impl<(cubthread::stats_t)1>::core_impl::worker_impl::execute_current_task (this=this@entry=0x56509f20a120)
+   
+--- result/y2026/m11/schedule_linux_sql_64bit_3011073076_11.5.0.3123-c7a4cb6/sql/_13_issues/_26_2h/cbrd_28283.result ---
+===================================================
+0
+===================================================
+0
+===================================================
+2000
+===================================================
+0
+===================================================
+0
+===================================================
+0
+===================================================
+    
+Case 1: MIN and MAX over an IN list, covering; result = ignore index     
+
+===================================================
+min(cb)    max(cb)    
+1     1     
+
+===================================================
+trace    
+
+Query Plan:
+  INDEX SCAN (dba.ta.i_ta_cb_cc) (key range: (([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? ))key range: ([dba.ta].cc> ?:? ), covered: true)
+
+  rewritten query: select min([dba.ta].cb), max([dba.ta].cb) from [dba.ta] [dba.ta] where (([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? )) and ([dba.ta].cc> ?:? )
+
+Trace Statistics:
+  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+    SCAN (index: dba.ta.i_ta_cb_cc), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?, covered: true, min_max_only: true)
+     
+
+===================================================
+min(cb)    max(cb)    
+1     9     
+
+===================================================
+    
+Case 2: Case 1 with the USE_DESC_IDX hint; result = ignore index     
+
+===================================================
+min(cb)    max(cb)    
+1     1     
+
+===================================================
+trace    
+
+Query Plan:
+  INDEX SCAN (dba.ta.i_ta_cb_cc) (key range: (([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? ))key range: ([dba.ta].cc> ?:? ), covered: true, desc_index forced: true)
+
+  rewritten query: select /*+ USE_DESC_IDX */ min([dba.ta].cb), max([dba.ta].cb) from [dba.ta] [dba.ta] where (([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? ) or ([dba.ta].cb= ?:? )) and ([dba.ta].cc> ?:? )
+
+Trace Statistics:
+  SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+    SCAN (index: dba.ta.i_ta_cb_cc), (btree time: ?, fetch: ?, ioread: ?, readkeys: ?, filteredkeys: ?, rows: ?, covered: true, min_max_only: true)
+     
+
+===================================================
+min(cb)    max(cb)    
+1     9     
+
+===================================================
+    
+Case 3: MIN and MAX over an OR of ranges, not covering; result = ignore index     
+
+===================================================
+min(cb)    max(cb)    
+1     2     
+
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+===================================================
+Error:-677
+=========================================

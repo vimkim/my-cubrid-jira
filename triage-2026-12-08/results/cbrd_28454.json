@@ -1,0 +1,30 @@
+{
+  "id": "cbrd_28454",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_36_guava/cbrd_28454/cases/cbrd_28454.sql",
+  "verdict": "pr_caused",
+  "origin_issue": "CBRD-28454",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "5 Dec 2-3 runs lacked CBRD-28454 fix c524092d8a (SORT/HASH JOIN vs NESTED LOOPS); all 4 Dec 4-6 runs are -581/-493 collateral after cbrd_28345_spill_exchange/cbrd_28237 cores",
+  "relates_with": [
+    "cbrd_28371",
+    "cbrd_28390"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note sql/_36_guava/cbrd_28454/cases/cbrd_28454.sql --suite sql --reason collateral --ref run:47601115546 --body \"No new JIRA issue (CBRD-28582 sweep 2026-12-08): not flaky, stale-base/collateral in shard sql/09 and sql/00. Runs 46844322978/46847984677/46858138284/46879264308/47011436532 lacked CBRD-28454 fix c524092d8a (#8802). Runs 47248861591/47269076442/47500858425/47601115546 failed with -581/-493 collateral after cbrd_28345_spill_exchange/cbrd_28237 cored cub_server (engines lack 19d436cc48/4f8ad702f2). Action: rebase PR onto develop.\"",
+    "cubrid-tcr link sql/_36_guava/cbrd_28454/cases/cbrd_28454.sql --suite sql --issue CBRD-28454 --relation origin"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/ctp-logs-scan.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/all-runs-collateral-check.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/exact-diffs.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/cbrd_28454/diagnose.json"
+  ],
+  "notes": "9 fails / 485 passes (7 PRs). Verified all 5 Dec 2-3 engine SHAs diverged from c524092d8a; all 4 Dec 4-6 failures are -581/-493 collateral."
+}

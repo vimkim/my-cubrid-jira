@@ -1,0 +1,2128 @@
+===== RUN 45384316698 : cbrd_27748.err =====
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1642 [cub_server] Core dumped in domain_unresolved_error at src/query/domain_rules.c:2811
+
+==================core.1642==================
+#0  0x00007f4e0742c56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#1  0x00007f4e07416ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#2  0x00007f4e07416db9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+No symbol table info available.
+#3  0x00007f4e07424c66 in __assert_fail () from /lib64/libc.so.6
+No symbol table info available.
+#4  0x00007f4e0931c733 in domain_unresolved_error (index=index@entry=-1, 
+    type=type@entry=DB_TYPE_VARIABLE)
+    at /__w/cubrid/cubrid/cubrid/src/query/domain_rules.c:2811
+        __PRETTY_FUNCTION__ = "int domain_unresolved_error(int, DB_TYPE)"
+#5  0x00007f4e09313a32 in stx_build_arith_type (
+    thread_p=thread_p@entry=0x7f4e0528cef8, ptr=<optimized out>, 
+    ptr@entry=0x7f4cdc0046c0 "", arith_type=arith_type@entry=0x7f4cdc008c80)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:7734
+        operands = {{domain = 0xffffffff, val_type = 4093630976, coll_id = 1, 
+            is_variable_pos = false}, {domain = 0x0, val_type = 3691005632, 
+            coll_id = 32588, is_variable_pos = 128}}
+        tmp = 0
+        offset = 0
+        xasl_unpack_info = 0x7f4cdc005d80
+        __PRETTY_FUNCTION__ = "char* stx_build_arith_type(THREAD_ENTRY*, char*, ARITH_TYPE*)"
+#6  0x00007f4e09313f19 in stx_restore_arith_type (ptr=0x7f4cdc0046c0 "", 
+    thread_p=0x7f4e0528cef8)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:687
+        arithmetic = 0x7f4cdc008c80
+        arithmetic = <optimized out>
+#7  stx_restore_arith_type (ptr=0x7f4cdc0046c0 "", thread_p=0x7f4e0528cef8)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:665
+        arithmetic = <optimized out>
+        arithmetic = <optimized out>
+#8  stx_unpack_regu_variable_value (thread_p=0x7f4e0528cef8, 
+    ptr=0x7f4cdc0046bc "", regu_var=0x7f4cdc008c08)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:7318
+        regu_list = <optimized out>
+        regu_var_list = 0x0
+        offset = 1264
+        xasl_unpack_info_p = <optimized out>
+        __PRETTY_FUNCTION__ = "char* stx_unpack_regu_variable_value(THREAD_ENTRY*, char*, REGU_VARIABLE*)"
+#9  0x00007f4e0930e025 in stx_build_regu_variable (
+    thread_p=thread_p@entry=0x7f4e0528cef8, ptr=0x7f4cdc0046b8 "", 
+    ptr@entry=0x7f4cdc0046a0 "", regu_var=regu_var@entry=0x7f4cdc008c08)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:7233
+        tmp = 0
+        offset = 0
+        xasl_unpack_info = <optimized out>
+        __PRETTY_FUNCTION__ = "char* stx_build_regu_variable(THREAD_ENTRY*, char*, REGU_VARIABLE*)"
+#10 0x00007f4e093096de in stx_restore_regu_variable (ptr=0x7f4cdc0046a0 "", 
+    thread_p=0x7f4e0528cef8)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:847
+        regu_var = 0x7f4cdc008c08
+        regu_var = <optimized out>
+#11 stx_restore_regu_variable (ptr=0x7f4cdc0046a0 "", thread_p=0x7f4e0528cef8)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:825
+        regu_var = <optimized out>
+        regu_var = <optimized out>
+#12 stx_build_comp_eval_term (comp_eval_term=0x7f4cdc008ae0, 
+    ptr=0x7f4cdc004668 "", thread_p=0x7f4e0528cef8)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:5623
+        tmp = 32588
+        xasl_unpack_info = <optimized out>
+        value = <optimized out>
+        offset = 1232
+        prune_domain = 0x7f4cf3ffdb20
+        tmp = <optimized out>
+        offset = <optimized out>
+        xasl_unpack_info = <optimized out>
+        prune_domain = <optimized out>
+        value = <optimized out>
+#13 stx_build_eval_term (eval_term=0x7f4cdc008ad8, ptr=<optimized out>, 
+    thread_p=0x7f4e0528cef8)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:5453
+        tmp = 1
+        tmp = <optimized out>
+#14 stx_build_pred_expr (pred_expr=0x7f4cdc008ad8, ptr=<optimized out>, 
+    thread_p=0x7f4e0528cef8)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:5328
+        tmp = 2
+        offset = -201336032
+        xasl_unpack_info = <optimized out>
+        tmp = <optimized out>
+        offset = <optimized out>
+        xasl_unpack_info = <optimized out>
+#15 stx_restore_pred_expr (thread_p=0x7f4e0528cef8, ptr=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:816
+        pred_expr = 0x7f4cdc008ad8
+#16 0x00007f4e0930b356 in stx_build_xasl_node (thread_p=<optimized out>, 
+    thread_p@entry=0x7f4e0528cef8, ptr=<optimized out>, 
+    ptr@entry=0x7f4cdc004500 "", xasl=xasl@entry=0x7f4cdc008340)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:2312
+        offset = 1160
+        tmp = 1
+        i = <optimized out>
+        xasl_unpack_info = 0x7f4cdc005d80
+        __PRETTY_FUNCTION__ = "char* stx_build_xasl_node(THREAD_ENTRY*, char*, XASL_NODE*)"
+#17 0x00007f4e09311fe4 in stx_restore_xasl_node (ptr=0x7f4cdc004500 "", 
+    thread_p=0x7f4e0528cef8)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:1008
+        xasl = 0x7f4cdc008340
+        xasl = <optimized out>
+#18 stx_restore_xasl_node (ptr=0x7f4cdc004500 "", thread_p=0x7f4e0528cef8)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:986
+        xasl = <optimized out>
+        xasl = <optimized out>
+#19 stx_build_list_spec_type (list_spec_type=0x7f4cdc0078d0, 
+    ptr=0x7f4cdc00427c "", thread_p=0x7f4e0528cef8)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:6769
+        offset = 816
+        xasl_unpack_info = 0x7f4cdc005d80
+        offset = <optimized out>
+        xasl_unpack_info = <optimized out>
+#20 stx_build_access_spec_type (arg=0x7f4cdc007520, 
+    access_spec=<optimized out>, ptr=<optimized out>, thread_p=0x7f4e0528cef8)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:6089
+        tmp = 0
+        val = 816
+        outptr_list = 0x0
+        xasl_unpack_info = 0x7f4cdc005d80
+        offset = 0
+        tmp = <optimized out>
+        offset = <optimized out>
+        val = <optimized out>
+        outptr_list = <optimized out>
+        xasl_unpack_info = <optimized out>
+        size = <optimized out>
+        image = <optimized out>
+#21 stx_restore_access_spec_type (thread_p=<optimized out>, 
+    ptr=<optimized out>, arg=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:1750
+        access_spec_type = <optimized out>
+        total = 1
+        i = 0
+#22 0x00007f4e0930ad50 in stx_build_xasl_node (thread_p=<optimized out>, 
+    thread_p@entry=0x7f4e0528cef8, ptr=<optimized out>, 
+    ptr@entry=0x7f4cdc004208 "", xasl=xasl@entry=0x7f4cdc006db8)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:2483
+        offset = 0
+        tmp = 1
+        i = <optimized out>
+        xasl_unpack_info = 0x7f4cdc005d80
+        __PRETTY_FUNCTION__ = "char* stx_build_xasl_node(THREAD_ENTRY*, char*, XASL_NODE*)"
+#23 0x00007f4e093161b6 in stx_restore_xasl_node (ptr=0x7f4cdc004208 "", 
+    thread_p=0x7f4e0528cef8)
+    at /__w/cubrid/cubrid/cubrid/src/query/stream_to_xasl.c:1008
+
+===== RUN 45384316698 : cbrd_27579_rule1.err =====
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1061 [cub_server] Core dumped in locator_lock_and_get_object_with_evaluation at src/transaction/locator_sr.c:16034
+
+==================core.1061==================
+#0  0x0000000000000000 in ?? ()
+No symbol table info available.
+#1  0x00007fbbcd15a46f in locator_lock_and_get_object_with_evaluation (
+    thread_p=thread_p@entry=0x7fbbc8e609b8, oid=oid@entry=0x7fbabdff9150, 
+    class_oid=<optimized out>, class_oid@entry=0x0, 
+    recdes=recdes@entry=0x7fbabdff9160, 
+    scan_cache=scan_cache@entry=0x562595160158, ispeeking=<optimized out>, 
+    ispeeking@entry=0, old_chn=<optimized out>, 
+    mvcc_reev_data=0x7fbabdff9180, 
+    non_ex_handling_type=LOG_WARNING_IF_DELETED, transient=true, 
+    owner_bypass_ok=true, 
+    recdes_consumption_policy=HEAP_RECDES_DONT_CONSUME_RAW_BYTES)
+    at /__w/cubrid/cubrid/cubrid/src/transaction/locator_sr.c:16034
+        snapshot_res = <optimized out>
+        context = {record_type = 2, oid_p = 0x7fbabdff9150, forward_oid = {
+            pageid = -1, slotid = -1, volid = -1}, 
+          class_oid_p = 0x7fbabdff8ca8, recdes_p = 0x7fbabdff9160, 
+          scan_cache = 0x562595160158, home_page_watcher = {
+            pgptr = 0x7fbbaa72e9e0 "\003", next = 0x0, prev = 0x0, 
+            group_id = {pageid = 12289, volid = 0}, latch_mode = 1, 
+            page_was_unfixed = 0, initial_rank = 1, curr_rank = 0, 
+            magic = 305419896, 
+            watched_at = "heap_file.c:29555\000\023ͻ\177\000\000\200\215\377\275\272\177\000\000\211\256\022ͻ\177\000\000l\000\000\000\000\000\000\000l\000\000\000\000\000\000\000\260\221\377\275\272\177\000\000\000B\001\324y\276(\355._\224ͻ\177\000\000Џ\377\275\272\177\000\000\210\001\026\225%V\000\000\\!\000\000\000\000\000\000\060\002\026\225%V\000\000\323#\002˻\177\000\000(\000\000\000\060\000\000", 
+            init_at = "heap_file.c:29637\000\001\324y\276(\355l", '\000' <repeats 23 times>, "._\224ͻ\177\000\000\\!", '\000' <repeats 30 times>, "\001\060\000\000\000\000\000\000\000\061\377\275xV4\022\000\217\377\275\272\177\000\000\200\220\377\275\272\177\000\000X\213\214\204%V\000\000\240\330\342\226%V\000\000\001\000\000\000\272\177\000\000 ", '\000' <repeats 23 times>, "\020\217\377\275\272\177", '\000' <repeats 13 times>, " \000\000\000\b\000\000\000 \000\000\000\024X"...}, fwd_page_watcher = {pgptr = 0x0, next = 0x0, prev = 0x0, 
+            group_id = {pageid = 12289, volid = 0}, latch_mode = 0, 
+            page_was_unfixed = 0, initial_rank = 1, curr_rank = 3, 
+            magic = 305419896, 
+            watched_at = "\000\000\000\000\000\000\000\000 ", '\000' <repeats 47 times>, "T4\023ͻ\177\000\000P\217\377\275\272\177\000\000\061\247\rͻ\177\000\000T\000\000\000\000\000\000\000\030>Jû\177\000\000\300\217\377\275\272\177\000\000! \016ͻ\177\000\000\000\000\000\000\000\000\000\000\270\t\346Ȼ\177\000", 
+            init_at = "heap_file.c:29638", '\000' <repeats 23 times>, "\340=Jû\177\000\000\270\t\346Ȼ\177\000\000T4\023ͻ\177\000\000\300\217\377\275\272\177\000\000I\243\rͻ\177\000\000 \220\377\275\272\177\000\000.\307\016ͻ\177\000\000 \220\377\275\272\177\000\000\t\000\000\000\273\177\000\001\001\000\000\000\001\000\000\000\340\351r\252\273\177\000\000\220\220\377\275\272\177\000\000X\001\026\225%V", '\000' <repeats 18 times>, "\220\220\377\275\272\177\000\000\240\006\026\225%V\000\000\340\220\377\275\272\177\000\000o\375\tͻ\177\000\000\334\216\377\275\272\177\000\000\000\000\000\000\000\000\000\000"...}, ispeeking = false, 
+          old_chn = -1, latch_mode = PGBUF_LATCH_READ, 
+          recdes_consumption_policy = HEAP_RECDES_DONT_CONSUME_RAW_BYTES, 
+          keep_recdes_buffer = false}
+        scan = S_SUCCESS
+        recdes_local = {area_size = 0, length = -1, type = 0, data = 0x0}
+        mvcc_header = {mvcc_flag = 1, repid = 1, chn = 0, mvcc_ins_id = 9786, 
+          mvcc_del_id = 0, prev_version_lsa = {pageid = -1, offset = -1}}
+        ev_res = V_UNKNOWN
+        class_oid_local = {pageid = 211, slotid = 322, volid = 0}
+        lock_acquired = true
+        err = <optimized out>
+        __PRETTY_FUNCTION__ = "SCAN_CODE locator_lock_and_get_object_with_evaluation(THREAD_ENTRY*, OID*, OID*, RECDES*, HEAP_SCANCACHE*, int, int, MVCC_REEV_DATA*, NON_EXISTENT_HANDLING, bool, bool, HEAP_RECDES_CONSUMPTION_POLICY)"
+#2  0x00007fbbcceadce3 in scan_next_heap_scan_rows (
+    thread_p=thread_p@entry=0x7fbbc8e609b8, 
+    scan_id=scan_id@entry=0x5625951600e8)
+    at /__w/cubrid/cubrid/cubrid/src/query/scan_manager.c:6193
+        hsidp = 0x562595160138
+        data_filter = {scan_pred = 0x5625951605c8, 
+          scan_attrs = 0x5625951605e0, matched_attid_idx_4_keyflt = 0x0, 
+          matched_attid_idx_4_readval = 0x0, val_list = 0x562595160c20, 
+          val_descr = 0x7fbabdffa260, class_oid = 0x562595160140, 
+          btree_attr_ids = 0x0, num_vstr_ptr = 0x0, vstr_ids = 0x0, 
+          btree_num_attrs = 0, func_idx_col_id = -1}
+        recdes = {area_size = 32688, length = 24, type = 2, 
+          data = 0x562595162630 "\241"}
+        sp_scan = <optimized out>
+        ev_res = <optimized out>
+        current_oid = {pageid = 12289, slotid = 2, volid = 0}
+        p_current_oid = 0x7fbabdff9150
+        mvcc_sel_reev_data = {range_filter = 0x0, key_filter = 0x0, 
+          data_filter = 0x0, qualification = 0x56259516011c}
+        mvcc_reev_data = {type = REEV_DATA_SCAN, {
+            upddel_reev_data = 0x7fbabdff91a0, 
+            select_reev_data = 0x7fbabdff91a0}, filter_result = V_TRUE, 
+          last_version_is_ours = false}
+        upd_reev = {class_index = -1, cls_oid = {pageid = 0, slotid = 0, 
+            volid = 0}, cls_hfid = {vfid = {fileid = 0, volid = 0}, 
+            hpgid = 0}, inst_oid = 0x200000000000000, data_filter = {
+            scan_pred = 0x5625951605c8, scan_attrs = 0x5625951605e0, 
+            matched_attid_idx_4_keyflt = 0x0, 
+            matched_attid_idx_4_readval = 0x0, val_list = 0x562595160c20, 
+            val_descr = 0x7fbabdffa260, class_oid = 0x562595160140, 
+            btree_attr_ids = 0x0, num_vstr_ptr = 0x0, vstr_ids = 0x0, 
+            btree_num_attrs = 0, func_idx_col_id = -1}, key_filter = {
+            scan_pred = 0x0, scan_attrs = 0x0, 
+            matched_attid_idx_4_keyflt = 0x0, 
+            matched_attid_idx_4_readval = 0x0, val_list = 0x0, 
+            val_descr = 0x0, class_oid = 0x0, btree_attr_ids = 0x0, 
+            num_vstr_ptr = 0x0, vstr_ids = 0x0, btree_num_attrs = 0, 
+            func_idx_col_id = 0}, range_filter = {scan_pred = 0x0, 
+            scan_attrs = 0x0, matched_attid_idx_4_keyflt = 0x0, 
+            matched_attid_idx_4_readval = 0x0, val_list = 0x0, 
+            val_descr = 0x0, class_oid = 0x0, btree_attr_ids = 0x0, 
+            num_vstr_ptr = 0x0, vstr_ids = 0x0, btree_num_attrs = 0, 
+            func_idx_col_id = 0}, qualification = QPROC_QUALIFIED, 
+          rest_regu_list = 0x562595160aa0, rest_attrs = 0x562595160600, 
+          next = 0x7fbabdff93f0}
+        retry_oid = {pageid = 12289, slotid = 1, volid = 0}
+        ref_lsa = {pageid = <optimized out>, offset = 0}
+        is_peeking = <optimized out>
+        object_get_status = OBJ_GET_WITHOUT_LOCK
+        p = <optimized out>
+        __func__ = "scan_next_heap_scan_rows"
+        __PRETTY_FUNCTION__ = "SCAN_CODE scan_next_heap_scan_rows(THREAD_ENTRY*, SCAN_ID*)"
+#3  0x00007fbbccebd6ad in scan_next_heap_scan (scan_id=<optimized out>, 
+    thread_p=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/query/scan_manager.c:5741
+        hsidp = <optimized out>
+        code = <optimized out>
+        hsidp = <optimized out>
+        code = <optimized out>
+#4  scan_next_scan_local (thread_p=0x7fbbc8e609b8, scan_id=0x5625951600e8)
+    at /__w/cubrid/cubrid/cubrid/src/query/scan_manager.c:5568
+        status = <optimized out>
+        on_trace = false
+        old_fetches = 0
+        old_ioreads = 0
+        start_tick = {tc = 140440028288048, tv = {tv_sec = 140440028288048, 
+            tv_usec = 140440028288096}}
+        end_tick = {tc = 140440028288336, tv = {tv_sec = 140440028288336, 
+            tv_usec = -1357625857195032064}}
+        tv_diff = {tv_sec = 24, tv_usec = 140444506130872}
+        old_scan_stats = {elapsed_scan = {tv_sec = 94719415025984, 
+            tv_usec = 0}, num_fetches = 0, num_ioreads = 140444572297753, 
+          oos_reads = {elapsed = {tv_sec = 140436909243004, 
+              tv_usec = 140438727666096}, fetches = 140440028288592, 
+            ioreads = 140444572629198}, read_rows = 106449734072, 
+          qualified_rows = 140440028288512, batch_pages = 140438727666120, 
+          batch_pages_rowpath = 140444591447680, batch_pages_offpage = 0, 
+          read_keys = 140436909242984, qualified_keys = 85899345920, 
+          key_qualified_rows = 94719415020096, 
+          data_qualified_rows = 17196619376, elapsed_lookup = {tv_sec = 2, 
+            tv_usec = 140436909243004}, covered_index = 128, 
+          multi_range_opt = 186, index_skip_scan = 22, loose_index_scan = 4, 
+          noscan = 186, min_max_only_scan = 127, agl = 0x7fba0416ba80, 
+          elapsed_hash_build = {tv_sec = 0, tv_usec = 94719415020096}}
+        old_oos_reads = {elapsed = {tv_sec = 140440028288224, 
+            tv_usec = 140438786816960}, fetches = 140444565390224, 
+          ioreads = 140444583124713}
+        __PRETTY_FUNCTION__ = "SCAN_CODE scan_next_scan_local(THREAD_ENTRY*, SCAN_ID*)"
+#5  0x00007fbbccec088d in scan_handle_single_scan (
+    next_scan=0x7fbbccebd4f0 <scan_next_scan_local(THREAD_ENTRY*, SCAN_ID*)>, 
+    s_id=0x5625951600e8, thread_p=thread_p@entry=0x7fbbc8e609b8)
+    at /__w/cubrid/cubrid/cubrid/src/query/scan_manager.c:7888
+        result = S_ERROR
+        result = <optimized out>
+        __func__ = "scan_handle_single_scan"
+#6  scan_next_scan (thread_p=thread_p@entry=0x7fbbc8e609b8, 
+    s_id=0x5625951600e8)
+    at /__w/cubrid/cubrid/cubrid/src/query/scan_manager.c:9110
+No locals.
+#7  0x00007fbbcce5d487 in qexec_intprt_fnc (thread_p=0x7fbbc8e609b8, 
+    xasl=<optimized out>, xasl_state=0x7fbabdffa260, tplrec=0x7fbabdff9970, 
+    next_scan_fnc=0x56259515fdd0)
+    at /__w/cubrid/cubrid/cubrid/src/query/query_executor.c:15151
+        cte_offset_read_tuple = 0
+
+===== RUN 46679835406 : cbrd_26659_oos_read_relations.err =====
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1060 [cub_server] Core dumped in pgbuf_fix_debug at src/storage/page_buffer.c:2527
+
+==================core.1060==================
+#0  0x00007fcfa285e56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#1  0x00007fcfa2848ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#2  0x0000557f934c79dc in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+        local_clients_pid = 0x7fce49353c40
+        i = <optimized out>
+        num_clients = <optimized out>
+        client_pid = <optimized out>
+        __PRETTY_FUNCTION__ = "void abort_handler(int, siginfo_t*, void*)"
+#3  <signal handler called>
+No symbol table info available.
+#4  0x00007fcfa285e56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#5  0x00007fcfa2848ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#6  0x00007fcfa2848db9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+No symbol table info available.
+#7  0x00007fcfa2856c66 in __assert_fail () from /lib64/libc.so.6
+No symbol table info available.
+#8  0x00007fcfa496e87d in pgbuf_fix_debug (
+    thread_p=thread_p@entry=0x7fcfa06bd568, vpid=vpid@entry=0x7fce8d7f2f10, 
+    fetch_mode=fetch_mode@entry=NEW_PAGE, 
+    request_mode=request_mode@entry=PGBUF_LATCH_WRITE, 
+    condition=<optimized out>, condition@entry=PGBUF_UNCONDITIONAL_LATCH, 
+    caller_file=caller_file@entry=0x7fcfa51c3c40 "/__w/cubrid/cubrid/cubrid/src/storage/file_manager.c", caller_line=<optimized out>, 
+    caller_func=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/storage/page_buffer.c:2527
+        hash_anchor = <optimized out>
+        bufptr = <optimized out>
+        pgptr = 0x7fcf7045b970 ""
+        wait_msecs = <optimized out>
+        pgbuf_hit = <optimized out>
+        holder = <optimized out>
+        watcher = <optimized out>
+        buf_lock_acquired = <optimized out>
+        is_latch_wait = false
+        retry = false
+        had_holder = <optimized out>
+        perf = {is_perf_tracking = false, start_tick = {tc = 140523948364960, 
+            tv = {tv_sec = 140523948364960, tv_usec = 94006730327528}}, 
+          end_tick = {tc = 1, tv = {tv_sec = 1, tv_usec = 140525105577984}}, 
+          start_holder_tick = {tc = 140529796917941, tv = {
+              tv_sec = 140529796917941, tv_usec = 0}}, 
+          perf_page_found = PERF_PAGE_MODE_OLD_IN_BUFFER, 
+          perf_latch_mode = PERF_HOLDER_LATCH_READ, 
+          perf_cond_type = 2373921040, perf_page_type = 32718, tv_diff = {
+            tv_sec = 140527034957824, tv_usec = 0}, lock_wait_time = 0, 
+          holder_wait_time = 72198123764252672, 
+          fix_wait_time = 140529726379368}
+        is_trace_only = <optimized out>
+        maybe_deallocated = <optimized out>
+        __PRETTY_FUNCTION__ = "char* pgbuf_fix_debug(THREAD_ENTRY*, const VPID*, PAGE_FETCH_MODE, PGBUF_LATCH_MODE, PGBUF_LATCH_CONDITION, const char*, int, const char*)"
+        __func__ = "pgbuf_fix_debug"
+#9  0x00007fcfa48ee8b6 in file_alloc (thread_p=thread_p@entry=0x7fcfa06bd568, 
+    vfid=vfid@entry=0x7fce8d7f2fbc, 
+    f_init=f_init@entry=0x7fcfa49467e0 <oos_vpid_init_new(THREAD_ENTRY*, PAGE_PTR, void*)>, f_init_args=f_init_args@entry=0x7fce8d7f2bb4, 
+    vpid_out=vpid_out@entry=0x7fce8d7f2f10, 
+    page_out=page_out@entry=0x7fce8d7f2bc8)
+    at /__w/cubrid/cubrid/cubrid/src/storage/file_manager.c:5453
+        page_alloc = <optimized out>
+        vpid_fhead = {pageid = 8832, volid = 0}
+        page_fhead = 0x7fcf7042b910 "\264!\017k"
+        fhead = 0x7fcf7042b910
+        tde_algo = TDE_ALGORITHM_NONE
+        is_sysop_started = true
+        undo_log_data_buf = "\200\"\000\000\000\000\000\000\202\"\000\000\000\000\000\000h\325k\240\317\177\000"
+        undo_log_data = 0x7fce8d7f2a90 "\200\""
+        error_code = 0
+        __PRETTY_FUNCTION__ = "int file_alloc(THREAD_ENTRY*, const VFID*, FILE_INIT_PAGE_FUNC, void*, VPID*, char**)"
+        __func__ = "file_alloc"
+#10 0x00007fcfa494da42 in oos_file_alloc_new (vpid_out=..., oos_vfid=..., 
+    thread_p=0x7fcfa06bd568)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3157
+        err = 0
+        page_type = PAGE_OOS
+        page = 0x0
+        err = <optimized out>
+        page_type = <optimized out>
+        page = <optimized out>
+        __func__ = "oos_file_alloc_new"
+        __PRETTY_FUNCTION__ = "auto_unfix_page_ptr oos_file_alloc_new(THREAD_ENTRY*, const VFID&, VPID&)"
+#11 oos_alloc_page_with_reclaim (thread_p=0x7fcfa06bd568, oos_vfid=..., 
+    vpid_out=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2131
+        claimed = true
+        err = <optimized out>
+        growth_release = <optimized out>
+        __func__ = "oos_alloc_page_with_reclaim"
+#12 0x00007fcfa494ef56 in oos_find_best_page (thread_p=0x7fcfa06bd568, 
+    oos_vfid=..., rec_length=5144, vpid=...)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3302
+        err = <optimized out>
+        idx_badspace = 0
+        try_find = <optimized out>
+        hdr_vpid = {pageid = 8833, volid = 0}
+        hdr_page = 0x7fcf7042f918 "\001"
+        __func__ = "oos_find_best_page"
+        oos_hdr = 0x7fcf7042f938
+        total_space = <optimized out>
+        found_page = 0x0
+        result = OOS_FINDSPACE_NOTFOUND
+        __PRETTY_FUNCTION__ = "const auto_unfix_page_ptr oos_find_best_page(THREAD_ENTRY*, const VFID&, int, VPID&)"
+        new_page = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0x2281}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {_M_head_impl = 0x7fcfa440dd2e
+     <fi_test(cubthread::entry*, FI_TEST_CODE, void*, int, char const*, int)+46> "\204\300u\026H\203\304\030\061\300[A\\A]A^A_]\303\017\037D"}, <No data fields>}, <No data fields>}}}
+#13 0x00007fcfa4950041 in oos_insert_single_page_batch (
+    needed_space=<optimized out>, requests=..., oos_vfid=..., 
+    thread_p=0x7fcfa06bd568)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2254
+        err = 0
+        page_ptr = <optimized out>
+        freespace_after = <optimized out>
+        vpid = {pageid = 8834, volid = 0}
+        auto_page_ptr = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0xe}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {
+                  _M_head_impl = 0x2141 <error: Cannot access memory at address 0x2141>}, <No data fields>}, <No data fields>}}}
+        page_was_empty = <optimized out>
+        err = <optimized out>
+        vpid = <optimized out>
+        auto_page_ptr = <optimized out>
+        __PRETTY_FUNCTION__ = "int oos_insert_single_page_batch(THREAD_ENTRY*, const VFID&, cubbase::span<oos_insert_request>, int)"
+        page_ptr = <optimized out>
+        page_was_empty = <optimized out>
+        freespace_after = <optimized out>
+        i = <optimized out>
+        request = <optimized out>
+        src_len = <optimized out>
+        header = <optimized out>
+        oid = <optimized out>
+        identity_stamp = <optimized out>
+#14 oos_insert_many (thread_p=thread_p@entry=0x7fcfa06bd568, oos_vfid=..., 
+    requests=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2393
+        needed_space = <optimized out>
+        batch_end = 1
+        batch_size = 1
+        err = <optimized out>
+        max_chunk_size = 16272
+        required_space = <optimized out>
+        page_capacity = 16304
+        pos = 0
+        publication_count = 0
+
+===== RUN 47046281623 : cbrd_26659_oos_read_relations.err =====
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1060 [cub_server] Core dumped in pgbuf_fix_debug at src/storage/page_buffer.c:2527
+
+==================core.1060==================
+#0  0x00007f84f5d5a56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#1  0x00007f84f5d44ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#2  0x0000559d727679dc in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+        local_clients_pid = 0x7f83b25e2340
+        i = <optimized out>
+        num_clients = <optimized out>
+        client_pid = <optimized out>
+        __PRETTY_FUNCTION__ = "void abort_handler(int, siginfo_t*, void*)"
+#3  <signal handler called>
+No symbol table info available.
+#4  0x00007f84f5d5a56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#5  0x00007f84f5d44ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#6  0x00007f84f5d44db9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+No symbol table info available.
+#7  0x00007f84f5d52c66 in __assert_fail () from /lib64/libc.so.6
+No symbol table info available.
+#8  0x00007f84f7e8a67d in pgbuf_fix_debug (
+    thread_p=thread_p@entry=0x7f84f3bb8a88, vpid=vpid@entry=0x7f83caff60d0, 
+    fetch_mode=fetch_mode@entry=NEW_PAGE, 
+    request_mode=request_mode@entry=PGBUF_LATCH_WRITE, 
+    condition=<optimized out>, condition@entry=PGBUF_UNCONDITIONAL_LATCH, 
+    caller_file=caller_file@entry=0x7f84f86e68f0 "/__w/cubrid/cubrid/cubrid/src/storage/file_manager.c", caller_line=<optimized out>, 
+    caller_func=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/storage/page_buffer.c:2527
+        hash_anchor = <optimized out>
+        bufptr = <optimized out>
+        pgptr = 0x7f84d0c1c8e0 ""
+        wait_msecs = <optimized out>
+        pgbuf_hit = <optimized out>
+        holder = <optimized out>
+        watcher = <optimized out>
+        buf_lock_acquired = <optimized out>
+        is_latch_wait = false
+        retry = false
+        had_holder = <optimized out>
+        perf = {is_perf_tracking = false, start_tick = {tc = 140203621471856, 
+            tv = {tv_sec = 140203621471856, tv_usec = 94135044144664}}, 
+          end_tick = {tc = 1, tv = {tv_sec = 1, tv_usec = 140204006440960}}, 
+          start_holder_tick = {tc = 140209072237620, tv = {
+              tv_sec = 140209072237620, tv_usec = 0}}, 
+          perf_page_found = PERF_PAGE_MODE_OLD_IN_BUFFER, 
+          perf_latch_mode = PERF_HOLDER_LATCH_READ, 
+          perf_cond_type = 3405732560, perf_page_type = 32643, tv_diff = {
+            tv_sec = 140204912410624, tv_usec = 0}, lock_wait_time = 0, 
+          holder_wait_time = 72197803039457280, 
+          fix_wait_time = 140209001564808}
+        is_trace_only = <optimized out>
+        maybe_deallocated = <optimized out>
+        __PRETTY_FUNCTION__ = "char* pgbuf_fix_debug(THREAD_ENTRY*, const VPID*, PAGE_FETCH_MODE, PGBUF_LATCH_MODE, PGBUF_LATCH_CONDITION, const char*, int, const char*)"
+        __func__ = "pgbuf_fix_debug"
+#9  0x00007f84f7dffb96 in file_alloc (thread_p=thread_p@entry=0x7f84f3bb8a88, 
+    vfid=vfid@entry=0x7f83caff617c, 
+    f_init=f_init@entry=0x7f84f7e62370 <oos_vpid_init_new(THREAD_ENTRY*, PAGE_PTR, void*)>, f_init_args=f_init_args@entry=0x7f83caff5d74, 
+    vpid_out=vpid_out@entry=0x7f83caff60d0, 
+    page_out=page_out@entry=0x7f83caff5d88)
+    at /__w/cubrid/cubrid/cubrid/src/storage/file_manager.c:5453
+        page_alloc = <optimized out>
+        vpid_fhead = {pageid = 8832, volid = 0}
+        page_fhead = 0x7f84d4abc610 "T6\021k"
+        fhead = 0x7f84d4abc610
+        tde_algo = TDE_ALGORITHM_NONE
+        is_sysop_started = true
+        undo_log_data_buf = "\200\"\000\000\000\000\000\000\202\"\000\000\000\000\000\000\210\212\273\363\204\177\000"
+        undo_log_data = 0x7f83caff5c50 "\200\""
+        error_code = 0
+        __PRETTY_FUNCTION__ = "int file_alloc(THREAD_ENTRY*, const VFID*, FILE_INIT_PAGE_FUNC, void*, VPID*, char**)"
+        __func__ = "file_alloc"
+#10 0x00007f84f7e695d2 in oos_file_alloc_new (vpid_out=..., oos_vfid=..., 
+    thread_p=0x7f84f3bb8a88)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3157
+        err = 0
+        page_type = PAGE_OOS
+        page = 0x0
+        err = <optimized out>
+        page_type = <optimized out>
+        page = <optimized out>
+        __func__ = "oos_file_alloc_new"
+        __PRETTY_FUNCTION__ = "auto_unfix_page_ptr oos_file_alloc_new(THREAD_ENTRY*, const VFID&, VPID&)"
+#11 oos_alloc_page_with_reclaim (thread_p=0x7f84f3bb8a88, oos_vfid=..., 
+    vpid_out=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2131
+        claimed = true
+        err = <optimized out>
+        growth_release = <optimized out>
+        __func__ = "oos_alloc_page_with_reclaim"
+#12 0x00007f84f7e6aae6 in oos_find_best_page (thread_p=0x7f84f3bb8a88, 
+    oos_vfid=..., rec_length=5144, vpid=...)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3302
+        err = <optimized out>
+        idx_badspace = 0
+        try_find = <optimized out>
+        hdr_vpid = {pageid = 8833, volid = 0}
+        hdr_page = 0x7f84d0c3c920 "\001"
+        __func__ = "oos_find_best_page"
+        oos_hdr = 0x7f84d0c3c940
+        total_space = <optimized out>
+        found_page = 0x0
+        result = OOS_FINDSPACE_NOTFOUND
+        __PRETTY_FUNCTION__ = "const auto_unfix_page_ptr oos_find_best_page(THREAD_ENTRY*, const VFID&, int, VPID&)"
+        new_page = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0x2281}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {_M_head_impl = 0x7f84f790e90e
+     <fi_test(cubthread::entry*, FI_TEST_CODE, void*, int, char const*, int)+46> "\204\300u\026H\203\304\030\061\300[A\\A]A^A_]\303\017\037D"}, <No data fields>}, <No data fields>}}}
+#13 0x00007f84f7e6bbd1 in oos_insert_single_page_batch (
+    needed_space=<optimized out>, requests=..., oos_vfid=..., 
+    thread_p=0x7f84f3bb8a88)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2254
+        err = 0
+        page_ptr = <optimized out>
+        freespace_after = <optimized out>
+        vpid = {pageid = 8834, volid = 0}
+        auto_page_ptr = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0xe}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {
+                  _M_head_impl = 0x2141 <error: Cannot access memory at address 0x2141>}, <No data fields>}, <No data fields>}}}
+        page_was_empty = <optimized out>
+        err = <optimized out>
+        vpid = <optimized out>
+        auto_page_ptr = <optimized out>
+        __PRETTY_FUNCTION__ = "int oos_insert_single_page_batch(THREAD_ENTRY*, const VFID&, cubbase::span<oos_insert_request>, int)"
+        page_ptr = <optimized out>
+        page_was_empty = <optimized out>
+        freespace_after = <optimized out>
+        i = <optimized out>
+        request = <optimized out>
+        src_len = <optimized out>
+        header = <optimized out>
+        oid = <optimized out>
+        identity_stamp = <optimized out>
+#14 oos_insert_many (thread_p=thread_p@entry=0x7f84f3bb8a88, oos_vfid=..., 
+    requests=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2393
+        needed_space = <optimized out>
+        batch_end = 1
+        batch_size = 1
+        err = <optimized out>
+        max_chunk_size = 16272
+        required_space = <optimized out>
+        page_capacity = 16304
+        pos = 0
+        publication_count = 0
+
+===== RUN 47137843913 : cbrd_26659_oos_read_relations.err =====
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1061 [cub_server] Core dumped in pgbuf_fix_debug at src/storage/page_buffer.c:2527
+
+==================core.1061==================
+#0  0x00007f269070056f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#1  0x00007f26906eaee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#2  0x0000557ee2fbd9dc in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+        local_clients_pid = 0x7f2534d824f0
+        i = <optimized out>
+        num_clients = <optimized out>
+        client_pid = <optimized out>
+        __PRETTY_FUNCTION__ = "void abort_handler(int, siginfo_t*, void*)"
+#3  <signal handler called>
+No symbol table info available.
+#4  0x00007f269070056f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#5  0x00007f26906eaee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#6  0x00007f26906eadb9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+No symbol table info available.
+#7  0x00007f26906f8c66 in __assert_fail () from /lib64/libc.so.6
+No symbol table info available.
+#8  0x00007f2692832aed in pgbuf_fix_debug (
+    thread_p=thread_p@entry=0x7f268e55eff8, vpid=vpid@entry=0x7f256dff40c0, 
+    fetch_mode=fetch_mode@entry=NEW_PAGE, 
+    request_mode=request_mode@entry=PGBUF_LATCH_WRITE, 
+    condition=<optimized out>, condition@entry=PGBUF_UNCONDITIONAL_LATCH, 
+    caller_file=caller_file@entry=0x7f2693090c00 "/__w/cubrid/cubrid/cubrid/src/storage/file_manager.c", caller_line=<optimized out>, 
+    caller_func=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/storage/page_buffer.c:2527
+        hash_anchor = <optimized out>
+        bufptr = <optimized out>
+        pgptr = 0x7f2679711e98 ""
+        wait_msecs = <optimized out>
+        pgbuf_hit = <optimized out>
+        holder = <optimized out>
+        watcher = <optimized out>
+        buf_lock_acquired = <optimized out>
+        is_latch_wait = false
+        retry = false
+        had_holder = <optimized out>
+        perf = {is_perf_tracking = false, start_tick = {tc = 139797769854496, 
+            tv = {tv_sec = 139797769854496, tv_usec = 94003780142136}}, 
+          end_tick = {tc = 1, tv = {tv_sec = 1, tv_usec = 139798719234048}}, 
+          start_holder_tick = {tc = 139803644162884, tv = {
+              tv_sec = 139803644162884, tv_usec = 0}}, 
+          perf_page_found = PERF_PAGE_MODE_OLD_IN_BUFFER, 
+          perf_latch_mode = PERF_HOLDER_LATCH_READ, 
+          perf_cond_type = 1845443264, perf_page_type = 32549, tv_diff = {
+            tv_sec = 139801185484800, tv_usec = 0}, lock_wait_time = 0, 
+          holder_wait_time = 72197397611347968, 
+          fix_wait_time = 139803573481464}
+        is_trace_only = <optimized out>
+        maybe_deallocated = <optimized out>
+        __PRETTY_FUNCTION__ = "char* pgbuf_fix_debug(THREAD_ENTRY*, const VPID*, PAGE_FETCH_MODE, PGBUF_LATCH_MODE, PGBUF_LATCH_CONDITION, const char*, int, const char*)"
+        __func__ = "pgbuf_fix_debug"
+#9  0x00007f26927a7e86 in file_alloc (thread_p=thread_p@entry=0x7f268e55eff8, 
+    vfid=vfid@entry=0x7f256dff416c, 
+    f_init=f_init@entry=0x7f269280a4f0 <oos_vpid_init_new(THREAD_ENTRY*, PAGE_PTR, void*)>, f_init_args=f_init_args@entry=0x7f256dff3d64, 
+    vpid_out=vpid_out@entry=0x7f256dff40c0, 
+    page_out=page_out@entry=0x7f256dff3d78)
+    at /__w/cubrid/cubrid/cubrid/src/storage/file_manager.c:5453
+        page_alloc = <optimized out>
+        vpid_fhead = {pageid = 8832, volid = 0}
+        page_fhead = 0x7f2679751f18 "e\241\021k"
+        fhead = 0x7f2679751f18
+        tde_algo = TDE_ALGORITHM_NONE
+        is_sysop_started = true
+        undo_log_data_buf = "\200\"\000\000\000\000\000\000\202\"\000\000\000\000\000\000\370\357U\216&\177\000"
+        undo_log_data = 0x7f256dff3c40 "\200\""
+        error_code = 0
+        __PRETTY_FUNCTION__ = "int file_alloc(THREAD_ENTRY*, const VFID*, FILE_INIT_PAGE_FUNC, void*, VPID*, char**)"
+        __func__ = "file_alloc"
+#10 0x00007f2692811a42 in oos_file_alloc_new (vpid_out=..., oos_vfid=..., 
+    thread_p=0x7f268e55eff8)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3157
+        err = 0
+        page_type = PAGE_OOS
+        page = 0x0
+        err = <optimized out>
+        page_type = <optimized out>
+        page = <optimized out>
+        __func__ = "oos_file_alloc_new"
+        __PRETTY_FUNCTION__ = "auto_unfix_page_ptr oos_file_alloc_new(THREAD_ENTRY*, const VFID&, VPID&)"
+#11 oos_alloc_page_with_reclaim (thread_p=0x7f268e55eff8, oos_vfid=..., 
+    vpid_out=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2131
+        claimed = true
+        err = <optimized out>
+        growth_release = <optimized out>
+        __func__ = "oos_alloc_page_with_reclaim"
+#12 0x00007f2692812f56 in oos_find_best_page (thread_p=0x7f268e55eff8, 
+    oos_vfid=..., rec_length=5144, vpid=...)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3302
+        err = <optimized out>
+        idx_badspace = 0
+        try_find = <optimized out>
+        hdr_vpid = {pageid = 8833, volid = 0}
+        hdr_page = 0x7f2679725ec0 "\001"
+        __func__ = "oos_find_best_page"
+        oos_hdr = 0x7f2679725ee0
+        total_space = <optimized out>
+        found_page = 0x0
+        result = OOS_FINDSPACE_NOTFOUND
+        __PRETTY_FUNCTION__ = "const auto_unfix_page_ptr oos_find_best_page(THREAD_ENTRY*, const VFID&, int, VPID&)"
+        new_page = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0x2281}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {_M_head_impl = 0x7f26922b5f2e
+     <fi_test(cubthread::entry*, FI_TEST_CODE, void*, int, char const*, int)+46> "\204\300u\026H\203\304\030\061\300[A\\A]A^A_]\303\017\037D"}, <No data fields>}, <No data fields>}}}
+#13 0x00007f2692814041 in oos_insert_single_page_batch (
+    needed_space=<optimized out>, requests=..., oos_vfid=..., 
+    thread_p=0x7f268e55eff8)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2254
+        err = 0
+        page_ptr = <optimized out>
+        freespace_after = <optimized out>
+        vpid = {pageid = 8834, volid = 0}
+        auto_page_ptr = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0xe}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {
+                  _M_head_impl = 0x2141 <error: Cannot access memory at address 0x2141>}, <No data fields>}, <No data fields>}}}
+        page_was_empty = <optimized out>
+        err = <optimized out>
+        vpid = <optimized out>
+        auto_page_ptr = <optimized out>
+        __PRETTY_FUNCTION__ = "int oos_insert_single_page_batch(THREAD_ENTRY*, const VFID&, cubbase::span<oos_insert_request>, int)"
+        page_ptr = <optimized out>
+        page_was_empty = <optimized out>
+        freespace_after = <optimized out>
+        i = <optimized out>
+        request = <optimized out>
+        src_len = <optimized out>
+        header = <optimized out>
+        oid = <optimized out>
+        identity_stamp = <optimized out>
+#14 oos_insert_many (thread_p=thread_p@entry=0x7f268e55eff8, oos_vfid=..., 
+    requests=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2393
+        needed_space = <optimized out>
+        batch_end = 1
+        batch_size = 1
+        err = <optimized out>
+        max_chunk_size = 16272
+        required_space = <optimized out>
+        page_capacity = 16304
+        pos = 0
+        publication_count = 0
+
+===== RUN 47143556343 : cbrd_26659_oos_read_relations.err =====
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1060 [cub_server] Core dumped in pgbuf_fix_debug at src/base/resource_tracker.hpp:455
+
+==================core.1060==================
+#0  0x00007fc4c556e56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#1  0x00007fc4c5558ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#2  0x0000563a403bf9dc in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+        local_clients_pid = 0x7fc3540b3290
+        i = <optimized out>
+        num_clients = <optimized out>
+        client_pid = <optimized out>
+        __PRETTY_FUNCTION__ = "void abort_handler(int, siginfo_t*, void*)"
+#3  <signal handler called>
+No symbol table info available.
+#4  0x00007fc4c556e56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#5  0x00007fc4c5558ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#6  0x00007fc4c5558db9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+No symbol table info available.
+#7  0x00007fc4c5566c66 in __assert_fail () from /lib64/libc.so.6
+No symbol table info available.
+#8  0x00007fc4c769fcd7 in pgbuf_fix_debug (
+    thread_p=thread_p@entry=0x7fc4c33cca88, vpid=vpid@entry=0x7fc3b27f50c0, 
+    fetch_mode=fetch_mode@entry=NEW_PAGE, 
+    request_mode=request_mode@entry=PGBUF_LATCH_WRITE, 
+    condition=<optimized out>, condition@entry=PGBUF_UNCONDITIONAL_LATCH, 
+    caller_file=caller_file@entry=0x7fc4c7efdba0 "/__w/cubrid/cubrid/cubrid/src/storage/file_manager.c", caller_line=<optimized out>, 
+    caller_func=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/base/resource_tracker.hpp:455
+        hash_anchor = <optimized out>
+        bufptr = <optimized out>
+        pgptr = 0x7fc49a8ec278 ""
+        wait_msecs = <optimized out>
+        pgbuf_hit = <optimized out>
+        holder = <optimized out>
+        watcher = <optimized out>
+        buf_lock_acquired = <optimized out>
+        is_latch_wait = false
+        retry = false
+        had_holder = <optimized out>
+        perf = {is_perf_tracking = false, start_tick = {tc = 140476955996816, 
+            tv = {tv_sec = 140476955996816, tv_usec = 94808489272376}}, 
+          end_tick = {tc = 1, tv = {tv_sec = 1, tv_usec = 140478481694720}}, 
+          start_holder_tick = {tc = 140483136536996, tv = {
+              tv_sec = 140483136536996, tv_usec = 0}}, 
+          perf_page_found = PERF_PAGE_MODE_OLD_IN_BUFFER, 
+          perf_latch_mode = PERF_HOLDER_LATCH_READ, 
+          perf_cond_type = 2994686656, perf_page_type = 32707, tv_diff = {
+            tv_sec = 140479790317568, tv_usec = 0}, lock_wait_time = 0, 
+          holder_wait_time = 72198077103734784, 
+          fix_wait_time = 140483065858696}
+        is_trace_only = <optimized out>
+        maybe_deallocated = <optimized out>
+        __PRETTY_FUNCTION__ = "char* pgbuf_fix_debug(THREAD_ENTRY*, const VPID*, PAGE_FETCH_MODE, PGBUF_LATCH_MODE, PGBUF_LATCH_CONDITION, const char*, int, const char*)"
+        __func__ = "pgbuf_fix_debug"
+#9  0x00007fc4c76151a6 in file_alloc (thread_p=thread_p@entry=0x7fc4c33cca88, 
+    vfid=vfid@entry=0x7fc3b27f516c, 
+    f_init=f_init@entry=0x7fc4c7677810 <oos_vpid_init_new(THREAD_ENTRY*, PAGE_PTR, void*)>, f_init_args=f_init_args@entry=0x7fc3b27f4d64, 
+    vpid_out=vpid_out@entry=0x7fc3b27f50c0, 
+    page_out=page_out@entry=0x7fc3b27f4d78)
+    at /__w/cubrid/cubrid/cubrid/src/storage/file_manager.c:5453
+        page_alloc = <optimized out>
+        vpid_fhead = {pageid = 8832, volid = 0}
+        page_fhead = 0x7fc493ffb0b0 "\347\335\021k"
+        fhead = 0x7fc493ffb0b0
+        tde_algo = TDE_ALGORITHM_NONE
+        is_sysop_started = true
+        undo_log_data_buf = "\200\"\000\000\000\000\000\000\202\"\000\000\000\000\000\000\210\312<\303\304\177\000"
+        undo_log_data = 0x7fc3b27f4c40 "\200\""
+        error_code = 0
+        __PRETTY_FUNCTION__ = "int file_alloc(THREAD_ENTRY*, const VFID*, FILE_INIT_PAGE_FUNC, void*, VPID*, char**)"
+        __func__ = "file_alloc"
+#10 0x00007fc4c767ed62 in oos_file_alloc_new (vpid_out=..., oos_vfid=..., 
+    thread_p=0x7fc4c33cca88)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3157
+        err = 0
+        page_type = PAGE_OOS
+        page = 0x0
+        err = <optimized out>
+        page_type = <optimized out>
+        page = <optimized out>
+        __func__ = "oos_file_alloc_new"
+        __PRETTY_FUNCTION__ = "auto_unfix_page_ptr oos_file_alloc_new(THREAD_ENTRY*, const VFID&, VPID&)"
+#11 oos_alloc_page_with_reclaim (thread_p=0x7fc4c33cca88, oos_vfid=..., 
+    vpid_out=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2131
+        claimed = true
+        err = <optimized out>
+        growth_release = <optimized out>
+        __func__ = "oos_alloc_page_with_reclaim"
+#12 0x00007fc4c7680276 in oos_find_best_page (thread_p=0x7fc4c33cca88, 
+    oos_vfid=..., rec_length=5144, vpid=...)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3302
+        err = <optimized out>
+        idx_badspace = 0
+        try_find = <optimized out>
+        hdr_vpid = {pageid = 8833, volid = 0}
+        hdr_page = 0x7fc49a3d7850 "\001"
+        __func__ = "oos_find_best_page"
+        oos_hdr = 0x7fc49a3d7870
+        total_space = <optimized out>
+        found_page = 0x0
+        result = OOS_FINDSPACE_NOTFOUND
+        __PRETTY_FUNCTION__ = "const auto_unfix_page_ptr oos_find_best_page(THREAD_ENTRY*, const VFID&, int, VPID&)"
+        new_page = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0x2281}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {_M_head_impl = 0x7fc4c7123b2e
+     <fi_test(cubthread::entry*, FI_TEST_CODE, void*, int, char const*, int)+46> "\204\300u\026H\203\304\030\061\300[A\\A]A^A_]\303\017\037D"}, <No data fields>}, <No data fields>}}}
+#13 0x00007fc4c7681361 in oos_insert_single_page_batch (
+    needed_space=<optimized out>, requests=..., oos_vfid=..., 
+    thread_p=0x7fc4c33cca88)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2254
+        err = 0
+        page_ptr = <optimized out>
+        freespace_after = <optimized out>
+        vpid = {pageid = 8834, volid = 0}
+        auto_page_ptr = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0xe}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {
+                  _M_head_impl = 0x2141 <error: Cannot access memory at address 0x2141>}, <No data fields>}, <No data fields>}}}
+        page_was_empty = <optimized out>
+        err = <optimized out>
+        vpid = <optimized out>
+        auto_page_ptr = <optimized out>
+        __PRETTY_FUNCTION__ = "int oos_insert_single_page_batch(THREAD_ENTRY*, const VFID&, cubbase::span<oos_insert_request>, int)"
+        page_ptr = <optimized out>
+        page_was_empty = <optimized out>
+        freespace_after = <optimized out>
+        i = <optimized out>
+        request = <optimized out>
+        src_len = <optimized out>
+        header = <optimized out>
+        oid = <optimized out>
+        identity_stamp = <optimized out>
+#14 oos_insert_many (thread_p=thread_p@entry=0x7fc4c33cca88, oos_vfid=..., 
+    requests=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2393
+        needed_space = <optimized out>
+        batch_end = 1
+        batch_size = 1
+        err = <optimized out>
+        max_chunk_size = 16272
+        required_space = <optimized out>
+        page_capacity = 16304
+        pos = 0
+        publication_count = 0
+
+===== RUN 47168016343 : cbrd_26659_oos_read_relations.err =====
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1060 [cub_server] Core dumped in pgbuf_fix_debug at src/storage/page_buffer.c:2527
+
+==================core.1060==================
+#0  0x00007f50ea11d56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#1  0x00007f50ea107ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#2  0x000055dc08c5b9dc in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+        local_clients_pid = 0x7f4f7c9c6b80
+        i = <optimized out>
+        num_clients = <optimized out>
+        client_pid = <optimized out>
+        __PRETTY_FUNCTION__ = "void abort_handler(int, siginfo_t*, void*)"
+#3  <signal handler called>
+No symbol table info available.
+#4  0x00007f50ea11d56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#5  0x00007f50ea107ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#6  0x00007f50ea107db9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+No symbol table info available.
+#7  0x00007f50ea115c66 in __assert_fail () from /lib64/libc.so.6
+No symbol table info available.
+#8  0x00007f50ec2524bd in pgbuf_fix_debug (
+    thread_p=thread_p@entry=0x7f50e7f7ba88, vpid=vpid@entry=0x7f4fc37f6e40, 
+    fetch_mode=fetch_mode@entry=NEW_PAGE, 
+    request_mode=request_mode@entry=PGBUF_LATCH_WRITE, 
+    condition=<optimized out>, condition@entry=PGBUF_UNCONDITIONAL_LATCH, 
+    caller_file=caller_file@entry=0x7f50ecab28c0 "/__w/cubrid/cubrid/cubrid/src/storage/file_manager.c", caller_line=<optimized out>, 
+    caller_func=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/storage/page_buffer.c:2527
+        hash_anchor = <optimized out>
+        bufptr = <optimized out>
+        pgptr = 0x7f50d150da70 ""
+        wait_msecs = <optimized out>
+        pgbuf_hit = <optimized out>
+        holder = <optimized out>
+        watcher = <optimized out>
+        buf_lock_acquired = <optimized out>
+        is_latch_wait = false
+        retry = false
+        had_holder = <optimized out>
+        perf = {is_perf_tracking = false, start_tick = {tc = 139979373129216, 
+            tv = {tv_sec = 139979373129216, tv_usec = 94403828646968}}, 
+          end_tick = {tc = 1, tv = {tv_sec = 1, tv_usec = 139980550701056}}, 
+          start_holder_tick = {tc = 139985536576580, tv = {
+              tv_sec = 139985536576580, tv_usec = 0}}, 
+          perf_page_found = PERF_PAGE_MODE_OLD_IN_BUFFER, 
+          perf_latch_mode = PERF_HOLDER_LATCH_READ, 
+          perf_cond_type = 3279906880, perf_page_type = 32591, tv_diff = {
+            tv_sec = 139981574111232, tv_usec = 0}, lock_wait_time = 0, 
+          holder_wait_time = 72197579503763456, 
+          fix_wait_time = 139985465883272}
+        is_trace_only = <optimized out>
+        maybe_deallocated = <optimized out>
+        __PRETTY_FUNCTION__ = "char* pgbuf_fix_debug(THREAD_ENTRY*, const VPID*, PAGE_FETCH_MODE, PGBUF_LATCH_MODE, PGBUF_LATCH_CONDITION, const char*, int, const char*)"
+        __func__ = "pgbuf_fix_debug"
+#9  0x00007f50ec1c7426 in file_alloc (thread_p=thread_p@entry=0x7f50e7f7ba88, 
+    vfid=vfid@entry=0x7f4fc37f6eec, 
+    f_init=f_init@entry=0x7f50ec229ec0 <oos_vpid_init_new(THREAD_ENTRY*, PAGE_PTR, void*)>, f_init_args=f_init_args@entry=0x7f4fc37f6ae4, 
+    vpid_out=vpid_out@entry=0x7f4fc37f6e40, 
+    page_out=page_out@entry=0x7f4fc37f6af8)
+    at /__w/cubrid/cubrid/cubrid/src/storage/file_manager.c:5453
+        page_alloc = <optimized out>
+        vpid_fhead = {pageid = 8832, volid = 0}
+        page_fhead = 0x7f50cfa4e4f8 "Q\363\021k"
+        fhead = 0x7f50cfa4e4f8
+        tde_algo = TDE_ALGORITHM_NONE
+        is_sysop_started = true
+        undo_log_data_buf = "\200\"\000\000\000\000\000\000\202\"\000\000\000\000\000\000\210\272\367\347P\177\000"
+        undo_log_data = 0x7f4fc37f69c0 "\200\""
+        error_code = 0
+        __PRETTY_FUNCTION__ = "int file_alloc(THREAD_ENTRY*, const VFID*, FILE_INIT_PAGE_FUNC, void*, VPID*, char**)"
+        __func__ = "file_alloc"
+#10 0x00007f50ec231412 in oos_file_alloc_new (vpid_out=..., oos_vfid=..., 
+    thread_p=0x7f50e7f7ba88)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3157
+        err = 0
+        page_type = PAGE_OOS
+        page = 0x0
+        err = <optimized out>
+        page_type = <optimized out>
+        page = <optimized out>
+        __func__ = "oos_file_alloc_new"
+        __PRETTY_FUNCTION__ = "auto_unfix_page_ptr oos_file_alloc_new(THREAD_ENTRY*, const VFID&, VPID&)"
+#11 oos_alloc_page_with_reclaim (thread_p=0x7f50e7f7ba88, oos_vfid=..., 
+    vpid_out=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2131
+        claimed = true
+        err = <optimized out>
+        growth_release = <optimized out>
+        __func__ = "oos_alloc_page_with_reclaim"
+#12 0x00007f50ec232926 in oos_find_best_page (thread_p=0x7f50e7f7ba88, 
+    oos_vfid=..., rec_length=5144, vpid=...)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3302
+        err = <optimized out>
+        idx_badspace = 0
+        try_find = <optimized out>
+        hdr_vpid = {pageid = 8833, volid = 0}
+        hdr_page = 0x7f50d14e9a28 "\001"
+        __func__ = "oos_find_best_page"
+        oos_hdr = 0x7f50d14e9a48
+        total_space = <optimized out>
+        found_page = 0x0
+        result = OOS_FINDSPACE_NOTFOUND
+        __PRETTY_FUNCTION__ = "const auto_unfix_page_ptr oos_find_best_page(THREAD_ENTRY*, const VFID&, int, VPID&)"
+        new_page = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0x2281}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {_M_head_impl = 0x7f50ebcd2e1e
+     <fi_test(cubthread::entry*, FI_TEST_CODE, void*, int, char const*, int)+46> "\204\300u\026H\203\304\030\061\300[A\\A]A^A_]\303\017\037D"}, <No data fields>}, <No data fields>}}}
+#13 0x00007f50ec233a11 in oos_insert_single_page_batch (
+    needed_space=<optimized out>, requests=..., oos_vfid=..., 
+    thread_p=0x7f50e7f7ba88)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2254
+        err = 0
+        page_ptr = <optimized out>
+        freespace_after = <optimized out>
+        vpid = {pageid = 8834, volid = 0}
+        auto_page_ptr = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0xe}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {
+                  _M_head_impl = 0x2141 <error: Cannot access memory at address 0x2141>}, <No data fields>}, <No data fields>}}}
+        page_was_empty = <optimized out>
+        err = <optimized out>
+        vpid = <optimized out>
+        auto_page_ptr = <optimized out>
+        __PRETTY_FUNCTION__ = "int oos_insert_single_page_batch(THREAD_ENTRY*, const VFID&, cubbase::span<oos_insert_request>, int)"
+        page_ptr = <optimized out>
+        page_was_empty = <optimized out>
+        freespace_after = <optimized out>
+        i = <optimized out>
+        request = <optimized out>
+        src_len = <optimized out>
+        header = <optimized out>
+        oid = <optimized out>
+        identity_stamp = <optimized out>
+#14 oos_insert_many (thread_p=thread_p@entry=0x7f50e7f7ba88, oos_vfid=..., 
+    requests=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2393
+        needed_space = <optimized out>
+        batch_end = 1
+        batch_size = 1
+        err = <optimized out>
+        max_chunk_size = 16272
+        required_space = <optimized out>
+        page_capacity = 16304
+        pos = 0
+        publication_count = 0
+
+===== RUN 47325303149 : cbrd_26659_oos_read_relations.err =====
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1060 [cub_server] Core dumped in pgbuf_fix_debug at src/storage/page_buffer.c:6142
+
+==================core.1060==================
+#0  0x00007f6ad5e4556f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#1  0x00007f6ad5e2fee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#2  0x0000558586fa89dc in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+        local_clients_pid = 0x7f697a735560
+        i = <optimized out>
+        num_clients = <optimized out>
+        client_pid = <optimized out>
+        __PRETTY_FUNCTION__ = "void abort_handler(int, siginfo_t*, void*)"
+#3  <signal handler called>
+No symbol table info available.
+#4  0x00007f6ad5e4556f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#5  0x00007f6ad5e2fee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#6  0x00007f6ad5e2fdb9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+No symbol table info available.
+#7  0x00007f6ad5e3dc66 in __assert_fail () from /lib64/libc.so.6
+No symbol table info available.
+#8  0x00007f6ad7f98160 in pgbuf_fix_debug (
+    thread_p=thread_p@entry=0x7f6ad3ca4158, vpid=vpid@entry=0x7f69ae7f5050, 
+    fetch_mode=fetch_mode@entry=NEW_PAGE, 
+    request_mode=request_mode@entry=PGBUF_LATCH_WRITE, 
+    condition=<optimized out>, condition@entry=PGBUF_UNCONDITIONAL_LATCH, 
+    caller_file=caller_file@entry=0x7f6ad87ecee0 "/__w/cubrid/cubrid/cubrid/src/storage/file_manager.c", caller_line=<optimized out>, 
+    caller_func=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/storage/page_buffer.c:6142
+        hash_anchor = <optimized out>
+        bufptr = 0x7f6ad24c0cb0
+        pgptr = 0x7f6ac9be2808 ""
+        wait_msecs = <optimized out>
+        pgbuf_hit = <optimized out>
+        holder = <optimized out>
+        watcher = <optimized out>
+        buf_lock_acquired = <optimized out>
+        is_latch_wait = false
+        retry = false
+        had_holder = <optimized out>
+        perf = {is_perf_tracking = false, start_tick = {tc = 140090963346032, 
+            tv = {tv_sec = 140090963346032, tv_usec = 94032285726664}}, 
+          end_tick = {tc = 1, tv = {tv_sec = 1, tv_usec = 140091867529216}}, 
+          start_holder_tick = {tc = 140096867324532, tv = {
+              tv_sec = 140096867324532, tv_usec = 0}}, 
+          perf_page_found = PERF_PAGE_MODE_OLD_IN_BUFFER, 
+          perf_latch_mode = PERF_HOLDER_LATCH_READ, 
+          perf_cond_type = 2927577664, perf_page_type = 32617, tv_diff = {
+            tv_sec = 140093243260928, tv_usec = 0}, lock_wait_time = 0, 
+          holder_wait_time = 72197690834419712, 
+          fix_wait_time = 140096796508504}
+        is_trace_only = <optimized out>
+        maybe_deallocated = <optimized out>
+        __PRETTY_FUNCTION__ = "char* pgbuf_fix_debug(THREAD_ENTRY*, const VPID*, PAGE_FETCH_MODE, PGBUF_LATCH_MODE, PGBUF_LATCH_CONDITION, const char*, int, const char*)"
+        __func__ = "pgbuf_fix_debug"
+#9  0x00007f6ad7f0baa6 in file_alloc (thread_p=thread_p@entry=0x7f6ad3ca4158, 
+    vfid=vfid@entry=0x7f69ae7f50fc, 
+    f_init=f_init@entry=0x7f6ad7f6fbc0 <oos_vpid_init_new(THREAD_ENTRY*, PAGE_PTR, void*)>, f_init_args=f_init_args@entry=0x7f69ae7f4ce4, 
+    vpid_out=vpid_out@entry=0x7f69ae7f5050, 
+    page_out=page_out@entry=0x7f69ae7f4cf8)
+    at /__w/cubrid/cubrid/cubrid/src/storage/file_manager.c:5453
+        page_alloc = <optimized out>
+        vpid_fhead = {pageid = 8832, volid = 0}
+        page_fhead = 0x7f6ac56a5da0 "\251\361\022k"
+        fhead = 0x7f6ac56a5da0
+        tde_algo = TDE_ALGORITHM_NONE
+        is_sysop_started = true
+        undo_log_data_buf = "\200\"\000\000\000\000\000\000\202\"\000\000\000\000\000\000XA\312\323j\177\000"
+        undo_log_data = 0x7f69ae7f4bc0 "\200\""
+        error_code = 0
+        __PRETTY_FUNCTION__ = "int file_alloc(THREAD_ENTRY*, const VFID*, FILE_INIT_PAGE_FUNC, void*, VPID*, char**)"
+        __func__ = "file_alloc"
+#10 0x00007f6ad7f77142 in oos_file_alloc_new (vpid_out=..., oos_vfid=..., 
+    thread_p=0x7f6ad3ca4158)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3168
+        err = 0
+        page_type = PAGE_OOS
+        page = 0x0
+        err = <optimized out>
+        page_type = <optimized out>
+        page = <optimized out>
+        __func__ = "oos_file_alloc_new"
+        __PRETTY_FUNCTION__ = "auto_unfix_page_ptr oos_file_alloc_new(THREAD_ENTRY*, const VFID&, VPID&)"
+#11 oos_alloc_page_with_reclaim (thread_p=0x7f6ad3ca4158, oos_vfid=..., 
+    vpid_out=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2131
+        claimed = true
+        err = <optimized out>
+        growth_release = <optimized out>
+        __func__ = "oos_alloc_page_with_reclaim"
+#12 0x00007f6ad7f78656 in oos_find_best_page (thread_p=0x7f6ad3ca4158, 
+    oos_vfid=..., rec_length=5144, vpid=...)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3313
+        err = <optimized out>
+        idx_badspace = 0
+        try_find = <optimized out>
+        hdr_vpid = {pageid = 8833, volid = 0}
+        hdr_page = 0x7f6acb76df18 "\001"
+        __func__ = "oos_find_best_page"
+        oos_hdr = 0x7f6acb76df38
+        total_space = <optimized out>
+        found_page = 0x0
+        result = OOS_FINDSPACE_NOTFOUND
+        __PRETTY_FUNCTION__ = "const auto_unfix_page_ptr oos_find_best_page(THREAD_ENTRY*, const VFID&, int, VPID&)"
+        new_page = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0x2281}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {_M_head_impl = 0x7f6ad7b55b0d
+     <cubpl::session::is_thread_involved(std::thread::id)+125> "H\203\304\b\211\330[A\\A]A^A_]\303f\220\273\001"}, <No data fields>}, <No data fields>}}}
+#13 0x00007f6ad7f797f9 in oos_insert_single_page_batch (
+    needed_space=<optimized out>, requests=..., oos_vfid=..., 
+    thread_p=0x7f6ad3ca4158)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2257
+        err = 0
+        page_ptr = <optimized out>
+        freespace_after = <optimized out>
+        vpid = {pageid = 8834, volid = 0}
+        auto_page_ptr = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0xe}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {
+                  _M_head_impl = 0x2141 <error: Cannot access memory at address 0x2141>}, <No data fields>}, <No data fields>}}}
+        page_was_empty = <optimized out>
+        err = <optimized out>
+        vpid = <optimized out>
+        auto_page_ptr = <optimized out>
+        __PRETTY_FUNCTION__ = "int oos_insert_single_page_batch(THREAD_ENTRY*, const VFID&, cubbase::span<oos_insert_request>, int)"
+        page_ptr = <optimized out>
+        page_was_empty = <optimized out>
+        freespace_after = <optimized out>
+        i = <optimized out>
+        request = <optimized out>
+        src_len = <optimized out>
+        header = <optimized out>
+        oid = <optimized out>
+        identity_stamp = <optimized out>
+        log_lsa = <optimized out>
+#14 oos_insert_many (thread_p=thread_p@entry=0x7f6ad3ca4158, oos_vfid=..., 
+    requests=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2398
+        needed_space = <optimized out>
+        batch_end = 1
+        batch_size = 1
+        err = <optimized out>
+        max_chunk_size = 16272
+        required_space = <optimized out>
+        page_capacity = 16304
+        pos = 0
+
+===== RUN 47535952846 : cbrd_26659_oos_read_relations.err =====
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1061 [cub_server] Core dumped in pgbuf_fix_debug at src/storage/page_buffer.c:2527
+
+==================core.1061==================
+#0  0x00007f361ab8456f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#1  0x00007f361ab6eee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#2  0x000055d5dbd779dc in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+        local_clients_pid = 0x7f34ba1a37b0
+        i = <optimized out>
+        num_clients = <optimized out>
+        client_pid = <optimized out>
+        __PRETTY_FUNCTION__ = "void abort_handler(int, siginfo_t*, void*)"
+#3  <signal handler called>
+No symbol table info available.
+#4  0x00007f361ab8456f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#5  0x00007f361ab6eee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#6  0x00007f361ab6edb9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+No symbol table info available.
+#7  0x00007f361ab7cc66 in __assert_fail () from /lib64/libc.so.6
+No symbol table info available.
+#8  0x00007f361ccce14d in pgbuf_fix_debug (
+    thread_p=thread_p@entry=0x7f36189e3568, vpid=vpid@entry=0x7f34f57f30c0, 
+    fetch_mode=fetch_mode@entry=NEW_PAGE, 
+    request_mode=request_mode@entry=PGBUF_LATCH_WRITE, 
+    condition=<optimized out>, condition@entry=PGBUF_UNCONDITIONAL_LATCH, 
+    caller_file=caller_file@entry=0x7f361d51d4e0 "/__w/cubrid/cubrid/cubrid/src/storage/file_manager.c", caller_line=<optimized out>, 
+    caller_func=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/storage/page_buffer.c:2527
+        hash_anchor = <optimized out>
+        bufptr = <optimized out>
+        pgptr = 0x7f360d091168 ""
+        wait_msecs = <optimized out>
+        pgbuf_hit = <optimized out>
+        holder = <optimized out>
+        watcher = <optimized out>
+        buf_lock_acquired = <optimized out>
+        is_latch_wait = false
+        retry = false
+        had_holder = <optimized out>
+        perf = {is_perf_tracking = false, start_tick = {tc = 139864420158736, 
+            tv = {tv_sec = 139864420158736, tv_usec = 94377332474936}}, 
+          end_tick = {tc = 1, tv = {tv_sec = 1, tv_usec = 139865425444864}}, 
+          start_holder_tick = {tc = 139870388758740, tv = {
+              tv_sec = 139870388758740, tv_usec = 0}}, 
+          perf_page_found = PERF_PAGE_MODE_OLD_IN_BUFFER, 
+          perf_latch_mode = PERF_HOLDER_LATCH_READ, 
+          perf_cond_type = 4118751936, perf_page_type = 32564, tv_diff = {
+            tv_sec = 139869904961536, tv_usec = 0}, lock_wait_time = 0, 
+          holder_wait_time = 72197464355897344, 
+          fix_wait_time = 139870317983080}
+        is_trace_only = <optimized out>
+        maybe_deallocated = <optimized out>
+        __PRETTY_FUNCTION__ = "char* pgbuf_fix_debug(THREAD_ENTRY*, const VPID*, PAGE_FETCH_MODE, PGBUF_LATCH_MODE, PGBUF_LATCH_CONDITION, const char*, int, const char*)"
+        __func__ = "pgbuf_fix_debug"
+#9  0x00007f361cc430b6 in file_alloc (thread_p=thread_p@entry=0x7f36189e3568, 
+    vfid=vfid@entry=0x7f34f57f316c, 
+    f_init=f_init@entry=0x7f361cca5b50 <oos_vpid_init_new(THREAD_ENTRY*, PAGE_PTR, void*)>, f_init_args=f_init_args@entry=0x7f34f57f2d64, 
+    vpid_out=vpid_out@entry=0x7f34f57f30c0, 
+    page_out=page_out@entry=0x7f34f57f2d78)
+    at /__w/cubrid/cubrid/cubrid/src/storage/file_manager.c:5453
+        page_alloc = <optimized out>
+        vpid_fhead = {pageid = 8832, volid = 0}
+        page_fhead = 0x7f360dd8eb60 "\222G\024k"
+        fhead = 0x7f360dd8eb60
+        tde_algo = TDE_ALGORITHM_NONE
+        is_sysop_started = true
+        undo_log_data_buf = "\200\"\000\000\000\000\000\000\202\"\000\000\000\000\000\000h5\236\030\066\177\000"
+        undo_log_data = 0x7f34f57f2c40 "\200\""
+        error_code = 0
+        __PRETTY_FUNCTION__ = "int file_alloc(THREAD_ENTRY*, const VFID*, FILE_INIT_PAGE_FUNC, void*, VPID*, char**)"
+        __func__ = "file_alloc"
+#10 0x00007f361ccad0a2 in oos_file_alloc_new (vpid_out=..., oos_vfid=..., 
+    thread_p=0x7f36189e3568)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3157
+        err = 0
+        page_type = PAGE_OOS
+        page = 0x0
+        err = <optimized out>
+        page_type = <optimized out>
+        page = <optimized out>
+        __func__ = "oos_file_alloc_new"
+        __PRETTY_FUNCTION__ = "auto_unfix_page_ptr oos_file_alloc_new(THREAD_ENTRY*, const VFID&, VPID&)"
+#11 oos_alloc_page_with_reclaim (thread_p=0x7f36189e3568, oos_vfid=..., 
+    vpid_out=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2131
+        claimed = true
+        err = <optimized out>
+        growth_release = <optimized out>
+        __func__ = "oos_alloc_page_with_reclaim"
+#12 0x00007f361ccae5b6 in oos_find_best_page (thread_p=0x7f36189e3568, 
+    oos_vfid=..., rec_length=5144, vpid=...)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3302
+        err = <optimized out>
+        idx_badspace = 0
+        try_find = <optimized out>
+        hdr_vpid = {pageid = 8833, volid = 0}
+        hdr_page = 0x7f360e723e88 "\001"
+        __func__ = "oos_find_best_page"
+        oos_hdr = 0x7f360e723ea8
+        total_space = <optimized out>
+        found_page = 0x0
+        result = OOS_FINDSPACE_NOTFOUND
+        __PRETTY_FUNCTION__ = "const auto_unfix_page_ptr oos_find_best_page(THREAD_ENTRY*, const VFID&, int, VPID&)"
+        new_page = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0x2281}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {_M_head_impl = 0x7f361c7384fe
+     <fi_test(cubthread::entry*, FI_TEST_CODE, void*, int, char const*, int)+46> "\204\300u\026H\203\304\030\061\300[A\\A]A^A_]\303\017\037D"}, <No data fields>}, <No data fields>}}}
+#13 0x00007f361ccaf6a1 in oos_insert_single_page_batch (
+    needed_space=<optimized out>, requests=..., oos_vfid=..., 
+    thread_p=0x7f36189e3568)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2254
+        err = 0
+        page_ptr = <optimized out>
+        freespace_after = <optimized out>
+        vpid = {pageid = 8834, volid = 0}
+        auto_page_ptr = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0xe}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {
+                  _M_head_impl = 0x2141 <error: Cannot access memory at address 0x2141>}, <No data fields>}, <No data fields>}}}
+        page_was_empty = <optimized out>
+        err = <optimized out>
+        vpid = <optimized out>
+        auto_page_ptr = <optimized out>
+        __PRETTY_FUNCTION__ = "int oos_insert_single_page_batch(THREAD_ENTRY*, const VFID&, cubbase::span<oos_insert_request>, int)"
+        page_ptr = <optimized out>
+        page_was_empty = <optimized out>
+        freespace_after = <optimized out>
+        i = <optimized out>
+        request = <optimized out>
+        src_len = <optimized out>
+        header = <optimized out>
+        oid = <optimized out>
+        identity_stamp = <optimized out>
+#14 oos_insert_many (thread_p=thread_p@entry=0x7f36189e3568, oos_vfid=..., 
+    requests=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2393
+        needed_space = <optimized out>
+        batch_end = 1
+        batch_size = 1
+        err = <optimized out>
+        max_chunk_size = 16272
+        required_space = <optimized out>
+        page_capacity = 16304
+        pos = 0
+        publication_count = 0
+
+===== RUN 47749491440 : cbrd_26659_oos_read_relations.err =====
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1061 [cub_server] Core dumped in pgbuf_fix_debug at src/storage/page_buffer.c:7137
+
+==================core.1061==================
+#0  0x00007f420ab8156f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#1  0x00007f420ab6bee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#2  0x00005625f74609dc in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+        local_clients_pid = 0x7f40b05b7580
+        i = <optimized out>
+        num_clients = <optimized out>
+        client_pid = <optimized out>
+        __PRETTY_FUNCTION__ = "void abort_handler(int, siginfo_t*, void*)"
+#3  <signal handler called>
+No symbol table info available.
+#4  0x00007f420ab8156f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#5  0x00007f420ab6bee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#6  0x00007f420ab6bdb9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+No symbol table info available.
+#7  0x00007f420ab79c66 in __assert_fail () from /lib64/libc.so.6
+No symbol table info available.
+#8  0x00007f420ccd1f6e in pgbuf_fix_debug (
+    thread_p=thread_p@entry=0x7f42089e0568, vpid=vpid@entry=0x7f40ecff2050, 
+    fetch_mode=fetch_mode@entry=NEW_PAGE, 
+    request_mode=request_mode@entry=PGBUF_LATCH_WRITE, 
+    condition=<optimized out>, condition@entry=PGBUF_UNCONDITIONAL_LATCH, 
+    caller_file=caller_file@entry=0x7f420d523f00 "/__w/cubrid/cubrid/cubrid/src/storage/file_manager.c", caller_line=<optimized out>, 
+    caller_func=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/storage/page_buffer.c:7137
+        hash_anchor = <optimized out>
+        bufptr = <optimized out>
+        pgptr = 0x7f41d83fb8b0 ""
+        wait_msecs = <optimized out>
+        pgbuf_hit = <optimized out>
+        holder = <optimized out>
+        watcher = <optimized out>
+        buf_lock_acquired = <optimized out>
+        is_latch_wait = false
+        retry = false
+        had_holder = <optimized out>
+        perf = {is_perf_tracking = false, start_tick = {tc = 139915831165584, 
+            tv = {tv_sec = 139915831165584, tv_usec = 94721380706184}}, 
+          end_tick = {tc = 1, tv = {tv_sec = 1, tv_usec = 139916814057472}}, 
+          start_holder_tick = {tc = 139921659951732, tv = {
+              tv_sec = 139921659951732, tv_usec = 0}}, 
+          perf_page_found = PERF_PAGE_MODE_OLD_IN_BUFFER, 
+          perf_latch_mode = PERF_HOLDER_LATCH_READ, 
+          perf_cond_type = 3976141392, perf_page_type = 32576, tv_diff = {
+            tv_sec = 139921444569088, tv_usec = 0}, lock_wait_time = 0, 
+          holder_wait_time = 72197515627069440, 
+          fix_wait_time = 139921589142888}
+        is_trace_only = <optimized out>
+        maybe_deallocated = <optimized out>
+        __PRETTY_FUNCTION__ = "char* pgbuf_fix_debug(THREAD_ENTRY*, const VPID*, PAGE_FETCH_MODE, PGBUF_LATCH_MODE, PGBUF_LATCH_CONDITION, const char*, int, const char*)"
+        __func__ = "pgbuf_fix_debug"
+#9  0x00007f420cc47376 in file_alloc (thread_p=thread_p@entry=0x7f42089e0568, 
+    vfid=vfid@entry=0x7f40ecff20fc, 
+    f_init=f_init@entry=0x7f420ccaa240 <oos_vpid_init_new(THREAD_ENTRY*, PAGE_PTR, void*)>, f_init_args=f_init_args@entry=0x7f40ecff1cf4, 
+    vpid_out=vpid_out@entry=0x7f40ecff2050, 
+    page_out=page_out@entry=0x7f40ecff1d08)
+    at /__w/cubrid/cubrid/cubrid/src/storage/file_manager.c:5453
+        page_alloc = <optimized out>
+        vpid_fhead = {pageid = 8832, volid = 0}
+        page_fhead = 0x7f41d83cf858 "\243f\026k"
+        fhead = 0x7f41d83cf858
+        tde_algo = TDE_ALGORITHM_NONE
+        is_sysop_started = true
+        undo_log_data_buf = "\200\"\000\000\000\000\000\000\202\"\000\000\000\000\000\000h\005\236\bB\177\000"
+        undo_log_data = 0x7f40ecff1bd0 "\200\""
+        error_code = 0
+        __PRETTY_FUNCTION__ = "int file_alloc(THREAD_ENTRY*, const VFID*, FILE_INIT_PAGE_FUNC, void*, VPID*, char**)"
+        __func__ = "file_alloc"
+#10 0x00007f420ccb1792 in oos_file_alloc_new (vpid_out=..., oos_vfid=..., 
+    thread_p=0x7f42089e0568)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3157
+        err = 0
+        page_type = PAGE_OOS
+        page = 0x0
+        err = <optimized out>
+        page_type = <optimized out>
+        page = <optimized out>
+        __func__ = "oos_file_alloc_new"
+        __PRETTY_FUNCTION__ = "auto_unfix_page_ptr oos_file_alloc_new(THREAD_ENTRY*, const VFID&, VPID&)"
+#11 oos_alloc_page_with_reclaim (thread_p=0x7f42089e0568, oos_vfid=..., 
+    vpid_out=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2131
+        claimed = true
+        err = <optimized out>
+        growth_release = <optimized out>
+        __func__ = "oos_alloc_page_with_reclaim"
+#12 0x00007f420ccb2ca6 in oos_find_best_page (thread_p=0x7f42089e0568, 
+    oos_vfid=..., rec_length=5144, vpid=...)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3302
+        err = <optimized out>
+        idx_badspace = 0
+        try_find = <optimized out>
+        hdr_vpid = {pageid = 8833, volid = 0}
+        hdr_page = 0x7f41d83d3860 "\001"
+        __func__ = "oos_find_best_page"
+        oos_hdr = 0x7f41d83d3880
+        total_space = <optimized out>
+        found_page = 0x0
+        result = OOS_FINDSPACE_NOTFOUND
+        __PRETTY_FUNCTION__ = "const auto_unfix_page_ptr oos_find_best_page(THREAD_ENTRY*, const VFID&, int, VPID&)"
+        new_page = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0x2281}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {_M_head_impl = 0x7f420c7380de
+     <fi_test(cubthread::entry*, FI_TEST_CODE, void*, int, char const*, int)+46> "\204\300u\026H\203\304\030\061\300[A\\A]A^A_]\303\017\037D"}, <No data fields>}, <No data fields>}}}
+#13 0x00007f420ccb3d91 in oos_insert_single_page_batch (
+    needed_space=<optimized out>, requests=..., oos_vfid=..., 
+    thread_p=0x7f42089e0568)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2254
+        err = 0
+        page_ptr = <optimized out>
+        freespace_after = <optimized out>
+        vpid = {pageid = 8834, volid = 0}
+        auto_page_ptr = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0xe}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {
+                  _M_head_impl = 0x2141 <error: Cannot access memory at address 0x2141>}, <No data fields>}, <No data fields>}}}
+        page_was_empty = <optimized out>
+        err = <optimized out>
+        vpid = <optimized out>
+        auto_page_ptr = <optimized out>
+        __PRETTY_FUNCTION__ = "int oos_insert_single_page_batch(THREAD_ENTRY*, const VFID&, cubbase::span<oos_insert_request>, int)"
+        page_ptr = <optimized out>
+        page_was_empty = <optimized out>
+        freespace_after = <optimized out>
+        i = <optimized out>
+        request = <optimized out>
+        src_len = <optimized out>
+        header = <optimized out>
+        oid = <optimized out>
+        identity_stamp = <optimized out>
+#14 oos_insert_many (thread_p=thread_p@entry=0x7f42089e0568, oos_vfid=..., 
+    requests=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2393
+        needed_space = <optimized out>
+        batch_end = 1
+        batch_size = 1
+        err = <optimized out>
+        max_chunk_size = 16272
+        required_space = <optimized out>
+        page_capacity = 16304
+        pos = 0
+        publication_count = 0
+
+===== RUN 47762833340 : cbrd_26659_oos_read_relations.err =====
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1060 [cub_server] Core dumped in pgbuf_fix_debug at src/storage/page_buffer.c:7172
+
+==================core.1060==================
+#0  0x00007fc52f1dd56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#1  0x00007fc52f1c7ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#2  0x000056172f6339dc in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+        local_clients_pid = 0x7fc3c8ce0900
+        i = <optimized out>
+        num_clients = <optimized out>
+        client_pid = <optimized out>
+        __PRETTY_FUNCTION__ = "void abort_handler(int, siginfo_t*, void*)"
+#3  <signal handler called>
+No symbol table info available.
+#4  0x00007fc52f1dd56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#5  0x00007fc52f1c7ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#6  0x00007fc52f1c7db9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+No symbol table info available.
+#7  0x00007fc52f1d5c66 in __assert_fail () from /lib64/libc.so.6
+No symbol table info available.
+#8  0x00007fc53132df7e in pgbuf_fix_debug (
+    thread_p=thread_p@entry=0x7fc52d03bff8, vpid=vpid@entry=0x7fc4097f3050, 
+    fetch_mode=fetch_mode@entry=NEW_PAGE, 
+    request_mode=request_mode@entry=PGBUF_LATCH_WRITE, 
+    condition=<optimized out>, condition@entry=PGBUF_UNCONDITIONAL_LATCH, 
+    caller_file=caller_file@entry=0x7fc531b7ff20 "/__w/cubrid/cubrid/cubrid/src/storage/file_manager.c", caller_line=<optimized out>, 
+    caller_func=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/storage/page_buffer.c:7172
+        hash_anchor = <optimized out>
+        bufptr = <optimized out>
+        pgptr = 0x7fc527080a40 ""
+        wait_msecs = <optimized out>
+        pgbuf_hit = <optimized out>
+        holder = <optimized out>
+        watcher = <optimized out>
+        buf_lock_acquired = <optimized out>
+        is_latch_wait = false
+        retry = false
+        had_holder = <optimized out>
+        perf = {is_perf_tracking = false, start_tick = {tc = 140478871607104, 
+            tv = {tv_sec = 140478871607104, tv_usec = 94657883629448}}, 
+          end_tick = {tc = 1, tv = {tv_sec = 1, tv_usec = 140479941312512}}, 
+          start_holder_tick = {tc = 140484911315620, tv = {
+              tv_sec = 140484911315620, tv_usec = 0}}, 
+          perf_page_found = PERF_PAGE_MODE_OLD_IN_BUFFER, 
+          perf_latch_mode = PERF_HOLDER_LATCH_READ, 
+          perf_cond_type = 159328848, perf_page_type = 32708, tv_diff = {
+            tv_sec = 140484085284864, tv_usec = 0}, lock_wait_time = 0, 
+          holder_wait_time = 72198078878384128, 
+          fix_wait_time = 140484840505336}
+        is_trace_only = <optimized out>
+        maybe_deallocated = <optimized out>
+        __PRETTY_FUNCTION__ = "char* pgbuf_fix_debug(THREAD_ENTRY*, const VPID*, PAGE_FETCH_MODE, PGBUF_LATCH_MODE, PGBUF_LATCH_CONDITION, const char*, int, const char*)"
+        __func__ = "pgbuf_fix_debug"
+#9  0x00007fc5312a3356 in file_alloc (thread_p=thread_p@entry=0x7fc52d03bff8, 
+    vfid=vfid@entry=0x7fc4097f30fc, 
+    f_init=f_init@entry=0x7fc531306220 <oos_vpid_init_new(THREAD_ENTRY*, PAGE_PTR, void*)>, f_init_args=f_init_args@entry=0x7fc4097f2cf4, 
+    vpid_out=vpid_out@entry=0x7fc4097f3050, 
+    page_out=page_out@entry=0x7fc4097f2d08)
+    at /__w/cubrid/cubrid/cubrid/src/storage/file_manager.c:5453
+        page_alloc = <optimized out>
+        vpid_fhead = {pageid = 8832, volid = 0}
+        page_fhead = 0x7fc5272ecf18 "\370z\026k"
+        fhead = 0x7fc5272ecf18
+        tde_algo = TDE_ALGORITHM_NONE
+        is_sysop_started = true
+        undo_log_data_buf = "\200\"\000\000\000\000\000\000\202\"\000\000\000\000\000\000\370\277\003-\305\177\000"
+        undo_log_data = 0x7fc4097f2bd0 "\200\""
+        error_code = 0
+        __PRETTY_FUNCTION__ = "int file_alloc(THREAD_ENTRY*, const VFID*, FILE_INIT_PAGE_FUNC, void*, VPID*, char**)"
+        __func__ = "file_alloc"
+#10 0x00007fc53130d772 in oos_file_alloc_new (vpid_out=..., oos_vfid=..., 
+    thread_p=0x7fc52d03bff8)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3157
+        err = 0
+        page_type = PAGE_OOS
+        page = 0x0
+        err = <optimized out>
+        page_type = <optimized out>
+        page = <optimized out>
+        __func__ = "oos_file_alloc_new"
+        __PRETTY_FUNCTION__ = "auto_unfix_page_ptr oos_file_alloc_new(THREAD_ENTRY*, const VFID&, VPID&)"
+#11 oos_alloc_page_with_reclaim (thread_p=0x7fc52d03bff8, oos_vfid=..., 
+    vpid_out=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2131
+        claimed = true
+        err = <optimized out>
+        growth_release = <optimized out>
+        __func__ = "oos_alloc_page_with_reclaim"
+#12 0x00007fc53130ec86 in oos_find_best_page (thread_p=0x7fc52d03bff8, 
+    oos_vfid=..., rec_length=5144, vpid=...)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3302
+        err = <optimized out>
+        idx_badspace = 0
+        try_find = <optimized out>
+        hdr_vpid = {pageid = 8833, volid = 0}
+        hdr_page = 0x7fc5272e8f10 "\001"
+        __func__ = "oos_find_best_page"
+        oos_hdr = 0x7fc5272e8f30
+        total_space = <optimized out>
+        found_page = 0x0
+        result = OOS_FINDSPACE_NOTFOUND
+        __PRETTY_FUNCTION__ = "const auto_unfix_page_ptr oos_find_best_page(THREAD_ENTRY*, const VFID&, int, VPID&)"
+        new_page = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0x2281}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {_M_head_impl = 0x7fc530d940ae
+     <fi_test(cubthread::entry*, FI_TEST_CODE, void*, int, char const*, int)+46> "\204\300u\026H\203\304\030\061\300[A\\A]A^A_]\303\017\037D"}, <No data fields>}, <No data fields>}}}
+#13 0x00007fc53130fd71 in oos_insert_single_page_batch (
+    needed_space=<optimized out>, requests=..., oos_vfid=..., 
+    thread_p=0x7fc52d03bff8)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2254
+        err = 0
+        page_ptr = <optimized out>
+        freespace_after = <optimized out>
+        vpid = {pageid = 8834, volid = 0}
+        auto_page_ptr = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0xe}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {
+                  _M_head_impl = 0x2141 <error: Cannot access memory at address 0x2141>}, <No data fields>}, <No data fields>}}}
+        page_was_empty = <optimized out>
+        err = <optimized out>
+        vpid = <optimized out>
+        auto_page_ptr = <optimized out>
+        __PRETTY_FUNCTION__ = "int oos_insert_single_page_batch(THREAD_ENTRY*, const VFID&, cubbase::span<oos_insert_request>, int)"
+        page_ptr = <optimized out>
+        page_was_empty = <optimized out>
+        freespace_after = <optimized out>
+        i = <optimized out>
+        request = <optimized out>
+        src_len = <optimized out>
+        header = <optimized out>
+        oid = <optimized out>
+        identity_stamp = <optimized out>
+#14 oos_insert_many (thread_p=thread_p@entry=0x7fc52d03bff8, oos_vfid=..., 
+    requests=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2393
+        needed_space = <optimized out>
+        batch_end = 1
+        batch_size = 1
+        err = <optimized out>
+        max_chunk_size = 16272
+        required_space = <optimized out>
+        page_capacity = 16304
+        pos = 0
+        publication_count = 0
+
+===== RUN 47806017580 : cbrd_26659_oos_fk_actions.err =====
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1061 [cub_server] Core dumped in pgbuf_fix_debug at src/storage/page_buffer.c:7172
+
+==================core.1061==================
+#0  0x00007fdbe904e56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#1  0x00007fdbe9038ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#2  0x000055c2ead3d9dc in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+        local_clients_pid = 0x7fdac1647040
+        i = <optimized out>
+        num_clients = <optimized out>
+        client_pid = <optimized out>
+        __PRETTY_FUNCTION__ = "void abort_handler(int, siginfo_t*, void*)"
+#3  <signal handler called>
+No symbol table info available.
+#4  0x00007fdbe904e56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#5  0x00007fdbe9038ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#6  0x00007fdbe9038db9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+No symbol table info available.
+#7  0x00007fdbe9046c66 in __assert_fail () from /lib64/libc.so.6
+No symbol table info available.
+#8  0x00007fdbeb19eede in pgbuf_fix_debug (
+    thread_p=thread_p@entry=0x7fdbe6ead568, vpid=vpid@entry=0x7fdacb7f7050, 
+    fetch_mode=fetch_mode@entry=NEW_PAGE, 
+    request_mode=request_mode@entry=PGBUF_LATCH_WRITE, 
+    condition=<optimized out>, condition@entry=PGBUF_UNCONDITIONAL_LATCH, 
+    caller_file=caller_file@entry=0x7fdbeb9f0f20 "/__w/cubrid/cubrid/cubrid/src/storage/file_manager.c", caller_line=<optimized out>, 
+    caller_func=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/storage/page_buffer.c:7172
+        hash_anchor = <optimized out>
+        bufptr = <optimized out>
+        pgptr = 0x7fdbd2d30ab0 ""
+        wait_msecs = <optimized out>
+        pgbuf_hit = <optimized out>
+        holder = <optimized out>
+        watcher = <optimized out>
+        buf_lock_acquired = <optimized out>
+        is_latch_wait = false
+        retry = false
+        had_holder = <optimized out>
+        perf = {is_perf_tracking = false, start_tick = {tc = 140577524065824, 
+            tv = {tv_sec = 140577524065824, tv_usec = 94295977817992}}, 
+          end_tick = {tc = 1, tv = {tv_sec = 1, tv_usec = 140577685372928}}, 
+          start_holder_tick = {tc = 140582519523844, tv = {
+              tv_sec = 140582519523844, tv_usec = 0}}, 
+          perf_page_found = PERF_PAGE_MODE_OLD_IN_BUFFER, 
+          perf_latch_mode = PERF_HOLDER_LATCH_READ, 
+          perf_cond_type = 3414125136, perf_page_type = 32730, tv_diff = {
+            tv_sec = 140578574565376, tv_usec = 0}, lock_wait_time = 0, 
+          holder_wait_time = 72198176486588416, 
+          fix_wait_time = 140582448715112}
+        is_trace_only = <optimized out>
+        maybe_deallocated = <optimized out>
+        __PRETTY_FUNCTION__ = "char* pgbuf_fix_debug(THREAD_ENTRY*, const VPID*, PAGE_FETCH_MODE, PGBUF_LATCH_MODE, PGBUF_LATCH_CONDITION, const char*, int, const char*)"
+        __func__ = "pgbuf_fix_debug"
+#9  0x00007fdbeb1142b6 in file_alloc (thread_p=thread_p@entry=0x7fdbe6ead568, 
+    vfid=vfid@entry=0x7fdacb7f70fc, 
+    f_init=f_init@entry=0x7fdbeb177180 <oos_vpid_init_new(THREAD_ENTRY*, PAGE_PTR, void*)>, f_init_args=f_init_args@entry=0x7fdacb7f6cf4, 
+    vpid_out=vpid_out@entry=0x7fdacb7f7050, 
+    page_out=page_out@entry=0x7fdacb7f6d08)
+    at /__w/cubrid/cubrid/cubrid/src/storage/file_manager.c:5453
+        page_alloc = <optimized out>
+        vpid_fhead = {pageid = 8512, volid = 0}
+        page_fhead = 0x7fdbb821f4f8 "\302\327\026k"
+        fhead = 0x7fdbb821f4f8
+        tde_algo = TDE_ALGORITHM_NONE
+        is_sysop_started = true
+        undo_log_data_buf = "@!\000\000\000\000\000\000B!\000\000\000\000\000\000h\325\352\346\333\177\000"
+        undo_log_data = 0x7fdacb7f6bd0 "@!"
+        error_code = 0
+        __PRETTY_FUNCTION__ = "int file_alloc(THREAD_ENTRY*, const VFID*, FILE_INIT_PAGE_FUNC, void*, VPID*, char**)"
+        __func__ = "file_alloc"
+#10 0x00007fdbeb17e6d2 in oos_file_alloc_new (vpid_out=..., oos_vfid=..., 
+    thread_p=0x7fdbe6ead568)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3157
+        err = 0
+        page_type = PAGE_OOS
+        page = 0x0
+        err = <optimized out>
+        page_type = <optimized out>
+        page = <optimized out>
+        __func__ = "oos_file_alloc_new"
+        __PRETTY_FUNCTION__ = "auto_unfix_page_ptr oos_file_alloc_new(THREAD_ENTRY*, const VFID&, VPID&)"
+#11 oos_alloc_page_with_reclaim (thread_p=0x7fdbe6ead568, oos_vfid=..., 
+    vpid_out=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2131
+        claimed = true
+        err = <optimized out>
+        growth_release = <optimized out>
+        __func__ = "oos_alloc_page_with_reclaim"
+#12 0x00007fdbeb17fbe6 in oos_find_best_page (thread_p=0x7fdbe6ead568, 
+    oos_vfid=..., rec_length=5144, vpid=...)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3302
+        err = <optimized out>
+        idx_badspace = 0
+        try_find = <optimized out>
+        hdr_vpid = {pageid = 8513, volid = 0}
+        hdr_page = 0x7fdbb9d72b98 "\001"
+        __func__ = "oos_find_best_page"
+        oos_hdr = 0x7fdbb9d72bb8
+        total_space = <optimized out>
+        found_page = 0x0
+        result = OOS_FINDSPACE_NOTFOUND
+        __PRETTY_FUNCTION__ = "const auto_unfix_page_ptr oos_find_best_page(THREAD_ENTRY*, const VFID&, int, VPID&)"
+        new_page = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0x2141}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {_M_head_impl = 0x7fdbeac050ae
+     <fi_test(cubthread::entry*, FI_TEST_CODE, void*, int, char const*, int)+46> "\204\300u\026H\203\304\030\061\300[A\\A]A^A_]\303\017\037D"}, <No data fields>}, <No data fields>}}}
+#13 0x00007fdbeb180cd1 in oos_insert_single_page_batch (
+    needed_space=<optimized out>, requests=..., oos_vfid=..., 
+    thread_p=0x7fdbe6ead568)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2254
+        err = 0
+        page_ptr = <optimized out>
+        freespace_after = <optimized out>
+        vpid = {pageid = 8514, volid = 0}
+        auto_page_ptr = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0xe}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {
+                  _M_head_impl = 0x2041 <error: Cannot access memory at address 0x2041>}, <No data fields>}, <No data fields>}}}
+        page_was_empty = <optimized out>
+        err = <optimized out>
+        vpid = <optimized out>
+        auto_page_ptr = <optimized out>
+        __PRETTY_FUNCTION__ = "int oos_insert_single_page_batch(THREAD_ENTRY*, const VFID&, cubbase::span<oos_insert_request>, int)"
+        page_ptr = <optimized out>
+        page_was_empty = <optimized out>
+        freespace_after = <optimized out>
+        i = <optimized out>
+        request = <optimized out>
+        src_len = <optimized out>
+        header = <optimized out>
+        oid = <optimized out>
+        identity_stamp = <optimized out>
+#14 oos_insert_many (thread_p=thread_p@entry=0x7fdbe6ead568, oos_vfid=..., 
+    requests=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2393
+        needed_space = <optimized out>
+        batch_end = 1
+        batch_size = 1
+        err = <optimized out>
+        max_chunk_size = 16272
+        required_space = <optimized out>
+        page_capacity = 16304
+        pos = 0
+        publication_count = 0
+
+===== RUN 47933763475 : cbrd_26659_oos_read_relations.err =====
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1057 [cub_server] Core dumped in pgbuf_fix_debug at src/storage/page_buffer.c:7172
+
+==================core.1057==================
+#0  0x00007fd8ca3bb56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#1  0x00007fd8ca3a5ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#2  0x000055aa176f39dc in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+        local_clients_pid = 0x7fd76cb690e0
+        i = <optimized out>
+        num_clients = <optimized out>
+        client_pid = <optimized out>
+        __PRETTY_FUNCTION__ = "void abort_handler(int, siginfo_t*, void*)"
+#3  <signal handler called>
+No symbol table info available.
+#4  0x00007fd8ca3bb56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#5  0x00007fd8ca3a5ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#6  0x00007fd8ca3a5db9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+No symbol table info available.
+#7  0x00007fd8ca3b3c66 in __assert_fail () from /lib64/libc.so.6
+No symbol table info available.
+#8  0x00007fd8cc50c63e in pgbuf_fix_debug (
+    thread_p=thread_p@entry=0x7fd8c8219ff8, vpid=vpid@entry=0x7fd7bd7f3050, 
+    fetch_mode=fetch_mode@entry=NEW_PAGE, 
+    request_mode=request_mode@entry=PGBUF_LATCH_WRITE, 
+    condition=<optimized out>, condition@entry=PGBUF_UNCONDITIONAL_LATCH, 
+    caller_file=caller_file@entry=0x7fd8ccd5efc0 "/__w/cubrid/cubrid/cubrid/src/storage/file_manager.c", caller_line=<optimized out>, 
+    caller_func=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/storage/page_buffer.c:7172
+        hash_anchor = <optimized out>
+        bufptr = <optimized out>
+        pgptr = 0x7fd8a90a11d8 ""
+        wait_msecs = <optimized out>
+        pgbuf_hit = <optimized out>
+        holder = <optimized out>
+        watcher = <optimized out>
+        buf_lock_acquired = <optimized out>
+        is_latch_wait = false
+        retry = false
+        had_holder = <optimized out>
+        perf = {is_perf_tracking = false, start_tick = {tc = 140563243934432, 
+            tv = {tv_sec = 140563243934432, tv_usec = 94189333088120}}, 
+          end_tick = {tc = 1, tv = {tv_sec = 1, tv_usec = 140564565590016}}, 
+          start_holder_tick = {tc = 140569118122308, tv = {
+              tv_sec = 140569118122308, tv_usec = 0}}, 
+          perf_page_found = PERF_PAGE_MODE_OLD_IN_BUFFER, 
+          perf_latch_mode = PERF_HOLDER_LATCH_READ, 
+          perf_cond_type = 3179227728, perf_page_type = 32727, tv_diff = {
+            tv_sec = 140565689663488, tv_usec = 0}, lock_wait_time = 0, 
+          holder_wait_time = 72198163085197312, 
+          fix_wait_time = 140569047310328}
+        is_trace_only = <optimized out>
+        maybe_deallocated = <optimized out>
+        __PRETTY_FUNCTION__ = "char* pgbuf_fix_debug(THREAD_ENTRY*, const VPID*, PAGE_FETCH_MODE, PGBUF_LATCH_MODE, PGBUF_LATCH_CONDITION, const char*, int, const char*)"
+        __func__ = "pgbuf_fix_debug"
+#9  0x00007fd8cc481a16 in file_alloc (thread_p=thread_p@entry=0x7fd8c8219ff8, 
+    vfid=vfid@entry=0x7fd7bd7f30fc, 
+    f_init=f_init@entry=0x7fd8cc4e48e0 <oos_vpid_init_new(THREAD_ENTRY*, PAGE_PTR, void*)>, f_init_args=f_init_args@entry=0x7fd7bd7f2cf4, 
+    vpid_out=vpid_out@entry=0x7fd7bd7f3050, 
+    page_out=page_out@entry=0x7fd7bd7f2d08)
+    at /__w/cubrid/cubrid/cubrid/src/storage/file_manager.c:5453
+        page_alloc = <optimized out>
+        vpid_fhead = {pageid = 8832, volid = 0}
+        page_fhead = 0x7fd8bbfb6fb8 "~3\027k"
+        fhead = 0x7fd8bbfb6fb8
+        tde_algo = TDE_ALGORITHM_NONE
+        is_sysop_started = true
+        undo_log_data_buf = "\200\"\000\000\000\000\000\000\202\"\000\000\000\000\000\000\370\237!\310\330\177\000"
+        undo_log_data = 0x7fd7bd7f2bd0 "\200\""
+        error_code = 0
+        __PRETTY_FUNCTION__ = "int file_alloc(THREAD_ENTRY*, const VFID*, FILE_INIT_PAGE_FUNC, void*, VPID*, char**)"
+        __func__ = "file_alloc"
+#10 0x00007fd8cc4ebe32 in oos_file_alloc_new (vpid_out=..., oos_vfid=..., 
+    thread_p=0x7fd8c8219ff8)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3157
+        err = 0
+        page_type = PAGE_OOS
+        page = 0x0
+        err = <optimized out>
+        page_type = <optimized out>
+        page = <optimized out>
+        __func__ = "oos_file_alloc_new"
+        __PRETTY_FUNCTION__ = "auto_unfix_page_ptr oos_file_alloc_new(THREAD_ENTRY*, const VFID&, VPID&)"
+#11 oos_alloc_page_with_reclaim (thread_p=0x7fd8c8219ff8, oos_vfid=..., 
+    vpid_out=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2131
+        claimed = true
+        err = <optimized out>
+        growth_release = <optimized out>
+        __func__ = "oos_alloc_page_with_reclaim"
+#12 0x00007fd8cc4ed346 in oos_find_best_page (thread_p=0x7fd8c8219ff8, 
+    oos_vfid=..., rec_length=5144, vpid=...)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3302
+        err = <optimized out>
+        idx_badspace = 0
+        try_find = <optimized out>
+        hdr_vpid = {pageid = 8833, volid = 0}
+        hdr_page = 0x7fd8b7b1a690 "\001"
+        __func__ = "oos_find_best_page"
+        oos_hdr = 0x7fd8b7b1a6b0
+        total_space = <optimized out>
+        found_page = 0x0
+        result = OOS_FINDSPACE_NOTFOUND
+        __PRETTY_FUNCTION__ = "const auto_unfix_page_ptr oos_find_best_page(THREAD_ENTRY*, const VFID&, int, VPID&)"
+        new_page = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0x2281}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {_M_head_impl = 0x7fd8cbf721fe
+     <fi_test(cubthread::entry*, FI_TEST_CODE, void*, int, char const*, int)+46> "\204\300u\026H\203\304\030\061\300[A\\A]A^A_]\303\017\037D"}, <No data fields>}, <No data fields>}}}
+#13 0x00007fd8cc4ee431 in oos_insert_single_page_batch (
+    needed_space=<optimized out>, requests=..., oos_vfid=..., 
+    thread_p=0x7fd8c8219ff8)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2254
+        err = 0
+        page_ptr = <optimized out>
+        freespace_after = <optimized out>
+        vpid = {pageid = 8834, volid = 0}
+        auto_page_ptr = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0xe}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {
+                  _M_head_impl = 0x2141 <error: Cannot access memory at address 0x2141>}, <No data fields>}, <No data fields>}}}
+        page_was_empty = <optimized out>
+        err = <optimized out>
+        vpid = <optimized out>
+        auto_page_ptr = <optimized out>
+        __PRETTY_FUNCTION__ = "int oos_insert_single_page_batch(THREAD_ENTRY*, const VFID&, cubbase::span<oos_insert_request>, int)"
+        page_ptr = <optimized out>
+        page_was_empty = <optimized out>
+        freespace_after = <optimized out>
+        i = <optimized out>
+        request = <optimized out>
+        src_len = <optimized out>
+        header = <optimized out>
+        oid = <optimized out>
+        identity_stamp = <optimized out>
+#14 oos_insert_many (thread_p=thread_p@entry=0x7fd8c8219ff8, oos_vfid=..., 
+    requests=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2393
+        needed_space = <optimized out>
+        batch_end = 1
+        batch_size = 1
+        err = <optimized out>
+        max_chunk_size = 16272
+        required_space = <optimized out>
+        page_capacity = 16304
+        pos = 0
+        publication_count = 0
+
+===== RUN 47984081800 : cbrd_26659_oos_read_relations.err =====
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1080 [cub_server] Core dumped in pgbuf_fix_debug at src/storage/page_buffer.c:7172
+
+==================core.1080==================
+#0  0x00007fe911cfd56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#1  0x00007fe911ce7ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#2  0x000055d2fc6b39dc in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+        local_clients_pid = 0x7fe7c803fb90
+        i = <optimized out>
+        num_clients = <optimized out>
+        client_pid = <optimized out>
+        __PRETTY_FUNCTION__ = "void abort_handler(int, siginfo_t*, void*)"
+#3  <signal handler called>
+No symbol table info available.
+#4  0x00007fe911cfd56f in raise () from /lib64/libc.so.6
+No symbol table info available.
+#5  0x00007fe911ce7ee5 in abort () from /lib64/libc.so.6
+No symbol table info available.
+#6  0x00007fe911ce7db9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+No symbol table info available.
+#7  0x00007fe911cf5c66 in __assert_fail () from /lib64/libc.so.6
+No symbol table info available.
+#8  0x00007fe913e4dc0e in pgbuf_fix_debug (
+    thread_p=thread_p@entry=0x7fe90fb5bff8, vpid=vpid@entry=0x7fe7eb7f7050, 
+    fetch_mode=fetch_mode@entry=NEW_PAGE, 
+    request_mode=request_mode@entry=PGBUF_LATCH_WRITE, 
+    condition=<optimized out>, condition@entry=PGBUF_UNCONDITIONAL_LATCH, 
+    caller_file=caller_file@entry=0x7fe91469ff80 "/__w/cubrid/cubrid/cubrid/src/storage/file_manager.c", caller_line=<optimized out>, 
+    caller_func=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/storage/page_buffer.c:7172
+        hash_anchor = <optimized out>
+        bufptr = <optimized out>
+        pgptr = 0x7fe8e3ffb0a0 ""
+        wait_msecs = <optimized out>
+        pgbuf_hit = <optimized out>
+        holder = <optimized out>
+        watcher = <optimized out>
+        buf_lock_acquired = <optimized out>
+        is_latch_wait = false
+        retry = false
+        had_holder = <optimized out>
+        perf = {is_perf_tracking = false, start_tick = {tc = 140633500396464, 
+            tv = {tv_sec = 140633500396464, tv_usec = 94364995975048}}, 
+          end_tick = {tc = 1, tv = {tv_sec = 1, tv_usec = 140634056818688}}, 
+          start_holder_tick = {tc = 140639038486356, tv = {
+              tv_sec = 140639038486356, tv_usec = 0}}, 
+          perf_page_found = PERF_PAGE_MODE_OLD_IN_BUFFER, 
+          perf_latch_mode = PERF_HOLDER_LATCH_READ, 
+          perf_cond_type = 3950996048, perf_page_type = 32743, tv_diff = {
+            tv_sec = 140638704107520, tv_usec = 0}, lock_wait_time = 0, 
+          holder_wait_time = 72198233005555712, 
+          fix_wait_time = 140638967676920}
+        is_trace_only = <optimized out>
+        maybe_deallocated = <optimized out>
+        __PRETTY_FUNCTION__ = "char* pgbuf_fix_debug(THREAD_ENTRY*, const VPID*, PAGE_FETCH_MODE, PGBUF_LATCH_MODE, PGBUF_LATCH_CONDITION, const char*, int, const char*)"
+        __func__ = "pgbuf_fix_debug"
+#9  0x00007fe913dc2fe6 in file_alloc (thread_p=thread_p@entry=0x7fe90fb5bff8, 
+    vfid=vfid@entry=0x7fe7eb7f70fc, 
+    f_init=f_init@entry=0x7fe913e25eb0 <oos_vpid_init_new(THREAD_ENTRY*, PAGE_PTR, void*)>, f_init_args=f_init_args@entry=0x7fe7eb7f6cf4, 
+    vpid_out=vpid_out@entry=0x7fe7eb7f7050, 
+    page_out=page_out@entry=0x7fe7eb7f6d08)
+    at /__w/cubrid/cubrid/cubrid/src/storage/file_manager.c:5453
+        page_alloc = <optimized out>
+        vpid_fhead = {pageid = 8832, volid = 0}
+        page_fhead = 0x7fe8e3f8efc8 "\240\207\027k"
+        fhead = 0x7fe8e3f8efc8
+        tde_algo = TDE_ALGORITHM_NONE
+        is_sysop_started = true
+        undo_log_data_buf = "\200\"\000\000\000\000\000\000\202\"\000\000\000\000\000\000\370\277\265\017\351\177\000"
+        undo_log_data = 0x7fe7eb7f6bd0 "\200\""
+        error_code = 0
+        __PRETTY_FUNCTION__ = "int file_alloc(THREAD_ENTRY*, const VFID*, FILE_INIT_PAGE_FUNC, void*, VPID*, char**)"
+        __func__ = "file_alloc"
+#10 0x00007fe913e2d402 in oos_file_alloc_new (vpid_out=..., oos_vfid=..., 
+    thread_p=0x7fe90fb5bff8)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3157
+        err = 0
+        page_type = PAGE_OOS
+        page = 0x0
+        err = <optimized out>
+        page_type = <optimized out>
+        page = <optimized out>
+        __func__ = "oos_file_alloc_new"
+        __PRETTY_FUNCTION__ = "auto_unfix_page_ptr oos_file_alloc_new(THREAD_ENTRY*, const VFID&, VPID&)"
+#11 oos_alloc_page_with_reclaim (thread_p=0x7fe90fb5bff8, oos_vfid=..., 
+    vpid_out=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2131
+        claimed = true
+        err = <optimized out>
+        growth_release = <optimized out>
+        __func__ = "oos_alloc_page_with_reclaim"
+#12 0x00007fe913e2e916 in oos_find_best_page (thread_p=0x7fe90fb5bff8, 
+    oos_vfid=..., rec_length=5144, vpid=...)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:3302
+        err = <optimized out>
+        idx_badspace = 0
+        try_find = <optimized out>
+        hdr_vpid = {pageid = 8833, volid = 0}
+        hdr_page = 0x7fe8e3feb080 "\001"
+        __func__ = "oos_find_best_page"
+        oos_hdr = 0x7fe8e3feb0a0
+        total_space = <optimized out>
+        found_page = 0x0
+        result = OOS_FINDSPACE_NOTFOUND
+        __PRETTY_FUNCTION__ = "const auto_unfix_page_ptr oos_find_best_page(THREAD_ENTRY*, const VFID&, int, VPID&)"
+        new_page = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0x2281}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {_M_head_impl = 0x7fe9138b414e
+     <fi_test(cubthread::entry*, FI_TEST_CODE, void*, int, char const*, int)+46> "\204\300u\026H\203\304\030\061\300[A\\A]A^A_]\303\017\037D"}, <No data fields>}, <No data fields>}}}
+#13 0x00007fe913e2fa01 in oos_insert_single_page_batch (
+    needed_space=<optimized out>, requests=..., oos_vfid=..., 
+    thread_p=0x7fe90fb5bff8)
+    at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2254
+        err = 0
+        page_ptr = <optimized out>
+        freespace_after = <optimized out>
+        vpid = {pageid = 8834, volid = 0}
+        auto_page_ptr = {_M_t = {
+            _M_t = {<std::_Tuple_impl<0, char*, page_auto_unfix>> = {<std::_Tuple_impl<1, page_auto_unfix>> = {<std::_Head_base<1, page_auto_unfix, false>> = {_M_head_impl = {
+                      thread_p = 0xe}}, <No data fields>}, <std::_Head_base<0, char*, false>> = {
+                  _M_head_impl = 0x2141 <error: Cannot access memory at address 0x2141>}, <No data fields>}, <No data fields>}}}
+        page_was_empty = <optimized out>
+        err = <optimized out>
+        vpid = <optimized out>
+        auto_page_ptr = <optimized out>
+        __PRETTY_FUNCTION__ = "int oos_insert_single_page_batch(THREAD_ENTRY*, const VFID&, cubbase::span<oos_insert_request>, int)"
+        page_ptr = <optimized out>
+        page_was_empty = <optimized out>
+        freespace_after = <optimized out>
+        i = <optimized out>
+        request = <optimized out>
+        src_len = <optimized out>
+        header = <optimized out>
+        oid = <optimized out>
+        identity_stamp = <optimized out>
+#14 oos_insert_many (thread_p=thread_p@entry=0x7fe90fb5bff8, oos_vfid=..., 
+    requests=...) at /__w/cubrid/cubrid/cubrid/src/storage/oos_file.cpp:2393
+        needed_space = <optimized out>
+        batch_end = 1
+        batch_size = 1
+        err = <optimized out>
+        max_chunk_size = 16272
+        required_space = <optimized out>
+        page_capacity = 16304
+        pos = 0
+        publication_count = 0
+

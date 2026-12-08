@@ -1,0 +1,38 @@
+{
+  "id": "cbrd_28242",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_13_issues/_26_2h/cases/cbrd_28242.sql",
+  "verdict": "pr_caused",
+  "origin_issue": "CBRD-28242",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "Collateral -581/-493 after cbrd_28237 (or cbrd_28426/28394) cored cub_server on stale PR bases lacking develop fixes, plus 3 early pre-CBRD-28242 stale-base runs",
+  "relates_with": [
+    "cbrd_28249",
+    "cbrd_28255",
+    "cbrd_28283",
+    "cbrd_28295",
+    "cbrd_28298",
+    "cbrd_28321",
+    "cbrd_28325",
+    "cbrd_28365",
+    "cbrd_28372",
+    "cbrd_28452",
+    "cbrd_28455"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28242.sql --suite sql --reason collateral --ref run:47601115546 --body \"No new JIRA issue (CBRD-28582 sweep 2026-12-08): not flaky, stale-base/collateral in shard sql/03 and sql/00. Latest failures runs 47601115546 (shard 03) and 47500858425 (shard 00, PR #8878, engine eebc7244fa): cbrd_28237 aborted cub_server (lacks CBRD-28237 fix 4f8ad702f2 #8904); run 47269076442 (PR #8903, ca121b8a96): cbrd_28426/cbrd_28237 cores (lacks 81da1ce21e, 4f8ad702f2). Three Dec 3 runs (47030004317, 47034509086, 47035131162) lacked CBRD-28242 fix f2a8d64a5f. Action: rebase PR onto develop.\"",
+    "cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28242.sql --suite sql --issue CBRD-28242 --relation origin"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/ctp-logs-scan.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/all-runs-collateral-check.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12-08/triage-2026-12-08/evidence/sql_cluster/exact-diffs.txt"
+  ],
+  "notes": "6 fails / 437 passes (3 PRs). Dec 3 runs 47030004317 (PR #8878, 3e316879c8) and 47035131162 (PR #8866, b84c608725) lacked f2a8d64a5f (count=3 vs 2); 47034509086 (PR #8903, 100f0d65cf) had cbrd_28394 core + lacked f2a8d64a5f; Dec 4-6 runs 47269076442 (PR #8903), 47500858425 (PR #8878), 47601115546 (PR #8878) are -581/-493 collateral from cbrd_28237/28426 cores."
+}

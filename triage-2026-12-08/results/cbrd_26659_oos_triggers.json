@@ -1,0 +1,51 @@
+{
+  "id": "cbrd_26659_oos_triggers",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_triggers.sql",
+  "verdict": "existing",
+  "origin_issue": "CBRD-26659",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": "CBRD-28578",
+  "failure_signature": "Collateral Error:-581 (ER_DB_NO_MODIFICATIONS)/-493/-494 (plus -21003/-224/-503/-64 on transactions/triggers) right after cbrd_26659_oos_read_relations or cbrd_26659_oos_fk_actions crashes cub_server on CBRD-28578 pgbuf_fix_debug(NEW_PAGE) in sql/09",
+  "relates_with": [
+    "cbrd_26659_oos_read_relations",
+    "cbrd_26659_oos_schema",
+    "cbrd_26659_oos_schema_materialize",
+    "cbrd_26659_oos_record_boundaries",
+    "cbrd_26659_oos_representation",
+    "cbrd_26659_oos_schema_rewrites",
+    "cbrd_26659_oos_storage_policy",
+    "cbrd_26659_oos_string_compression",
+    "cbrd_26659_oos_transactions",
+    "cbrd_26659_oos_fk_actions (already tracks CBRD-28578)",
+    "cbrd_26659_oos_insert_select (already tracks CBRD-28578)",
+    "cbrd_26659_oos_large_keys (already tracks CBRD-28578)"
+  ],
+  "dup_candidates": [
+    "CBRD-28578 (open Sub-task under CBRD-26978, fix PR #8903 OPEN, already linked to CBRD-28582 via Relates)"
+  ],
+  "proposed_commands": [
+    "cubrid-tcr link sql/_36_guava/cbrd_26659/cases/cbrd_26659_oos_triggers.sql --suite sql --issue CBRD-28578 --relation tracks"
+  ],
+  "evidence": [
+    "triage-2026-12-08/evidence/oos_sql09/diagnose-cbrd_26659_oos_triggers.json",
+    "triage-2026-12-08/evidence/oos_sql09/tcr-show-all.txt",
+    "triage-2026-12-08/evidence/oos_sql09/core-stacks-all-runs.txt",
+    "triage-2026-12-08/evidence/oos_sql09/diff-matrix-and-excerpts.txt",
+    "triage-2026-12-08/evidence/oos_sql09/summary_info-timings.txt",
+    "triage-2026-12-08/evidence/oos_sql09/pr-files-check.txt",
+    "triage-2026-12-08/evidence/oos_sql09/jira-CBRD-28578.txt",
+    "triage-2026-12-08/evidence/oos_sql09/jira-CBRD-28582.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-276946.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-256693.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-246714.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-229741.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-220423.txt",
+    "triage-2026-12-08/evidence/oos_sql09/failed.list-188483.txt"
+  ],
+  "notes": "14d stats: 6 fails / 620 passes (4 PRs; 6 total indexed fails). 100% pure post-crash collateral, zero independent failures: every single indexed failure occurs in the same sql/09 cascade immediately after cbrd_26659_oos_read_relations or cbrd_26659_oos_fk_actions dumps core on CBRD-28578 pgbuf_fix_debug(NEW_PAGE) <- file_alloc <- oos_file_alloc_new. Prefer existing CBRD-28578 + tracks link over a collateral note (matching 2026-12-04 insert_select/large_keys precedent) because a note expires on the next crash and CBRD-28578 fix PR #8903 is still OPEN."
+}

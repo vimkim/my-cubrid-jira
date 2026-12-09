@@ -27,7 +27,7 @@
 - 신규 JIRA 생성: 없음
 - Relates 링크: 없음 (CBRD-28643, CBRD-27966 모두 Resolved)
 - CBRD-28582 본문 갱신: 기존 이슈 표에 CBRD-28643, CBRD-27966 추가(27건 -> 30건), 추적 제외 TC 문단에 2026-12-10 재확인과 crasher 3개 추가
-- TCR 쓰기 7건:
+- TCR 쓰기 9건 (적용 완료, `triage-2026-12-10/tcr-apply.log`):
   - `cubrid-tcr blocker add CBRD-27966 --fix-issue CBRD-27966 --pr engine#8534 --title ...`
   - `cubrid-tcr link` cbrd_27966.sh, cbrd_27966_1.sh `--issue CBRD-27966 --relation fixed_by`
   - `cubrid-tcr link` cbrd_28643.sql `--issue CBRD-28643 --relation tracks`

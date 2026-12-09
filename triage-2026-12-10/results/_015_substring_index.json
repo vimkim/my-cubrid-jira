@@ -1,0 +1,31 @@
+{
+  "id": "_015_substring_index",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_14_mysql_compatibility_2/_01_string_functions/cases/_015_substring_index.sql",
+  "verdict": "pr_caused",
+  "origin_issue": null,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "Collateral -581/-493/-494/-64 after cbrd_28569/28561/28680 cored cub_server earlier in shard sql/03",
+  "relates_with": [
+    "_014_repeat"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note sql/_14_mysql_compatibility_2/_01_string_functions/cases/_015_substring_index.sql --suite sql --reason collateral --ref run:48287340072 --body \"CBRD-28582 triage 2026-12-10: 신규 JIRA 이슈 없음. flaky가 아니라 같은 shard sql/03에서 앞서 실행된 회귀 TC가 cub_server를 core로 죽여서 생긴 연쇄 실패(collateral)다. 2026-12-04 노트 이후 실패 2 run: 48251409736(PR #9060), 48287340072(#9090). (이전 노트 이후 08일 run들은 2026-12-09 분석에서 _014_repeat와 함께 확인) 각 run에서 이 TC는 cbrd_28569(qexec_init_next_partition, CBRD-28569 수정 ce34603339 없음), cbrd_28447(qmgr_get_page_type, e10902423e 없음), cbrd_28561(heap_attrvalue_locate, 306e9ea6f7 없음), cbrd_28629(stx_map_stream_to_xasl, e228a2a9d0 없음), cbrd_28680(qdata_check_output_column, CBRD-28680 수정 d106c50fa9 #9053 없음) 중 하나의 core 직후 6~16초 안에 실행되어 -581/-493/-494와 없는 테이블의 -64로만 정답과 달랐다(자체 오답 없음). 조치: 실패한 PR을 최신 develop으로 rebase한다.\""
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/sql03_cluster/fix-ancestry.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/sql03_cluster/victim-errors.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/sql03_cluster/victim-diff.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/sql03_cluster/scan-48251409736-s03.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/sql03_cluster/scan-48287340072-s03.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/sql03_cluster/hist-after-note-_015_substring_index.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/sql03_cluster/diagnose-_015_substring_index.json"
+  ],
+  "notes": "After note of 2026-12-04T07:45Z: 4 FAIL observations in 2 runs (48251409736 PR #9060, 48287340072 PR #9090), 585 PASS. Earlier post-note failures were analyzed in triage-2026-12-09 with _014_repeat (same runs). Ran 1s after _014_repeat in both runs, right after the cores."
+}

@@ -1,0 +1,14 @@
+# result files (execution order by mtime): 11
+13:28:44 _13_issues/_26_2h/cbrd_28444.result 
+13:29:03 _13_issues/_26_2h/cbrd_28569.result  <-- .err: core.1072 [cub_server] Core dumped in qexec_init_next_partition at src/query/query_executor.c:16937
+13:29:13 _13_issues/_26_2h/cbrd_28622.result 
+13:29:14 _13_issues/_26_2h/cbrd_28629.result 
+13:29:14 _13_issues/_26_2h/cbrd_28637.result 
+13:29:14 _13_issues/_26_2h/cbrd_28643.result 
+13:29:14 _13_issues/_26_2h/cbrd_28644.result 
+13:29:15 _13_issues/_26_2h/cbrd_28684.result 
+13:29:15 _13_issues/_26_2h/cbrd_28737.result 
+13:29:16 _14_mysql_compatibility_2/_01_string_functions/_014_repeat.result 
+13:29:17 _14_mysql_compatibility_2/_01_string_functions/_015_substring_index.result 
+# .err files
+13:30:05 _13_issues/_26_2h/cbrd_28569.err | SUMMARY: CORE_DIR:/home/CUBRID core.1072 [cub_server] Core dumped in qexec_init_next_partition at src/query/query_executor.c:16937 ==================core.1072================== #0 0x00007f7c71ccb56f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007f7c71cb5ee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x0000557ceef2e9dc in abort_handler (signo=6

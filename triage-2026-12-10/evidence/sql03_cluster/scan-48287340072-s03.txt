@@ -1,0 +1,26 @@
+# result files (execution order by mtime): 21
+17:54:23 _13_issues/_26_2h/cbrd_27796.result 
+17:55:13 _13_issues/_26_2h/cbrd_28282.result 
+17:55:24 _13_issues/_26_2h/cbrd_28444.result 
+17:55:39 _13_issues/_26_2h/cbrd_28538.result 
+17:55:45 _13_issues/_26_2h/cbrd_28561.result  <-- .err: core.1092 [cub_server] Core dumped in heap_attrvalue_locate at src/storage/heap_file.c:13577
+17:55:56 _13_issues/_26_2h/cbrd_28562.result 
+17:55:56 _13_issues/_26_2h/cbrd_28563.result 
+17:55:56 _13_issues/_26_2h/cbrd_28564.result 
+17:55:57 _13_issues/_26_2h/cbrd_28565.result 
+17:55:57 _13_issues/_26_2h/cbrd_28566.result 
+17:56:00 _13_issues/_26_2h/cbrd_28569.result  <-- .err: core.1914 [cub_server] Core dumped in qexec_init_next_partition at src/query/query_executor.c:16925
+17:56:05 _13_issues/_26_2h/cbrd_28575.result 
+17:56:05 _13_issues/_26_2h/cbrd_28613.result 
+17:56:06 _13_issues/_26_2h/cbrd_28622.result 
+17:56:07 _13_issues/_26_2h/cbrd_28629.result 
+17:56:07 _13_issues/_26_2h/cbrd_28637.result 
+17:56:07 _13_issues/_26_2h/cbrd_28642.result 
+17:56:10 _13_issues/_26_2h/cbrd_28680.result  <-- .err: core.2181 [cub_server] Core dumped in qdata_check_output_column at src/query/query_opfunc.c:530
+17:56:15 _13_issues/_26_2h/cbrd_28684.result 
+17:56:16 _14_mysql_compatibility_2/_01_string_functions/_014_repeat.result 
+17:56:17 _14_mysql_compatibility_2/_01_string_functions/_015_substring_index.result 
+# .err files
+17:57:14 _13_issues/_26_2h/cbrd_28561.err | SUMMARY: CORE_DIR:/home/CUBRID core.1092 [cub_server] Core dumped in heap_attrvalue_locate at src/storage/heap_file.c:13577 ==================core.1092================== #0 heap_attrvalue_locate (attrid=1, attr_info=0x7ff8cd06b1a8) at /__w/cubrid/cubrid/cubrid/src/storage/heap_file.c:13577 value = 0x2e00014950 i = 0 #1 0x00007ff9fd5be64f in fetch_peek_dbval_slow ( thread_p=thread_p@entry=0x7ff9f96
+17:57:10 _13_issues/_26_2h/cbrd_28569.err | SUMMARY: CORE_DIR:/home/CUBRID core.1914 [cub_server] Core dumped in qexec_init_next_partition at src/query/query_executor.c:16925 ==================core.1914================== #0 0x00007fbb775da56f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007fbb775c4ee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x00007fbb775c4db9 in __assert_fail_base.col
+17:57:07 _13_issues/_26_2h/cbrd_28680.err | SUMMARY: CORE_DIR:/home/CUBRID core.2181 [cub_server] Core dumped in qdata_check_output_column at src/query/query_opfunc.c:530 ==================core.2181================== #0 0x00007f1acdd2556f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007f1acdd0fee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x00007f1acdd0fdb9 in __assert_fail_base.cold.0 

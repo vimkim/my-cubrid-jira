@@ -1,0 +1,33 @@
+{
+  "id": "cbrd_27966",
+  "suite": "shell",
+  "bucket": "untriaged_repeated",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_26_2h/cbrd_27966/cases/cbrd_27966.sh",
+  "verdict": "stale_base",
+  "origin_issue": "CBRD-27966",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": "CBRD-27966",
+  "failure_signature": "CBRD-27966 symptom (Num_recs expected 0, checkdb not vacuumed HEAP record, vacuum_check_not_vacuumed_rec_header assert core) on PR engine without fix fe7078d4ff (#8534)",
+  "relates_with": [
+    "cbrd_27966_1"
+  ],
+  "dup_candidates": [
+    "CBRD-27966"
+  ],
+  "proposed_commands": [
+    "cubrid-tcr blocker add CBRD-27966 --title 'cbrd_27966/cbrd_27966_1 re-added by tc-private-ex#5490 with engine #8534 (2026-12-09 11:00Z); PRs based before it fail with the CBRD-27966 assert' --fix-issue CBRD-27966 --pr engine#8534",
+    "cubrid-tcr link shell/_06_issues/_26_2h/cbrd_27966/cases/cbrd_27966.sh --suite shell --issue CBRD-27966 --relation fixed_by",
+    "cubrid-tcr note shell/_06_issues/_26_2h/cbrd_27966/cases/cbrd_27966.sh --suite shell --ref run:48287340072 --body \"CBRD-28582 triage 2026-12-10: 신규 JIRA 이슈 없음(stale base). TC는 cubrid-testcases-private-ex#5490(2026-12-09 11:00:29Z)으로 엔진 수정 #8534(fe7078d4ff, 11:00:35Z)와 함께 다시 들어왔다. 재추가 이후 15회 중 실패 1회(run 48287340072, PR #9090, 엔진 310387ab85, develop 기준 cad1c980b0 2026-12-08)는 수정이 없는 엔진에서 'Num_recs ... expected 0', checkdb 'Found not vacuumed HEAP record', vacuum_check_not_vacuumed_rec_header assert core로 CBRD-27966 증상 그대로 실패했다. 수정을 포함한 엔진 14회는 모두 통과했다. 조치: 실패한 PR을 최신 develop으로 rebase한다.\""
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_27966/diagnose-cbrd_27966.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_27966/hist-since-readd-cbrd_27966.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_27966/fix-ancestry-cbrd_27966.tsv",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_27966/junit-48287340072-s14.xml",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_27966/failed-48287340072-s14.list"
+  ],
+  "notes": "Notes 58/68 (2026-12-02/03) covered the 7 failures of 2026-11-30..12-01 (TC merged before its engine fix and reverted). TC re-added by tc-private-ex#5490 at 2026-12-09T11:00:29Z together with engine PR #8534 (merge fe7078d4ff at 11:00:35Z). Since then: 14 PASS all on engines with fe7078d4ff, 1 ERROR (run 48287340072, PR #9090 draft, engine 310387ab85, merge-base cad1c980b0 2026-12-08 14:38 KST) without it. Not auto rebase_pending because earlier failures predate the TC change (work item #1192 area)."
+}

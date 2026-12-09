@@ -1,0 +1,28 @@
+# result files (execution order by mtime): 23
+10:06:08 _13_issues/_14_2h/bug_bts_12326.result 
+10:06:31 _13_issues/_17_1h/cbrd_20997.result 
+10:12:38 _13_issues/_26_2h/cbrd_28266.result 
+10:12:39 _13_issues/_26_2h/cbrd_28327.result 
+10:12:40 _13_issues/_26_2h/cbrd_28385.result 
+10:12:46 _13_issues/_26_2h/cbrd_28393.result 
+10:12:52 _13_issues/_26_2h/cbrd_28446.result 
+10:12:54 _13_issues/_26_2h/cbrd_28447.result  <-- .err: core.1072 [cub_server] Core dumped in qmgr_get_page_type at src/query/query_manager.c:225
+10:13:06 _13_issues/_26_2h/cbrd_28450.result 
+10:13:07 _13_issues/_26_2h/cbrd_28451.result 
+10:13:12 _13_issues/_26_2h/cbrd_28469.result 
+10:13:20 _13_issues/_26_2h/cbrd_28561.result  <-- .err: core.2161 [cub_server] Core dumped in heap_attrvalue_locate at src/storage/heap_file.c:13577
+10:13:26 _13_issues/_26_2h/cbrd_28562.result 
+10:13:26 _13_issues/_26_2h/cbrd_28563.result 
+10:13:26 _13_issues/_26_2h/cbrd_28564.result 
+10:13:27 _13_issues/_26_2h/cbrd_28565.result 
+10:13:27 _13_issues/_26_2h/cbrd_28566.result 
+10:13:28 _13_issues/_26_2h/cbrd_28622.result 
+10:13:31 _13_issues/_26_2h/cbrd_28629.result  <-- .err: core.2414 [cub_server] Core dumped in stx_map_stream_to_xasl at src/query/stream_to_xasl.c:269
+10:13:36 _13_issues/_26_2h/cbrd_28643.result 
+10:13:36 _13_issues/_26_2h/cbrd_28644.result 
+10:13:37 _13_issues/_26_2h/cbrd_28684.result 
+10:13:37 _14_mysql_compatibility_2/_01_string_functions/_014_repeat.result 
+# .err files
+10:14:38 _13_issues/_26_2h/cbrd_28561.err | SUMMARY: CORE_DIR:/home/CUBRID core.2161 [cub_server] Core dumped in heap_attrvalue_locate at src/storage/heap_file.c:13577 ==================core.2161================== #0 heap_attrvalue_locate (attrid=1, attr_info=0x7fc5300389e8) at /__w/cubrid/cubrid/cubrid/src/storage/heap_file.c:13577 value = 0xc11 i = 0 #1 0x00007fc65a408d0f in fetch_peek_dbval_slow ( thread_p=thread_p@entry=0x7fc6564b0098, 
+10:14:34 _13_issues/_26_2h/cbrd_28447.err | SUMMARY: CORE_DIR:/home/CUBRID core.1072 [cub_server] Core dumped in qmgr_get_page_type at src/query/query_manager.c:225 ==================core.1072================== #0 0x00007f8553c4c56f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007f8553c36ee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x00007f8553c36db9 in __assert_fail_base.cold.0 () fro
+10:14:30 _13_issues/_26_2h/cbrd_28629.err | SUMMARY: CORE_DIR:/home/CUBRID core.2414 [cub_server] Core dumped in stx_map_stream_to_xasl at src/query/stream_to_xasl.c:269 ==================core.2414================== #0 0x00007f84c0c9256f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007f84c0c7cee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x00007f84c0c7cdb9 in __assert_fail_base.cold.0 (

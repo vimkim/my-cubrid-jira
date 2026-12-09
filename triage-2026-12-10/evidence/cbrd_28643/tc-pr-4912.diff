@@ -1,0 +1,12 @@
+diff --git a/sql/_13_issues/_26_2h/answers/cbrd_28643.answer b/sql/_13_issues/_26_2h/answers/cbrd_28643.answer
+index 2cf952f48b..31245ac58c 100755
+--- a/sql/_13_issues/_26_2h/answers/cbrd_28643.answer
++++ b/sql/_13_issues/_26_2h/answers/cbrd_28643.answer
+@@ -103,6 +103,6 @@ nl-join (left outer join)
+     after: term[?]
+     cost:  ? card ?
+ Query stmt:
+-select count(*) from t_? y left outer join (select distinct t_?.b from t_? t_?) x (b) where (x.b is not null ) is false
++select count(*) from t_? y left outer join (select distinct t_?.b from t_? t_?) x (b) on ? <> ? where (x.b is not null ) is false
+ ===================================================
+ 0

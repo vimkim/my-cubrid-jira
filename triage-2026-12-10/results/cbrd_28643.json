@@ -1,0 +1,40 @@
+{
+  "id": "cbrd_28643",
+  "suite": "sql",
+  "bucket": "untriaged_repeated",
+  "triage_stage": "analyze",
+  "path": "sql/_13_issues/_26_2h/cases/cbrd_28643.sql",
+  "verdict": "existing",
+  "origin_issue": "CBRD-28643",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": "CBRD-28643",
+  "failure_signature": "Case 5 --@queryplan 'Query stmt' line now prints 'on ? <> ?' since CBRD-28642 engine commit 667c37be36 (#8947); answer from #4722 lacks it",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-28643",
+    "CBRD-28642"
+  ],
+  "proposed_commands": [
+    "cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28643.sql --suite sql --issue CBRD-28643 --relation tracks",
+    "cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28643.sql --suite sql --ref tc#4912 --body \"CBRD-28582 triage 2026-12-10: 신규 JIRA 이슈 없음, 기존 CBRD-28643으로 추적한다. 최근 14일 실패 69건(PR 52개)의 원인은 세 가지다. (1) 51건: CBRD-28642 엔진 커밋 667c37be36(#8947, 2026-12-09 06:00Z 머지)이 type checking으로 잘린 outer join ON 조건을 'ON 1 <> 0'으로 출력하게 바꿨고, Case 5의 --@queryplan Query stmt 줄이 'on ? <> ?'를 포함하게 되어 정답(#4722, 12-07)과 달라졌다. 이 커밋을 포함한 엔진은 51회 모두 실패, 통과 0회다. develop HEAD도 포함하므로 develop 기반 모든 PR이 실패한다. (2) 13건: CBRD-28643 수정 d98e2cb888(#8946)이 없는 PR 엔진(stale base). (3) 5건: 같은 shard sql/03에서 앞선 cbrd_28447/28561/28566/28569/28629가 cub_server를 core로 죽인 뒤의 -581/-493 연쇄 실패. 정답 갱신 TC PR cubrid-testcases#4912(hornetmj, draft, 미머지)가 열려 있다. 조치: #4912 머지.\"",
+    "(human, optional) cubrid-tcr blocker add CBRD-28643 --title 'cbrd_28643 answer predates CBRD-28642 ON 1 <> 0 print (#8947); every develop-based PR fails test_sql' --culprit engine#8947 --culprit-confidence confirmed --fix-issue CBRD-28643 --pr tc#4912"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_28643/diagnose.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_28643/hist-all.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_28643/explain-48334509235.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_28643/summary_info-48334509235-s03.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_28643/fix-ancestry.tsv",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_28643/ancestry-28642-667c37be36.tsv",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_28643/no28642-fail-rows.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_28643/tc-pr-4912.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_28643/tc-pr-4912.diff",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_28643/scan-48000152270-s03.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_28643/scan-48027503731-s03.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_28643/scan-48048225657-s03.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/cbrd_28643/ancestry.py"
+  ],
+  "notes": "14d 56F/181P over 52 PRs (all-time retained 69F/224P). Ancestry of 667c37be36 (CBRD-28642, merged 2026-12-09T06:00Z): FAIL 51 / PASS 0 with it; without it FAIL 18 / PASS 224. Of the 18: 13 lack d98e2cb888 (CBRD-28643 fix #8946, stale base), 5 (48000152270, 48027503731, 48048225657, 48237559079, 48251409736) are collateral after cbrd_28447/28561/28566/28569/28629 cores in sql/03 (-581/-493/-494 only). Result diff (run 48279511489): line 106 'Query stmt' gets 'on ? <> ?'. Fix: cubrid-testcases#4912 (draft, hornetmj, opened 2026-12-09T16:47Z) updates exactly that line under CBRD-28643. CBRD-28643 and CBRD-28642 are Resolved, so no Relates link to the EPIC. Not a new Sub-task: the fix PR exists and names the origin issue. A blocker add (CBRD-28643, --pr tc#4912) would let PR authors see readiness; left to a human because the unattended rules pre-approve blocker add only for stale_base/tc_ahead_of_engine."
+}

@@ -1,0 +1,35 @@
+{
+  "id": "_014_repeat",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_14_mysql_compatibility_2/_01_string_functions/cases/_014_repeat.sql",
+  "verdict": "pr_caused",
+  "origin_issue": null,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "Collateral -581/-493/-494/-64 after a crasher TC cored cub_server earlier in shard sql/03 on PR engines lacking its develop fix",
+  "relates_with": [
+    "_015_substring_index",
+    "cbrd_28643"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note sql/_14_mysql_compatibility_2/_01_string_functions/cases/_014_repeat.sql --suite sql --reason collateral --ref run:48287340072 --body \"CBRD-28582 triage 2026-12-10: 신규 JIRA 이슈 없음. flaky가 아니라 같은 shard sql/03에서 앞서 실행된 회귀 TC가 cub_server를 core로 죽여서 생긴 연쇄 실패(collateral)다. 2026-12-09 노트 이후 실패 5 run(관측 7건): 48237559079(PR #9046), 48238739422(#9043), 48251409736(#9060), 48279511489(#9080), 48287340072(#9090). 각 run에서 이 TC는 cbrd_28569(qexec_init_next_partition, CBRD-28569 수정 ce34603339 없음), cbrd_28447(qmgr_get_page_type, e10902423e 없음), cbrd_28561(heap_attrvalue_locate, 306e9ea6f7 없음), cbrd_28629(stx_map_stream_to_xasl, e228a2a9d0 없음), cbrd_28680(qdata_check_output_column, CBRD-28680 수정 d106c50fa9 #9053 없음) 중 하나의 core 직후 6~16초 안에 실행되어 -581/-493/-494와 없는 테이블의 -64로만 정답과 달랐다(자체 오답 없음). 조치: 실패한 PR을 최신 develop으로 rebase한다.\""
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/sql03_cluster/fix-ancestry.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/sql03_cluster/victim-errors.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/sql03_cluster/victim-diff.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/sql03_cluster/scan-48237559079-s03.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/sql03_cluster/scan-48238739422-s03.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/sql03_cluster/scan-48251409736-s03.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/sql03_cluster/scan-48279511489-s03.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/sql03_cluster/scan-48287340072-s03.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/sql03_cluster/hist-after-note-_014_repeat.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-10/evidence/sql03_cluster/diagnose-_014_repeat.json"
+  ],
+  "notes": "After note of 2026-12-09T05:21Z: 7 FAIL observations in 5 runs, 71 PASS. Crasher before it (UTC): 48237559079 cbrd_28569 09:46:55 -> 09:47:08; 48238739422 cbrd_28447/28561/28629 -> 10:13:37; 48251409736 cbrd_28569 13:29:03 -> 13:29:16; 48279511489 cbrd_28680 16:44:21 -> 16:44:32; 48287340072 cbrd_28561/28569/28680 -> 17:56:16. Each engine lacks the crasher fix (fix-ancestry.txt). Diff vs answer = connection errors + -64 only."
+}

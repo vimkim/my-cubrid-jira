@@ -1,0 +1,20 @@
+# result files (execution order by mtime): 15
+18:38:42 _13_issues/_14_2h/bug_bts_12326.result 
+18:39:03 _13_issues/_17_1h/cbrd_20997.result 
+18:44:57 _13_issues/_26_2h/cbrd_28385.result 
+18:45:13 _13_issues/_26_2h/cbrd_28447.result  <-- .err: core.1060 [cub_server] Core dumped in qmgr_get_page_type at src/query/query_manager.c:225
+18:45:23 _13_issues/_26_2h/cbrd_28450.result 
+18:45:43 _13_issues/_26_2h/cbrd_28561.result  <-- .err: core.2189 [cub_server] Core dumped in heap_attrvalue_locate at src/storage/heap_file.c:13579
+18:45:48 _13_issues/_26_2h/cbrd_28563.result 
+18:45:48 _13_issues/_26_2h/cbrd_28564.result 
+18:45:51 _13_issues/_26_2h/cbrd_28566.result  <-- .err: core.2445 [cub_server] Core dumped in qfile_tuple_put_value at src/query/qfile_tuple_layout.h:677
+18:45:57 _13_issues/_26_2h/cbrd_28622.result 
+18:45:57 _13_issues/_26_2h/cbrd_28629.result 
+18:45:58 _13_issues/_26_2h/cbrd_28643.result 
+18:45:58 _13_issues/_26_2h/cbrd_28644.result 
+18:45:58 _13_issues/_26_2h/cbrd_28684.result 
+18:46:06 _14_mysql_compatibility_2/_04_table_related/_02_alter_add_column/002_all_types.result 
+# .err files
+18:47:03 _13_issues/_26_2h/cbrd_28566.err | SUMMARY: CORE_DIR:/home/CUBRID core.2445 [cub_server] Core dumped in qfile_tuple_put_value at src/query/qfile_tuple_layout.h:677 ==================core.2445================== #0 0x00007f3c2ed2456f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007f3c2ed0eee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x00007f3c2ed0edb9 in __assert_fail_base.cold.
+18:46:59 _13_issues/_26_2h/cbrd_28561.err | SUMMARY: CORE_DIR:/home/CUBRID core.2189 [cub_server] Core dumped in heap_attrvalue_locate at src/storage/heap_file.c:13579 ==================core.2189================== #0 heap_attrvalue_locate (attrid=1, attr_info=0x7f2c7c0a1928) at /__w/cubrid/cubrid/cubrid/src/storage/heap_file.c:13579 value = 0x283416015c0200d0 i = 0 #1 0x00007f2db618d84f in fetch_peek_dbval_slow ( thread_p=thread_p@entry=0x7
+18:46:54 _13_issues/_26_2h/cbrd_28447.err | SUMMARY: CORE_DIR:/home/CUBRID core.1060 [cub_server] Core dumped in qmgr_get_page_type at src/query/query_manager.c:225 ==================core.1060================== #0 0x00007ff58e2de56f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007ff58e2c8ee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x00007ff58e2c8db9 in __assert_fail_base.cold.0 () fro

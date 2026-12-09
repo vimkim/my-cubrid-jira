@@ -1,0 +1,216 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "shell/_06_issues/_26_2h/cbrd_27966_1/cases/cbrd_27966_1.sh",
+  "commit": null,
+  "id": "shell:shell/_06_issues/_26_2h/cbrd_27966_1/cases/cbrd_27966_1.sh",
+  "repository": "CUBRID/cubrid-testcases-private-ex",
+  "suite": "shell",
+  "path": "shell/_06_issues/_26_2h/cbrd_27966_1/cases/cbrd_27966_1.sh",
+  "short_name": "cbrd_27966_1",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_06_issues/_26_2h/cbrd_27966_1/cases/cbrd_27966_1.sh",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases-private-ex",
+    "path": "shell/_06_issues/_26_2h/cbrd_27966_1/cases/cbrd_27966_1.sh",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_06_issues/_26_2h/cbrd_27966_1/cases/cbrd_27966_1.sh",
+    "source": "github_graphql",
+    "commit_sha": "47f9b7c2b44cb5e68c90eacb0b522fe29c8b468a",
+    "commit_short_sha": "47f9b7c2b4",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/commit/47f9b7c2b44cb5e68c90eacb0b522fe29c8b468a",
+    "commit_title": "[CBRD-27966] Add shell TCs that vacuum the log written while vacuum w…",
+    "date": "2026-12-09T11:00:28Z",
+    "author_login": "hornetmj",
+    "author_name": "joonmin83",
+    "author_url": "https://github.com/hornetmj",
+    "via_bot": null,
+    "pr": {
+      "number": 5490,
+      "title": "[CBRD-27966] Add shell TCs that vacuum the log written while vacuum was disabled",
+      "url": "https://github.com/CUBRID/cubrid-testcases-private-ex/pull/5490",
+      "state": "merged",
+      "merged_at": "2026-12-09T11:00:29Z",
+      "head_ref": "tc/pr-8534"
+    },
+    "engine_pr": {
+      "number": 8534,
+      "repository": "CUBRID/cubrid",
+      "url": "https://github.com/CUBRID/cubrid/pull/8534"
+    }
+  },
+  "classification": "untriaged_repeated",
+  "recommended_action": "TRIAGE_AND_REGISTER",
+  "summary": "TCR 미등록 상시·고빈도 실패입니다. 최근 14일간 서로 다른 5개 PR에서 8회 실패 / 15회 통과(실패율 34.8%)로 공용 장애 가능성이 높아 원인 확인과 TCR 등록을 검토해야 합니다.",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [
+      {
+        "id": 67,
+        "testcase_id": 57,
+        "body": "No new JIRA issue: the draft TC merged before its engine fix was reverted by tc-private-ex#5251; no failure since. See note 59.",
+        "refs": [
+          "run:46449932502"
+        ],
+        "actor": "vimkim",
+        "created_at": "2026-12-03T05:51:56Z",
+        "reason": "resolved"
+      },
+      {
+        "id": 59,
+        "testcase_id": 57,
+        "body": "Resolved: TC came from tc-private-ex#4908 (draft TC of engine PR CUBRID/cubrid#8534, CBRD-27966), merged to develop 2026-11-30 04:25Z before the engine fix and reverted 04:46Z by #5251 (6e7744d4a). All 7 ERRORs (2026-11-30 06:01Z-12-01 02:25Z, incl. develop run 46449932502) ran TC snapshots taken in that 21-minute window on engines without #8534, and showed the CBRD-27966 symptom ('checkdb -C returned 254' + vacuum_check_not_vacuumed_rec_header assert core). The TC is not on develop now; re-add PR tc-private-ex#5252 is open and must merge together with engine #8534.",
+        "refs": [
+          "run:46449932502"
+        ],
+        "actor": "claude",
+        "created_at": "2026-12-02T19:45:12Z",
+        "reason": null
+      }
+    ],
+    "issue_links": [
+      {
+        "testcase_id": 57,
+        "issue": "CBRD-27966",
+        "relation": "origin",
+        "signature_id": null,
+        "created_at": "2026-12-02T19:45:12Z"
+      }
+    ],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "INVESTIGATE",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 8,
+    "passes": 15,
+    "fail_rate": 0.3478,
+    "recent_fails": 1,
+    "recent_passes": 13,
+    "recent_fail_rate": 0.0714,
+    "runs": 8,
+    "pr_count": 5,
+    "prs": [
+      {
+        "number": 9090,
+        "author": "hyunikn",
+        "head_ref": "survey-no-snapshot-invalidation-on-callbacks",
+        "url": "https://github.com/CUBRID/cubrid/pull/9090"
+      },
+      {
+        "number": 8819,
+        "author": "beyondykk9",
+        "head_ref": "CBRD-28497",
+        "url": "https://github.com/CUBRID/cubrid/pull/8819"
+      },
+      {
+        "number": 8775,
+        "author": "soheejung-cs",
+        "head_ref": "CBRD-28250",
+        "url": "https://github.com/CUBRID/cubrid/pull/8775"
+      },
+      {
+        "number": 8753,
+        "author": "vimkim",
+        "head_ref": "CBRD-28379",
+        "url": "https://github.com/CUBRID/cubrid/pull/8753"
+      },
+      {
+        "number": 8739,
+        "author": "InChiJun",
+        "head_ref": "CBRD-27623",
+        "url": "https://github.com/CUBRID/cubrid/pull/8739"
+      }
+    ],
+    "flaky_groups": 0,
+    "pass_runs_on_fail_sha": 0,
+    "first_seen": "2026-11-30T05:51:52Z",
+    "last_seen": "2026-12-09T18:38:07Z",
+    "sample_runs": [
+      {
+        "run_id": 48287340072,
+        "suite": "shell",
+        "shard": "41",
+        "completed_at": "2026-12-09T18:38:07Z",
+        "engine_sha": "310387ab85",
+        "pr_number": 9090,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/48287340072"
+      },
+      {
+        "run_id": 46552358579,
+        "suite": "shell",
+        "shard": "47",
+        "completed_at": "2026-12-01T02:25:24Z",
+        "engine_sha": "bad59d035e",
+        "pr_number": 8819,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46552358579"
+      },
+      {
+        "run_id": 46449932502,
+        "suite": "shell",
+        "shard": "43",
+        "completed_at": "2026-11-30T22:14:06Z",
+        "engine_sha": "9631b440cb",
+        "pr_number": null,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46449932502"
+      },
+      {
+        "run_id": 46373243633,
+        "suite": "shell",
+        "shard": "49",
+        "completed_at": "2026-11-30T10:30:44Z",
+        "engine_sha": "bad59d035e",
+        "pr_number": 8819,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46373243633"
+      },
+      {
+        "run_id": 46368178134,
+        "suite": "shell",
+        "shard": "00",
+        "completed_at": "2026-11-30T07:00:09Z",
+        "engine_sha": "758270b5e8",
+        "pr_number": 8753,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46368178134"
+      },
+      {
+        "run_id": 46354787741,
+        "suite": "shell",
+        "shard": "07",
+        "completed_at": "2026-11-30T06:32:04Z",
+        "engine_sha": "758270b5e8",
+        "pr_number": 8753,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46354787741"
+      }
+    ],
+    "direct_shas": []
+  },
+  "meta": {
+    "generated_at": "2026-12-09T22:32:34Z",
+    "duration_ms": 65849,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-09T22:04:09Z",
+    "tcc_mtime": "2026-12-09T22:05:38Z",
+    "tcr_mtime": "2026-12-09T12:50:04Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-09T10:22:29Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 61,
+    "tc_history_total": 694,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 694
+  }
+}

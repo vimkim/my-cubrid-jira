@@ -1,0 +1,14 @@
+# result files (execution order by mtime): 9
+16:03:55 _13_issues/_26_2h/cbrd_28446.result 
+16:03:59 _13_issues/_26_2h/cbrd_28447.result  <-- .err: core.1060 [cub_server] Core dumped in qmgr_get_page_type at src/query/query_manager.c:225
+16:04:33 _13_issues/_26_2h/cbrd_28563.result 
+16:04:35 _13_issues/_26_2h/cbrd_28566.result  <-- .err: core.1904 [cub_server] Core dumped in qfile_tuple_put_value at src/query/qfile_tuple_layout.h:677
+16:04:44 _13_issues/_26_2h/cbrd_28629.result  <-- .err: core.2159 [cub_server] Core dumped in stx_map_stream_to_xasl at src/query/stream_to_xasl.c:269
+16:04:49 _13_issues/_26_2h/cbrd_28643.result 
+16:04:50 _13_issues/_26_2h/cbrd_28644.result 
+16:04:50 _13_issues/_26_2h/cbrd_28684.result 
+16:04:56 _14_mysql_compatibility_2/_04_table_related/_02_alter_add_column/002_all_types.result 
+# .err files
+16:05:44 _13_issues/_26_2h/cbrd_28566.err | SUMMARY: CORE_DIR:/home/CUBRID core.1904 [cub_server] Core dumped in qfile_tuple_put_value at src/query/qfile_tuple_layout.h:677 ==================core.1904================== #0 0x00007f4467a6256f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007f4467a4cee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x000056006bf019dc in abort_handler (signo=6, 
+16:05:40 _13_issues/_26_2h/cbrd_28447.err | SUMMARY: CORE_DIR:/home/CUBRID core.1060 [cub_server] Core dumped in qmgr_get_page_type at src/query/query_manager.c:225 ==================core.1060================== #0 0x00007f68dc2e256f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007f68dc2ccee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x00007f68dc2ccdb9 in __assert_fail_base.cold.0 () fro
+16:05:37 _13_issues/_26_2h/cbrd_28629.err | SUMMARY: CORE_DIR:/home/CUBRID core.2159 [cub_server] Core dumped in stx_map_stream_to_xasl at src/query/stream_to_xasl.c:269 ==================core.2159================== #0 0x00007f35ec34456f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007f35ec32eee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x00007f35ec32edb9 in __assert_fail_base.cold.0 (

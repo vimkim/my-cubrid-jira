@@ -34,9 +34,9 @@
 - 매월 새 추적 이슈를 만들고 이전 달 이슈와 `relates`로 연결한다. 이미 열린 Sub-task가 있는 TC는 새로 만들지 않고 기존 Sub-task를 참조한다.
 - 담당자는 이 이슈의 담당자가 Sub-task별로 배분한다.
 
-## 하위 이슈 (Sub-task 25건)
+## 하위 이슈 (Sub-task 27건)
 
-트리아지 참고용 초기 분류: **엔진 의심**(6건, core/assert/Internal error·출력 오염 의심), **경계**(9건, 엔진·TC 원인 미확정), **TC 수정**(8건, TC 스크립트 결함 유력), **CI 환경 의심**(2건, CI 러너에서만 재현되는 실행 환경 문제 유력).
+트리아지 참고용 초기 분류: **엔진 의심**(6건, core/assert/Internal error·출력 오염 의심), **경계**(9건, 엔진·TC 원인 미확정), **TC 수정**(10건, TC 스크립트 결함 유력), **CI 환경 의심**(2건, CI 러너에서만 재현되는 실행 환경 문제 유력).
 
 | 이슈 | 유형 | 구분 | TC | 증상 |
 |---|---|---|---|---|
@@ -65,6 +65,8 @@
 | CBRD-28731 | flaky | 엔진 의심 | `cbrd_22509.sh` | 온라인 인덱스 생성 중 서버 종료 시 `vacuum_finalize`에서 어서션 코어가 간헐 발생한다 |
 | CBRD-28732 | flaky | 경계 | `view03.sh` | CDC 클라이언트 `view03.c`가 5회 추출 루프 안에 19개 이벤트를 모두 받지 못하고 성공 종료한다 |
 | CBRD-28733 | flaky | TC 수정 | `02_rebuild_lib.sh` | 백그라운드 backupdb 대기 루프의 PID grep 결함으로 비교와 복구가 경쟁 상태로 실패한다 |
+| CBRD-28777 | seems-broken | TC 수정 | `cbrd_27239_roundtrip.sh` | 2026-12-08에 추가된 unloaddb 경고 검사(판정 20~24)가 경고를 t_par, t_ref, t_any 순으로 기대하지만 엔진은 t_any, t_par, t_ref 순으로 내서 매번 NOK가 된다 |
+| CBRD-28778 | flaky | TC 수정 | `bug_bts_7456_1.sh` | 고정 sleep 뒤 PID 부분 문자열 grep으로 한 csql 잔존 판정이 간헐적으로 Failed가 되어 Locks Check Test 하나가 NOK가 된다. CBRD-28597, CBRD-28589와 같은 결함 유형 |
 
 ## 기존 이슈로 대응 중인 TC (27건)
 
@@ -86,7 +88,7 @@ Sub-task를 만들지 않고 TC 레지스트리에 기존 이슈를 연결했다
 
 `_016_insert.sql`, `_017_md5.sql`, `_018_space.sql`, `_019_elt.sql`: PR 기준 커밋이 오래되어, 새로 추가된 회귀 TC(`sql/_13_issues/_26_2h`)가 그 엔진 수정이 없는 PR 빌드에서 cub_server를 중단시켰고, 같은 shard의 이 TC들이 함께 실패했다. 해당 PR을 develop에 rebase하면 해소된다. 2026-12-03의 `_016_insert.sql` 실패(PR #8886)도 같은 방식으로, CBRD-28500 수정(#8872)이 없는 엔진에서 `cbrd_28500.sql`이 cub_server를 중단시킨 뒤 함께 실패했다.
 
-`_014_repeat.sql`, `_015_substring_index.sql`, 그리고 `sql/_13_issues/_26_2h`의 `cbrd_28242.sql`, `cbrd_28249.sql`, `cbrd_28255.sql`, `cbrd_28283.sql`, `cbrd_28295.sql`, `cbrd_28298.sql`, `cbrd_28321.sql`, `cbrd_28325.sql`, `cbrd_28365.sql`, `cbrd_28372.sql`, `cbrd_28413.sql`, `cbrd_28426.sql`, `cbrd_28452.sql`, `cbrd_28455.sql`, `cbrd_28532.sql`, `cbrd_28549.sql`, `cbrd_28551.sql`, `cbrd_28552.sql`: 같은 방식이다(2026-12-04 및 2026-12-08 재확인). 실패한 run마다 새 회귀 TC가 그 엔진 수정이 없는 PR 빌드에서 cub_server를 중단시켰고, 같은 shard의 뒤 TC들이 -581/-493/-494/-995로 함께 실패했다. 중단시킨 TC는 시기별로 `cbrd_28413.sql`(CBRD-28413 수정 #8791 없음), `cbrd_28500.sql`(#8872 없음), `cbrd_28394.sql`(#8828 없음), `cbrd_28426.sql`(#8887 없음), `cbrd_28237.sql`(CBRD-28237 수정 #8904 없음), `cbrd_28451.sql`(CBRD-28451 수정 #8862 없음)이다. 해당 PR을 develop에 rebase하면 해소된다.
+`_014_repeat.sql`, `_015_substring_index.sql`, 그리고 `sql/_13_issues/_26_2h`의 `cbrd_28242.sql`, `cbrd_28249.sql`, `cbrd_28255.sql`, `cbrd_28283.sql`, `cbrd_28295.sql`, `cbrd_28298.sql`, `cbrd_28321.sql`, `cbrd_28325.sql`, `cbrd_28365.sql`, `cbrd_28372.sql`, `cbrd_28413.sql`, `cbrd_28426.sql`, `cbrd_28452.sql`, `cbrd_28455.sql`, `cbrd_28532.sql`, `cbrd_28549.sql`, `cbrd_28551.sql`, `cbrd_28552.sql`: 같은 방식이다(2026-12-04, 2026-12-08, 2026-12-09 재확인). 실패한 run마다 새 회귀 TC가 그 엔진 수정이 없는 PR 빌드에서 cub_server를 중단시켰고, 같은 shard의 뒤 TC들이 -581/-493/-494/-995로 함께 실패했다. 중단시킨 TC는 시기별로 `cbrd_28413.sql`(CBRD-28413 수정 #8791 없음), `cbrd_28500.sql`(#8872 없음), `cbrd_28394.sql`(#8828 없음), `cbrd_28426.sql`(#8887 없음), `cbrd_28237.sql`(CBRD-28237 수정 #8904 없음), `cbrd_28451.sql`(CBRD-28451 수정 #8862 없음), `cbrd_28447.sql`(CBRD-28447 수정 #8859 없음), `cbrd_28566.sql`(CBRD-28566 수정 #8893 없음), `cbrd_28569.sql`(CBRD-28569 수정 #9027 없음)이다. 해당 PR을 develop에 rebase하면 해소된다.
 
 `cbrd_28371.sql`, `cbrd_28390.sql`, `cbrd_28454.sql`: `cbrd_28371.sql`은 1건의 수정 전 엔진, 59건의 정답 갱신(cubrid-testcases #4535, 11-27) 이전 TC 브랜치, 최근 6건의 `cbrd_28232`/`cbrd_28206`/`cbrd_28345_spill_exchange`/`cbrd_28237` 코어 직후 `-581/-493/-677` 동반 실패로만 구성되었다. `cbrd_28454.sql`은 5건의 수정(#8802) 미반영 PR과 4건의 동반 실패, `cbrd_28390.sql`은 4건 모두 `cbrd_28345_spill_exchange`/`cbrd_28237` 코어 직후 동반 실패다.
 

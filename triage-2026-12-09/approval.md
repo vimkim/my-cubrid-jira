@@ -66,3 +66,27 @@ cubrid-tcr link shell/_06_issues/_12_2h/bug_bts_7456_1/cases/bug_bts_7456_1.sh -
 ## 제안 blocker / rule
 
 - 없음
+
+---
+
+# 2026-12-09 2차 무인 실행 (자동 승인 정책)
+
+- 실행: ai3 무인 일일 triage (`--unattended --only analyze`). analyze 대기열은 0건(2026-12-09T05:22:54Z, tcc 최신 05:04:13Z)이라 1차 실행이 남긴 JIRA 초안 2건만 처리했다.
+- 대상 EPIC: CBRD-28582 (기존 EPIC 재사용)
+
+## 자동 승인됨
+
+두 초안 모두 승인 조건을 다시 확인했다: 중복 후보 재검색(covering 이슈 없음, CBRD-28597은 이 TC를 별도 이슈로 처리한다고 명시), 공유 링크·portable-body 검사 0건, `cubrid-jira create` dry-run 성공, 실패 run 2회 이상(roundtrip 69회, bug_bts_7456_1 4회).
+
+| TC | 판정 | 생성 이슈 | Relates | TCR |
+|---|---|---|---|---|
+| `shell/_40_guava/cbrd_27239_binary_format/cbrd_27239_roundtrip/cases/cbrd_27239_roundtrip.sh` | real_defect (seems-broken, TC 수정) | CBRD-28777 | CBRD-27239 | `link --relation tracks` |
+| `shell/_06_issues/_12_2h/bug_bts_7456_1/cases/bug_bts_7456_1.sh` | draft_subtask (flaky, TC 수정) | CBRD-28778 | CBRD-28597, CBRD-28589 | `link --relation tracks` |
+
+- CBRD-28582 본문: 하위 이슈 표에 두 Sub-task 추가(25건 -> 27건), 추적 대상에서 뺀 TC에 sql/03 collateral 2026-12-09 재확인과 crasher(`cbrd_28447`, `cbrd_28566`, `cbrd_28569`) 반영.
+- `triage/2026-12` 브랜치를 `git-tier1-land`로 main에 반영.
+
+## 보류
+
+- 없음.
+- 참고(사람 판단): 1차 실행에서 제안한 형제 TC(`bug_bts_7456_3`의 `lock_validation.sh`, isolation_rules `Non_RR_Reads.sh`)를 CBRD-28778 범위에 넣을지는 담당자가 ANALYSIS에서 정한다.

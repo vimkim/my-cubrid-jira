@@ -1,0 +1,51 @@
+{
+  "id": "bug_bts_7456_1",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_12_2h/bug_bts_7456_1/cases/bug_bts_7456_1.sh",
+  "verdict": "draft_subtask",
+  "origin_issue": null,
+  "summary": "[TC][flaky] bug_bts_7456_1.sh: 고정 sleep 뒤 csql 잔존 판정이 간헐적으로 Failed가 되어 Locks Check Test 하나가 NOK가 된다",
+  "draft_file": "issues/flaky-2026-12-bug_bts_7456_1.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "locks_check.sh get_process_status (ps -u $user x | grep -v grep | grep $1 | wc -l) reports a csql still alive after a fixed sleep: 'Locks Check Test 4 Failed, 0, 1' (x3) or 'Test 2 Failed, 1' (x1); all other tests Succeeded, answer/i1.a diff NOK; only failing TC of its shard each time.",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-28597 [Test/Fixed] [TC][flaky] code_coverage/2.sh: same get_process_status ps|grep PID defect fixed in testcases-private-ex #5430 for code_coverage 1/2/3 only; its comment says bug_bts_7456_1 will be handled as a separate issue and no such issue exists",
+    "CBRD-28589 [Test/Fixed] [TC][flaky] cbrd_23768.sh: PID substring grep matched CTP tee argument (same defect class)",
+    "CBRD-28733 [Confirmed] [TC][flaky] 02_rebuild_lib.sh: PID grep defect (same class, different TC)"
+  ],
+  "proposed_commands": [
+    "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --summary \"[TC][flaky] bug_bts_7456_1.sh: 고정 sleep 뒤 csql 잔존 판정이 간헐적으로 Failed가 되어 Locks Check Test 하나가 NOK가 된다\" --description-file issues/flaky-2026-12-bug_bts_7456_1.md --field 'QA Scenario={\"value\":\"Not Required\"}' --output json",
+    "cubrid-jira link <NEW_KEY> --type Relates --to CBRD-28597",
+    "cubrid-jira link <NEW_KEY> --type Relates --to CBRD-28589",
+    "cubrid-tcr note shell/_06_issues/_12_2h/bug_bts_7456_1/cases/bug_bts_7456_1.sh --suite shell --ref issues/flaky-2026-12-bug_bts_7456_1.md --body \"자동 triage: bug_bts_7456_1 flaky 판정. locks_check.sh의 get_process_status가 ps 줄 전체에서 PID를 부분 문자열로 찾는 방식(CBRD-28589, CBRD-28597과 같은 결함 유형)이라, 고정 sleep 뒤 csql 잔존 판정이 간헐적으로 Failed가 된다. JIRA 초안 승인 대기: issues/flaky-2026-12-bug_bts_7456_1.md\"",
+    "cubrid-tcr link shell/_06_issues/_12_2h/bug_bts_7456_1/cases/bug_bts_7456_1.sh --suite shell --issue <NEW_KEY> --relation tracks   # run after the Sub-task is created"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/diagnose.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/explain-48035724197.trimmed.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/explain-46898443127.trimmed.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/occurrences.tsv",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/same-sha-pass.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/294009/failure-excerpt.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/208952/failure-excerpt.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/192392/failure-excerpt.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/107443/failure-excerpt.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/294009/test_status.data",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/208952/test_status.data",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/failures-run-48035724197.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/failures-run-46898443127.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/failures-run-44268660159.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/failures-run-40790443040.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/locks_check.origin-develop-0ab1605bf.sh.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/pr9038-files.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/pr8878-files.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/epic-subtasks.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/jql-related.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/bug_bts_7456_1/dup-candidates.json"
+  ],
+  "notes": "Real intermittent TC-side failure, not PR-caused or collateral. 14d 2F/1976P (diagnose now 2F/1979P), 4 fails / 2338 observations since 2026-10-14 (0.17%): runs 40790443040 (PR 8261, sh23, Test 4 '1, 0'), 44268660159 (PR 7566, sh05, Test 4 '0, 1'), 46898443127 (PR 8878, sh26, Test 2 '1'), 48035724197 (PR 9038, sh03, Test 4 '0, 1'). 4 different engines, PRs and runner pods; each failing shard had total_fail_case_count=1 so no in-shard collateral (other TCs failing in runs 48035724197/46898443127 are in other shards). PR #9038 (auth cache epoch; touches log_manager/log_tran_table/heap_file) cannot be the cause: same engine 9c2864fbe5 passed the TC in run 48202586000, and identical symptom occurred before it on PRs 8261/7566 and on PR 8878 (cubridmanager submodule bump only). Strict flaky group: engine b6efbf2100 + TC 72f03e6a88 FAIL run 46898443127 (sh26) vs PASS run 47006995095 (sh27). Cause not confirmable from retained evidence (failure output has no PID/ps output). Strong sibling evidence: locks_check.sh get_process_status is byte-identical to pre-fix code_coverage2.sh (ps -u $user x | grep -v grep | grep $1), which CBRD-28589/28597 analysis proved gives PID-substring false positives (CTP tee .output_<date+epoch>.log args contain the PID); per-call failure rate matches (0.17%/7 calls = 0.024% vs code_coverage/2 0.40%/16 = 0.025%); failures fall on Test 4 (4s margin) and Test 2 (2s margin) not Test 5 (1s margin), which argues against plain runner slowness. Failed-run durations 57.1-57.6s equal PASS median 57.2s. A real lock wait (engine) is not excluded; draft asks ANALYSIS to separate them. Existing-issue check: CBRD-28597 (Test/Fixed) fix PR #5430 touched only code_coverage 1/2/3; its Yeunjun Lee comment (2026-12-04) and QA review (2026-12-07) say bug_bts_7456_1 will be handled as a separate issue, and JQL finds none (no CBRD issue mentions bug_bts_7456_1 except CBRD-28582 table and CBRD-28597 comments). Hence new Sub-task, Relates CBRD-28597 and CBRD-28589. Human may instead choose to reuse/extend CBRD-28597 or ask its assignee to fold this TC (and sibling bug_bts_7456_3 lock_validation.sh, key locking isolation_rules etc. which share the same function) into one follow-up Sub-task. Diagnose origin=unknown (not engine_pair); no TCR notes/links existed. Draft checks: shared-links, just, personal tool names all clean; cubrid-jira-dup top candidate CBRD-28597 (see above)."
+}

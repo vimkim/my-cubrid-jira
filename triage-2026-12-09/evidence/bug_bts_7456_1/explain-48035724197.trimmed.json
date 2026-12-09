@@ -1,0 +1,128 @@
+{
+ "history_result": "SEEN_BEFORE",
+ "prior_verified_executions": 2225,
+ "prior_failures": [
+  107443,
+  192392,
+  208952
+ ],
+ "failed_commits": [
+  "3a8dc152ccd4aa244d2a1e83bea8188a2de76eab",
+  "9c2864fbe5846e932bd99a701ac07e71560e0194",
+  "b65c0e052a861056fbe42e80d717592a3368526f",
+  "b6efbf21005f87a2f79609d6419efe29614d9d0e"
+ ],
+ "comparison_groups": {
+  "ancestors": [],
+  "same_branch": [],
+  "other_or_unknown_branch": [
+   {
+    "execution_id": 107443,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "different",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 192392,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "different",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 208952,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "different",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   }
+  ]
+ },
+ "target": {
+  "id": 294009,
+  "snapshot_key": "e616e12b07e3907cd3b38e921eb93766b430a99196857754e9eb2aaf1abba065",
+  "parser_version": 4,
+  "repository": "CUBRID/cubrid",
+  "run_id": 48035724197,
+  "suite": "shell",
+  "shard": "03",
+  "engine_sha": "9c2864fbe5846e932bd99a701ac07e71560e0194",
+  "testcase_sha": "b43a68f6751a2fa9f7ccb5a30cd7ae3a9d9100db",
+  "testcase_branch": "tc/pr-9038",
+  "build_mode": "debug",
+  "completed_at": "2026-12-08T18:15:04Z",
+  "attempt": null,
+  "job_id": null,
+  "complete": 0,
+  "diagnostics": [
+   {
+    "detail": "the test runner did not report successful completion",
+    "reason": "runner_error"
+   }
+  ],
+  "metadata": {
+   "attribution": "partial",
+   "candidate_job_id": 147376000895,
+   "completed_at": "2026-12-08T18:15:04Z",
+   "event": "issue_comment",
+   "fetch_consistency": "stable",
+   "github_metadata_digest": "069cd0c1dd5e5b9857907015e8a69caf8572cd03a099c6be82a6ce85fbe9fc68",
+   "ordering": "unique_job",
+   "repository": "CUBRID/cubrid",
+   "retrieved_at": "2026-12-08T19:04:24Z",
+   "run_attempts": 1,
+   "run_url": "https://github.com/CUBRID/cubrid/actions/runs/48035724197",
+   "workflow_branch": "develop",
+   "workflow_sha": "ce346033393437f62ad6550c5ad7a3dff64c8203"
+  },
+  "manifest_digest": "ad05d89a9acf14f0137da0477e3271c40bea7e88f0c77aa100ee0cabf967b0e1",
+  "first_seen": "2026-12-08T19:04:24Z",
+  "last_seen": "2026-12-08T19:04:24Z",
+  "active": 1,
+  "ordinal": 1,
+  "outcome": "FAIL",
+  "duration_ms": 57208.0,
+  "original": "shell/_06_issues/_12_2h/bug_bts_7456_1/cases/bug_bts_7456_1.sh",
+  "raw_verdict": "failure",
+  "evidence": "test-results/linux_shell_64bit_optdebug.xml",
+  "locator": "testcase[14]",
+  "pull_request": {
+   "association": "run_title",
+   "author": "hgryoo",
+   "author_url": "https://github.com/hgryoo",
+   "base_ref": "develop",
+   "checked_at": "2026-12-08T19:04:23Z",
+   "head_ref": "CBRD-28724",
+   "metadata_digest": "95642baf377b20c9f4b7fbe35f79c729bee6d32b6b8bde157050dde88726b593",
+   "number": 9038,
+   "title": "[CBRD-28724] Keep the authorization cache across transactions with an authorization epoch",
+   "url": "https://github.com/CUBRID/cubrid/pull/9038"
+  },
+  "engine_branch": null,
+  "source": "http://192.168.1.48:30080/runs/48035724197/shell/shard/03/test-results/linux_shell_64bit_optdebug.xml",
+  "evidence_digest": "9a91c5cc8d4386276673bfc43a5810171cd5a73ec1ba89a30327fef402920f57"
+ },
+ "scope": {
+  "branches": "all indexed branches",
+  "engine_sha": null,
+  "ancestor_of": null,
+  "outcome": null,
+  "pr": null
+ }
+}

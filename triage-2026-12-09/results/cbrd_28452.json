@@ -1,0 +1,46 @@
+{
+  "id": "cbrd_28452",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_13_issues/_26_2h/cases/cbrd_28452.sql",
+  "verdict": "pr_caused",
+  "origin_issue": "CBRD-28452",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "Collateral -581/-493/-494 on stale PR bases after cbrd_28447 (qmgr_get_page_type) or cbrd_28451 (domain_unresolved_error) cored cub_server in the same shard: runs 47991853496 (PR #8935), 47992994601 (PR #9022), 48041281860 (PR #9048), 48048229527 (PR #9040)",
+  "relates_with": [
+    "cbrd_28455",
+    "cbrd_28385",
+    "cbrd_28446",
+    "cbrd_28450",
+    "cbrd_28469",
+    "cbrd_28643",
+    "cbrd_28644",
+    "_014_repeat"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28452.sql --suite sql --reason collateral --ref run:48048229527 --body \"CBRD-28582 triage 2026-12-09: 신규 JIRA 이슈 없음. flaky가 아니라 같은 shard에서 앞서 실행된 TC가 cub_server를 core로 죽여서 생긴 연쇄 실패(collateral)다. 2026-12-08 노트 [137] 이후(run 47991853496은 노트 작성 8분 전 종료, 노트에 미포함) 4건이 더 실패했고, 모두 선행 TC의 core 직후 이 TC의 첫 구문이 -581, 이후 구문이 -493/-494로 실패했다. 결과 파일에 연결 오류 외의 자체 오답은 없다. PR 엔진에 해당 core의 develop 수정이 없다. run 47991853496(PR #8935, 8b9676fbd5, shard 00): cbrd_28447 core(qmgr_get_page_type), CBRD-28447 수정 e10902423e 없음. run 47992994601(PR #9022, 29d63e46de): cbrd_28451 core(domain_unresolved_error), CBRD-28451 수정 d4b9862fef 없음. run 48041281860(PR #9048, aeb4b56551): cbrd_28447과 cbrd_28451 core, e10902423e와 d4b9862fef 없음. run 48048229527(PR #9040, ea5ffbdf0b): cbrd_28447 core, e10902423e 없음. PR #8935는 rebase(81aba338cd) 뒤 같은 TC 커밋으로 run 47995454473에서 통과했다. 조치: 각 PR을 최신 develop으로 rebase한다(PR #9022와 #9048은 현재 head가 이미 수정을 포함하고, PR #9040은 아직 미적용). 재실행만으로는 서버 재시작 시점에 따라 우연히 통과할 수 있다.\""
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/crasher-table.md",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/fix-ancestry.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/pr-heads-now.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/pr-timeline.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/same-sha-groups.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/core-stacks.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/victim-errors.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/scan-47991853496-s00.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/scan-47992994601-s03.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/scan-48041281860-s03.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/scan-48048229527-s03.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/hist-fail-since-1204-cbrd_28452.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/hist-fail-after-note-cbrd_28452.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/hist-all-cbrd_28452.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/diagnose-cbrd_28452.json"
+  ],
+  "notes": "Four failures after note 137 (2026-12-08T05:31:24Z), all collateral. 47991853496 (shard 00, 8b9676fbd5) completed 05:23:22Z, before note 137 was written, but note 137 did not cover it. Crasher fixes: e10902423e CBRD-28447 (develop 2026-12-08 13:54 KST), d4b9862fef CBRD-28451 (12-07 20:42 KST); engines 8b9676fbd5/aeb4b56551 lack both, 29d63e46de lacks d4b9862fef, ea5ffbdf0b lacks e10902423e. Victim results differ from the answer only by connection errors. The cbrd_28447 TC reached testcases develop with its fix on 2026-12-08 ~05:00Z, so any rerun of a stale-engine PR picks it up and crashes; 8b9676fbd5 PASSed on 12-07 with an older TC commit (bd80eb0f) and failed on 12-08 with 88641e52 (not a same-commit flaky pair). Cure observed: PR #8935 rebased to 81aba338cd passed in run 47995454473 with the same TC commit 88641e52. PR #9022 and #9048 heads now contain all six crasher fixes; PR #9040 (ea5ffbdf0b) is still unrebased. 14d: 12 fails / 786 passes, 10 PRs. Origin link CBRD-28452 already exists; no new link needed. No own-fault failure on an up-to-date engine, so no draft."
+}

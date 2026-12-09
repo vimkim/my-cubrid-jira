@@ -1,0 +1,21 @@
+# result files (execution order by mtime): 17
+18:18:50 _13_issues/_14_2h/bug_bts_12326.result 
+18:19:12 _13_issues/_17_1h/cbrd_20997.result 
+18:25:07 _13_issues/_26_2h/cbrd_28385.result 
+18:25:22 _13_issues/_26_2h/cbrd_28447.result  <-- .err: core.1060 [cub_server] Core dumped in qmgr_get_page_type at src/query/query_manager.c:225
+18:25:34 _13_issues/_26_2h/cbrd_28450.result 
+18:25:34 _13_issues/_26_2h/cbrd_28451.result 
+18:25:35 _13_issues/_26_2h/cbrd_28452.result 
+18:25:35 _13_issues/_26_2h/cbrd_28455.result 
+18:25:47 _13_issues/_26_2h/cbrd_28561.result  <-- .err: core.2173 [cub_server] Core dumped in heap_attrvalue_locate at src/storage/heap_file.c:13584
+18:25:53 _13_issues/_26_2h/cbrd_28562.result 
+18:25:53 _13_issues/_26_2h/cbrd_28563.result 
+18:25:53 _13_issues/_26_2h/cbrd_28564.result 
+18:25:54 _13_issues/_26_2h/cbrd_28565.result 
+18:25:54 _13_issues/_26_2h/cbrd_28566.result 
+18:25:54 _13_issues/_26_2h/cbrd_28622.result 
+18:25:55 _13_issues/_26_2h/cbrd_28629.result 
+18:26:24 _14_mysql_compatibility_2/_06_aggregate_func/_001_stddev_pop/1004.result 
+# .err files
+18:26:49 _13_issues/_26_2h/cbrd_28561.err | SUMMARY: CORE_DIR:/home/CUBRID core.2173 [cub_server] Core dumped in heap_attrvalue_locate at src/storage/heap_file.c:13584 ==================core.2173================== #0 heap_attrvalue_locate (attrid=1, attr_info=0x7fb0900f2818) at /__w/cubrid/cubrid/cubrid/src/storage/heap_file.c:13584 value = 0x2f7800000003bf8f i = 0 #1 0x00007fb1f80d805f in fetch_peek_dbval_slow ( thread_p=thread_p@entry=0x7
+18:26:45 _13_issues/_26_2h/cbrd_28447.err | SUMMARY: CORE_DIR:/home/CUBRID core.1060 [cub_server] Core dumped in qmgr_get_page_type at src/query/query_manager.c:225 ==================core.1060================== #0 0x00007f854c98756f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007f854c971ee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x00007f854c971db9 in __assert_fail_base.cold.0 () fro

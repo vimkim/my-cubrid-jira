@@ -1,0 +1,23 @@
+# develop HEAD: 45d07efdc8 2026-12-09T11:58:55+09:00
+# fixes:
+  CBRD-28447 e10902423e 2026-12-08T13:54:47+09:00 [CBRD-28447] End the chain scans before clearing the XASL of a parallel scan worker stopped by an er
+  CBRD-28451 d4b9862fef 2026-12-07T20:42:51+09:00 [CBRD-28451] Keep the DESC direction of a function index key when the index is created again for a p
+  CBRD-28561 306e9ea6f7 2026-12-08T14:48:04+09:00 [CBRD-28561] Take a CASE or IF whose condition reads a column for no constant in partition pruning (
+  CBRD-28566 54baa5928d 2026-12-08T14:00:25+09:00 [CBRD-28566] Fix an IN list domain error with VARCHAR expressions and a NULL, and a server-mode LIKE
+  CBRD-28569 ce34603339 2026-12-08T18:35:33+09:00 [CBRD-28569] Fail the statement when partition pruning sets an error, whatever the match (#9027)
+  CBRD-28629 e228a2a9d0 2026-12-08T13:39:58+09:00 [CBRD-28629] [Regression][domain-pin] An analytic function over a string + bound non-string value fa
+  CBRD-28237 4f8ad702f2 2026-12-03T20:46:48+09:00 [CBRD-28237] A parallel scan of a partitioned table leaves the list file of an NL semi or anti join'
+  CBRD-28426b 81da1ce21e 2026-12-04T02:57:48+09:00 [CBRD-28426] Page dead-latch (LATCH TIMEDOUT, debug abort) when a scan runs a subquery or stored fu
+  CBRD-28394 825613235c 2026-12-03T09:29:41+09:00 [CBRD-28394] An order dependent select in a derived table fails when its ORDER BY column is not in t
+  CBRD-28452 a586138f8c 2026-12-01T11:16:42+09:00 [CBRD-28452] Self join by hash join binds function-index expressions of both tables to one list colu
+  CBRD-28455 9a1f70b2ab 2026-12-02T19:35:04+09:00 [CBRD-28455] Keep the rest of an OR when IN or a quantified comparison over a subquery that returns 
+  CBRD-28500 53e3c88a1e 2026-12-02T17:01:56+09:00 [CBRD-28500] Resolve the data type of an expression again when typing it again turns it from CHAR to
+run          engine      PR     merge-base (date KST)         | 28447  28451  28561  28566  28569  28629  28237  28426b 28394  28452  28455  28500  
+47969146800  9b6de9969c  9022   87306c1252 2026-12-07T16:00   | -      -      -      -      -      -      Y      Y      Y      Y      Y      Y      
+47991853496  8b9676fbd5  8935   03d0e4e6f7 2026-12-07T09:22   | -      -      -      -      -      -      Y      Y      Y      Y      Y      Y      
+47992994601  29d63e46de  9022   87306c1252 2026-12-07T16:00   | -      -      -      -      -      -      Y      Y      Y      Y      Y      Y      
+48041281860  aeb4b56551  9048   87306c1252 2026-12-07T16:00   | -      -      -      -      -      -      Y      Y      Y      Y      Y      Y      
+48048229527  ea5ffbdf0b  9040   e228a2a9d0 2026-12-08T13:39   | -      Y      -      -      -      Y      Y      Y      Y      Y      Y      Y      
+47601115546  eebc7244fa  8878   5fd4f3a5a0 2026-12-03T16:14   | -      -      -      -      -      -      -      -      Y      Y      Y      Y      
+47248861591  efdeb6432d  8052   725093e876 2026-12-04T00:58   | -      -      -      -      -      -      Y      -      Y      Y      Y      Y      
+legend: Y = engine contains fix commit, - = engine lacks it

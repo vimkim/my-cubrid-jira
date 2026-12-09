@@ -1,0 +1,25 @@
+CBRD-28733 [TC][flaky] 02_rebuild_lib.sh: 백그라운드 backupdb 대기 루프의 PID grep 결함으로 비교와 복구가 경쟁 상태로 실패한다 Confirmed
+CBRD-28732 [TC][flaky] view03.sh: CDC 클라이언트 view03.c가 5회 추출 루프 안에 19개 이벤트를 모두 받지 못하고 성공 종료한다 Confirmed
+CBRD-28731 [TC][flaky] cbrd_22509.sh: 온라인 인덱스 생성 중 서버 종료 시 vacuum_finalize에서 어서션 코어가 간헐 발생한다 Confirmed
+CBRD-28730 [TC][flaky] 02_hash_join_mode.sql: 재실행 CI의 TC 3-3-1에서 런타임 필터 유지와 Phase 2 역할 반전이 간헐적으로 바뀐다 Open
+CBRD-28729 [TC][flaky] cbrd_28403.sh: S2에서 holder 롤백 뒤 비상 경로가 3~6회 실행되어 cbrd_28403-23이 간헐적으로 실패한다 Analysis
+CBRD-28646 [TC][flaky] bug_bts_8363.sh: broker 로그 재생 뒤 broker1_1.sql.log에서 auto_commit 기록을 찾지 못해 간헐적으로 NOK가 된다 Open
+CBRD-28608 [TC][flaky] bug_bts_5452.sh: broker status 출력에 NUL 바이트가 섞이면 grep이 0건으로 세어 CAS 10개 확인이 NOK가 된다 Open
+CBRD-28607 [TC][flaky] 01_fetch_gate_probes.sql: 재실행 CI에서 앞선 TC들이 남긴 세션 변수가 20개 한도를 채워 set @p가 -1071로 실패한다 Open
+CBRD-28606 [TC][seems-broken] cbrd_27494.sh: CI에서 gdb가 붙잡은 cub_master 스레드에서 함수를 호출하지 못해 판정 8개 중 6개가 매번 NOK가 된다 Test
+CBRD-28598 [TC][flaky] tran_info.sh: loaddb 실행 중 트랜잭션 목록에 loaddb가 아닌 행이 섞여 판정이 실패한다 Develop
+CBRD-28597 [TC][flaky] code_coverage/2.sh: 고정 sleep 뒤 두 번째 세션 csql이 아직 남아 있어 잠금 시나리오 하나가 Failed가 된다 Test
+CBRD-28596 [TC][flaky] cbrd_28307.sh: 첫 라운드에서 CDC 클라이언트가 4초 동안 로그 항목을 하나도 추출하지 못한다 Closed
+CBRD-28595 SET SYSTEM PARAMETERS가 정수 목록·문자열 파라미터의 옛 값을 바로 해제해, 잠금 없이 읽던 서버 스레드가 해제된 메모리를 읽는다 (cbrd_28061.sh core) Closed
+CBRD-28594 [TC][flaky] cbrd_27286.sh: 서버 기동 중 PL 서버 감시 상태 assert로 cub_server가 core를 남기고 기동에 실패한다 Open
+CBRD-28593 [TC][flaky] cbrd_27099.sh: 원격 DML이 페이지 래치 대기 시간 초과로 실패해 커밋 직후 가시성 검사가 NOK가 된다 Test
+CBRD-28592 [TC][flaky] cbrd_26896_b.sh: TC 전용 브로커 포트(474xx)에 연결하지 못해 질의 대체 검사가 모두 NOK가 된다 Open
+CBRD-28591 [TC][flaky] cbrd_25369.sh: 같은 NET_BUF_SIZE 값의 단위 표기 8개 중 하나에서 fetch 횟수가 0으로 집계된다 Open
+CBRD-28590 [TC][flaky] cbrd_24642.sh: 잘못된 비밀번호 로그인의 expect 로그에서 오류 문장 끝의 마침표나 줄바꿈이 빠진다 Open
+CBRD-28589 [TC][flaky] cbrd_23768.sh: PID 부분 문자열 grep이 다른 프로세스와 맞아 Test 1.2가 잠금 경합으로 오판한다 Test
+CBRD-28588 [TC][flaky] cbrd_21737.sh: statdump를 종료한 직후 확인한 stat.log가 비어 있다 Test
+CBRD-28587 [TC][flaky] bug_bts_8907.sh: 서버 재시작 뒤 10초 동안 CCI 클라이언트가 -224만 받고 다시 prepare하지 못한다 Open
+CBRD-28586 [TC][flaky] bug_bts_7452.sh: CBRD-27581 이후 checkdb를 SIGINT로 중단하면 서버 로그에 인덱스 OID 개수 불일치 Internal error가 남는다 Closed
+CBRD-28585 [TC][flaky] bug_bts_5492.sh: CAS가 1개인 브로커에서 실행 중 CAS가 재시작된 뒤 요청이 시간 초과되고 60초 동안 CAS가 다시 뜨지 않는다 Open
+CBRD-28584 [TC][flaky] 24_error_viewtable_percent_type_parameter.sql: PL/CSQL 프로시저의 둘째 DBMS_OUTPUT 줄에 첫째 줄의 문자열 리터럴이 간헐적으로 찍힌다 Confirmed
+CBRD-28579 [TC][seems-broken] cbrd_27139.sh: CI에서 gdb로 qo_plan_cmp를 호출하지 못해 모든 PR의 test_shell을 실패시킨다 Open

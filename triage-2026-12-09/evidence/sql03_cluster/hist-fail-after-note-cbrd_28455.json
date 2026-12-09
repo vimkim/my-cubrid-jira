@@ -1,0 +1,328 @@
+{
+  "schema_version": 2,
+  "identity": {
+    "id": 23036,
+    "repository": "CUBRID/cubrid-testcases",
+    "suite": "sql",
+    "path": "sql/_13_issues/_26_2h/cases/cbrd_28455.sql",
+    "variant": null
+  },
+  "target": {
+    "id": 293649,
+    "snapshot_key": "dc66683f3874bbc684e9349cd3f5dbc7b4be208d199decf1244ef150f2c31e4d",
+    "parser_version": 4,
+    "repository": "CUBRID/cubrid",
+    "run_id": 48048229527,
+    "suite": "sql",
+    "shard": "03",
+    "engine_sha": "ea5ffbdf0b1ffd2d2d133c738743227f160bd1b1",
+    "testcase_sha": "19c2cdc610fe2bc07fd8d1e794e8ef55e36d6bce",
+    "testcase_branch": "tc/pr-9040",
+    "build_mode": "debug",
+    "completed_at": "2026-12-08T18:27:06Z",
+    "attempt": null,
+    "job_id": null,
+    "complete": 0,
+    "diagnostics": [
+      {
+        "detail": "the test runner did not report successful completion",
+        "reason": "runner_error"
+      }
+    ],
+    "metadata": {
+      "attribution": "partial",
+      "candidate_job_id": 147421836394,
+      "completed_at": "2026-12-08T18:27:06Z",
+      "event": "issue_comment",
+      "fetch_consistency": "stable",
+      "github_metadata_digest": "347ba81e0f7668ec7468d40012d7839112f0004a4a74760d11dd4d8880b1ff06",
+      "ordering": "unique_job",
+      "repository": "CUBRID/cubrid",
+      "retrieved_at": "2026-12-08T19:03:30Z",
+      "run_attempts": 1,
+      "run_url": "https://github.com/CUBRID/cubrid/actions/runs/48048229527",
+      "workflow_branch": "develop",
+      "workflow_sha": "ce346033393437f62ad6550c5ad7a3dff64c8203"
+    },
+    "manifest_digest": "8772bf250142b01bb4b1a99627dca44bd3de8628dee0ccaf6dc2ca72bc0ff333",
+    "first_seen": "2026-12-08T19:03:30Z",
+    "last_seen": "2026-12-08T19:03:30Z",
+    "active": 1,
+    "ordinal": 1,
+    "outcome": "FAIL",
+    "duration_ms": 259.0,
+    "original": "/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28455.sql",
+    "raw_verdict": "nok",
+    "evidence": "summary_info",
+    "locator": "1749",
+    "pull_request": {
+      "association": "run_title",
+      "author": "vimkim",
+      "author_url": "https://github.com/vimkim",
+      "base_ref": "develop",
+      "checked_at": "2026-12-08T19:03:29Z",
+      "head_ref": "CBRD-28278",
+      "metadata_digest": "a232d67051539a834baa27f874711955a82ba339b6b65a3c03bb55fe722df639",
+      "number": 9040,
+      "title": "[CBRD-28278] Reduce OOS latch scope, reclaim stats, and per-row overhead",
+      "url": "https://github.com/CUBRID/cubrid/pull/9040"
+    },
+    "engine_branch": null,
+    "source": "http://192.168.1.48:30080/runs/48048229527/sql/shard/03/summary_info",
+    "evidence_digest": "2458a3e6a3e7e049c5b0d383cd80f43d1380d47e9f24c4205309f00179bc3005"
+  },
+  "history_result": "SEEN_BEFORE",
+  "prior_verified_executions": 1,
+  "prior_failures": [
+    293889
+  ],
+  "failed_commits": [
+    "aeb4b56551592dd8d97b5da41b6ca8790c4a749c",
+    "ea5ffbdf0b1ffd2d2d133c738743227f160bd1b1"
+  ],
+  "occurrences": [
+    {
+      "id": 293889,
+      "snapshot_key": "9055a7751abbe056f517ded103f2bfb14441e67e537b6aa98000b9c07b535fc4",
+      "parser_version": 4,
+      "repository": "CUBRID/cubrid",
+      "run_id": 48041281860,
+      "suite": "sql",
+      "shard": "03",
+      "engine_sha": "aeb4b56551592dd8d97b5da41b6ca8790c4a749c",
+      "testcase_sha": "b27942e85d741fe1a19d7250a919a9e6c5f462fb",
+      "testcase_branch": "tc/pr-9048",
+      "build_mode": "debug",
+      "completed_at": "2026-12-08T18:05:43Z",
+      "attempt": null,
+      "job_id": null,
+      "complete": 0,
+      "diagnostics": [
+        {
+          "detail": "the test runner did not report successful completion",
+          "reason": "runner_error"
+        }
+      ],
+      "metadata": {
+        "attribution": "partial",
+        "candidate_job_id": 147394743889,
+        "completed_at": "2026-12-08T18:05:43Z",
+        "event": "issue_comment",
+        "fetch_consistency": "stable",
+        "github_metadata_digest": "e3c68fefa289eaef0d7ffae60154e993a41eea23e279a7dc1e77a3f522866794",
+        "ordering": "unique_job",
+        "repository": "CUBRID/cubrid",
+        "retrieved_at": "2026-12-08T19:04:04Z",
+        "run_attempts": 1,
+        "run_url": "https://github.com/CUBRID/cubrid/actions/runs/48041281860",
+        "workflow_branch": "develop",
+        "workflow_sha": "ce346033393437f62ad6550c5ad7a3dff64c8203"
+      },
+      "manifest_digest": "6dd05cff0069f14a7741dc56700f53da7362533add543a0c3f2efee464b6d722",
+      "first_seen": "2026-12-08T19:04:04Z",
+      "last_seen": "2026-12-08T19:04:04Z",
+      "active": 1,
+      "ordinal": 1,
+      "outcome": "FAIL",
+      "duration_ms": 320.0,
+      "original": "/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28455.sql",
+      "raw_verdict": "nok",
+      "evidence": "summary_info",
+      "locator": "1749",
+      "pull_request": {
+        "association": "run_title",
+        "author": "airnet73",
+        "author_url": "https://github.com/airnet73",
+        "base_ref": "develop",
+        "checked_at": "2026-12-08T19:04:03Z",
+        "head_ref": "cbrd-28648",
+        "metadata_digest": "3337e99c8f822353b7dcfb19bf5e212ae209df717627ef12b5c86f73b39c3f83",
+        "number": 9048,
+        "title": "[CBRD-28648] Have the broker restart the CAS that cubrid_broker restart kills",
+        "url": "https://github.com/CUBRID/cubrid/pull/9048"
+      },
+      "engine_branch": null,
+      "source": "http://192.168.1.48:30080/runs/48041281860/sql/shard/03/summary_info",
+      "evidence_digest": "e31e19cb3045c3283fe073a927788b5370339f2a13f53a2485a73d4049b9ce24"
+    },
+    {
+      "id": 293649,
+      "snapshot_key": "dc66683f3874bbc684e9349cd3f5dbc7b4be208d199decf1244ef150f2c31e4d",
+      "parser_version": 4,
+      "repository": "CUBRID/cubrid",
+      "run_id": 48048229527,
+      "suite": "sql",
+      "shard": "03",
+      "engine_sha": "ea5ffbdf0b1ffd2d2d133c738743227f160bd1b1",
+      "testcase_sha": "19c2cdc610fe2bc07fd8d1e794e8ef55e36d6bce",
+      "testcase_branch": "tc/pr-9040",
+      "build_mode": "debug",
+      "completed_at": "2026-12-08T18:27:06Z",
+      "attempt": null,
+      "job_id": null,
+      "complete": 0,
+      "diagnostics": [
+        {
+          "detail": "the test runner did not report successful completion",
+          "reason": "runner_error"
+        }
+      ],
+      "metadata": {
+        "attribution": "partial",
+        "candidate_job_id": 147421836394,
+        "completed_at": "2026-12-08T18:27:06Z",
+        "event": "issue_comment",
+        "fetch_consistency": "stable",
+        "github_metadata_digest": "347ba81e0f7668ec7468d40012d7839112f0004a4a74760d11dd4d8880b1ff06",
+        "ordering": "unique_job",
+        "repository": "CUBRID/cubrid",
+        "retrieved_at": "2026-12-08T19:03:30Z",
+        "run_attempts": 1,
+        "run_url": "https://github.com/CUBRID/cubrid/actions/runs/48048229527",
+        "workflow_branch": "develop",
+        "workflow_sha": "ce346033393437f62ad6550c5ad7a3dff64c8203"
+      },
+      "manifest_digest": "8772bf250142b01bb4b1a99627dca44bd3de8628dee0ccaf6dc2ca72bc0ff333",
+      "first_seen": "2026-12-08T19:03:30Z",
+      "last_seen": "2026-12-08T19:03:30Z",
+      "active": 1,
+      "ordinal": 1,
+      "outcome": "FAIL",
+      "duration_ms": 259.0,
+      "original": "/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28455.sql",
+      "raw_verdict": "nok",
+      "evidence": "summary_info",
+      "locator": "1749",
+      "pull_request": {
+        "association": "run_title",
+        "author": "vimkim",
+        "author_url": "https://github.com/vimkim",
+        "base_ref": "develop",
+        "checked_at": "2026-12-08T19:03:29Z",
+        "head_ref": "CBRD-28278",
+        "metadata_digest": "a232d67051539a834baa27f874711955a82ba339b6b65a3c03bb55fe722df639",
+        "number": 9040,
+        "title": "[CBRD-28278] Reduce OOS latch scope, reclaim stats, and per-row overhead",
+        "url": "https://github.com/CUBRID/cubrid/pull/9040"
+      },
+      "engine_branch": null,
+      "source": "http://192.168.1.48:30080/runs/48048229527/sql/shard/03/summary_info",
+      "evidence_digest": "2458a3e6a3e7e049c5b0d383cd80f43d1380d47e9f24c4205309f00179bc3005"
+    }
+  ],
+  "coverage": {
+    "source": "gha-ci",
+    "repository": "CUBRID/cubrid",
+    "window": {
+      "since": "2026-12-08T05:31:25Z",
+      "until": "2026-12-09T05:00:08Z",
+      "basis": "run_creation_utc"
+    },
+    "discovery_complete": true,
+    "enumerated_runs": 447,
+    "executions": 2888,
+    "complete_results": 1205,
+    "partial_results": 1683,
+    "unresolved_attempts": 2888,
+    "unresolved_revisions": 1373,
+    "unordered_executions": 1351,
+    "reasons": [
+      "access_denied_or_missing",
+      "attempt_unresolved",
+      "count_mismatch",
+      "counts_unavailable",
+      "execution_inventory_unknown",
+      "incomplete_shard",
+      "no_observations",
+      "not_indexed",
+      "ordering_unknown",
+      "provenance_conflict",
+      "provenance_unresolved",
+      "results_unavailable",
+      "runner_error",
+      "runs_in_progress"
+    ],
+    "refreshable_reasons": [
+      "not_indexed",
+      "runs_in_progress"
+    ],
+    "structural_reasons": [
+      "access_denied_or_missing",
+      "attempt_unresolved",
+      "count_mismatch",
+      "counts_unavailable",
+      "execution_inventory_unknown",
+      "incomplete_shard",
+      "no_observations",
+      "ordering_unknown",
+      "provenance_conflict",
+      "provenance_unresolved",
+      "results_unavailable",
+      "runner_error"
+    ],
+    "needs_refresh": true,
+    "suggested_sync": [
+      "cubrid-tcc",
+      "sync-data",
+      "--since",
+      "2026-12-09T00:46:04Z",
+      "--until",
+      "2026-12-09T04:57:17Z",
+      "--suite",
+      "sql",
+      "--revisit-limit",
+      "0"
+    ],
+    "complete": false,
+    "excluded_sources": [
+      "CircleCI",
+      "QA portal",
+      "unit tests"
+    ],
+    "upstream_limit": "Runs deleted before initial collection may be undetectable.",
+    "last_sync": "2026-12-09T05:05:35Z",
+    "generation": 3389809,
+    "earliest_retained_execution": "2026-12-08T06:41:42Z",
+    "gap_counts": {
+      "missing_runs": 0,
+      "stale_runs": 0,
+      "unverified_runs": 0,
+      "missing_shards": 0,
+      "gaps": 1386,
+      "in_progress_runs": 21
+    }
+  },
+  "comparison_groups": {
+    "ancestors": [],
+    "same_branch": [],
+    "other_or_unknown_branch": [
+      {
+        "execution_id": 293889,
+        "ancestry": null,
+        "context": {
+          "testcase_sha": "different",
+          "build_mode": "equal",
+          "ctp_sha": "unknown",
+          "platform": "unknown",
+          "configuration_digest": "unknown",
+          "execution_variant": "unknown"
+        }
+      }
+    ]
+  },
+  "inconsistent_observed_outcomes": [],
+  "scope": {
+    "branches": "all indexed branches",
+    "engine_sha": null,
+    "ancestor_of": null,
+    "outcome": "FAIL",
+    "pr": null
+  },
+  "reasons": [],
+  "target_run_indexed": null,
+  "suggested_sync": null,
+  "not_indexed_reason": null,
+  "suite_last_sync": null,
+  "suite_last_checked": null,
+  "target_selection": "latest_indexed_failure"
+}

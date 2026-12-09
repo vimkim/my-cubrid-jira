@@ -1,0 +1,46 @@
+{
+  "id": "_014_repeat",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_14_mysql_compatibility_2/_01_string_functions/cases/_014_repeat.sql",
+  "verdict": "pr_caused",
+  "origin_issue": null,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "Collateral -581/-493/-494 after cbrd_28447, cbrd_28451, cbrd_28566 and cbrd_28569 cored cub_server before it in shard sql/03 of run 48041281860 (PR #9048, aeb4b56551)",
+  "relates_with": [
+    "cbrd_28452",
+    "cbrd_28455",
+    "cbrd_28385",
+    "cbrd_28446",
+    "cbrd_28450",
+    "cbrd_28469",
+    "_02_alter_add_column-002_all_types",
+    "_001_stddev_pop-1004"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note sql/_14_mysql_compatibility_2/_01_string_functions/cases/_014_repeat.sql --suite sql --reason collateral --ref run:48041281860 --body \"CBRD-28582 triage 2026-12-09: 신규 JIRA 이슈 없음. flaky가 아니라 같은 shard에서 앞서 실행된 TC들이 cub_server를 core로 죽여서 생긴 연쇄 실패(collateral)다. 2026-12-04 노트 [77] 이후 실패는 run 48041281860(PR #9048, 엔진 aeb4b56551, shard 03) 1건이다. 이 run에서 cbrd_28447, cbrd_28451, cbrd_28566, cbrd_28569가 차례로 cub_server를 core로 죽였고(core 순서: cbrd_28447 qmgr_get_page_type, cbrd_28451 domain_unresolved_error, cbrd_28566 qfile_tuple_put_value, cbrd_28569 qexec_init_next_partition), 이 TC는 마지막 core 7초 뒤에 실행되어 첫 구문이 -581, 이후 구문이 -493/-494 및 -64(없는 테이블)로 실패했다. 결과 파일에 연결 오류 외의 자체 오답은 없다. PR 엔진(merge-base 87306c1252, 2026-12-07 16:00 KST)에 core의 develop 수정이 없다: CBRD-28447 e10902423e, CBRD-28451 d4b9862fef, CBRD-28566 54baa5928d, CBRD-28569 ce34603339. 같은 기간 PR #9022(run 47992994601)과 PR #9040(run 48048229527)에서는 앞선 core가 있었는데도 통과했으므로, 서버 재시작 공백에 실행될 때만 실패한다. PR #9048의 현재 head(b633d290e7)는 rebase되어 수정을 모두 포함한다. 조치: 실패한 PR을 최신 develop으로 rebase한다. 재실행만으로는 서버 재시작 시점에 따라 우연히 통과할 수 있다.\""
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/crasher-table.md",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/fix-ancestry.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/pr-heads-now.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/pr-timeline.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/same-sha-groups.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/core-stacks.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/victim-errors.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/scan-47991853496-s00.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/scan-47992994601-s03.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/scan-48041281860-s03.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/scan-48048229527-s03.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/hist-fail-since-1204-_014_repeat.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/hist-fail-after-note-_014_repeat.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/hist-all-_014_repeat.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-09/evidence/sql03_cluster/diagnose-_014_repeat.json"
+  ],
+  "notes": "Exactly one failure after note 77 (2026-12-04T07:45:41Z): run 48041281860 (PR #9048, aeb4b56551, shard 03, 2026-12-08T18:05:43Z). Order in the shard (UTC): cbrd_28447 core 18:03:37, cbrd_28451 core 18:03:55, cbrd_28566 core 18:04:13, cbrd_28569 core 18:04:21, _014_repeat 18:04:28 (7s after the last core), then 002_all_types and 1004 also failed. Engine merge-base 87306c1252 (2026-12-07 16:00 KST) lacks e10902423e (28447), d4b9862fef (28451), 54baa5928d (28566), ce34603339 (28569). Result differs from the answer only by -581 on CREATE/INSERT then -493/-494 and -64 on the dependent statements. In the same window the TC PASSed on PR #9022 (47969146800, 47992994601, both with a cbrd_28451 core earlier in the shard) and PR #9040 (48048229527, cbrd_28447 core earlier), i.e. it only fails when it runs inside the server restart gap. PR #9048 head b633d290e7 is now rebased onto develop 434fa9f381 and has all fixes. 14d: 14 fails / 1946 passes, 11 PRs; the 13 earlier failures were covered by note 77 and the 12-04 analysis. No draft."
+}

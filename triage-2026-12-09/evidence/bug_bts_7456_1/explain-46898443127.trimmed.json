@@ -1,0 +1,115 @@
+{
+ "history_result": "SEEN_BEFORE",
+ "prior_verified_executions": 1652,
+ "prior_failures": [
+  107443,
+  192392
+ ],
+ "failed_commits": [
+  "3a8dc152ccd4aa244d2a1e83bea8188a2de76eab",
+  "9c2864fbe5846e932bd99a701ac07e71560e0194",
+  "b65c0e052a861056fbe42e80d717592a3368526f",
+  "b6efbf21005f87a2f79609d6419efe29614d9d0e"
+ ],
+ "comparison_groups": {
+  "ancestors": [],
+  "same_branch": [],
+  "other_or_unknown_branch": [
+   {
+    "execution_id": 107443,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "different",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 192392,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "different",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   }
+  ]
+ },
+ "target": {
+  "id": 208952,
+  "snapshot_key": "539fe5906b4f4ac498e170c3f714f7ad0e9bd2a7c80c2744a8c37baf3d8cece8",
+  "parser_version": 4,
+  "repository": "CUBRID/cubrid",
+  "run_id": 46898443127,
+  "suite": "shell",
+  "shard": "26",
+  "engine_sha": "b6efbf21005f87a2f79609d6419efe29614d9d0e",
+  "testcase_sha": "72f03e6a880dbacfe1eb733e525f98926f849b9e",
+  "testcase_branch": "tc/pr-8878",
+  "build_mode": "debug",
+  "completed_at": "2026-12-02T18:00:23Z",
+  "attempt": null,
+  "job_id": null,
+  "complete": 0,
+  "diagnostics": [
+   {
+    "detail": "the test runner did not report successful completion",
+    "reason": "runner_error"
+   }
+  ],
+  "metadata": {
+   "attribution": "partial",
+   "candidate_job_id": 143524016773,
+   "completed_at": "2026-12-02T18:00:23Z",
+   "event": "issue_comment",
+   "fetch_consistency": "stable",
+   "github_metadata_digest": "1e6a95d39dd98e391f2e84665b7379fc6d0a6452467b7eee8e28c37db814f84f",
+   "ordering": "unique_job",
+   "repository": "CUBRID/cubrid",
+   "retrieved_at": "2026-12-02T18:03:55Z",
+   "run_attempts": 1,
+   "run_url": "https://github.com/CUBRID/cubrid/actions/runs/46898443127",
+   "workflow_branch": "develop",
+   "workflow_sha": "09a34bf50ca317cba348ee11144a18094b6ddddf"
+  },
+  "manifest_digest": "59a2506199b7abe50c304781d6769510cced1b62db4729b7ba390933a5a04a5d",
+  "first_seen": "2026-12-02T18:03:55Z",
+  "last_seen": "2026-12-02T18:03:55Z",
+  "active": 1,
+  "ordinal": 1,
+  "outcome": "FAIL",
+  "duration_ms": 57347.0,
+  "original": "shell/_06_issues/_12_2h/bug_bts_7456_1/cases/bug_bts_7456_1.sh",
+  "raw_verdict": "failure",
+  "evidence": "test-results/linux_shell_64bit_optdebug.xml",
+  "locator": "testcase[18]",
+  "pull_request": {
+   "association": "run_title",
+   "author": "cubrid-submodule-bot[bot]",
+   "author_url": "https://github.com/apps/cubrid-submodule-bot",
+   "base_ref": "develop",
+   "checked_at": "2026-12-02T18:03:47Z",
+   "head_ref": "bump/cubridmanager",
+   "metadata_digest": "4e2617a707143358359c38f56020e3d6282924910731a2abb4981fcc9229b2d8",
+   "number": 8878,
+   "title": "[CBRD-26446] Update cubridmanager submodule to 80491d2",
+   "url": "https://github.com/CUBRID/cubrid/pull/8878"
+  },
+  "engine_branch": null,
+  "source": "http://192.168.1.48:30080/runs/46898443127/shell/shard/26/test-results/linux_shell_64bit_optdebug.xml",
+  "evidence_digest": "0bdb213c75ef74b7823c9d896de5d7959e2ccf4d1ad9cd390248d1fdd4959038"
+ },
+ "scope": {
+  "branches": "all indexed branches",
+  "engine_sha": null,
+  "ancestor_of": null,
+  "outcome": null,
+  "pr": null
+ }
+}

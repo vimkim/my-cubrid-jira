@@ -1,0 +1,21 @@
+# result files (execution order by mtime): 16
+05:20:57 _13_issues/_26_2h/cbrd_28266.result 
+05:20:57 _13_issues/_26_2h/cbrd_28327.result 
+05:21:05 _13_issues/_26_2h/cbrd_28393.result 
+05:21:11 _13_issues/_26_2h/cbrd_28446.result 
+05:21:13 _13_issues/_26_2h/cbrd_28447.result  <-- .err: core.1081 [cub_server] Core dumped in qmgr_get_page_type at src/query/query_manager.c:225
+05:21:25 _13_issues/_26_2h/cbrd_28450.result 
+05:21:26 _13_issues/_26_2h/cbrd_28451.result 
+05:21:26 _13_issues/_26_2h/cbrd_28452.result 
+05:21:26 _13_issues/_26_2h/cbrd_28455.result 
+05:21:31 _13_issues/_26_2h/cbrd_28469.result 
+05:21:35 _13_issues/_26_2h/cbrd_28563.result 
+05:21:37 _13_issues/_26_2h/cbrd_28566.result  <-- .err: core.1816 [cub_server] Core dumped in qfile_tuple_put_value at src/query/qfile_tuple_layout.h:677
+05:21:46 _13_issues/_26_2h/cbrd_28629.result  <-- .err: core.2067 [cub_server] Core dumped in stx_map_stream_to_xasl at src/query/stream_to_xasl.c:269
+05:21:51 _13_issues/_26_2h/cbrd_28643.result 
+05:21:52 _13_issues/_26_2h/cbrd_28644.result 
+05:21:52 _13_issues/_26_2h/cbrd_28684.result 
+# .err files
+05:23:09 _13_issues/_26_2h/cbrd_28566.err | SUMMARY: CORE_DIR:/home/CUBRID core.1816 [cub_server] Core dumped in qfile_tuple_put_value at src/query/qfile_tuple_layout.h:677 ==================core.1816================== #0 0x00007ff2788c956f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007ff2788b3ee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x000055a97c0c39dc in abort_handler (signo=6, 
+05:23:05 _13_issues/_26_2h/cbrd_28447.err | SUMMARY: CORE_DIR:/home/CUBRID core.1081 [cub_server] Core dumped in qmgr_get_page_type at src/query/query_manager.c:225 ==================core.1081================== #0 0x00007f0a3775c56f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007f0a37746ee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x00007f0a37746db9 in __assert_fail_base.cold.0 () fro
+05:23:01 _13_issues/_26_2h/cbrd_28629.err | SUMMARY: CORE_DIR:/home/CUBRID core.2067 [cub_server] Core dumped in stx_map_stream_to_xasl at src/query/stream_to_xasl.c:269 ==================core.2067================== #0 0x00007f2b47d1056f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007f2b47cfaee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x00007f2b47cfadb9 in __assert_fail_base.cold.0 (

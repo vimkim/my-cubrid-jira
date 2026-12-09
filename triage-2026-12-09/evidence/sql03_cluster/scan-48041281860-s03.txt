@@ -1,0 +1,33 @@
+# result files (execution order by mtime): 27
+17:57:39 _13_issues/_14_2h/bug_bts_12326.result 
+17:58:00 _13_issues/_17_1h/cbrd_20997.result 
+18:03:24 _13_issues/_26_2h/cbrd_28266.result 
+18:03:25 _13_issues/_26_2h/cbrd_28327.result 
+18:03:26 _13_issues/_26_2h/cbrd_28385.result 
+18:03:31 _13_issues/_26_2h/cbrd_28393.result 
+18:03:36 _13_issues/_26_2h/cbrd_28446.result 
+18:03:37 _13_issues/_26_2h/cbrd_28447.result  <-- .err: core.1060 [cub_server] Core dumped in qmgr_get_page_type at src/query/query_manager.c:225
+18:03:48 _13_issues/_26_2h/cbrd_28450.result 
+18:03:55 _13_issues/_26_2h/cbrd_28451.result  <-- .err: core.2090 [cub_server] Core dumped in domain_unresolved_error at src/query/domain_rules.c:2826
+18:04:00 _13_issues/_26_2h/cbrd_28452.result 
+18:04:00 _13_issues/_26_2h/cbrd_28455.result 
+18:04:04 _13_issues/_26_2h/cbrd_28469.result 
+18:04:11 _13_issues/_26_2h/cbrd_28561.result 
+18:04:11 _13_issues/_26_2h/cbrd_28562.result 
+18:04:11 _13_issues/_26_2h/cbrd_28563.result 
+18:04:11 _13_issues/_26_2h/cbrd_28564.result 
+18:04:13 _13_issues/_26_2h/cbrd_28566.result  <-- .err: core.2339 [cub_server] Core dumped in qfile_tuple_put_value at src/query/qfile_tuple_layout.h:677
+18:04:21 _13_issues/_26_2h/cbrd_28569.result  <-- .err: core.2629 [cub_server] Core dumped in qexec_init_next_partition at src/query/query_executor.c:16925
+18:04:26 _13_issues/_26_2h/cbrd_28622.result 
+18:04:27 _13_issues/_26_2h/cbrd_28629.result 
+18:04:27 _13_issues/_26_2h/cbrd_28643.result 
+18:04:27 _13_issues/_26_2h/cbrd_28644.result 
+18:04:28 _13_issues/_26_2h/cbrd_28684.result 
+18:04:28 _14_mysql_compatibility_2/_01_string_functions/_014_repeat.result 
+18:04:34 _14_mysql_compatibility_2/_04_table_related/_02_alter_add_column/002_all_types.result 
+18:04:59 _14_mysql_compatibility_2/_06_aggregate_func/_001_stddev_pop/1004.result 
+# .err files
+18:05:32 _13_issues/_26_2h/cbrd_28566.err | SUMMARY: CORE_DIR:/home/CUBRID core.2339 [cub_server] Core dumped in qfile_tuple_put_value at src/query/qfile_tuple_layout.h:677 ==================core.2339================== #0 0x00007f9cdc67856f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007f9cdc662ee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x0000563d7a21b9dc in abort_handler (signo=6, 
+18:05:28 _13_issues/_26_2h/cbrd_28447.err | SUMMARY: CORE_DIR:/home/CUBRID core.1060 [cub_server] Core dumped in qmgr_get_page_type at src/query/query_manager.c:225 ==================core.1060================== #0 0x00007fae66a7356f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007fae66a5dee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x000055f1fd9289dc in abort_handler (signo=6, siginfo=
+18:05:24 _13_issues/_26_2h/cbrd_28569.err | SUMMARY: CORE_DIR:/home/CUBRID core.2629 [cub_server] Core dumped in qexec_init_next_partition at src/query/query_executor.c:16925 ==================core.2629================== #0 0x00007fcbbc3b256f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007fcbbc39cee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x00007fcbbc39cdb9 in __assert_fail_base.col
+18:05:21 _13_issues/_26_2h/cbrd_28451.err | SUMMARY: CORE_DIR:/home/CUBRID core.2090 [cub_server] Core dumped in domain_unresolved_error at src/query/domain_rules.c:2826 ==================core.2090================== #0 0x00007f706037e56f in raise () from /lib64/libc.so.6 No symbol table info available. #1 0x00007f7060368ee5 in abort () from /lib64/libc.so.6 No symbol table info available. #2 0x000055c41a1319dc in abort_handler (signo=6, sig

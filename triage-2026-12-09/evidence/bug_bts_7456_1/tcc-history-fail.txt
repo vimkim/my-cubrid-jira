@@ -1,0 +1,24 @@
+SEEN_BEFORE: 3 earlier failure snapshots; 4 distinct failed engine commits in this result
+Testcase: CUBRID/cubrid-testcases-private-ex / shell/_06_issues/_12_2h/bug_bts_7456_1/cases/bug_bts_7456_1.sh; variant unknown
+Target: run 48035724197 / snapshot 294009 / latest_indexed_failure
+  PR #9038; author @hgryoo; title: [CBRD-28724] Keep the authorization cache across transactions with an authorization epoch; base: develop; head: CBRD-28724; https://github.com/CUBRID/cubrid/pull/9038
+Scope: all indexed branches; prior verified executions: 3
+Window: 2026-10-14T00:00:00Z through 2026-12-09T05:00:08Z UTC
+Coverage: partial; 10754 enumerated runs; 104146 complete / 131618 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, invocation_unresolved, no_observations, not_indexed, ordering_unknown, parse_unsupported, plan_unavailable, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress, size_limit_exceeded, source_unreachable, verdict_conflict
+Last synchronized: 2026-12-09T05:05:35Z; generation 3389809
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+Completed UTC         Engine        TC revision   Outcome  Run / snapshot
+2026-12-08T18:15:04Z  9c2864fbe584  b43a68f6751a  FAIL     48035724197 / 294009
+  PR #9038; author @hgryoo; title: [CBRD-28724] Keep the authorization cache across transactions with an authorization epoch; base: develop; head: CBRD-28724; https://github.com/CUBRID/cubrid/pull/9038
+  http://192.168.1.48:30080/runs/48035724197/shell/shard/03/test-results/linux_shell_64bit_optdebug.xml
+2026-12-02T18:00:23Z  b6efbf21005f  72f03e6a880d  FAIL     46898443127 / 208952
+  PR #8878; author @cubrid-submodule-bot[bot]; title: [CBRD-26446] Update cubridmanager submodule to 80491d2; base: develop; head: bump/cubridmanager; https://github.com/CUBRID/cubrid/pull/8878
+  http://192.168.1.48:30080/runs/46898443127/shell/shard/26/test-results/linux_shell_64bit_optdebug.xml
+2026-11-18T10:37:08Z  3a8dc152ccd4  c7d275eb1396  FAIL     44268660159 / 192392
+  PR #7566; author @hyunikn; title: [CBRD-26072] Feature/package; base: develop; head: feature/package; https://github.com/CUBRID/cubrid/pull/7566
+  http://192.168.1.48:30080/runs/44268660159/shell/shard/05/test-results/linux_shell_64bit_optdebug.xml
+2026-10-29T00:41:03Z  b65c0e052a86  7a05a6b4b604  FAIL     40790443040 / 107443
+  PR #8261; author @beyondykk9; title: [CBRD-27742] Do not remove the select list of a derived table when PL/CSQL static SQL is compiled; base: develop; head: CBRD-27742; https://github.com/CUBRID/cubrid/pull/8261
+  http://192.168.1.48:30080/runs/40790443040/shell/shard/23/test-results/test-shell.xml

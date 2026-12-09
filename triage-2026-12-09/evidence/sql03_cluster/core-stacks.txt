@@ -1,0 +1,94 @@
+######## 47991853496-s00 core stacks (first frames of each .err in ctp_log.tgz)
+--- result/y2026/m12/schedule_linux_sql_64bit_0814122161_11.5.0.3246-8b9676f/sql/_13_issues/_26_2h/cbrd_28566.err
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1816 [cub_server] Core dumped in qfile_tuple_put_value at src/query/qfile_tuple_layout.h:677
+#8  0x00007ff27a6a4b66 in qfile_tuple_put_value (
+#9  qfile_tuple_fill_from_values (type_list=0x7ff1006024d8, 
+#10 0x00007ff27a698a3b in qfile_save_tuple (type_list=<optimized out>, 
+#11 0x00007ff27a698aec in qfile_generate_tuple_into_list (
+#12 0x00007ff27a7491d0 in qexec_end_one_iteration (
+--- result/y2026/m12/schedule_linux_sql_64bit_0814122161_11.5.0.3246-8b9676f/sql/_13_issues/_26_2h/cbrd_28447.err
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1081 [cub_server] Core dumped in qmgr_get_page_type at src/query/query_manager.c:225
+#4  0x00007f0a395fa83f in qmgr_get_page_type (page_p=<optimized out>, 
+#5  qmgr_get_page_type (temp_file_p=<optimized out>, page_p=<optimized out>)
+#6  qmgr_free_old_page (thread_p=<optimized out>, page_p=<optimized out>, 
+#7  0x00007f0a3953004c in qfile_end_scan_fix (thread_p=<optimized out>, 
+#8  0x00007f0a3964943c in scan_end_scan (scan_id=0x7f0870020300, 
+--- result/y2026/m12/schedule_linux_sql_64bit_0814122161_11.5.0.3246-8b9676f/sql/_13_issues/_26_2h/cbrd_28629.err
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.2067 [cub_server] Core dumped in stx_map_stream_to_xasl at src/query/stream_to_xasl.c:269
+#4  0x00007f2b49c3bcbe in stx_map_stream_to_xasl (
+#5  0x00007f2b49cb22ba in xcache_find_xasl_id_for_execute (
+#6  0x00007f2b49bb0cd3 in xqmgr_execute_query (
+#7  0x00007f2b4996586f in sqmgr_execute_query (
+#8  0x00007f2b4997b5d4 in net_server_request (thread_p=0x7f2b45b6ea88, 
+######## 47992994601-s03 core stacks (first frames of each .err in ctp_log.tgz)
+--- result/y2026/m12/schedule_linux_sql_64bit_0815035349_11.5.0.3260-29d63e4/sql/_13_issues/_26_2h/cbrd_28451.err
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1059 [cub_server] Core dumped in domain_unresolved_error at src/query/domain_rules.c:2826
+#4  0x00007f9900e347c3 in domain_unresolved_error (index=index@entry=-1, 
+#5  0x00007f9900df000d in scan_switch_index_partition (
+#6  0x00007f9900d4c760 in qexec_init_next_partition (
+#7  0x00007f9900d6646c in qexec_open_scan (
+#8  0x00007f9900d80811 in qexec_execute_mainblock_internal (
+######## 48041281860-s03 core stacks (first frames of each .err in ctp_log.tgz)
+--- result/y2026/m12/schedule_linux_sql_64bit_0902550278_11.5.0.3259-aeb4b56/sql/_13_issues/_26_2h/cbrd_28566.err
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.2339 [cub_server] Core dumped in qfile_tuple_put_value at src/query/qfile_tuple_layout.h:677
+#8  0x00007f9cde453e56 in qfile_tuple_put_value (
+#9  qfile_tuple_fill_from_values (type_list=0x7f9ba03cb738, 
+#10 0x00007f9cde447d2b in qfile_save_tuple (type_list=<optimized out>, 
+#11 0x00007f9cde447ddc in qfile_generate_tuple_into_list (
+#12 0x00007f9cde4f85c0 in qexec_end_one_iteration (
+--- result/y2026/m12/schedule_linux_sql_64bit_0902550278_11.5.0.3259-aeb4b56/sql/_13_issues/_26_2h/cbrd_28447.err
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1060 [cub_server] Core dumped in qmgr_get_page_type at src/query/query_manager.c:225
+#8  0x00007fae68911c2f in qmgr_get_page_type (page_p=<optimized out>, 
+#9  qmgr_get_page_type (temp_file_p=<optimized out>, page_p=<optimized out>)
+#10 qmgr_free_old_page (thread_p=<optimized out>, page_p=<optimized out>, 
+#11 0x00007fae6884733c in qfile_end_scan_fix (thread_p=<optimized out>, 
+#12 0x00007fae6896086c in scan_end_scan (scan_id=0x7fac2801b570, 
+--- result/y2026/m12/schedule_linux_sql_64bit_0902550278_11.5.0.3259-aeb4b56/sql/_13_issues/_26_2h/cbrd_28569.err
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.2629 [cub_server] Core dumped in qexec_init_next_partition at src/query/query_executor.c:16925
+#4  0x00007fcbbe1fc612 in qexec_init_next_partition (
+#5  0x00007fcbbe21646c in qexec_open_scan (
+#6  0x00007fcbbe230811 in qexec_execute_mainblock_internal (
+#7  qexec_execute_mainblock (thread_p=0x7fcbba210ff8, xasl=<optimized out>, 
+#8  0x00007fcbbe24c147 in qexec_execute_query (
+--- result/y2026/m12/schedule_linux_sql_64bit_0902550278_11.5.0.3259-aeb4b56/sql/_13_issues/_26_2h/cbrd_28451.err
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.2090 [cub_server] Core dumped in domain_unresolved_error at src/query/domain_rules.c:2826
+#8  0x00007f70622b07c3 in domain_unresolved_error (index=index@entry=-1, 
+#9  0x00007f706226c00d in scan_switch_index_partition (
+#10 0x00007f70621c8760 in qexec_init_next_partition (
+#11 0x00007f70621e246c in qexec_open_scan (
+#12 0x00007f70621fc811 in qexec_execute_mainblock_internal (
+######## 48048229527-s03 core stacks (first frames of each .err in ctp_log.tgz)
+--- result/y2026/m12/schedule_linux_sql_64bit_0903160954_11.5.0.3281-ea5ffbd/sql/_13_issues/_26_2h/cbrd_28561.err
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.2173 [cub_server] Core dumped in heap_attrvalue_locate at src/storage/heap_file.c:13584
+#0  heap_attrvalue_locate (attrid=1, attr_info=0x7fb0900f2818)
+#1  0x00007fb1f80d805f in fetch_peek_dbval_slow (
+#2  0x00007fb1f8160216 in fetch_peek_dbval (peek_dbval=0x7fb0bf7fbd18, 
+#3  eval_pred (thread_p=thread_p@entry=0x7fb1f417ca88, pr=0x7fb0900f2ab8, 
+#4  0x00007fb1f80e42a3 in fetch_op_case (thread_p=0x7fb1f417ca88, 
+--- result/y2026/m12/schedule_linux_sql_64bit_0903160954_11.5.0.3281-ea5ffbd/sql/_13_issues/_26_2h/cbrd_28447.err
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1060 [cub_server] Core dumped in qmgr_get_page_type at src/query/query_manager.c:225
+#4  0x00007f854e825f7f in qmgr_get_page_type (page_p=<optimized out>, 
+#5  qmgr_get_page_type (temp_file_p=<optimized out>, page_p=<optimized out>)
+#6  qmgr_free_old_page (thread_p=<optimized out>, page_p=<optimized out>, 
+#7  0x00007f854e75b68c in qfile_end_scan_fix (thread_p=<optimized out>, 
+#8  0x00007f854e874b0c in scan_end_scan (scan_id=0x7f8380011ac0, 

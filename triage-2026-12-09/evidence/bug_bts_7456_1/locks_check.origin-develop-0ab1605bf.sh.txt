@@ -1,0 +1,281 @@
+#!/bin/sh
+
+# Locks check
+# This tests must be runned with insert_execution_mode parameter set to 31
+
+get_process_status ()
+{
+ user=`whoami |awk -F'\\' '{print $NF}'`
+ count=$(ps -u $user x | grep -v grep | grep $1 | wc -l)
+
+ if [ $count -eq 0 ]
+ then    
+   return 0
+ else
+   return 1   
+ fi
+}
+
+print_usage()
+{
+ echo "Usage: $0" "<database-name>" 
+}
+
+if [ $# -ne 1 ] ; then 
+  print_usage
+  exit 0
+fi
+
+csql -C -s -c "drop table if exists t1;commit;" -u dba --no-auto-commit $1
+
+#______________________________________________________________________________________
+
+echo 'Locks Check Test 1 Started'
+csql -C -s -c "create table t1 (id1 int);create index idx on t1 (id1);commit;" -u dba --no-auto-commit $1
+
+j="insert into t1 values "
+k="('1')"
+for i in {1..50}
+do
+	if [ $i -eq 50 ]
+		then
+			j=$j$k';'
+		else
+			j=$j$k','
+	fi	
+done
+
+(echo "$j;" && sleep 5 &&echo "commit;") | csql -C -s -u dba -p "" --no-auto-commit $1 > NULL &
+BG_PID1=$!
+
+(sleep 3 && echo "insert into t1 values (1);" && echo "commit;") | csql -C -s -u dba -p "" --no-auto-commit $1 > NULL &
+BG_PID2=$!
+
+sleep 5
+get_process_status $BG_PID2
+res1=$?
+
+wait $BG_PID1
+wait $BG_PID2
+
+if [ $res1 -eq 0 ];
+then 
+ echo "Locks Check Test 1 Succeeded" 
+else
+ echo "Locks Check Test 1 Failed, $res1" 
+fi
+
+(echo "drop table t1; commit;") | csql -C -s -u dba -p "" --no-auto-commit $1
+echo 'Locks Check Test 1 Stopped'
+
+#______________________________________________________________________________________
+echo 'Locks Check Test 2 Started'
+csql -C -s -c "create table t1 (id1 int);create index idx on t1 (id1);commit;" -u dba --no-auto-commit $1
+
+j="insert into t1 values "
+k="('1')"
+for i in {1..50}
+do
+	if [ $i -eq 50 ]
+		then
+			j=$j$k';'
+		else
+			j=$j$k','
+	fi	
+done
+
+
+(echo "insert into t1 values (1);" && sleep 3 && echo "rollback;" && sleep 2 && echo "insert into t1 values (1);" && echo "commit;") | csql -C -s -u dba -p "" --no-auto-commit $1 > NULL &
+BG_PID1=$!
+
+(sleep 1 && echo "$j;" && sleep 9 && echo "commit;") | csql -C -s -u dba -p "" --no-auto-commit $1 > NULL &
+BG_PID2=$!
+
+sleep 7
+get_process_status $BG_PID1
+res1=$?
+
+wait $BG_PID1
+wait $BG_PID2
+
+if [ $res1 -eq 0 ];
+then 
+ echo "Locks Check Test 2 Succeeded" 
+else
+ echo "Locks Check Test 2 Failed, $res1" 
+fi
+
+(echo "drop table t1; commit;") | csql -C -s -u dba -p "" --no-auto-commit $1
+echo 'Locks Check Test 2 Stopped'
+
+#______________________________________________________________________________________
+
+echo 'Locks Check Test 3 Started'
+csql -C -s -c "create table t1 (id1 int);create index idx on t1 (id1);commit;" -u dba --no-auto-commit $1
+
+j="insert into t1 values "
+k="('1')"
+for i in {1..50}
+do
+	if [ $i -eq 50 ]
+		then
+			j=$j$k';'
+		else
+			j=$j$k','
+	fi	
+done
+
+
+(echo "insert into t1 values (1);" && echo "commit;") | csql -C -s -u dba -p "" --no-auto-commit $1 > NULL
+
+(echo "delete from t1 where id1 = 1;" && sleep 3 && echo "rollback;" && sleep 2 && echo "insert into t1 values (1);" && echo "commit;") | csql -C -s -u dba -p "" --no-auto-commit $1 > NULL &
+BG_PID1=$!
+
+(sleep 1 && echo "$j;" && sleep 9 && echo "commit;") | csql -C -s -u dba -p "" --no-auto-commit $1 > NULL &
+BG_PID2=$!
+
+sleep 7
+get_process_status $BG_PID1
+res1=$?
+
+wait $BG_PID1
+wait $BG_PID2
+
+if [ $res1 -eq 0 ];
+then 
+ echo "Locks Check Test 3 Succeeded" 
+else
+ echo "Locks Check Test 3 Failed, $res1" 
+fi
+
+(echo "drop table t1; commit;") | csql -C -s -u dba -p "" --no-auto-commit $1
+echo 'Locks Check Test 3 Stopped'
+#______________________________________________________________________________________
+echo 'Locks Check Test 4 Started'
+csql -C -s -c "create table t1 (id1 int);create index idx on t1 (id1);commit;" -u dba --no-auto-commit $1
+
+j="insert into t1 values "
+k="('1')"
+for i in {1..50}
+do
+	if [ $i -eq 50 ]
+		then
+			j=$j$k';'
+		else
+			j=$j$k','
+	fi	
+done
+
+(echo "insert into t1 values (1);" && sleep 7 &&echo "commit;") | csql -C -s -u dba -p "" --no-auto-commit $1 > NULL &
+BG_PID0=$!
+
+(sleep 1 && echo "$j;" &&echo "commit;") | csql -C -s -u dba -p "" --no-auto-commit $1 > NULL &
+BG_PID1=$!
+
+(sleep 1 && echo "$j;" && echo "commit;") | csql -C -s -u dba -p "" --no-auto-commit $1 > NULL &
+BG_PID2=$!
+
+sleep 5
+get_process_status $BG_PID1
+res1=$?
+
+get_process_status $BG_PID2
+res2=$?
+
+res3=$(($res1+$res2))
+wait $BG_PID0
+wait $BG_PID1
+wait $BG_PID2
+
+if [ $res3 -eq 0 ];
+then 
+ echo "Locks Check Test 4 Succeeded" 
+else
+ echo "Locks Check Test 4 Failed, $res1, $res2" 
+fi
+
+(echo "drop table t1; commit;") | csql -C -s -u dba -p "" --no-auto-commit $1
+echo 'Locks Check Test 4 Stopped'
+#______________________________________________________________________________________
+echo 'Locks Check Test 5 Started'
+csql -C -s -c "create table t1 (id1 int);create index idx on t1 (id1);commit;" -u dba --no-auto-commit $1
+
+j="insert into t1 values "
+k="('1')"
+for i in {1..50}
+do
+	if [ $i -eq 50 ]
+		then
+			j=$j$k';'
+		else
+			j=$j$k','
+	fi	
+done
+
+(echo "insert into t1 values (1);" && echo "commit;") | csql -C -s -u dba -p "" --no-auto-commit $1 > NULL
+
+
+(echo "$j;" && sleep 5 &&echo "commit;") | csql -C -s -u dba -p "" --no-auto-commit $1 > NULL &
+BG_PID1=$!
+
+(sleep 3 && echo "insert into t1 values (1);" && echo "commit;") | csql -C -s -u dba -p "" --no-auto-commit $1 > NULL &
+BG_PID2=$!
+
+sleep 4
+get_process_status $BG_PID2
+res1=$?
+
+wait $BG_PID1
+wait $BG_PID2
+
+if [ $res1 -eq 0 ];
+then 
+ echo "Locks Check Test 5 Succeeded" 
+else
+ echo "Locks Check Test 5 Failed, $res1" 
+fi
+
+(echo "drop table t1; commit;") | csql -C -s -u dba -p "" --no-auto-commit $1
+echo 'Locks Check Test 5 Stopped'
+
+#______________________________________________________________________________________
+echo 'Locks Check Test 6 Started'
+csql -C -s -c "create table t1 (id1 int);create index idx on t1 (id1);commit;" -u dba --no-auto-commit $1
+
+j="insert into t1 values "
+k="('1')"
+for i in {1..50}
+do
+	if [ $i -eq 50 ]
+		then
+			j=$j$k';'
+		else
+			j=$j$k','
+	fi	
+done
+
+(echo "insert into t1 values (1);" && echo "commit;") | csql -C -s -u dba -p "" --no-auto-commit $1 > NULL
+
+(echo "insert into t1 values (1);" && sleep 3 && echo "rollback;" && sleep 2 && echo "insert into t1 values (1);" && echo "commit;") | csql -C -s -u dba -p "" --no-auto-commit $1 > NULL &
+BG_PID1=$!
+
+(sleep 1 && echo "$j;" && sleep 9 && echo "commit;") | csql -C -s -u dba -p "" --no-auto-commit $1 > NULL &
+BG_PID2=$!
+
+sleep 7
+get_process_status $BG_PID1
+res1=$?
+
+wait $BG_PID1
+wait $BG_PID2
+
+if [ $res1 -eq 0 ];
+then 
+ echo "Locks Check Test 6 Succeeded" 
+else
+ echo "Locks Check Test 6 Failed, $res1" 
+fi
+
+(echo "drop table t1; commit;") | csql -C -s -u dba -p "" --no-auto-commit $1
+echo 'Locks Check Test 6 Stopped'
+#______________________________________________________________________________________

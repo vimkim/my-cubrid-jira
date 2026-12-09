@@ -1,0 +1,33 @@
+cbrd_27239_roundtrip findings (triage 2026-12-09)
+================================================
+TC: shell/_40_guava/cbrd_27239_binary_format/cbrd_27239_roundtrip/cases/cbrd_27239_roundtrip.sh
+TC commits touching the directory (cubrid-testcases-private-ex): 548803bb7c (2026-11-20, #4811, original TC), 7171ae45f6 (2026-12-08 05:53:17Z, #5389, adds verdicts 20-24).
+Engine fix: e7f87ee8e9 (CBRD-27239, #8462, develop 2026-11-21). Later unloaddb change in develop: 6b00f460e6 (CBRD-28240, #8677, 2026-12-09 07:55 KST).
+
+1. Did failures start when the TC change landed?
+   Yes. TC checkout (tc_sha) vs commit 7171ae45f6 via GitHub compare (tc-contains-7171.json, tc-containment-rows.json):
+   - runs whose TC checkout contains 7171ae45f6: 69 FAIL (distinct run/shard), 0 PASS; first FAIL 2026-12-08T09:35:14Z, last 2026-12-09T04:52:11Z
+   - runs whose TC checkout lacks 7171ae45f6 since 2026-12-07: 189 PASS, 2 FAIL (12-07 PR 8992 run 47744038774, engine without e7f87ee8e9; different signature)
+   - 43 PASS after the merge time all use an older TC checkout
+   Earlier stray failure: 2026-12-01 PR 8851 run 46480074093 (verdicts 13,14 NOK, PR-specific TC branch tc/pr-8851) - different signature.
+
+2. Engines containing the engine fix?
+   All 67 distinct failing engine commits since 2026-12-08 contain e7f87ee8e9 (fail-engines-contain-fix.json: 23 by local git, 44 by GitHub compare status=ahead).
+   The 3 latest failing engines (runs 48193562854, 48196051485, 48198438914) also contain 6b00f460e6 (fail-engines-contain-8677.json).
+   No PASS exists with a TC checkout containing 7171ae45f6, so there is no pass on a fixed engine with the new TC.
+
+3. develop commits / up-to-date PRs?
+   15 develop-commit workflow_dispatch runs (48093192150..48093277244) with the new TC all FAIL. 3 develop-commit runs that PASS used older TC revisions (cc17c12dc1, 2a14077000).
+   54 PR runs across 50 PRs fail, including PRs rebased on current develop.
+
+4. Same signature?
+   Yes. failure-signatures.json: 69 distinct run/shard failures after the TC change share one signature (md5 8cf5b8bb): verdicts 20-24 NOK, 1-19 OK.
+   Actual unloaddb log order: t_any, t_par, t_ref. warn_check expects: t_par, t_ref, t_any. Same text modulo order in SA -S1/-S2/-S2t4, CS -C1, and -t 0 logs.
+   Engine prints warnings in process_class() while walking class_table in order (src/executables/unload_object.c, unchanged since e7f87ee8e9); schema.sql creates t_any (line 113) before t_par (115), t_ref (116), matching the observed order.
+
+5. JIRA
+   CBRD-27239: status Test, resolution Fixed (assignee chuntaek.Shim). No existing CBRD issue covers this TC failure (searched 27239, roundtrip, binary/data-format, unloaddb; linked issues; EPIC CBRD-28582 children).
+   Related: CBRD-28179 (Open, no-element collection warning condition), CBRD-28400 (Confirmed, row counts in dumps), CBRD-28240 (Resolved, #8677).
+   Open TC PR check: no open TC-repo PR fixes cbrd_27239_roundtrip.
+
+Verdict: real_defect (TC expectation defect; CI fails on all engines that contain the fix).

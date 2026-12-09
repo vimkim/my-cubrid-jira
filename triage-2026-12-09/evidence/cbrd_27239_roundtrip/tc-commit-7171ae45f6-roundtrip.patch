@@ -1,0 +1,51 @@
+@@ -14,6 +14,8 @@ are in cbrd_27239_errors.
+      (a batch of format 2 is cut on a block boundary, which this TC does not count)
+   6. a value too long for the target column: the same error as the text form, and the same rows under
+      --error-control-file
++  7. the unloaddb logs of the SA, CS, -t 0, and -t 4 runs hold exactly the warnings that t_par, t_ref, and t_any stay
++     text and which options are ignored for each (5 verdicts, the last of the TC)
+ The NUMERIC values of t_fnum have a scale below zero or above their precision, which loaddb takes as they are: the
+ columns NUMERIC (10,-2), (3,5), (38,-84) and (38,127), and floating ones (1e200 is held with precision 40 and scale
+ -161).
+@@ -66,6 +68,28 @@ load_and_check ()
+   compare_result_between_files cbrd_27239_roundtrip_$mode.answer data_$label.out
+ }
+ 
++# warn_check <unload log> <what the options are called for t_ref and t_any>: unloaddb warns, in this order, about the
++# class that an object column refers to, the class with an object column, and the collection of no element type, and
++# says which options it ignores for each class. The whole log is compared, so any other line, such as a
++# warning about another class, fails the verdict. The data of those classes is checked by the loads below.
++warn_check ()
++{
++  local opts="$2"
++  {
++    echo "warning: [dba.t_par] is referenced by an object type."
++    echo "So for class [dba.t_par], '--data-format' option is ignored."
++    echo "warning: [dba.t_ref] has object type."
++    echo "So for class [dba.t_ref], $opts."
++    echo "warning: [dba.t_any] has set type of no element type."
++    echo "So for class [dba.t_any], $opts."
++  } > warn_expected.txt
++  if cmp -s warn_expected.txt $1; then
++    write_ok
++  else
++    write_nok "$1 should hold the warnings of warn_expected.txt: $(cat $1)"
++  fi
++}
++
+ cubrid server stop $src > /dev/null 2>&1
+ cubrid server stop $dst > /dev/null 2>&1
+ cubrid deletedb $src > /dev/null 2>&1 < /dev/null
+@@ -258,5 +282,12 @@ for m in C S; do
+   fi
+ done
+ 
++# 7. the classes that stay text are named in the warnings of unloaddb (logs written above): -t 1 and -t 4 ignore
++#    --thread-count and --data-format for t_ref and t_any, -t 0 only --data-format; the CS unload warns the same
++for u in S1 S2 S2t4 C1; do
++  warn_check u_$u.log "'--thread-count' and '--data-format' options are ignored"
++done
++warn_check u_S2t0.log "'--data-format' option is ignored"
++
+ cleanup
+ finish

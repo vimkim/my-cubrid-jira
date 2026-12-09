@@ -1,0 +1,246 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "sql/_13_issues/_26_2h/cases/cbrd_28452.sql",
+  "commit": null,
+  "id": "sql:sql/_13_issues/_26_2h/cases/cbrd_28452.sql",
+  "repository": "CUBRID/cubrid-testcases",
+  "suite": "sql",
+  "path": "sql/_13_issues/_26_2h/cases/cbrd_28452.sql",
+  "short_name": "cbrd_28452",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_13_issues/_26_2h/cases/cbrd_28452.sql",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases",
+    "path": "sql/_13_issues/_26_2h/cases/cbrd_28452.sql",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_13_issues/_26_2h/cases/cbrd_28452.sql",
+    "source": "github_graphql",
+    "commit_sha": "dfe7d9b06acc559d89eaf547339e40603c15e39a",
+    "commit_short_sha": "dfe7d9b06a",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases/commit/dfe7d9b06acc559d89eaf547339e40603c15e39a",
+    "commit_title": "[CBRD-28452] Add sql testcase for a self join by hash join that binds…",
+    "date": "2026-12-01T02:15:32Z",
+    "author_login": "youngjinj",
+    "author_name": "youngjinj",
+    "author_url": "https://github.com/youngjinj",
+    "via_bot": "cubrid-tc-sync-bot[bot]",
+    "pr": {
+      "number": 4534,
+      "title": "[CBRD-28452] Add sql testcase for a self join by hash join that binds function-index expressions of both tables to one list column",
+      "url": "https://github.com/CUBRID/cubrid-testcases/pull/4534",
+      "state": "merged",
+      "merged_at": "2026-12-01T02:15:33Z",
+      "head_ref": "tc/pr-8807"
+    },
+    "engine_pr": {
+      "number": 8807,
+      "repository": "CUBRID/cubrid",
+      "url": "https://github.com/CUBRID/cubrid/pull/8807"
+    }
+  },
+  "classification": "flaky",
+  "recommended_action": "RERUN",
+  "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Strict Flaky TC입니다 (최근 14일 혼재 2건, 실패 12회 / 통과 791회, 실패율 1.5%, 10개 PR).",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [
+      {
+        "id": 137,
+        "testcase_id": 75,
+        "body": "No new JIRA issue (CBRD-28582 sweep 2026-12-08): not flaky, collateral in shard sql/03. Returned after 2026-12-04 collateral note [83] because new stale-base PRs hit different crashers: run 47969146800 (PR #9022, 9b6de9969c) failed with -581/-493/-494 after cbrd_28451 cored cub_server in domain_unresolved_error (PR #9022 lacks CBRD-28451 fix d4b9862fef #8862); runs 47601115546/47465847937 (PR #8878, eebc7244fa) followed cbrd_28237/28426 cores (lacks 4f8ad702f2/81da1ce21e). Action: rebase PR onto develop.",
+        "refs": [
+          "run:47969146800"
+        ],
+        "actor": "vimkim",
+        "created_at": "2026-12-08T05:31:24Z",
+        "reason": "collateral"
+      },
+      {
+        "id": 83,
+        "testcase_id": 75,
+        "body": "No new JIRA issue (CBRD-28582 sweep 2026-12-04): not flaky, collateral in shard sql/03. Latest failure run 47248861591 (PR #8052, engine efdeb6432d): cbrd_28426 Case 17 aborted cub_server; the engine lacks the second CBRD-28426 fix 81da1ce21e (#8887). This TC ran next and failed with -581/-493. In every failure since 2026-11-20 an earlier TC cored cub_server on a PR engine lacking the develop fix of that TC, or the engine lacked the fix for this TC itself. Action: rebase the PR onto develop; a rerun alone may pass only because the server restarts in time.",
+        "refs": [
+          "run:47248861591"
+        ],
+        "actor": "vimkim",
+        "created_at": "2026-12-04T07:45:47Z",
+        "reason": "collateral"
+      }
+    ],
+    "issue_links": [
+      {
+        "testcase_id": 75,
+        "issue": "CBRD-28452",
+        "relation": "origin",
+        "signature_id": null,
+        "created_at": "2026-12-08T05:31:25Z"
+      }
+    ],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 12,
+    "passes": 791,
+    "fail_rate": 0.0149,
+    "recent_fails": 5,
+    "recent_passes": 286,
+    "recent_fail_rate": 0.0172,
+    "runs": 12,
+    "pr_count": 10,
+    "prs": [
+      {
+        "number": 9048,
+        "author": "airnet73",
+        "head_ref": "cbrd-28648",
+        "url": "https://github.com/CUBRID/cubrid/pull/9048"
+      },
+      {
+        "number": 9040,
+        "author": "vimkim",
+        "head_ref": "CBRD-28278",
+        "url": "https://github.com/CUBRID/cubrid/pull/9040"
+      },
+      {
+        "number": 9022,
+        "author": "beyondykk9",
+        "head_ref": "CBRD-28653",
+        "url": "https://github.com/CUBRID/cubrid/pull/9022"
+      },
+      {
+        "number": 8935,
+        "author": "Hamkua",
+        "head_ref": "CBRD-28293",
+        "url": "https://github.com/CUBRID/cubrid/pull/8935"
+      },
+      {
+        "number": 8903,
+        "author": "vimkim",
+        "head_ref": "CBRD-28578",
+        "url": "https://github.com/CUBRID/cubrid/pull/8903"
+      },
+      {
+        "number": 8900,
+        "author": "hgryoo",
+        "head_ref": "CBRD-28581",
+        "url": "https://github.com/CUBRID/cubrid/pull/8900"
+      },
+      {
+        "number": 8889,
+        "author": "vimkim",
+        "head_ref": "CBRD-28550",
+        "url": "https://github.com/CUBRID/cubrid/pull/8889"
+      },
+      {
+        "number": 8878,
+        "author": "cubrid-submodule-bot[bot]",
+        "head_ref": "bump/cubridmanager",
+        "url": "https://github.com/CUBRID/cubrid/pull/8878"
+      },
+      {
+        "number": 8754,
+        "author": "vimkim",
+        "head_ref": "CBRD-28378",
+        "url": "https://github.com/CUBRID/cubrid/pull/8754"
+      },
+      {
+        "number": 8052,
+        "author": "youngjun9072",
+        "head_ref": "feature/CBRD-27508-parallel-applylogdb-writeset",
+        "url": "https://github.com/CUBRID/cubrid/pull/8052"
+      }
+    ],
+    "flaky_groups": 2,
+    "pass_runs_on_fail_sha": 2,
+    "first_seen": "2026-12-02T10:13:26Z",
+    "last_seen": "2026-12-08T18:27:06Z",
+    "sample_runs": [
+      {
+        "run_id": 47969146800,
+        "suite": "sql",
+        "shard": "03",
+        "completed_at": "2026-12-08T03:32:12Z",
+        "engine_sha": "9b6de9969c",
+        "pr_number": 9022,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47969146800"
+      },
+      {
+        "run_id": 47601115546,
+        "suite": "sql",
+        "shard": "03",
+        "completed_at": "2026-12-06T03:15:12Z",
+        "engine_sha": "eebc7244fa",
+        "pr_number": 8878,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47601115546"
+      },
+      {
+        "run_id": 47465847937,
+        "suite": "sql",
+        "shard": "03",
+        "completed_at": "2026-12-05T02:47:35Z",
+        "engine_sha": "eebc7244fa",
+        "pr_number": 8878,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47465847937"
+      },
+      {
+        "run_id": 47248861591,
+        "suite": "sql",
+        "shard": "03",
+        "completed_at": "2026-12-04T03:02:08Z",
+        "engine_sha": "efdeb6432d",
+        "pr_number": 8052,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47248861591"
+      },
+      {
+        "run_id": 47040810609,
+        "suite": "sql",
+        "shard": "03",
+        "completed_at": "2026-12-03T08:39:02Z",
+        "engine_sha": "fff09de167",
+        "pr_number": 8900,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47040810609"
+      },
+      {
+        "run_id": 47034509086,
+        "suite": "sql",
+        "shard": "03",
+        "completed_at": "2026-12-03T05:43:22Z",
+        "engine_sha": "100f0d65cf",
+        "pr_number": 8903,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47034509086"
+      }
+    ],
+    "direct_shas": []
+  },
+  "meta": {
+    "generated_at": "2026-12-09T05:09:18Z",
+    "duration_ms": 33716,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-09T05:04:13Z",
+    "tcc_mtime": "2026-12-09T05:05:36Z",
+    "tcr_mtime": "2026-12-08T12:55:56Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-08T12:53:56Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 62,
+    "tc_history_total": 679,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 679
+  }
+}

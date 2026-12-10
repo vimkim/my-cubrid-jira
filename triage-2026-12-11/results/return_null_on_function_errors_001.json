@@ -1,0 +1,40 @@
+{
+ "id": "return_null_on_function_errors_001",
+ "suite": "sql",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "path": "sql/_17_sql_extension2/_02_full_test/_18_system_parameters/_03_return_null_on_function_errors/cases/return_null_on_function_errors_001.sql",
+ "verdict": "pr_caused",
+ "origin_issue": null,
+ "summary": "",
+ "draft_file": null,
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "Fails only on PR tc/pr-N branches lacking cubrid-testcases bfe6a0dcd (CUBRIDQA-1704 answer consolidation) after CTP cubrid-testtools#820 landed 2026-12-10",
+ "relates_with": [
+  "ctp_answer_cluster"
+ ],
+ "dup_candidates": [],
+ "proposed_commands": [
+  "cubrid-tcr note sql/_17_sql_extension2/_02_full_test/_18_system_parameters/_03_return_null_on_function_errors/cases/return_null_on_function_errors_001.sql --suite sql --reason collateral --ref run:48558072759 --body \"CBRD-28582 triage 2026-12-11: 신규 JIRA 이슈 없음. flaky가 아니다. CTP 답지 통합(CUBRID/cubrid-testtools#820과 cubrid-testcases#4938 = bfe6a0dcd [CUBRIDQA-1704], 2026-12-10 07:56Z 머지)으로 sql .answer_cci가 모두 삭제되고 CCI 출력이 JDBC와 같아졌다. 그 뒤 이 TC의 실패 12회는 모두 bfe6a0dcd가 없는 tc/pr-N 브랜치(PR #8544, #8921, #9055, #9064, #9077, #9079, #9099, #9103, #9105, #9120, #9121, #9124)에서 났고, bfe6a0dcd를 포함한 TC 브랜치에서는 실패 0회, 통과 28회다(같은 원인 sql TC 130개 합계: 실패 1762회 대 0회). 조치: 실패한 PR의 tc/pr-N 브랜치를 최신 cubrid-testcases develop 위로 rebase(또는 develop merge)한다.\""
+ ],
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/ctp_answer_cluster/cluster-table.tsv",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/ctp_answer_cluster/classify.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/ctp_answer_cluster/README.md"
+ ],
+ "notes": "After CTP merge: 12 FAIL all on TC lacking bfe6a0dcd (12 PRs); 0 FAIL / 28 PASS on TC containing it. Older fails: []",
+ "tcr": {
+  "case": "sql/_17_sql_extension2/_02_full_test/_18_system_parameters/_03_return_null_on_function_errors/cases/return_null_on_function_errors_001.sql",
+  "suite": "sql",
+  "reason": "collateral",
+  "ref": "run:48558072759",
+  "body": "CBRD-28582 triage 2026-12-11: 신규 JIRA 이슈 없음. flaky가 아니다. CTP 답지 통합(CUBRID/cubrid-testtools#820과 cubrid-testcases#4938 = bfe6a0dcd [CUBRIDQA-1704], 2026-12-10 07:56Z 머지)으로 sql .answer_cci가 모두 삭제되고 CCI 출력이 JDBC와 같아졌다. 그 뒤 이 TC의 실패 12회는 모두 bfe6a0dcd가 없는 tc/pr-N 브랜치(PR #8544, #8921, #9055, #9064, #9077, #9079, #9099, #9103, #9105, #9120, #9121, #9124)에서 났고, bfe6a0dcd를 포함한 TC 브랜치에서는 실패 0회, 통과 28회다(같은 원인 sql TC 130개 합계: 실패 1762회 대 0회). 조치: 실패한 PR의 tc/pr-N 브랜치를 최신 cubrid-testcases develop 위로 rebase(또는 develop merge)한다."
+ },
+ "gate": {
+  "dup_clear": true,
+  "checks_clean": true,
+  "dry_run_ok": null,
+  "evidence_runs": 12
+ }
+}

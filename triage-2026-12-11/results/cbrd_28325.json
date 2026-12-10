@@ -1,0 +1,36 @@
+{
+ "id": "cbrd_28325",
+ "suite": "sql",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "path": "sql/_13_issues/_26_2h/cases/cbrd_28325.sql",
+ "verdict": "pr_caused",
+ "origin_issue": "CBRD-28325",
+ "summary": "",
+ "draft_file": null,
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "Only new failure is in manual dispatch-all run of off-develop engine 749cf28b9d with 87 noks in shard 03",
+ "relates_with": [],
+ "dup_candidates": [],
+ "proposed_commands": [
+  "cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28325.sql --suite sql --reason other-branch --ref run:48513700992 --body \"CBRD-28582 triage 2026-12-11: 신규 JIRA 이슈 없음. 2026-12-08 노트 이후 실패 1회는 run 48513700992 하나뿐이다. 이 run은 develop이나 어떤 PR head에도 없는 실험용 엔진 749cf28b9d를 수동으로 'dispatch all'한 workflow_dispatch이고, 같은 shard sql/03에서 TC 87개가 함께 실패했다. develop 대상 PR CI에서는 그 뒤 통과만 있다. 조치 없음.\""
+ ],
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/cbrd_28325/history.json.gz"
+ ],
+ "notes": "Earlier fails (12-03..12-06) covered by 2026-12-08 collateral note id 132. Run 48513700992 title \"dispatch all 749cf28b9d...\" by HyunukLee; engine object not present in develop or any fetched PR head.",
+ "tcr": {
+  "case": "sql/_13_issues/_26_2h/cases/cbrd_28325.sql",
+  "suite": "sql",
+  "reason": "other-branch",
+  "ref": "run:48513700992",
+  "body": "CBRD-28582 triage 2026-12-11: 신규 JIRA 이슈 없음. 2026-12-08 노트 이후 실패 1회는 run 48513700992 하나뿐이다. 이 run은 develop이나 어떤 PR head에도 없는 실험용 엔진 749cf28b9d를 수동으로 'dispatch all'한 workflow_dispatch이고, 같은 shard sql/03에서 TC 87개가 함께 실패했다. develop 대상 PR CI에서는 그 뒤 통과만 있다. 조치 없음."
+ },
+ "gate": {
+  "dup_clear": true,
+  "checks_clean": true,
+  "dry_run_ok": null,
+  "evidence_runs": 1
+ }
+}

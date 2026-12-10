@@ -1,0 +1,1002 @@
+SEEN_BEFORE: 18 earlier failure snapshots; 100 distinct failed engine commits in this result
+Testcase: CUBRID/cubrid-testcases-private-ex / shell/_06_issues/_26_2h/cbrd_28399/cases/cbrd_28399.sh; variant unknown
+Target: run 48336699466 / snapshot 318639 / explicit
+  PR unknown; author unknown
+Scope: all indexed branches; prior verified executions: 206
+Window: 2026-10-14T00:00:00Z through 2026-12-10T22:00:08Z UTC
+Coverage: partial; 11557 enumerated runs; 114373 complete / 151364 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, invocation_unresolved, no_observations, not_indexed, ordering_unknown, parse_unsupported, plan_unavailable, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress, size_limit_exceeded, source_unreachable, verdict_conflict
+Last synchronized: 2026-12-10T22:04:18Z; generation 4107291
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+Completed UTC         Engine        TC revision   Outcome  Run / snapshot
+2026-12-10T21:52:55Z  b1ce09dd3a8d  5e2e1633b746  PASS     48558072759 / 336191
+  PR #9099; author @hgryoo; title: [CBRD-28618] Bound the wait of a thread taking a concurrency slot again; base: develop; head: CBRD-28618; https://github.com/CUBRID/cubrid/pull/9099
+  http://192.168.1.48:30080/runs/48558072759/shell/shard/13/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T21:42:28Z  a7dd6ee28c4e  7569503a7762  FAIL     48554046852 / 336332
+  PR #9145; author @YeunjunLee; title: [CBRD-28434] Dump a record stored before ADD COLUMN in diagdb instead of dereferencing a NULL attribute; base: develop; head: CBRD-28434; https://github.com/CUBRID/cubrid/pull/9145
+  http://192.168.1.48:30080/runs/48554046852/shell/shard/34/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T21:26:40Z  cf0c7ba763ae  6126b63ecd79  PASS     48548447428 / 336390
+  PR #8921; author @youngjinj; title: [CBRD-28635] Skip predicate evaluation for the rows before the lower bound of a row number predicate; base: develop; head: CBRD-28635; https://github.com/CUBRID/cubrid/pull/8921
+  http://192.168.1.48:30080/runs/48548447428/shell/shard/32/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T21:18:46Z  1d2ab2e726ee  22f84c18525b  FAIL     48547688874 / 336422
+  PR #8866; author @YeunjunLee; title: [CBRD-28275] Check OOS references and find unreferenced OOS chains in checkdb; base: develop; head: CBRD-28275; https://github.com/CUBRID/cubrid/pull/8866
+  http://192.168.1.48:30080/runs/48547688874/shell/shard/14/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T21:03:35Z  da0bdbc4c685  fe9c36d59ba2  FAIL     48547684794 / 336472
+  PR #8864; author @YeunjunLee; title: [CBRD-28280] Refuse copydb when the stand-alone vacuum of the source did not finish; base: develop; head: CBRD-28280; https://github.com/CUBRID/cubrid/pull/8864
+  http://192.168.1.48:30080/runs/48547684794/shell/shard/14/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T20:48:27Z  36a1fb6f13d3  d644258bc817  FAIL     48547677242 / 335768
+  PR #9000; author @YeunjunLee; title: [CBRD-28061] Bring back the contents of a merged table page when the deallocation that reused it is rolled back; base: develop; head: CBRD-28061-perm-dealloc; https://github.com/CUBRID/cubrid/pull/9000
+  http://192.168.1.48:30080/runs/48547677242/shell/shard/14/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T20:45:30Z  c55a19a95118  4e1dcf64eb55  FAIL     48547679316 / 335740
+  PR #9049; author @YeunjunLee; title: [CBRD-27678] Do not lose the failure of a parallel online index load task; base: develop; head: CBRD-27678; https://github.com/CUBRID/cubrid/pull/9049
+  http://192.168.1.48:30080/runs/48547679316/shell/shard/46/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T20:27:45Z  4887d8ae59ee  4bb73e220767  FAIL     48545170758 / 335839
+  PR #9132; author @hgryoo; title: [CBRD-28802] Log only the changed bytes of a non-replicated serial row; base: develop; head: CBRD-28802; https://github.com/CUBRID/cubrid/pull/9132
+  http://192.168.1.48:30080/runs/48545170758/shell/shard/25/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T20:14:24Z  6aeaf6d8da08  fe7f867aaf01  FAIL     48544606752 / 335869
+  PR #9142; author @kwangsoochae; title: [CBRD-28721] A remote DML sink commits at the end of its statement when dblink_auto_commit is on; base: develop; head: CBRD-28721_dblink-sink-push-same-row-wait-forever; https://github.com/CUBRID/cubrid/pull/9142
+  http://192.168.1.48:30080/runs/48544606752/shell/shard/05/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T20:05:58Z  5dccf2dee3bc  359dd0bfb109  FAIL     48542042271 / 335955
+  PR #9138; author @soheejung-cs; title: [CBRD-28822] Do not reduce an equality whose constant is a CAST expression of another type than the parameterized column; base: develop; head: CBRD-28822; https://github.com/CUBRID/cubrid/pull/9138
+  http://192.168.1.48:30080/runs/48542042271/shell/shard/41/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T19:57:30Z  9fe44b7cd65e  7dd571efe149  FAIL     48540585943 / 335297
+  PR #9141; author @YeunjunLee; title: [CBRD-28118] Empty vacuum data when emergency_patchlog -r creates the log again; base: develop; head: CBRD-28118; https://github.com/CUBRID/cubrid/pull/9141
+  http://192.168.1.48:30080/runs/48540585943/shell/collect/failed.list
+2026-12-10T19:40:05Z  58f726bac054  5735b0891c90  FAIL     48538168334 / 335343
+  PR #9139; author @vimkim; title: [CBRD-27424] Carry the cbrd_26659_utility TC-only change for CI; base: develop; head: CBRD-27424-ci; https://github.com/CUBRID/cubrid/pull/9139
+  http://192.168.1.48:30080/runs/48538168334/shell/shard/45/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T19:14:36Z  0d5dc917ebea  68bf87377c2a  FAIL     48536179527 / 335351
+  PR #9079; author @hornetmj; title: [CBRD-28525] Handle a timed-out wait for a free page buffer without an assert stop or a double unlock; base: develop; head: CBRD-28525-alloc-bcb-timeout; https://github.com/CUBRID/cubrid/pull/9079
+  http://192.168.1.48:30080/runs/48536179527/shell/shard/03/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T18:59:39Z  4424f9f59b7b  09013e1cc171  FAIL     48535674438 / 335023
+  PR #9137; author @vimkim; title: [CBRD-28377] Carry the shell TC of the deferred OOS reclaim to CI; base: develop; head: CBRD-28377-ci; https://github.com/CUBRID/cubrid/pull/9137
+  http://192.168.1.48:30080/runs/48535674438/shell/shard/45/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T18:59:39Z  4424f9f59b7b  09013e1cc171  FAIL     48535674438 / 334713
+  PR #9137; author @vimkim; title: [CBRD-28377] Carry the shell TC of the deferred OOS reclaim to CI; base: develop; head: CBRD-28377-ci; https://github.com/CUBRID/cubrid/pull/9137
+  http://192.168.1.48:30080/runs/48535674438/shell/shard/45/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T18:56:59Z  b39452d4bdc4  55a9471eeae5  FAIL     48535503049 / 334763
+  PR #9136; author @vimkim; title: [CBRD-26954] Run CI for the cbrd_26954 TC-only change; base: develop; head: CBRD-26954; https://github.com/CUBRID/cubrid/pull/9136
+  http://192.168.1.48:30080/runs/48535503049/shell/shard/45/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T18:44:57Z  0db72290e67c  16b72549d6f5  FAIL     48531739496 / 334814
+  PR #8688; author @childyouth; title: [CBRD-26787] Allow EXPR in DEFAULT; base: develop; head: feature/default_expr; https://github.com/CUBRID/cubrid/pull/8688
+  http://192.168.1.48:30080/runs/48531739496/shell/shard/36/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T18:33:17Z  69c543e69f4f  e7d7f20f4619  FAIL     48531277750 / 334864
+  PR #9135; author @youngjinj; title: [CBRD-28612] Check the split-off DELETEs' classes in pt_has_modified_class () too; base: develop; head: CBRD-28612; https://github.com/CUBRID/cubrid/pull/9135
+  http://192.168.1.48:30080/runs/48531277750/shell/shard/36/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T18:23:06Z  c32c61d909c1  a0d03025e2b8  FAIL     48531254188 / 334914
+  PR #8840; author @childyouth; title: [CBRD-26988] Take the current DEFAULT of the base column for a view column without its own DEFAULT; base: develop; head: CBRD-26988; https://github.com/CUBRID/cubrid/pull/8840
+  http://192.168.1.48:30080/runs/48531254188/shell/shard/36/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T18:11:02Z  a0295753db52  d4aa3f1be962  FAIL     48529512743 / 334964
+  PR #8731; author @hgryoo; title: [CBRD-28367] Add an adaptive commit batching window to the log flush daemon; base: develop; head: CBRD-28367; https://github.com/CUBRID/cubrid/pull/8731
+  http://192.168.1.48:30080/runs/48529512743/shell/shard/36/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T17:49:58Z  5ed67f1b6f33  437658fa0cfd  FAIL     48529442433 / 334028
+  PR #9100; author @jongmin-won; title: [CBRD-28728] Keep the query timeout of a statement after a stored function called in it runs SQL; base: develop; head: CBRD-28728; https://github.com/CUBRID/cubrid/pull/9100
+  http://192.168.1.48:30080/runs/48529442433/shell/shard/36/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T17:34:00Z  468db84a1a87  a0c293804366  FAIL     48529058935 / 334080
+  PR #9058; author @jongmin-won; title: [CBRD-27790] Reject a click counter on a system catalog class as UPDATE does; base: develop; head: CBRD-27790; https://github.com/CUBRID/cubrid/pull/9058
+  http://192.168.1.48:30080/runs/48529058935/shell/shard/28/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T17:15:31Z  09b6356ec331  3b6817f65a54  FAIL     48527828116 / 334259
+  PR #9120; author @youngjinj; title: [CBRD-28088] Give up the hash GROUP BY merge when its first partition folds little; base: develop; head: CBRD-28088; https://github.com/CUBRID/cubrid/pull/9120
+  http://192.168.1.48:30080/runs/48527828116/shell/shard/47/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T17:10:06Z  a79ddee9dc86  ce3575b63bf1  FAIL     48600396698 / 333758
+  PR #9133; author @xmilex-git; title: [CBRD-28247] [parallel query] 두 번 참조하는 CTE를 병렬 서브쿼리 실행기가 실행하는 캐시 플랜을 재실행하면 cub_server가 비정상 종료 (중첩 run_jobs가 예약 워커 초과, 힙 페이지 목록 스캔 SIGSEGV); base: develop; head: cbrd-28247-r2; https://github.com/CUBRID/cubrid/pull/9133
+  http://192.168.1.48:30080/runs/48600396698/shell/shard/00/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T17:05:53Z  927e6668da2c  1229ed1a5c1a  FAIL     48528038625 / 334190
+  PR #8941; author @soheejung-cs; title: [CBRD-28116] Use the index-based MIN/MAX scan in correlated subqueries and with HAVING, and fix EXISTS with HAVING and MIN/MAX with ROWNUM; base: develop; head: CBRD-28116; https://github.com/CUBRID/cubrid/pull/8941
+  http://192.168.1.48:30080/runs/48528038625/shell/shard/28/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T16:51:04Z  a79ddee9dc86  ce3575b63bf1  FAIL     48522893834 / 333389
+  PR #9133; author @xmilex-git; title: [CBRD-28247] [parallel query] 두 번 참조하는 CTE를 병렬 서브쿼리 실행기가 실행하는 캐시 플랜을 재실행하면 cub_server가 비정상 종료 (중첩 run_jobs가 예약 워커 초과, 힙 페이지 목록 스캔 SIGSEGV); base: develop; head: cbrd-28247-r2; https://github.com/CUBRID/cubrid/pull/9133
+  http://192.168.1.48:30080/runs/48522893834/shell/shard/25/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T16:33:18Z  68b6f004299b  bc8bbfd5bbc8  PASS     48518573392 / 333488
+  PR #9055; author @shparkcubrid; title: [CBRD-28654] Keep a query's plan variants when its base cache entry is recompiled; base: develop; head: CBRD-28654; https://github.com/CUBRID/cubrid/pull/9055
+  http://192.168.1.48:30080/runs/48518573392/shell/shard/04/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T16:23:53Z  01722a217c5c  3043eff08402  FAIL     48518628277 / 333466
+  PR #9103; author @hornetmj; title: [CBRD-28304] Create volumes added after the backup in the restored directory on restoredb -u; base: develop; head: CBRD-28304-restore-u-newvol; https://github.com/CUBRID/cubrid/pull/9103
+  http://192.168.1.48:30080/runs/48518628277/shell/shard/42/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T16:17:46Z  8dd60f8485ca  a02b32f3f180  FAIL     48518133036 / 333574
+  PR #9131; author @YeunjunLee; title: [CBRD-28731] Keep the vacuum log blocks of a server whose boot fails before the vacuum master runs; base: develop; head: CBRD-28731; https://github.com/CUBRID/cubrid/pull/9131
+  http://192.168.1.48:30080/runs/48518133036/shell/shard/40/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T16:04:50Z  f6b991a79ebb  93776a0587c8  FAIL     48516534513 / 333624
+  PR #9093; author @soheejung-cs; title: [CBRD-28775] Weigh a space as zero in the prefix key of an index page split, as the string comparisons do; base: develop; head: CBRD-28775; https://github.com/CUBRID/cubrid/pull/9093
+  http://192.168.1.48:30080/runs/48516534513/shell/shard/40/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T15:49:00Z  86cd64b46c85  ccef8ccc5001  FAIL     48580480845 / 331331
+  PR #8845; author @vimkim; title: [CBRD-27924] Apply OOS placement to rows that compactdb -S rewrites; base: develop; head: CBRD-27924; https://github.com/CUBRID/cubrid/pull/8845
+  http://192.168.1.48:30080/runs/48580480845/shell/shard/00/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T15:36:04Z  e6e9ffa1db17  d7c93697c7d2  FAIL     48513708389 / 332874
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48513708389/shell/shard/27/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T15:31:34Z  749cf28b9d07  d7c93697c7d2  FAIL     48513700992 / 332934
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48513700992/shell/shard/27/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T15:14:26Z  6f8858a4e74e  2ef03cefe926  FAIL     48512492397 / 331249
+  PR #8837; author @vimkim; title: [CBRD-28017] Fix OOS best-page search ignoring header access errors; base: develop; head: CBRD-28017; https://github.com/CUBRID/cubrid/pull/8837
+  http://192.168.1.48:30080/runs/48512492397/shell/shard/30/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T14:57:53Z  7e60b80dfff5  40577935b7d5  FAIL     48509635315 / 332980
+  PR #9105; author @hornetmj; title: [CBRD-28725] Keep the LOB file of a row that a savepoint rollback restores; base: develop; head: CBRD-28725-lob-rollback-deleted; https://github.com/CUBRID/cubrid/pull/9105
+  http://192.168.1.48:30080/runs/48509635315/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T14:57:53Z  7e60b80dfff5  40577935b7d5  FAIL     48509635315 / 330922
+  PR #9105; author @hornetmj; title: [CBRD-28725] Keep the LOB file of a row that a savepoint rollback restores; base: develop; head: CBRD-28725-lob-rollback-deleted; https://github.com/CUBRID/cubrid/pull/9105
+  http://192.168.1.48:30080/runs/48509635315/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T14:52:38Z  68b578fdeb1f  04f22af663c3  PASS     48505294976 / 333034
+  PR #9077; author @youngjinj; title: [CBRD-28739] Quote table names when checksumdb assembles its queries; base: develop; head: CBRD-28739; https://github.com/CUBRID/cubrid/pull/9077
+  http://192.168.1.48:30080/runs/48505294976/shell/shard/27/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T14:52:38Z  68b578fdeb1f  04f22af663c3  PASS     48505294976 / 330986
+  PR #9077; author @youngjinj; title: [CBRD-28739] Quote table names when checksumdb assembles its queries; base: develop; head: CBRD-28739; https://github.com/CUBRID/cubrid/pull/9077
+  http://192.168.1.48:30080/runs/48505294976/shell/shard/27/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T14:40:48Z  2b1303dad330  47735e50f34e  FAIL     48503665419 / 331065
+  PR #9034; author @soheejung-cs; title: [CBRD-28113] Compiling a query on a wide table takes time in proportion to its column count (1,000 columns: 70-270 ms against 1-3 ms on 11.4); base: develop; head: CBRD-28113; https://github.com/CUBRID/cubrid/pull/9034
+  http://192.168.1.48:30080/runs/48503665419/shell/shard/46/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T14:25:57Z  244559bbd7bd  04e2e546309f  FAIL     48502266499 / 331105
+  PR #8544; author @hornetmj; title: [CBRD-26249] Add delvoldb to delete an empty last permanent volume in stand-alone mode; base: develop; head: CBRD-26249-delvoldb-last; https://github.com/CUBRID/cubrid/pull/8544
+  http://192.168.1.48:30080/runs/48502266499/shell/shard/36/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T14:12:25Z  863a21a9d6c3  08adca99ca49  FAIL     48499198900 / 331160
+  PR #9106; author @hornetmj; title: [CBRD-28692] Clear the applylogdb lock owner record left by a previous process so that another applylogdb does not wait forever after a full HA restart; base: develop; head: CBRD-28692-applylogdb-stale-owner; https://github.com/CUBRID/cubrid/pull/9106
+  http://192.168.1.48:30080/runs/48499198900/shell/shard/41/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T13:55:08Z  1a3ce3d23e6c  2935e1555cbb  FAIL     48498253128 / 331170
+  PR #8528; author @mhoh3963; title: [CBRD-27549] Fail a statement whose lock timeout, interrupt, deadlock or server down was cleared on the client; base: develop; head: cbrd-27549; https://github.com/CUBRID/cubrid/pull/8528
+  http://192.168.1.48:30080/runs/48498253128/shell/shard/01/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T13:55:08Z  1a3ce3d23e6c  2935e1555cbb  FAIL     48498253128 / 330358
+  PR #8528; author @mhoh3963; title: [CBRD-27549] Fail a statement whose lock timeout, interrupt, deadlock or server down was cleared on the client; base: develop; head: cbrd-27549; https://github.com/CUBRID/cubrid/pull/8528
+  http://192.168.1.48:30080/runs/48498253128/shell/shard/01/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T13:52:43Z  28a97b1a3baf  9c28fff64b09  FAIL     48494372462 / 330435
+  PR #9031; author @vimkim; title: [CBRD-28064] Reuse OOS read buffers and reduce per-value read cost; base: develop; head: CBRD-28064; https://github.com/CUBRID/cubrid/pull/9031
+  http://192.168.1.48:30080/runs/48494372462/shell/shard/18/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T13:37:31Z  86b53d9f71cb  957d0d531a82  FAIL     48557127373 / 330113
+  PR #9115; author @cubrid-submodule-bot[bot]; title: [CBRD-26446] Update cubridmanager submodule to 80491d2; base: develop; head: bump/cubridmanager; https://github.com/CUBRID/cubrid/pull/9115
+  http://192.168.1.48:30080/runs/48557127373/shell/shard/00/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T13:32:11Z  cb2fbf09f2f0  8a20b106bc13  FAIL     48494157475 / 330495
+  PR #8052; author @youngjun9072; title: [CBRD-27508] Implement writeset dependency generation for replication; base: develop; head: feature/CBRD-27508-parallel-applylogdb-writeset; https://github.com/CUBRID/cubrid/pull/8052
+  http://192.168.1.48:30080/runs/48494157475/shell/shard/18/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T13:23:24Z  1a586dacc15a  015e0ad94af2  FAIL     48492509135 / 330543
+  PR #9040; author @vimkim; title: [CBRD-28278] Reduce OOS latch scope, reclaim stats, and per-row overhead; base: develop; head: CBRD-28278; https://github.com/CUBRID/cubrid/pull/9040
+  http://192.168.1.48:30080/runs/48492509135/shell/shard/06/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T13:07:40Z  2e49bb36b131  13efb5906a26  FAIL     48491406799 / 330599
+  PR #9102; author @hornetmj; title: [CBRD-28300] Refuse a replicated row image written in a column layout other than the slave's; base: develop; head: CBRD-28300-repl-layout-digest; https://github.com/CUBRID/cubrid/pull/9102
+  http://192.168.1.48:30080/runs/48491406799/shell/shard/02/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T12:59:10Z  1e58ca949666  cd431a8709cb  FAIL     48490310898 / 329712
+  PR #8844; author @vimkim; title: [CBRD-28051] Reject tables whose fixed-length part exceeds a page; base: develop; head: CBRD-28051; https://github.com/CUBRID/cubrid/pull/8844
+  http://192.168.1.48:30080/runs/48490310898/shell/shard/03/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T12:47:05Z  86cd64b46c85  7637c93395e1  FAIL     48483309687 / 329794
+  PR #8845; author @vimkim; title: [CBRD-27924] Apply OOS placement to rows that compactdb -S rewrites; base: develop; head: CBRD-27924; https://github.com/CUBRID/cubrid/pull/8845
+  http://192.168.1.48:30080/runs/48483309687/shell/shard/25/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T12:34:54Z  6f293771be45  4e1dcf64eb55  FAIL     48543549328 / 329369
+  PR #9049; author @YeunjunLee; title: [CBRD-27678] Do not lose the failure of a parallel online index load task; base: develop; head: CBRD-27678; https://github.com/CUBRID/cubrid/pull/9049
+  http://192.168.1.48:30080/runs/48543549328/shell/shard/00/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T12:34:11Z  f8911842e4a5  39a49b9a1c94  FAIL     48481382720 / 329831
+  PR #9123; author @soheejung-cs; title: [CBRD-28800] Give the minus that moves from an attribute onto a constant the constant's type; base: develop; head: CBRD-28800; https://github.com/CUBRID/cubrid/pull/9123
+  http://192.168.1.48:30080/runs/48481382720/shell/shard/02/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T12:34:01Z  b67f7590fb52  22f84c18525b  FAIL     48542499397 / 329371
+  PR #8866; author @YeunjunLee; title: [CBRD-28275] Check OOS references and find unreferenced OOS chains in checkdb; base: develop; head: CBRD-28275; https://github.com/CUBRID/cubrid/pull/8866
+  http://192.168.1.48:30080/runs/48542499397/shell/shard/00/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T12:28:45Z  223b18059508  d644258bc817  FAIL     48542044744 / 329373
+  PR #9000; author @YeunjunLee; title: [CBRD-28061] Bring back the contents of a merged table page when the deallocation that reused it is rolled back; base: develop; head: CBRD-28061-perm-dealloc; https://github.com/CUBRID/cubrid/pull/9000
+  http://192.168.1.48:30080/runs/48542044744/shell/shard/00/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T12:17:43Z  1efa8be16298  1974a78d0cac  PASS     48479302626 / 329926
+  PR #9012; author @youngjinj; title: [CBRD-28465] Type IN and SOME/ALL list values by the = rule and compare number columns with string constants exactly; base: develop; head: CBRD-28465; https://github.com/CUBRID/cubrid/pull/9012
+  http://192.168.1.48:30080/runs/48479302626/shell/shard/47/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T12:05:49Z  6f293771be45  791ca0a430ec  FAIL     48477995174 / 328737
+  PR #9049; author @YeunjunLee; title: [CBRD-27678] Do not lose the failure of a parallel online index load task; base: develop; head: CBRD-27678; https://github.com/CUBRID/cubrid/pull/9049
+  http://192.168.1.48:30080/runs/48477995174/shell/shard/16/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T12:05:36Z  b67f7590fb52  a4783bfe9029  FAIL     48478000639 / 328618
+  PR #8866; author @YeunjunLee; title: [CBRD-28275] Check OOS references and find unreferenced OOS chains in checkdb; base: develop; head: CBRD-28275; https://github.com/CUBRID/cubrid/pull/8866
+  http://192.168.1.48:30080/runs/48478000639/shell/shard/16/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T11:35:34Z  223b18059508  8010577d0a3e  FAIL     48477991842 / 328797
+  PR #9000; author @YeunjunLee; title: [CBRD-28061] Bring back the contents of a merged table page when the deallocation that reused it is rolled back; base: develop; head: CBRD-28061-perm-dealloc; https://github.com/CUBRID/cubrid/pull/9000
+  http://192.168.1.48:30080/runs/48477991842/shell/shard/16/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T11:26:59Z  75b67b4ed843  6b2fd9388385  FAIL     48477997952 / 328678
+  PR #8864; author @YeunjunLee; title: [CBRD-28280] Refuse copydb when the stand-alone vacuum of the source did not finish; base: develop; head: CBRD-28280; https://github.com/CUBRID/cubrid/pull/8864
+  http://192.168.1.48:30080/runs/48477997952/shell/shard/16/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T11:23:26Z  40f687d7dee8  5bdaa7273865  FAIL     48477336294 / 328879
+  PR #9122; author @shparkcubrid; title: [CBRD-28164] A CTE of a WITH clause on a set operation must not see the outer query's columns; base: develop; head: CBRD-28164; https://github.com/CUBRID/cubrid/pull/9122
+  http://192.168.1.48:30080/runs/48477336294/shell/shard/38/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T10:47:48Z  a379381c87d3  e038b114b746  FAIL     48476057949 / 327769
+  PR #9050; author @hgryoo; title: [CBRD-28303] [CBRD-28397] Make a commit visible only after its commit record is appended; base: develop; head: CBRD-28303; https://github.com/CUBRID/cubrid/pull/9050
+  http://192.168.1.48:30080/runs/48476057949/shell/shard/33/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T10:30:54Z  174f37cb711d  ba51bce07951  FAIL     48471648352 / 327911
+  PR #8884; author @H2SU; title: [CBRD-26929] Add internal BLOB/CLOB up to 4GB with streaming; base: develop; head: feature/internal_lob; https://github.com/CUBRID/cubrid/pull/8884
+  http://192.168.1.48:30080/runs/48471648352/shell/shard/15/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T10:29:52Z  9c563e2ca976  9af1d792e39a  FAIL     48524615240 / 327390
+  PR #8990; author @kangmin5505; title: [CBRD-28671] Refer to a sensitivity label's column by its _db_attribute row; base: develop; head: label-attr-oid; https://github.com/CUBRID/cubrid/pull/8990
+  http://192.168.1.48:30080/runs/48524615240/shell/shard/00/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T10:23:05Z  6c11c949494b  5f5d65e77edb  FAIL     48472154206 / 327821
+  PR #8942; author @jihyekim-0; title: [CBRD-28085] Fix CASE/DECODE result domain defects: read the ELSE as cast to the result type, and type a continued case whose THEN is NULL; base: develop; head: CBRD-28085; https://github.com/CUBRID/cubrid/pull/8942
+  http://192.168.1.48:30080/runs/48472154206/shell/shard/35/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T10:09:09Z  09b6356ec331  3b6817f65a54  FAIL     48471744260 / 327851
+  PR #9120; author @youngjinj; title: [CBRD-28088] Give up the hash GROUP BY merge when its first partition folds little; base: develop; head: CBRD-28088; https://github.com/CUBRID/cubrid/pull/9120
+  http://192.168.1.48:30080/runs/48471744260/shell/shard/15/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T10:09:09Z  09b6356ec331  3b6817f65a54  FAIL     48471744260 / 326588
+  PR #9120; author @youngjinj; title: [CBRD-28088] Give up the hash GROUP BY merge when its first partition folds little; base: develop; head: CBRD-28088; https://github.com/CUBRID/cubrid/pull/9120
+  http://192.168.1.48:30080/runs/48471744260/shell/shard/15/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T09:56:16Z  56e18a717ada  60aa41a0dd87  FAIL     48471020839 / 326794
+  PR #8913; author @H2SU; title: [CBRD-26939] Read the OOS values of a DML from the log in cdc and flashback, not from the OOS file; base: develop; head: CBRD-26939; https://github.com/CUBRID/cubrid/pull/8913
+  http://192.168.1.48:30080/runs/48471020839/shell/shard/41/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T09:55:58Z  9c563e2ca976  93a886eb8215  FAIL     48518695604 / 325925
+  PR #8990; author @kangmin5505; title: [CBRD-28671] Refer to a sensitivity label's column by its _db_attribute row; base: develop; head: label-attr-oid; https://github.com/CUBRID/cubrid/pull/8990
+  http://192.168.1.48:30080/runs/48518695604/shell/shard/00/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T09:47:59Z  195b8de21f01  363b9936fd06  FAIL     48471136886 / 326734
+  PR #9121; author @xmilex-git; title: [CBRD-28805] Bitmap heap scan outside the innermost scan fixes its heap page once per marked row instead of reading a page copy as the cached heap scan does; base: develop; head: cbrd-28805; https://github.com/CUBRID/cubrid/pull/9121
+  http://192.168.1.48:30080/runs/48471136886/shell/shard/41/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T09:33:36Z  06fbf755e7cf  cff6b76700b3  FAIL     48469799536 / 326830
+  PR #9119; author @cubrid-submodule-bot[bot]; title: [CBRD-26929] Update cubrid-cci submodule to 4a91408; base: develop; head: bump/cubrid-cci; https://github.com/CUBRID/cubrid/pull/9119
+  http://192.168.1.48:30080/runs/48469799536/shell/shard/17/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T09:21:11Z  083aab26d349  ef6bbdc73734  FAIL     48469086216 / 326880
+  PR #9118; author @cubrid-submodule-bot[bot]; title: [CBRD-26929] Update cubrid-jdbc submodule to dd28a58; base: develop; head: bump/cubrid-jdbc; https://github.com/CUBRID/cubrid/pull/9118
+  http://192.168.1.48:30080/runs/48469086216/shell/shard/17/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T09:11:32Z  faeb761ddfb1  a7a7b69737bb  FAIL     48468225010 / 326959
+  PR #9101; author @soheejung-cs; title: [CBRD-28765] Share the column's NDV out among the histogram buckets, so the bucket NDVs of a foreign key in a large table no longer add up toward its row count; base: develop; head: CBRD-28765; https://github.com/CUBRID/cubrid/pull/9101
+  http://192.168.1.48:30080/runs/48468225010/shell/shard/46/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T08:59:06Z  683da9c10a28  2484ae4b0ebb  FAIL     48466912596 / 325700
+  PR #9073; author @soheejung-cs; title: [CBRD-28740] Stop the group-by sort when finalizing a group fails, before a partial hash entry is loaded over its ROLLUP accumulators; base: develop; head: CBRD-28740; https://github.com/CUBRID/cubrid/pull/9073
+  http://192.168.1.48:30080/runs/48466912596/shell/shard/46/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T08:56:31Z  2ea8ef6074f0  a2341107bd77  FAIL     48507381047 / 325247
+  PR #9096; author @hgryoo; title: [CBRD-28771] Rewrite a row from its last version in compactdb; base: develop; head: CBRD-28771; https://github.com/CUBRID/cubrid/pull/9096
+  http://192.168.1.48:30080/runs/48507381047/shell/shard/00/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T08:45:24Z  231c6394fa68  7e30cf3518a2  PASS     48466419874 / 325735
+  PR #9048; author @airnet73; title: [CBRD-28648] Have the broker restart the CAS that cubrid_broker restart kills; base: develop; head: cbrd-28648; https://github.com/CUBRID/cubrid/pull/9048
+  http://192.168.1.48:30080/runs/48466419874/shell/shard/21/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T08:31:14Z  a4815cffca1f  6318c41cc8c1  FAIL     48466386303 / 325787
+  PR #9080; author @airnet73; title: [CBRD-28717] Bind TIMESTAMP and DATETIME values through the gateway in the form and unit ODBC expects; base: develop; head: cbrd-28717; https://github.com/CUBRID/cubrid/pull/9080
+  http://192.168.1.48:30080/runs/48466386303/shell/shard/13/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T08:19:34Z  af90733a7a78  bc687227d7be  FAIL     48466167923 / 325837
+  PR #9098; author @hgryoo; title: [CBRD-28305] Keep the saved space of a prepared transaction across a restart; base: develop; head: CBRD-28305; https://github.com/CUBRID/cubrid/pull/9098
+  http://192.168.1.48:30080/runs/48466167923/shell/shard/13/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T08:08:51Z  9bb51f16faf4  ded09b19e000  FAIL     48461644057 / 325887
+  PR #9112; author @mhoh3963; title: [CBRD-26896] Fix the follow-on defects of query replace (CBRD-28541 to CBRD-28548); base: develop; head: cbrd-26896; https://github.com/CUBRID/cubrid/pull/9112
+  http://192.168.1.48:30080/runs/48461644057/shell/shard/13/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T07:51:48Z  86b53d9f71cb  c03e85c0538d  FAIL     48460179839 / 325003
+  PR #9115; author @cubrid-submodule-bot[bot]; title: [CBRD-26446] Update cubridmanager submodule to 80491d2; base: develop; head: bump/cubridmanager; https://github.com/CUBRID/cubrid/pull/9115
+  http://192.168.1.48:30080/runs/48460179839/shell/shard/27/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T07:44:05Z  b7fb68d7addb  f7f248442ff4  FAIL     48455383097 / 325085
+  PR #8323; author @kwangsoochae; title: [CBRD-26923] Support a remote MERGE whose source is a local table; base: develop; head: CBRD-26923_dblink_merge_local_source; https://github.com/CUBRID/cubrid/pull/8323
+  http://192.168.1.48:30080/runs/48455383097/shell/shard/49/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T07:31:15Z  3142595acbac  7e3fb463e9bd  FAIL     48454976372 / 325116
+  PR #8544; author @hornetmj; title: [CBRD-26249] Add delvoldb to delete an empty last permanent volume in stand-alone mode; base: develop; head: CBRD-26249-delvoldb-last; https://github.com/CUBRID/cubrid/pull/8544
+  http://192.168.1.48:30080/runs/48454976372/shell/shard/20/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T07:14:22Z  9c563e2ca976  a18b974342be  FAIL     48452216724 / 325182
+  PR #8990; author @kangmin5505; title: [CBRD-28671] Refer to a sensitivity label's column by its _db_attribute row; base: develop; head: label-attr-oid; https://github.com/CUBRID/cubrid/pull/8990
+  http://192.168.1.48:30080/runs/48452216724/shell/shard/36/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T07:06:32Z  40a0100687ee  e478de42bf88  FAIL     48448224464 / 325226
+  PR #8000; author @Hamkua; title: [CBRD-27375] GROUP BY 절이 PK/유니크 키를 모두 포함하고 ORDER BY가 있으면 GROUP BY 연산을 제거하는 최적화; base: develop; head: CBRD-27375; https://github.com/CUBRID/cubrid/pull/8000
+  http://192.168.1.48:30080/runs/48448224464/shell/shard/30/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T06:47:15Z  b2e90583bc0d  19c2f9ae1f7e  FAIL     48446613857 / 324053
+  PR #9076; author @InChiJun; title: [CBRD-27943] Stop the log dump questions of diagdb with an error when the input ends or an answer cannot be read, instead of asking them without end; base: develop; head: CBRD-27943; https://github.com/CUBRID/cubrid/pull/9076
+  http://192.168.1.48:30080/runs/48446613857/shell/shard/09/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T06:43:22Z  7b41ee4b68a6  1792b4e15bdc  FAIL     48446179070 / 324113
+  PR #9085; author @Hamkua; title: [CBRD-28791] [Regression] A SEMI / ANTI JOIN with a JSON_TABLE as its inner table fails although the JSON_TABLE columns are read only in its ON condition; base: develop; head: CBRD-28791; https://github.com/CUBRID/cubrid/pull/9085
+  http://192.168.1.48:30080/runs/48446179070/shell/shard/09/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T06:28:12Z  b70c811e4856  a53faf055cd7  FAIL     48445957456 / 324205
+  PR #9111; author @beyondykk9; title: [CBRD-28267] Refuse a size or time parameter value that would silently become another value; base: develop; head: CBRD-28267; https://github.com/CUBRID/cubrid/pull/9111
+  http://192.168.1.48:30080/runs/48445957456/shell/shard/41/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T06:09:43Z  b94357429ae4  3d3f34503bdf  FAIL     48442884399 / 324263
+  PR #8886; author @beyondykk9; title: [CBRD-27240] Keep transaction indices for prepared 2PC branches, so that they cannot lock a participant out; base: develop; head: CBRD-27240; https://github.com/CUBRID/cubrid/pull/8886
+  http://192.168.1.48:30080/runs/48442884399/shell/shard/49/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T06:05:58Z  3ebdbd441882  ef624c4fe848  FAIL     48438309590 / 324305
+  PR #9026; author @ctshim; title: [CBRD-28554] Key a LOB locator that CUBRID did not generate by the whole locator in the transaction's locator tree; base: develop; head: CBRD-28554_LOB-locators-same-substring-after-dot-witin-transaction; https://github.com/CUBRID/cubrid/pull/9026
+  http://192.168.1.48:30080/runs/48438309590/shell/shard/41/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T05:50:19Z  16c4a5f19340  003ccb61ddbf  PASS     48437665981 / 323373
+  PR #7566; author @hyunikn; title: [CBRD-26072] Feature/package; base: develop; head: feature/package; https://github.com/CUBRID/cubrid/pull/7566
+  http://192.168.1.48:30080/runs/48437665981/shell/shard/32/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T05:38:41Z  9f4b9d62852f  7d02929861a0  FAIL     48435799425 / 323444
+  PR #9104; author @hornetmj; title: [CBRD-28407] Decide HA node loss by ha_max_heartbeat_gap and ha_heartbeat_interval_in_msecs, not the calc score interval; base: develop; head: CBRD-28407-heartbeat-loss-timing; https://github.com/CUBRID/cubrid/pull/9104
+  http://192.168.1.48:30080/runs/48435799425/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T05:23:33Z  a629c7fd1671  44a597084e83  FAIL     48435251227 / 323510
+  PR #9108; author @ctshim; title: [CBRD-28556] Free the copy of the new LOB value when an UPDATE fails to delete the old LOB; base: develop; head: CBRD-28556_issue-assert-when-failed-update-BLOB; https://github.com/CUBRID/cubrid/pull/9108
+  http://192.168.1.48:30080/runs/48435251227/shell/shard/49/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T05:15:09Z  9558e5a44352  4445660e07a1  FAIL     48433747621 / 323538
+  PR #8981; author @hornetmj; title: [CBRD-28433] Initialize the partition scan cache watcher before redistribution can fail; base: develop; head: CBRD-28433-init-scan-watcher; https://github.com/CUBRID/cubrid/pull/8981
+  http://192.168.1.48:30080/runs/48433747621/shell/shard/27/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T04:59:34Z  9d456344dd2c  3ab3692cde03  FAIL     48433726632 / 323588
+  PR #9090; author @hyunikn; title: [CBRD-0000] turn off snapshot invalidation for SQL run by SP; base: develop; head: survey-no-snapshot-invalidation-on-callbacks; https://github.com/CUBRID/cubrid/pull/9090
+  http://192.168.1.48:30080/runs/48433726632/shell/shard/27/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T04:59:34Z  9d456344dd2c  3ab3692cde03  FAIL     48433726632 / 322049
+  PR #9090; author @hyunikn; title: [CBRD-0000] turn off snapshot invalidation for SQL run by SP; base: develop; head: survey-no-snapshot-invalidation-on-callbacks; https://github.com/CUBRID/cubrid/pull/9090
+  http://192.168.1.48:30080/runs/48433726632/shell/shard/27/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T04:43:37Z  d8b4399fd3d7  98f0e7134049  FAIL     48429879303 / 322100
+  PR #9075; author @kwangsoochae; title: [CBRD-28770] Drop a correlated DBLink key an outer constant replaced; base: develop; head: CBRD-28770_dblink-corr-push-outer-const-null-bind; https://github.com/CUBRID/cubrid/pull/9075
+  http://192.168.1.48:30080/runs/48429879303/shell/shard/18/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T04:36:22Z  cf6d9801b517  f4df2de80056  FAIL     48417833157 / 322160
+  PR #9093; author @soheejung-cs; title: [CBRD-28775] Weigh a space as zero in the prefix key of an index page split, as the string comparisons do; base: develop; head: CBRD-28775; https://github.com/CUBRID/cubrid/pull/9093
+  http://192.168.1.48:30080/runs/48417833157/shell/shard/18/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T04:17:51Z  0ccb924cd191  5eb732c22f7e  FAIL     48411182852 / 322207
+  PR #9059; author @hornetmj; title: [CBRD-26971] Take the unique statistics of a commit out of the MVCC table mutex: lock the entries before it and log after it; base: develop; head: CBRD-26971-commit-stats; https://github.com/CUBRID/cubrid/pull/9059
+  http://192.168.1.48:30080/runs/48411182852/shell/shard/05/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T04:13:32Z  a51419b82a97  11008e8b61bc  FAIL     48402921912 / 322277
+  PR #9087; author @soheejung-cs; title: [CBRD-28631] Keep the nested programs a compile has built, so a chain deep on the left of CASE or function operands compiles in time linear in its length; base: develop; head: CBRD-28631; https://github.com/CUBRID/cubrid/pull/9087
+  http://192.168.1.48:30080/runs/48402921912/shell/shard/25/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T03:55:30Z  b5b6b0ae4a9e  d4b01ae3811a  FAIL     48399768982 / 322325
+  PR #9061; author @ctshim; title: [CBRD-25824] Number ROWNUM, INST_NUM() and ORDERBY_NUM() in the arguments of a stored function or procedure call; base: develop; head: CBRD-25824_issue-include-rownum-SP-PL-function; https://github.com/CUBRID/cubrid/pull/9061
+  http://192.168.1.48:30080/runs/48399768982/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T03:55:30Z  b5b6b0ae4a9e  d4b01ae3811a  FAIL     48399768982 / 321080
+  PR #9061; author @ctshim; title: [CBRD-25824] Number ROWNUM, INST_NUM() and ORDERBY_NUM() in the arguments of a stored function or procedure call; base: develop; head: CBRD-25824_issue-include-rownum-SP-PL-function; https://github.com/CUBRID/cubrid/pull/9061
+  http://192.168.1.48:30080/runs/48399768982/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T03:48:52Z  075e21f46d1e  e4a6b55ea15a  FAIL     48399678173 / 321238
+  PR #8994; author @ctshim; title: [CBRD-28672] incorrect row count in SA mode loaddb; base: develop; head: CBRD-28672_incorrect-row-count-in-SAmode-loaddb; https://github.com/CUBRID/cubrid/pull/8994
+  http://192.168.1.48:30080/runs/48399678173/shell/shard/01/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T03:37:38Z  d2dad4e939c0  59c468924f4a  FAIL     48399704433 / 321200
+  PR #9023; author @ctshim; title: [CBRD-26638] Add the csql --echo option and echo each SQL statement right before its result; base: develop; head: CBRD-26638_add-echo-argument-on-csql; https://github.com/CUBRID/cubrid/pull/9023
+  http://192.168.1.48:30080/runs/48399704433/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T03:17:34Z  c3b23e458119  6574bf4dec5c  FAIL     48399720678 / 321140
+  PR #9037; author @ctshim; title: [CBRD-28676] Record the execute error code of a DDL run by a Java SP in the DDL audit log instead of OK; base: develop; head: CBRD-28676_DDL-exec-by-JavaSP-logged-OK-DDL-audit-log-even-if-fail-execute; https://github.com/CUBRID/cubrid/pull/9037
+  http://192.168.1.48:30080/runs/48399720678/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T03:09:38Z  a1fef30f365d  71889090c293  FAIL     48353301054 / 321296
+  PR #9101; author @soheejung-cs; title: [CBRD-28765] Share the column's NDV out among the histogram buckets, so the bucket NDVs of a foreign key in a large table no longer add up toward its row count; base: develop; head: CBRD-28765; https://github.com/CUBRID/cubrid/pull/9101
+  http://192.168.1.48:30080/runs/48353301054/shell/shard/09/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T02:58:05Z  b1ce09dd3a8d  3ec35d8ad3ce  PASS     48346105348 / 320267
+  PR #9099; author @hgryoo; title: [CBRD-28618] Bound the wait of a thread taking a concurrency slot again; base: develop; head: CBRD-28618; https://github.com/CUBRID/cubrid/pull/9099
+  http://192.168.1.48:30080/runs/48346105348/shell/shard/46/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T02:36:43Z  2ea8ef6074f0  a2341107bd77  FAIL     48340429593 / 320290
+  PR #9096; author @hgryoo; title: [CBRD-28771] Rewrite a row from its last version in compactdb; base: develop; head: CBRD-28771; https://github.com/CUBRID/cubrid/pull/9096
+  http://192.168.1.48:30080/runs/48340429593/shell/shard/09/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T02:30:02Z  d106c50fa9f8  71c62a337e3e  PASS     48336775111 / 320342
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336775111/shell/shard/01/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T02:19:31Z  f3cf601d5be0  67ca23f504f9  PASS     48336761734 / 320442
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336761734/shell/shard/01/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T02:05:08Z  7b70a14f5631  67ca23f504f9  PASS     48336768921 / 320392
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336768921/shell/shard/01/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T02:05:08Z  7b70a14f5631  67ca23f504f9  PASS     48336768921 / 319261
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336768921/shell/shard/01/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T01:52:07Z  fe7078d4ffdb  47f9b7c2b44c  PASS     48336742194 / 319493
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336742194/shell/shard/03/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T01:39:49Z  9dd83323fdfe  cfae49d58060  PASS     48336754515 / 319381
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336754515/shell/shard/01/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T01:32:02Z  20fbea5e1e58  47f9b7c2b44c  PASS     48336735766 / 319553
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336735766/shell/shard/03/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T01:18:35Z  fd2a88c632ae  3cee34a0d811  PASS     48336748023 / 319431
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336748023/shell/shard/01/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T01:08:09Z  4e31264a8999  752b3b80990d  PASS     48336712209 / 319623
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336712209/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T00:55:40Z  09284e09b239  47f9b7c2b44c  PASS     48336727881 / 318419
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336727881/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T00:44:15Z  63904583d1a1  47f9b7c2b44c  PASS     48336717818 / 318479
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336717818/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T00:29:02Z  a2e7633c6eb9  0484e197cac3  FAIL     48336678432 / 318699
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336678432/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T00:10:44Z  a8903508d3b4  752b3b80990d  FAIL     48336699466 / 318639
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336699466/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T00:02:09Z  7cba3fe9e451  752b3b80990d  PASS     48336706054 / 318589
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336706054/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T00:02:09Z  7cba3fe9e451  752b3b80990d  PASS     48336706054 / 317495
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336706054/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T23:51:55Z  2b724fc1d7bd  752b3b80990d  FAIL     48336691693 / 317615
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336691693/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T23:36:17Z  5dd6bdfd930d  752b3b80990d  FAIL     48336684898 / 317675
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336684898/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T23:25:54Z  a75eb7b0722c  0484e197cac3  FAIL     48336671145 / 317795
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336671145/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T23:18:07Z  bc112ee8573e  0484e197cac3  FAIL     48336663717 / 317845
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336663717/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T23:03:38Z  100652992630  0484e197cac3  FAIL     48336650203 / 317895
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336650203/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T22:47:54Z  e313dbb79a32  0484e197cac3  FAIL     48336655792 / 316861
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48336655792/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T22:40:37Z  f1169a065583  1c9e6a9c06a5  PASS     48334509235 / 316994
+  PR #9098; author @hgryoo; title: [CBRD-28305] Keep the saved space of a prepared transaction across a restart; base: develop; head: CBRD-28305; https://github.com/CUBRID/cubrid/pull/9098
+  http://192.168.1.48:30080/runs/48334509235/shell/shard/36/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T22:23:44Z  216305a289e4  41dd155df04a  FAIL     48333288691 / 317054
+  PR #8941; author @soheejung-cs; title: [CBRD-28116] Use the index-based MIN/MAX scan in correlated subqueries and with HAVING, and fix EXISTS with HAVING and MIN/MAX with ROWNUM; base: develop; head: CBRD-28116; https://github.com/CUBRID/cubrid/pull/8941
+  http://192.168.1.48:30080/runs/48333288691/shell/shard/36/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T22:12:07Z  65b2f76e9ea9  249fa91f20d8  PASS     48332961529 / 317104
+  PR #9097; author @hornetmj; title: [CBRD-28301] Do not assume a replica server is always in standby state in the handshake; base: develop; head: CBRD-28301-replica-handshake-assert; https://github.com/CUBRID/cubrid/pull/9097
+  http://192.168.1.48:30080/runs/48332961529/shell/shard/36/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T22:02:23Z  5d6be0f035a5  f4df2de80056  FAIL     48321370211 / 317143
+  PR #9093; author @soheejung-cs; title: [CBRD-28775] Weigh a space as zero in the prefix key of an index page split, as the string comparisons do; base: develop; head: CBRD-28775; https://github.com/CUBRID/cubrid/pull/9093
+  http://192.168.1.48:30080/runs/48321370211/shell/shard/25/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T22:02:23Z  5d6be0f035a5  f4df2de80056  FAIL     48321370211 / 316301
+  PR #9093; author @soheejung-cs; title: [CBRD-28775] Weigh a space as zero in the prefix key of an index page split, as the string comparisons do; base: develop; head: CBRD-28775; https://github.com/CUBRID/cubrid/pull/9093
+  http://192.168.1.48:30080/runs/48321370211/shell/shard/25/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T21:49:20Z  b32a3eb39aa1  ee38dd3dc4eb  PASS     48314986505 / 316365
+  PR #8975; author @hornetmj; title: [CBRD-28599] Do not reclaim the deleted object addresses that can still be referenced in offline compactdb; base: develop; head: CBRD-28599-compactdb-reclaim-gate; https://github.com/CUBRID/cubrid/pull/8975
+  http://192.168.1.48:30080/runs/48314986505/shell/shard/29/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T21:34:05Z  e3db4f12240f  241e0b038490  PASS     48305935010 / 316419
+  PR #9089; author @soheejung-cs; title: [CBRD-28659] Put plan_cache_bind_sensitivity into the XASL cache key, so a session that turns it on no longer recompiles the plans the other sessions share; base: develop; head: CBRD-28659; https://github.com/CUBRID/cubrid/pull/9089
+  http://192.168.1.48:30080/runs/48305935010/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T21:23:49Z  cc67e3fbf359  4aa0bd10bf10  PASS     48305447352 / 316469
+  PR #9094; author @hornetmj; title: [CBRD-28780] Stop the daemons that still log before the shutdown flushes the log for the log writers; base: develop; head: CBRD-28780; https://github.com/CUBRID/cubrid/pull/9094
+  http://192.168.1.48:30080/runs/48305447352/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T21:12:18Z  d2680dc7b396  e767146c1a16  PASS     48304880673 / 316519
+  PR #8899; author @vimkim; title: [CBRD-28567] Store large system-class columns in OOS, not REC_BIGONE; base: develop; head: CBRD-28567; https://github.com/CUBRID/cubrid/pull/8899
+  http://192.168.1.48:30080/runs/48304880673/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T20:59:16Z  034c4c98e7df  17d6c3e71b11  PASS     48301295648 / 316581
+  PR #9036; author @soheejung-cs; title: [CBRD-28603] Cast a bind copy that MERGE's equality reduction puts into its UPDATE WHERE to the column's type; base: develop; head: CBRD-28603; https://github.com/CUBRID/cubrid/pull/9036
+  http://192.168.1.48:30080/runs/48301295648/shell/shard/35/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T20:59:16Z  034c4c98e7df  17d6c3e71b11  PASS     48301295648 / 315727
+  PR #9036; author @soheejung-cs; title: [CBRD-28603] Cast a bind copy that MERGE's equality reduction puts into its UPDATE WHERE to the column's type; base: develop; head: CBRD-28603; https://github.com/CUBRID/cubrid/pull/9036
+  http://192.168.1.48:30080/runs/48301295648/shell/shard/35/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T20:42:12Z  7eeb0302f42b  00ed06306c5d  PASS     48300628971 / 315780
+  PR #8961; author @hornetmj; title: [CBRD-27626] Add a permanent volume with temporary purposes without the double write buffer, and synchronize temporary purpose volumes while the server runs only after a header link changes; base: develop; head: CBRD-27626-no-fsync-temp; https://github.com/CUBRID/cubrid/pull/8961
+  http://192.168.1.48:30080/runs/48300628971/shell/shard/28/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T20:37:55Z  dac71f8d45ea  dd2d3df61d60  PASS     48300315239 / 315847
+  PR #9038; author @hgryoo; title: [CBRD-28724] Keep the authorization cache across transactions with an authorization epoch; base: develop; head: CBRD-28724; https://github.com/CUBRID/cubrid/pull/9038
+  http://192.168.1.48:30080/runs/48300315239/shell/shard/35/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T20:23:08Z  55b292f460d8  255d6be6e334  PASS     48299272725 / 315957
+  PR #8731; author @hgryoo; title: [CBRD-28367] Add an adaptive commit batching window to the log flush daemon; base: develop; head: CBRD-28367; https://github.com/CUBRID/cubrid/pull/8731
+  http://192.168.1.48:30080/runs/48299272725/shell/shard/35/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T20:10:49Z  9fcedf05c3b8  baa6ee6a58e9  PASS     48299400574 / 315886
+  PR #9087; author @soheejung-cs; title: [CBRD-28631] Keep the nested programs a compile has built, so a chain deep on the left of CASE or function operands compiles in time linear in its length; base: develop; head: CBRD-28631; https://github.com/CUBRID/cubrid/pull/9087
+  http://192.168.1.48:30080/runs/48299400574/shell/shard/24/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T19:57:31Z  a9222acae79e  12b5e277e128  PASS     48297925242 / 315996
+  PR #9078; author @soheejung-cs; title: [CBRD-28754] TZ_OFFSET asks for the server's UTC offset once an execution, and a COLLATE cast borrows the operand's string; base: develop; head: CBRD-28754; https://github.com/CUBRID/cubrid/pull/9078
+  http://192.168.1.48:30080/runs/48297925242/shell/shard/24/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T19:57:31Z  a9222acae79e  12b5e277e128  PASS     48297925242 / 314830
+  PR #9078; author @soheejung-cs; title: [CBRD-28754] TZ_OFFSET asks for the server's UTC offset once an execution, and a COLLATE cast borrows the operand's string; base: develop; head: CBRD-28754; https://github.com/CUBRID/cubrid/pull/9078
+  http://192.168.1.48:30080/runs/48297925242/shell/shard/24/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T19:36:11Z  6349ad158d6e  04f4bddf33ca  PASS     48291716304 / 314943
+  PR #9088; author @xmilex-git; title: [CBRD-28774] 빈 뷰를 읽는 상관 NOT EXISTS 부질의에 상관 조건과 상수 비교가 함께 있으면 바깥 행이 모두 버려진다; base: develop; head: CBRD-28774; https://github.com/CUBRID/cubrid/pull/9088
+  http://192.168.1.48:30080/runs/48291716304/shell/shard/17/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T19:19:30Z  4e0ccfd8d0e5  debbf4bdfbcb  PASS     48291213406 / 314993
+  PR #9084; author @childyouth; title: [CBRD-27896] Evaluate a serial operator in a derived table once per row of the derived table; base: develop; head: CBRD-27896; https://github.com/CUBRID/cubrid/pull/9084
+  http://192.168.1.48:30080/runs/48291213406/shell/shard/17/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T19:09:30Z  26e012cbf53a  0324b722a4ec  PASS     48290873293 / 315062
+  PR #9079; author @hornetmj; title: [CBRD-28525] Handle a timed-out wait for a free page buffer without an assert stop or a double unlock; base: develop; head: CBRD-28525-alloc-bcb-timeout; https://github.com/CUBRID/cubrid/pull/9079
+  http://192.168.1.48:30080/runs/48290873293/shell/shard/36/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T18:45:53Z  812cd92e7ac9  74c8821c24e3  PASS     48288557657 / 314424
+  PR #9086; author @childyouth; title: [CBRD-25671] Reject LEVEL, CONNECT_BY_ISLEAF and CONNECT_BY_ISCYCLE in a DEFAULT; base: develop; head: CBRD-25671; https://github.com/CUBRID/cubrid/pull/9086
+  http://192.168.1.48:30080/runs/48288557657/shell/shard/32/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T18:33:38Z  310387ab850b  2e5a20ec6913  PASS     48287340072 / 314484
+  PR #9090; author @hyunikn; title: turn off snapshot invalidation for SQL run by SP; base: develop; head: survey-no-snapshot-invalidation-on-callbacks; https://github.com/CUBRID/cubrid/pull/9090
+  http://192.168.1.48:30080/runs/48287340072/shell/shard/32/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T18:21:11Z  4bc8ddcc5a51  10108767ae9e  PASS     48287318989 / 314534
+  PR #9068; author @hgryoo; title: [CBRD-28729] Time out a waiter on the core where a request of a lock holder waits; base: develop; head: CBRD-28729; https://github.com/CUBRID/cubrid/pull/9068
+  http://192.168.1.48:30080/runs/48287318989/shell/shard/32/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T18:06:19Z  6bafe3e76eb8  6126b63ecd79  PASS     48283627313 / 314600
+  PR #8921; author @youngjinj; title: [CBRD-28635] Skip predicate evaluation for the rows before the lower bound of a row number predicate; base: develop; head: CBRD-28635; https://github.com/CUBRID/cubrid/pull/8921
+  http://192.168.1.48:30080/runs/48283627313/shell/shard/48/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T17:53:49Z  58bfbc778a5f  7f5e91d4be12  PASS     48279639490 / 313901
+  PR #8950; author @soheejung-cs; title: [CBRD-28318] Match two string MCV lists by sorting one side under the join collation, so an equi-join on histogrammed VARCHAR columns compiles in milliseconds; base: develop; head: CBRD-28318; https://github.com/CUBRID/cubrid/pull/8950
+  http://192.168.1.48:30080/runs/48279639490/shell/shard/45/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T17:31:56Z  8a450de1fffe  17e2cb51baa2  PASS     48279525613 / 313961
+  PR #8965; author @soheejung-cs; title: [CBRD-28110] Price the part of a range above a stale histogram from the rows added there, bounded by the column's largest key in an index; base: develop; head: CBRD-28110; https://github.com/CUBRID/cubrid/pull/8965
+  http://192.168.1.48:30080/runs/48279525613/shell/shard/45/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T17:21:51Z  48a2efe45313  f1ea3e003a19  PASS     48279511489 / 314011
+  PR #9080; author @airnet73; title: [CBRD-28717] Bind TIMESTAMP and DATETIME values through the gateway in the form and unit ODBC expects; base: develop; head: cbrd-28717; https://github.com/CUBRID/cubrid/pull/9080
+  http://192.168.1.48:30080/runs/48279511489/shell/shard/45/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T17:06:31Z  5e2da44bf0cf  d8cfe58f6ba5  PASS     48277089809 / 314091
+  PR #9034; author @soheejung-cs; title: [CBRD-28113] Compiling a query on a wide table takes time in proportion to its column count (1,000 columns: 70-270 ms against 1-3 ms on 11.4); base: develop; head: CBRD-28113; https://github.com/CUBRID/cubrid/pull/9034
+  http://192.168.1.48:30080/runs/48277089809/shell/shard/15/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T16:50:53Z  af80ff1004fd  481210725131  PASS     48276616206 / 313330
+  PR #9069; author @jihyekim-0; title: [CBRD-28114] Copy the upper bound of a ROWNUM-only WHERE into the ordered derived table it reads; base: develop; head: CBRD-28114; https://github.com/CUBRID/cubrid/pull/9069
+  http://192.168.1.48:30080/runs/48276616206/shell/shard/21/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T16:44:02Z  1cee6f173cc0  04f22af663c3  PASS     48275739437 / 313398
+  PR #9077; author @youngjinj; title: [CBRD-28739] Quote table names when checksumdb assembles its queries; base: develop; head: CBRD-28739; https://github.com/CUBRID/cubrid/pull/9077
+  http://192.168.1.48:30080/runs/48275739437/shell/shard/29/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T16:39:44Z  b89f0390947a  65ed62610a3e  PASS     48333476671 / 313069
+  PR #8901; author @hornetmj; title: [CBRD-28107] Crash recovery after partition redistribution revives deleted rows; base: develop; head: CBRD-28107-redistribute-delid; https://github.com/CUBRID/cubrid/pull/8901
+  http://192.168.1.48:30080/runs/48333476671/shell/shard/00/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T16:31:35Z  38b792c95750  310ea29b330e  PASS     48275068296 / 313458
+  PR #9082; author @shparkcubrid; title: [CBRD-28783] Estimate sampled index prefix counts from the prefix transitions inside the sampled leaves; base: develop; head: CBRD-28783; https://github.com/CUBRID/cubrid/pull/9082
+  http://192.168.1.48:30080/runs/48275068296/shell/shard/29/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T16:21:48Z  e798bea1aa44  0597567a1435  PASS     48271291589 / 313513
+  PR #8995; author @hornetmj; title: [CBRD-25244] Stop the recovery when a volume link or name redo does not fit in the volume header; base: develop; head: CBRD-25244-2-link-redo-error; https://github.com/CUBRID/cubrid/pull/8995
+  http://192.168.1.48:30080/runs/48271291589/shell/shard/34/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T16:03:44Z  5800a925d43f  1efa4b6a20cb  PASS     48269581489 / 313538
+  PR #8847; author @hornetmj; title: [CBRD-28341] Stop the checkpoint daemon before the page buffer daemons at server shutdown; base: develop; head: CBRD-28341-shutdown-order; https://github.com/CUBRID/cubrid/pull/8847
+  http://192.168.1.48:30080/runs/48269581489/shell/shard/09/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T16:03:44Z  5800a925d43f  1efa4b6a20cb  PASS     48269581489 / 312704
+  PR #8847; author @hornetmj; title: [CBRD-28341] Stop the checkpoint daemon before the page buffer daemons at server shutdown; base: develop; head: CBRD-28341-shutdown-order; https://github.com/CUBRID/cubrid/pull/8847
+  http://192.168.1.48:30080/runs/48269581489/shell/shard/09/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T15:04:29Z  d49d40196708  e105156db67e  PASS     48259211491 / 312876
+  PR #8886; author @beyondykk9; title: [CBRD-27240] Keep transaction indices for prepared 2PC branches, so that they cannot lock a participant out; base: develop; head: CBRD-27240; https://github.com/CUBRID/cubrid/pull/8886
+  http://192.168.1.48:30080/runs/48259211491/shell/shard/40/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T15:04:29Z  d49d40196708  e105156db67e  PASS     48259211491 / 310505
+  PR #8886; author @beyondykk9; title: [CBRD-27240] Keep transaction indices for prepared 2PC branches, so that they cannot lock a participant out; base: develop; head: CBRD-27240; https://github.com/CUBRID/cubrid/pull/8886
+  http://192.168.1.48:30080/runs/48259211491/shell/shard/40/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T14:47:23Z  16c4a5f19340  ddb9d38faa73  PASS     48256641892 / 310526
+  PR #7566; author @hyunikn; title: [CBRD-26072] Feature/package; base: develop; head: feature/package; https://github.com/CUBRID/cubrid/pull/7566
+  http://192.168.1.48:30080/runs/48256641892/shell/shard/01/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T14:42:22Z  e036e152a7f7  6e86b9118aad  PASS     48254980433 / 310612
+  PR #8323; author @kwangsoochae; title: [CBRD-26923] Support a remote MERGE whose source is a local table; base: develop; head: CBRD-26923_dblink_merge_local_source; https://github.com/CUBRID/cubrid/pull/8323
+  http://192.168.1.48:30080/runs/48254980433/shell/shard/27/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T14:14:00Z  2078c470a71a  c78f5c649ef7  PASS     48252235872 / 310743
+  PR #9022; author @beyondykk9; title: [CBRD-28653] DROP TABLE that loses a deadlock to UPDATE STATISTICS reads freed class memory and goes on in the next transaction; base: develop; head: CBRD-28653; https://github.com/CUBRID/cubrid/pull/9022
+  http://192.168.1.48:30080/runs/48252235872/shell/shard/48/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T14:03:48Z  7a09be39f9e3  6647eec54089  PASS     48251409736 / 310774
+  PR #9060; author @Hamkua; title: [CBRD-28737] NTH_VALUE with ORDER BY in OVER reads within the rows up to the last one sharing the current row's ORDER BY value; base: develop; head: CBRD-28737; https://github.com/CUBRID/cubrid/pull/9060
+  http://192.168.1.48:30080/runs/48251409736/shell/shard/29/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T14:03:48Z  7a09be39f9e3  6647eec54089  PASS     48251409736 / 310039
+  PR #9060; author @Hamkua; title: [CBRD-28737] NTH_VALUE with ORDER BY in OVER reads within the rows up to the last one sharing the current row's ORDER BY value; base: develop; head: CBRD-28737; https://github.com/CUBRID/cubrid/pull/9060
+  http://192.168.1.48:30080/runs/48251409736/shell/shard/29/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T13:49:45Z  e6405a92bb35  2fe8e3c28f85  PASS     48251314250 / 310088
+  PR #9035; author @Hamkua; title: [CBRD-28685] A SEMI JOIN with a correlated derived table as its inner side fails an assertion in qmgr_get_page_type (); base: develop; head: CBRD-28685; https://github.com/CUBRID/cubrid/pull/9035
+  http://192.168.1.48:30080/runs/48251314250/shell/shard/24/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T13:41:37Z  8a121ab8b257  3dea9fd358ed  PASS     48250297745 / 310140
+  PR #9071; author @soheejung-cs; title: [CBRD-28745] Report an interrupted histogram scan, drop the histogram of a column a later ALTER clause renames, and keep the error of a failed histogram lookup; base: develop; head: CBRD-28745; https://github.com/CUBRID/cubrid/pull/9071
+  http://192.168.1.48:30080/runs/48250297745/shell/shard/26/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T13:24:51Z  321b877b4447  3eda8c99b756  PASS     48250247155 / 310190
+  PR #8369; author @vimkim; title: [CBRD-27884] Share one LOB copy helper in heap attribute writers; base: develop; head: CBRD-27881-oos-lob-copy; https://github.com/CUBRID/cubrid/pull/8369
+  http://192.168.1.48:30080/runs/48250247155/shell/shard/26/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T13:24:51Z  321b877b4447  3eda8c99b756  PASS     48250247155 / 309687
+  PR #8369; author @vimkim; title: [CBRD-27884] Share one LOB copy helper in heap attribute writers; base: develop; head: CBRD-27881-oos-lob-copy; https://github.com/CUBRID/cubrid/pull/8369
+  http://192.168.1.48:30080/runs/48250247155/shell/shard/26/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T13:01:21Z  b30d2d77461c  2ae2fb901242  PASS     48249502962 / 309451
+  PR #8844; author @vimkim; title: [CBRD-28051] Reject tables whose fixed-length part exceeds a page; base: develop; head: CBRD-28051; https://github.com/CUBRID/cubrid/pull/8844
+  http://192.168.1.48:30080/runs/48249502962/shell/shard/26/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T13:01:21Z  b30d2d77461c  2ae2fb901242  PASS     48249502962 / 309171
+  PR #8844; author @vimkim; title: [CBRD-28051] Reject tables whose fixed-length part exceeds a page; base: develop; head: CBRD-28051; https://github.com/CUBRID/cubrid/pull/8844
+  http://192.168.1.48:30080/runs/48249502962/shell/shard/26/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T12:47:56Z  5aae715078d9  e56379251fc8  PASS     48245878385 / 309209
+  PR #8575; author @childyouth; title: [CBRD-27609] Fetch the statement clock when a view translation brings in a clock function; base: develop; head: CBRD-27609; https://github.com/CUBRID/cubrid/pull/8575
+  http://192.168.1.48:30080/runs/48245878385/shell/shard/04/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T12:32:04Z  167691b08f1e  34649ac4dfc5  PASS     48244070098 / 309271
+  PR #9058; author @jongmin-won; title: [CBRD-27790] Require UPDATE authorization on the class whose value a click counter changes; base: develop; head: CBRD-27790; https://github.com/CUBRID/cubrid/pull/9058
+  http://192.168.1.48:30080/runs/48244070098/shell/shard/06/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T12:27:57Z  207b3c44e243  7719ff6eb268  PASS     48243658468 / 309361
+  PR #8866; author @YeunjunLee; title: [CBRD-28275] Check OOS references and find unreferenced OOS chains in checkdb; base: develop; head: CBRD-28275; https://github.com/CUBRID/cubrid/pull/8866
+  http://192.168.1.48:30080/runs/48243658468/shell/shard/36/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T12:13:34Z  5b128228113f  d80e32c6b114  PASS     48243657184 / 309411
+  PR #8864; author @YeunjunLee; title: [CBRD-28280] Refuse copydb when the stand-alone vacuum of the source did not finish; base: develop; head: CBRD-28280; https://github.com/CUBRID/cubrid/pull/8864
+  http://192.168.1.48:30080/runs/48243657184/shell/shard/36/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T11:47:07Z  6c098285c979  add448165461  PASS     48243653425 / 308162
+  PR #9049; author @YeunjunLee; title: [CBRD-27678] Do not lose the failure of a parallel online index load task; base: develop; head: CBRD-27678; https://github.com/CUBRID/cubrid/pull/9049
+  http://192.168.1.48:30080/runs/48243653425/shell/shard/36/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T11:35:15Z  8550422bd92b  6ab01bae93d9  PASS     48242170853 / 308355
+  PR #9056; author @hornetmj; title: [CBRD-27923] CDC gets the CREATE TABLE of CREATE TABLE ... AS SELECT before the INSERT items of its rows; base: develop; head: CBRD-27923-cdc-ctas-ddl-order; https://github.com/CUBRID/cubrid/pull/9056
+  http://192.168.1.48:30080/runs/48242170853/shell/shard/09/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T11:19:44Z  862ff8c78709  8d6a4d2dcc6a  PASS     48242205147 / 308289
+  PR #9073; author @soheejung-cs; title: [CBRD-28740] Stop the group-by sort when finalizing a group fails, before a partial hash entry is loaded over its ROLLUP accumulators; base: develop; head: CBRD-28740; https://github.com/CUBRID/cubrid/pull/9073
+  http://192.168.1.48:30080/runs/48242205147/shell/shard/03/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T11:07:00Z  3492eee1b4b2  75285e529f46  PASS     48242221046 / 308239
+  PR #9074; author @soheejung-cs; title: [CBRD-28773] End the scan qexec_open_scan () started on the first partition before the block iterator starts it again; base: develop; head: CBRD-28773; https://github.com/CUBRID/cubrid/pull/9074
+  http://192.168.1.48:30080/runs/48242221046/shell/shard/03/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T11:01:24Z  1d30c4014304  3302a4992635  PASS     48240752491 / 306967
+  PR #9041; author @soheejung-cs; title: [CBRD-28649] Leave an overflow key as it is when a merged leaf node changes its common prefix; base: develop; head: CBRD-28649; https://github.com/CUBRID/cubrid/pull/9041
+  http://192.168.1.48:30080/runs/48240752491/shell/shard/36/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T10:47:15Z  62956fe27942  97a4bafd6e1e  FAIL     48238739422 / 306996
+  PR #9043; author @airnet73; title: [CBRD-27976] Free what each recompile of a statement calling a stored function leaves behind; base: develop; head: cbrd-27976; https://github.com/CUBRID/cubrid/pull/9043
+  http://192.168.1.48:30080/runs/48238739422/shell/shard/05/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T10:24:26Z  e4efee3fa5a0  c8356fd5297b  PASS     48237559079 / 307131
+  PR #9046; author @YeunjunLee; title: [CBRD-28286] Stop the checkpoint daemon before the vacuum master at shutdown; base: develop; head: CBRD-28286; https://github.com/CUBRID/cubrid/pull/9046
+  http://192.168.1.48:30080/runs/48237559079/shell/shard/30/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T10:07:20Z  dcc89607f684  6590bd0110db  PASS     48235823171 / 307188
+  PR #9072; author @youngjinj; title: [CBRD-28701] Clear a transaction's references to a list cache entry when it leaves the entry's users; base: develop; head: CBRD-28701; https://github.com/CUBRID/cubrid/pull/9072
+  http://192.168.1.48:30080/runs/48235823171/shell/shard/37/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T09:57:58Z  11a51fa358ac  eb7732b41865  PASS     48235373551 / 307202
+  PR #9068; author @hgryoo; title: [CBRD-28729] Time out a waiter on the core where a request of a lock holder waits; base: develop; head: CBRD-28729; https://github.com/CUBRID/cubrid/pull/9068
+  http://192.168.1.48:30080/runs/48235373551/shell/shard/01/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T09:57:58Z  11a51fa358ac  eb7732b41865  PASS     48235373551 / 305784
+  PR #9068; author @hgryoo; title: [CBRD-28729] Time out a waiter on the core where a request of a lock holder waits; base: develop; head: CBRD-28729; https://github.com/CUBRID/cubrid/pull/9068
+  http://192.168.1.48:30080/runs/48235373551/shell/shard/01/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T09:42:46Z  faa0ce1a6bf7  1e34884258af  PASS     48235052092 / 305863
+  PR #9061; author @ctshim; title: [CBRD-25824] Number ROWNUM, INST_NUM() and ORDERBY_NUM() in the arguments of a stored function or procedure call; base: develop; head: CBRD-25824_issue-include-rownum-SP-PL-function; https://github.com/CUBRID/cubrid/pull/9061
+  http://192.168.1.48:30080/runs/48235052092/shell/shard/20/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T09:25:26Z  d0eb53c0894b  8406e5770e27  PASS     48234922340 / 305913
+  PR #8950; author @soheejung-cs; title: [CBRD-28318] Match two string MCV lists by sorting one side under the join collation, so an equi-join on histogrammed VARCHAR columns compiles in milliseconds; base: develop; head: CBRD-28318; https://github.com/CUBRID/cubrid/pull/8950
+  http://192.168.1.48:30080/runs/48234922340/shell/shard/20/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T09:02:52Z  cef844931081  5dcc71669a53  PASS     48233221117 / 306024
+  PR #9052; author @YeunjunLee; title: [CBRD-27773] Do not choose an online index build as a deadlock victim while it promotes its table lock; base: develop; head: CBRD-27773; https://github.com/CUBRID/cubrid/pull/9052
+  http://192.168.1.48:30080/runs/48233221117/shell/shard/21/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T09:02:52Z  cef844931081  5dcc71669a53  PASS     48233221117 / 304902
+  PR #9052; author @YeunjunLee; title: [CBRD-27773] Do not choose an online index build as a deadlock victim while it promotes its table lock; base: develop; head: CBRD-27773; https://github.com/CUBRID/cubrid/pull/9052
+  http://192.168.1.48:30080/runs/48233221117/shell/shard/21/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T08:55:59Z  858a75aed7df  7b26f3efa9c1  PASS     48232315212 / 304975
+  PR #9045; author @hornetmj; title: [CBRD-28467] Do not let the server monitor thread wait for the master socket list lock that the main thread holds while it joins the monitor; base: develop; head: CBRD-28467-monitor-anchor-lock; https://github.com/CUBRID/cubrid/pull/9045
+  http://192.168.1.48:30080/runs/48232315212/shell/shard/34/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T08:38:32Z  6a67db69c630  f7558e666614  PASS     48230395132 / 305069
+  PR #9034; author @soheejung-cs; title: [CBRD-28113] Compiling a query on a wide table takes time in proportion to its column count (1,000 columns: 70-270 ms against 1-3 ms on 11.4); base: develop; head: CBRD-28113; https://github.com/CUBRID/cubrid/pull/9034
+  http://192.168.1.48:30080/runs/48230395132/shell/shard/08/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T08:28:49Z  33f8c22e3cae  ac22e72dfdd0  PASS     48230567626 / 305009
+  PR #8942; author @jihyekim-0; title: [CBRD-28085] Fix CASE/DECODE result domain defects: read the ELSE as cast to the result type, and type a continued case whose THEN is NULL; base: develop; head: CBRD-28085; https://github.com/CUBRID/cubrid/pull/8942
+  http://192.168.1.48:30080/runs/48230567626/shell/shard/08/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T08:16:48Z  8138df34c69d  ac9be47c1d96  PASS     48228466450 / 305112
+  PR #8965; author @soheejung-cs; title: [CBRD-28110] Price the part of a range above a stale histogram from the rows added there, bounded by the column's largest key in an index; base: develop; head: CBRD-28110; https://github.com/CUBRID/cubrid/pull/8965
+  http://192.168.1.48:30080/runs/48228466450/shell/shard/01/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T08:02:36Z  ff4ad237b3a8  1a59cf8cbece  PASS     48226971188 / 305175
+  PR #9065; author @beyondykk9; title: [CBRD-28096] Copy only the packed bytes when saving a PL signature to the XASL stream; base: develop; head: CBRD-28096; https://github.com/CUBRID/cubrid/pull/9065
+  http://192.168.1.48:30080/runs/48226971188/shell/shard/14/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T08:02:36Z  ff4ad237b3a8  1a59cf8cbece  PASS     48226971188 / 304042
+  PR #9065; author @beyondykk9; title: [CBRD-28096] Copy only the packed bytes when saving a PL signature to the XASL stream; base: develop; head: CBRD-28096; https://github.com/CUBRID/cubrid/pull/9065
+  http://192.168.1.48:30080/runs/48226971188/shell/shard/14/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T07:57:10Z  5e375cddb449  3fd1c0935323  PASS     48225343448 / 304095
+  PR #9059; author @hornetmj; title: [CBRD-26971] Take the unique statistics of a commit out of the MVCC table mutex: lock the entries before it and log after it; base: develop; head: CBRD-26971-commit-stats; https://github.com/CUBRID/cubrid/pull/9059
+  http://192.168.1.48:30080/runs/48225343448/shell/shard/07/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T07:41:25Z  77fd072dfacd  0845f5e07b27  PASS     48223987617 / 304177
+  PR #9067; author @airnet73; title: [CBRD-28090] Print the broker's own reject flag as REJECT_CLIENT_FLAG in broker info; base: develop; head: cbrd-28090; https://github.com/CUBRID/cubrid/pull/9067
+  http://192.168.1.48:30080/runs/48223987617/shell/shard/29/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T07:27:48Z  2c319fd5fc18  57a27e4b76c7  PASS     48218843897 / 304220
+  PR #9038; author @hgryoo; title: [CBRD-28724] Keep the authorization cache across transactions with an authorization epoch; base: develop; head: CBRD-28724; https://github.com/CUBRID/cubrid/pull/9038
+  http://192.168.1.48:30080/runs/48218843897/shell/shard/12/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T07:15:17Z  41c1cd5c5548  d9daddfa9886  PASS     48213422480 / 304281
+  PR #9016; author @jongmin-won; title: [CBRD-28333] Apply the client query timeout to the whole CALL so that it ends with -4 like a query; base: develop; head: CBRD-28333; https://github.com/CUBRID/cubrid/pull/9016
+  http://192.168.1.48:30080/runs/48213422480/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T06:47:23Z  f125195de351  12f570f43373  PASS     48213332209 / 302925
+  PR #9062; author @beyondykk9; title: [CBRD-27584] Print the tree for a PL/CSQL static SQL with || to keep the creator's pipes_as_concat; base: develop; head: CBRD-27584-pipes; https://github.com/CUBRID/cubrid/pull/9062
+  http://192.168.1.48:30080/runs/48213332209/shell/shard/10/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T06:29:28Z  e7c273e419da  f0930555d74b  PASS     48209407864 / 303141
+  PR #9029; author @hgryoo; title: [CBRD-28706] Check the lock table for another transaction before an MVCC insert reuses a heap slot; base: develop; head: CBRD-28706; https://github.com/CUBRID/cubrid/pull/9029
+  http://192.168.1.48:30080/runs/48209407864/shell/shard/46/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T06:04:41Z  9701d707e7a2  c78f5c649ef7  PASS     48209160060 / 303145
+  PR #9022; author @beyondykk9; title: [CBRD-28653] DROP TABLE that loses a deadlock to UPDATE STATISTICS reads freed class memory and goes on in the next transaction; base: develop; head: CBRD-28653; https://github.com/CUBRID/cubrid/pull/9022
+  http://192.168.1.48:30080/runs/48209160060/shell/shard/00/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T06:04:41Z  9701d707e7a2  c78f5c649ef7  PASS     48209160060 / 301733
+  PR #9022; author @beyondykk9; title: [CBRD-28653] DROP TABLE that loses a deadlock to UPDATE STATISTICS reads freed class memory and goes on in the next transaction; base: develop; head: CBRD-28653; https://github.com/CUBRID/cubrid/pull/9022
+  http://192.168.1.48:30080/runs/48209160060/shell/shard/00/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T05:55:00Z  b633d290e772  f08c044600fd  PASS     48209125009 / 303195
+  PR #9048; author @airnet73; title: [CBRD-28648] Have the broker restart the CAS that cubrid_broker restart kills; base: develop; head: cbrd-28648; https://github.com/CUBRID/cubrid/pull/9048
+  http://192.168.1.48:30080/runs/48209125009/shell/shard/00/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T05:55:00Z  b633d290e772  f08c044600fd  PASS     48209125009 / 301793
+  PR #9048; author @airnet73; title: [CBRD-28648] Have the broker restart the CAS that cubrid_broker restart kills; base: develop; head: cbrd-28648; https://github.com/CUBRID/cubrid/pull/9048
+  http://192.168.1.48:30080/runs/48209125009/shell/shard/00/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T05:41:14Z  e6c841c37c3c  2808319f0d6b  PASS     48208424499 / 301853
+  PR #9051; author @hgryoo; title: [CBRD-28376] Unfix the scan page before a row lock wait in compactdb; base: develop; head: CBRD-28376; https://github.com/CUBRID/cubrid/pull/9051
+  http://192.168.1.48:30080/runs/48208424499/shell/shard/00/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T05:33:49Z  819f67c3ec1f  2036a99c8776  PASS     48199630375 / 301917
+  PR #9009; author @beyondykk9; title: [CBRD-28686] Show distributed (2PC) transactions with cubrid tranlist --global; base: develop; head: CBRD-28686; https://github.com/CUBRID/cubrid/pull/9009
+  http://192.168.1.48:30080/runs/48199630375/shell/shard/04/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T05:26:30Z  96ba93b87140  167c5952c950  PASS     48199202526 / 301977
+  PR #9050; author @hgryoo; title: [CBRD-28303] [CBRD-28397] Make a commit visible only after its commit record is appended; base: develop; head: CBRD-28303; https://github.com/CUBRID/cubrid/pull/9050
+  http://192.168.1.48:30080/runs/48199202526/shell/shard/04/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T05:16:41Z  5e47597ccdc7  8efe3d9ae38d  PASS     48198993115 / 302049
+  PR #9037; author @ctshim; title: [CBRD-28676] Record the execute error code of a DDL run by a Java SP in the DDL audit log instead of OK; base: develop; head: CBRD-28676_DDL-exec-by-JavaSP-logged-OK-DDL-audit-log-even-if-fail-execute; https://github.com/CUBRID/cubrid/pull/9037
+  http://192.168.1.48:30080/runs/48198993115/shell/shard/26/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T05:02:28Z  dd36d6272b8a  63800c9ed079  PASS     48198955377 / 302106
+  PR #9026; author @ctshim; title: [CBRD-28554] Key a LOB locator that CUBRID did not generate by the whole locator in the transaction's locator tree; base: develop; head: CBRD-28554_LOB-locators-same-substring-after-dot-witin-transaction; https://github.com/CUBRID/cubrid/pull/9026
+  http://192.168.1.48:30080/runs/48198955377/shell/shard/33/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T05:02:28Z  dd36d6272b8a  63800c9ed079  PASS     48198955377 / 300636
+  PR #9026; author @ctshim; title: [CBRD-28554] Key a LOB locator that CUBRID did not generate by the whole locator in the transaction's locator tree; base: develop; head: CBRD-28554_LOB-locators-same-substring-after-dot-witin-transaction; https://github.com/CUBRID/cubrid/pull/9026
+  http://192.168.1.48:30080/runs/48198955377/shell/shard/33/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T04:49:54Z  9a3734b01ebc  bf70638d94b5  PASS     48198438914 / 300689
+  PR #8878; author @cubrid-submodule-bot[bot]; title: [CBRD-27830] Update cubridmanager submodule to 6473dd0; base: develop; head: bump/cubridmanager; https://github.com/CUBRID/cubrid/pull/8878
+  http://192.168.1.48:30080/runs/48198438914/shell/shard/26/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T04:35:51Z  6d7ad9fea4bc  e2f1db8c2f81  PASS     48196051485 / 300766
+  PR #9057; author @hornetmj; title: [CBRD-28039] Copy the temporary archive log from the active log every 64 pages instead of writing it with every batch in copylogdb; base: develop; head: CBRD-28039-copylog-write-reduce; https://github.com/CUBRID/cubrid/pull/9057
+  http://192.168.1.48:30080/runs/48196051485/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T04:23:12Z  46097212b84e  051174726e16  PASS     48193562854 / 300797
+  PR #8992; author @beyondykk9; title: [CBRD-27980] NATURAL JOIN does not merge common columns into one column in the result; base: develop; head: CBRD-27980; https://github.com/CUBRID/cubrid/pull/8992
+  http://192.168.1.48:30080/runs/48193562854/shell/shard/14/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T03:56:24Z  c05403df3350  cbf6d2049701  PASS     48171591877 / 300890
+  PR #8741; author @kwangsoochae; title: [CBRD-27743] Judge a remote DML sink in one place, with the columns of its target; base: develop; head: CBRD-27743_dblink_dml_sink_policy_unify; https://github.com/CUBRID/cubrid/pull/8741
+  http://192.168.1.48:30080/runs/48171591877/shell/shard/07/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T03:56:24Z  c05403df3350  cbf6d2049701  PASS     48171591877 / 299797
+  PR #8741; author @kwangsoochae; title: [CBRD-27743] Judge a remote DML sink in one place, with the columns of its target; base: develop; head: CBRD-27743_dblink_dml_sink_policy_unify; https://github.com/CUBRID/cubrid/pull/8741
+  http://192.168.1.48:30080/runs/48171591877/shell/shard/07/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T03:50:37Z  63dbcacfdb43  562ca1ba4dd8  PASS     48167809927 / 299865
+  PR #9053; author @xmilex-git; title: [CBRD-28680] [Regression] NATURAL JOIN keys lose the precision, scale and collation of their columns: a hash join misses rows and a debug server aborts; base: develop; head: CBRD-28680; https://github.com/CUBRID/cubrid/pull/9053
+  http://192.168.1.48:30080/runs/48167809927/shell/shard/25/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T03:36:49Z  11980a9eac6e  502621adb0c1  PASS     48163362577 / 299937
+  PR #8544; author @hornetmj; title: [CBRD-26249] Add delvoldb to delete an empty last permanent volume in stand-alone mode; base: develop; head: CBRD-26249-delvoldb-last; https://github.com/CUBRID/cubrid/pull/8544
+  http://192.168.1.48:30080/runs/48163362577/shell/shard/37/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T03:24:42Z  4f484d30d7cb  1974a78d0cac  PASS     48133902310 / 300004
+  PR #9012; author @youngjinj; title: [CBRD-28465] Type the values of an IN, = SOME/ALL and <> SOME/ALL list by the = rule; base: develop; head: CBRD-28465; https://github.com/CUBRID/cubrid/pull/9012
+  http://192.168.1.48:30080/runs/48133902310/shell/shard/44/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T03:08:47Z  d04c5d95359b  ac18cd1a0c65  PASS     48130816916 / 300035
+  PR #8976; author @hornetmj; title: [CBRD-28601] Get the thread entry before compactdb skips passes by compactdb_page_reclaim_only; base: develop; head: CBRD-28601; https://github.com/CUBRID/cubrid/pull/8976
+  http://192.168.1.48:30080/runs/48130816916/shell/shard/25/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T03:05:28Z  7d1efff960ed  e29d4e650f50  PASS     48117898344 / 300097
+  PR #8525; author @youngjinj; title: [CBRD-28060] Make hashing follow comparison and remove its inefficiencies; base: develop; head: CBRD-28060; https://github.com/CUBRID/cubrid/pull/8525
+  http://192.168.1.48:30080/runs/48117898344/shell/shard/37/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T02:50:38Z  549cc943c421  56e265f02a93  PASS     48117884159 / 299189
+  PR #8990; author @kangmin5505; title: [CBRD-28671] Refer to a sensitivity label's column by its _db_attribute row; base: develop; head: label-attr-oid; https://github.com/CUBRID/cubrid/pull/8990
+  http://192.168.1.48:30080/runs/48117884159/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T02:33:17Z  5df6278a5985  34649ac4dfc5  PASS     48099658591 / 299226
+  PR #9058; author @jongmin-won; title: [CBRD-27790] Require UPDATE authorization on the class whose value a click counter changes; base: develop; head: CBRD-27790; https://github.com/CUBRID/cubrid/pull/9058
+  http://192.168.1.48:30080/runs/48099658591/shell/shard/20/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T02:28:52Z  a75cba8366cb  5d15202f450c  PASS     48095511207 / 299277
+  PR #9056; author @hornetmj; title: [CBRD-27923] CDC gets the CREATE TABLE of CREATE TABLE ... AS SELECT before the INSERT items of its rows; base: develop; head: CBRD-27923-cdc-ctas-ddl-order; https://github.com/CUBRID/cubrid/pull/9056
+  http://192.168.1.48:30080/runs/48095511207/shell/shard/11/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T01:54:37Z  cad1c980b094  cc17c12dc17b  PASS     48093289690 / 299386
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093289690/shell/shard/20/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T01:54:37Z  cad1c980b094  cc17c12dc17b  PASS     48093289690 / 298219
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093289690/shell/shard/20/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T01:48:05Z  173b906e72d5  1544837baf9f  PASS     48093294886 / 298159
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093294886/shell/shard/20/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T01:34:34Z  cc83b86d2a7d  2a14077000b4  PASS     48093301451 / 298081
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093301451/shell/shard/02/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T01:21:14Z  1232b013953e  ec88118bf471  PASS     48093277244 / 298350
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093277244/shell/shard/41/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T01:12:05Z  aeca2712b364  ec88118bf471  PASS     48093271409 / 298400
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093271409/shell/shard/41/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T00:54:44Z  306e9ea6f7a5  cc17c12dc17b  PASS     48093284150 / 298264
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093284150/shell/shard/15/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T00:54:44Z  306e9ea6f7a5  cc17c12dc17b  PASS     48093284150 / 297388
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093284150/shell/shard/15/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T00:47:31Z  bc65b7167703  ec88118bf471  PASS     48093265302 / 297594
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093265302/shell/shard/41/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T00:37:44Z  806d9c42ddab  aa7ffc85bcf4  PASS     48093258311 / 297656
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093258311/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml
+2026-12-09T00:12:47Z  fbe655f64acf  28ed2237d985  PASS     48093241542 / 297816
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093241542/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T23:53:47Z  a8998548a17b  aa7ffc85bcf4  PASS     48093247685 / 297766
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093247685/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T23:53:47Z  a8998548a17b  aa7ffc85bcf4  PASS     48093247685 / 296516
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093247685/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T23:48:30Z  4026122271c5  28ed2237d985  PASS     48093235093 / 296636
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093235093/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T23:36:37Z  ce3460333934  9ea3b09103fa  PASS     48093221779 / 296746
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093221779/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T23:23:32Z  022fcd6e76f4  548e8b8cacf3  PASS     48093198862 / 296796
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093198862/shell/shard/33/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T23:10:47Z  8196f6307f51  9ea3b09103fa  PASS     48093227513 / 296686
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093227513/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T23:01:05Z  1b7b0592f7f2  548e8b8cacf3  PASS     48093192150 / 296220
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093192150/shell/shard/33/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T22:49:14Z  84d8905c76a9  f547ea228fe1  PASS     48093216485 / 295990
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093216485/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T22:32:22Z  8a3e608ff993  05b671881fd1  PASS     48093205320 / 296110
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093205320/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T22:24:23Z  bb59e59b4f29  05b671881fd1  PASS     48093211384 / 296050
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48093211384/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T22:07:26Z  4f56d537447b  1c323b03c93b  PASS     48090212078 / 296257
+  PR #8951; author @soheejung-cs; title: [CBRD-28311] Check the statistics of the statement's classes before pricing bound values, so a long-lived client stops choosing plans with the histogram of before UPDATE STATISTICS; base: develop; head: CBRD-28311; https://github.com/CUBRID/cubrid/pull/8951
+  http://192.168.1.48:30080/runs/48090212078/shell/shard/20/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T22:00:54Z  c66f968e9e72  77bc500f6e89  PASS     48083873020 / 296325
+  PR #8995; author @hornetmj; title: [CBRD-25244] Stop the recovery when a volume link or name redo does not fit in the volume header; base: develop; head: CBRD-25244-2-link-redo-error; https://github.com/CUBRID/cubrid/pull/8995
+  http://192.168.1.48:30080/runs/48083873020/shell/shard/38/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T22:00:54Z  c66f968e9e72  77bc500f6e89  PASS     48083873020 / 295470
+  PR #8995; author @hornetmj; title: [CBRD-25244] Stop the recovery when a volume link or name redo does not fit in the volume header; base: develop; head: CBRD-25244-2-link-redo-error; https://github.com/CUBRID/cubrid/pull/8995
+  http://192.168.1.48:30080/runs/48083873020/shell/shard/38/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T21:34:43Z  3afbd7dbb4ca  bf4c057d2fc0  PASS     48080325751 / 295571
+  PR #8914; author @hornetmj; title: [CBRD-27892] Keep a LOB written through a client template in its column directory so a restart does not delete it; base: develop; head: CBRD-27892-lob-column-dir; https://github.com/CUBRID/cubrid/pull/8914
+  http://192.168.1.48:30080/runs/48080325751/shell/shard/19/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T21:24:12Z  062d9689d33e  ec383c8f8ccd  PASS     48073017620 / 295616
+  PR #8981; author @hornetmj; title: [CBRD-28433] Initialize the partition scan cache watcher before redistribution can fail; base: develop; head: CBRD-28433-init-scan-watcher; https://github.com/CUBRID/cubrid/pull/8981
+  http://192.168.1.48:30080/runs/48073017620/shell/shard/14/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T21:01:19Z  bc700933c2e4  bc8bbfd5bbc8  PASS     48064287259 / 295708
+  PR #9055; author @shparkcubrid; title: [CBRD-28654] Keep a query's plan variants when its base cache entry is recompiled; base: develop; head: CBRD-28654; https://github.com/CUBRID/cubrid/pull/9055
+  http://192.168.1.48:30080/runs/48064287259/shell/shard/06/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T21:01:19Z  bc700933c2e4  bc8bbfd5bbc8  PASS     48064287259 / 294842
+  PR #9055; author @shparkcubrid; title: [CBRD-28654] Keep a query's plan variants when its base cache entry is recompiled; base: develop; head: CBRD-28654; https://github.com/CUBRID/cubrid/pull/9055
+  http://192.168.1.48:30080/runs/48064287259/shell/shard/06/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T20:46:13Z  63dbcacfdb43  eb2add715dd4  PASS     48061058179 / 294940
+  PR #9053; author @xmilex-git; title: [CBRD-28680] [Regression] NATURAL JOIN keys lose the precision, scale and collation of their columns: a hash join misses rows and a debug server aborts; base: develop; head: CBRD-28680; https://github.com/CUBRID/cubrid/pull/9053
+  http://192.168.1.48:30080/runs/48061058179/shell/shard/44/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T20:30:20Z  3818df1de367  d4b505f55234  PASS     48057970016 / 294960
+  PR #9052; author @YeunjunLee; title: [CBRD-27773] Do not choose an online index build as a deadlock victim while it promotes its table lock; base: develop; head: CBRD-27773; https://github.com/CUBRID/cubrid/pull/9052
+  http://192.168.1.48:30080/runs/48057970016/shell/shard/04/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T20:16:26Z  e0052775093a  981d7d0f299e  PASS     48057752191 / 295026
+  PR #9023; author @ctshim; title: [CBRD-26638] Add the csql --echo option and echo each SQL statement right before its result; base: develop; head: CBRD-26638_add-echo-argument-on-csql; https://github.com/CUBRID/cubrid/pull/9023
+  http://192.168.1.48:30080/runs/48057752191/shell/shard/10/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T20:10:31Z  445a38a9e7d4  1589c315f491  PASS     48056580919 / 295100
+  PR #8965; author @soheejung-cs; title: [CBRD-28110] Price the part of a range above a stale histogram from the rows added there, bounded by the column's largest key in an index; base: develop; head: CBRD-28110; https://github.com/CUBRID/cubrid/pull/8965
+  http://192.168.1.48:30080/runs/48056580919/shell/shard/34/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T19:42:23Z  af0e52f61adf  6dbc5f73a782  PASS     48051418002 / 294371
+  PR #9049; author @YeunjunLee; title: [CBRD-27678] Do not lose the failure of a parallel online index load task; base: develop; head: CBRD-27678; https://github.com/CUBRID/cubrid/pull/9049
+  http://192.168.1.48:30080/runs/48051418002/shell/shard/07/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T19:36:30Z  97693b6fbba9  4f4012a39539  FAIL     48048219788 / 294622
+  PR #9030; author @vimkim; title: [CBRD-28187] Cache permanent-volume sector bitmaps for OOS reads; base: develop; head: CBRD-28187; https://github.com/CUBRID/cubrid/pull/9030
+  http://192.168.1.48:30080/runs/48048219788/shell/shard/38/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T19:23:27Z  1cc8b9c104e4  476caed93474  FAIL     48048225657 / 294512
+  PR #9033; author @vimkim; title: [CBRD-28312] Reuse per-thread scratch and inline storage on server DML; base: develop; head: CBRD-28312; https://github.com/CUBRID/cubrid/pull/9033
+  http://192.168.1.48:30080/runs/48048225657/shell/shard/38/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T19:08:20Z  c3441ea94df3  0b6bb33819da  FAIL     48048222802 / 294562
+  PR #9031; author @vimkim; title: [CBRD-28064] Reuse OOS read buffers and reduce per-value read cost; base: develop; head: CBRD-28064; https://github.com/CUBRID/cubrid/pull/9031
+  http://192.168.1.48:30080/runs/48048222802/shell/shard/38/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T18:57:36Z  ea5ffbdf0b1f  8d1eec864435  FAIL     48048229527 / 293694
+  PR #9040; author @vimkim; title: [CBRD-28278] Reduce OOS latch scope, reclaim stats, and per-row overhead; base: develop; head: CBRD-28278; https://github.com/CUBRID/cubrid/pull/9040
+  http://192.168.1.48:30080/runs/48048229527/shell/shard/38/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T18:46:20Z  6b9ab96bfa3c  b86b1dd7a2b9  PASS     48004232480 / 294127
+  PR #9032; author @soheejung-cs; title: [CBRD-28530] A BIND_SENSITIVE prepared statement fails with 'Accessing deleted object' on its first execute after the table it reads is dropped and created again; base: develop; head: CBRD-28530; https://github.com/CUBRID/cubrid/pull/9032
+  http://192.168.1.48:30080/runs/48004232480/shell/shard/21/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T18:28:00Z  aeb4b5655159  99c217aa46e9  FAIL     48041281860 / 293898
+  PR #9048; author @airnet73; title: [CBRD-28648] Have the broker restart the CAS that cubrid_broker restart kills; base: develop; head: cbrd-28648; https://github.com/CUBRID/cubrid/pull/9048
+  http://192.168.1.48:30080/runs/48041281860/shell/shard/02/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T18:26:15Z  b80e9c67fb0e  b98b5e859405  PASS     48037634145 / 293989
+  PR #9025; author @hornetmj; title: [CBRD-28529] A page that keeps failing to write stops every victim flush round, so later candidates are never flushed; base: develop; head: CBRD-28529; https://github.com/CUBRID/cubrid/pull/9025
+  http://192.168.1.48:30080/runs/48037634145/shell/shard/33/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T18:15:40Z  9c2864fbe584  b43a68f6751a  PASS     48035724197 / 294027
+  PR #9038; author @hgryoo; title: [CBRD-28724] Keep the authorization cache across transactions with an authorization epoch; base: develop; head: CBRD-28724; https://github.com/CUBRID/cubrid/pull/9038
+  http://192.168.1.48:30080/runs/48035724197/shell/shard/21/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T17:58:53Z  b98ecba26ee9  01f4a77bef82  PASS     48032193860 / 294067
+  PR #8968; author @soheejung-cs; title: [CBRD-28602] Parallel workers take the XASL their main thread executes, not one found again through the main thread's unpack info or the XASL_ID; base: develop; head: CBRD-28602; https://github.com/CUBRID/cubrid/pull/8968
+  http://192.168.1.48:30080/runs/48032193860/shell/shard/11/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T17:58:53Z  b98ecba26ee9  01f4a77bef82  PASS     48032193860 / 293190
+  PR #8968; author @soheejung-cs; title: [CBRD-28602] Parallel workers take the XASL their main thread executes, not one found again through the main thread's unpack info or the XASL_ID; base: develop; head: CBRD-28602; https://github.com/CUBRID/cubrid/pull/8968
+  http://192.168.1.48:30080/runs/48032193860/shell/shard/11/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T17:35:26Z  81a1adb7d6a3  dd99074e6ac7  PASS     48031600223 / 293310
+  PR #9041; author @soheejung-cs; title: [CBRD-28649] Leave an overflow key as it is when a merged leaf node changes its common prefix; base: develop; head: CBRD-28649; https://github.com/CUBRID/cubrid/pull/9041
+  http://192.168.1.48:30080/runs/48031600223/shell/shard/11/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T17:28:16Z  9c597eba7f78  65024b5b4a74  PASS     48031016655 / 293397
+  PR #9042; author @HyunukLee; title: [CBRD-28338] Close the iterator transaction when the XASL cache cleanup stops at capacity; base: develop; head: CBRD-28338; https://github.com/CUBRID/cubrid/pull/9042
+  http://192.168.1.48:30080/runs/48031016655/shell/shard/38/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T17:14:27Z  2e528344811e  1974a78d0cac  PASS     48029873088 / 293440
+  PR #9012; author @youngjinj; title: [CBRD-28465] Type the values of an IN list, IN subquery and = ANY/ALL by the = rule; base: develop; head: CBRD-28465; https://github.com/CUBRID/cubrid/pull/9012
+  http://192.168.1.48:30080/runs/48029873088/shell/shard/31/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T16:57:38Z  96ae8fdfc333  bcc17ce3fee0  PASS     48029598093 / 293483
+  PR #8920; author @youngjinj; title: [CBRD-28444] Use the key position of the ORDER BY column for multi range optimization on a function index; base: develop; head: CBRD-28444; https://github.com/CUBRID/cubrid/pull/8920
+  http://192.168.1.48:30080/runs/48029598093/shell/shard/24/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T16:57:38Z  96ae8fdfc333  bcc17ce3fee0  PASS     48029598093 / 292569
+  PR #8920; author @youngjinj; title: [CBRD-28444] Use the key position of the ORDER BY column for multi range optimization on a function index; base: develop; head: CBRD-28444; https://github.com/CUBRID/cubrid/pull/8920
+  http://192.168.1.48:30080/runs/48029598093/shell/shard/24/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T16:56:44Z  bcfa0e6779c0  5f0df502b50e  PASS     48026744378 / 292699
+  PR #9016; author @jongmin-won; title: [CBRD-28333] Apply the client query timeout to the whole CALL so that it ends with -4 like a query; base: develop; head: CBRD-28333; https://github.com/CUBRID/cubrid/pull/9016
+  http://192.168.1.48:30080/runs/48026744378/shell/shard/34/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T16:45:20Z  606b23baa7ce  fb4c9e46c6fb  FAIL     48027503731 / 292654
+  PR #9029; author @hgryoo; title: [CBRD-28706] Check the lock table for another transaction before an MVCC insert reuses a heap slot; base: develop; head: CBRD-28706; https://github.com/CUBRID/cubrid/pull/9029
+  http://192.168.1.48:30080/runs/48027503731/shell/shard/49/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T16:23:32Z  eb855471e4ea  4c0d3b5258f6  PASS     48026481363 / 292766
+  PR #8672; author @hornetmj; title: [CBRD-28251] Drop the replication record of an update that fails after logging it; base: develop; head: CBRD-28251-drop-failed-update-repl-record; https://github.com/CUBRID/cubrid/pull/8672
+  http://192.168.1.48:30080/runs/48026481363/shell/shard/41/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T16:13:31Z  c9430dca2752  7b6af4dce742  PASS     48023245388 / 292783
+  PR #9006; author @H2SU; title: [CBRD-28560] Keep the HA applylogdb from losing the OOS state of a row when it retries or skips an item; base: develop; head: CBRD-28560; https://github.com/CUBRID/cubrid/pull/9006
+  http://192.168.1.48:30080/runs/48023245388/shell/shard/08/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T15:59:27Z  63c882ad6e23  a1f3bf668792  PASS     48021810905 / 292832
+  PR #9044; author @HyunukLee; title: [CBRD-28435] Run the object fetches of an NL anti join for the surviving outer row; base: develop; head: CBRD-28435; https://github.com/CUBRID/cubrid/pull/9044
+  http://192.168.1.48:30080/runs/48021810905/shell/shard/07/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T15:59:27Z  63c882ad6e23  a1f3bf668792  PASS     48021810905 / 291996
+  PR #9044; author @HyunukLee; title: [CBRD-28435] Run the object fetches of an NL anti join for the surviving outer row; base: develop; head: CBRD-28435; https://github.com/CUBRID/cubrid/pull/9044
+  http://192.168.1.48:30080/runs/48021810905/shell/shard/07/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T15:40:54Z  326be3bd11d2  f47b3b830865  PASS     48013364722 / 292153
+  PR #9034; author @soheejung-cs; title: [CBRD-28113] Compiling a query on a wide table takes time in proportion to its column count (1,000 columns: 70-270 ms against 1-3 ms on 11.4); base: develop; head: CBRD-28113; https://github.com/CUBRID/cubrid/pull/9034
+  http://192.168.1.48:30080/runs/48013364722/shell/shard/44/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T15:29:37Z  40e9a8e0177b  26b122fa420e  PASS     48013317046 / 292213
+  PR #8905; author @InChiJun; title: [CBRD-28388] Run every enabled C/C++ unit test under ctest and make the tests report failures; base: develop; head: CBRD-28388; https://github.com/CUBRID/cubrid/pull/8905
+  http://192.168.1.48:30080/runs/48013317046/shell/shard/44/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T15:19:56Z  f836c77859e0  a268b2e8a695  PASS     48012877757 / 292263
+  PR #9019; author @airnet73; title: [CBRD-28185] Remove the reply buffer of a server ping that gives up waiting; base: develop; head: cbrd-28185; https://github.com/CUBRID/cubrid/pull/9019
+  http://192.168.1.48:30080/runs/48012877757/shell/shard/44/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T15:03:56Z  3032c926b24f  e56379251fc8  PASS     48012765488 / 292313
+  PR #8575; author @childyouth; title: [CBRD-27609] Fetch the statement clock when a view translation brings in a clock function; base: develop; head: CBRD-27609; https://github.com/CUBRID/cubrid/pull/8575
+  http://192.168.1.48:30080/runs/48012765488/shell/shard/44/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T14:53:28Z  d36e5d8a8ef5  45aed5474ed2  PASS     48012397053 / 290251
+  PR #8323; author @kwangsoochae; title: [CBRD-26923] Support a remote MERGE whose source is a local table; base: develop; head: CBRD-26923_dblink_merge_local_source; https://github.com/CUBRID/cubrid/pull/8323
+  http://192.168.1.48:30080/runs/48012397053/shell/shard/44/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T14:35:38Z  dd73efc3a9f6  43f8178c8b6c  PASS     48010403493 / 290359
+  PR #8921; author @youngjinj; title: [CBRD-28635] Skip predicate evaluation for the rows before the lower bound of a row number predicate; base: develop; head: CBRD-28635; https://github.com/CUBRID/cubrid/pull/8921
+  http://192.168.1.48:30080/runs/48010403493/shell/shard/42/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T14:21:43Z  2f570bbd3f60  90276d0dd180  PASS     48010820788 / 290305
+  PR #9037; author @ctshim; title: [CBRD-28676] Record the execute error code of a DDL run by a Java SP in the DDL audit log instead of OK; base: develop; head: CBRD-28676_DDL-exec-by-JavaSP-logged-OK-DDL-audit-log-even-if-fail-execute; https://github.com/CUBRID/cubrid/pull/9037
+  http://192.168.1.48:30080/runs/48010820788/shell/shard/48/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T14:11:47Z  c93073a05f70  576884e9214d  PASS     48008957591 / 290408
+  PR #9039; author @xmilex-git; title: [CBRD-28689] [Regression] A LIMIT query on a parallel hash join holds a heap page and stalls a concurrent UPDATE until the latch timeout; base: develop; head: CBRD-28689; https://github.com/CUBRID/cubrid/pull/9039
+  http://192.168.1.48:30080/runs/48008957591/shell/shard/41/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T13:29:59Z  a07a46fe229c  cb00714a91cd  PASS     48007630429 / 289567
+  PR #8949; author @soheejung-cs; title: [CBRD-28538] Estimate a predicate from the column's statistics through casts that keep its values; base: develop; head: CBRD-28538; https://github.com/CUBRID/cubrid/pull/8949
+  http://192.168.1.48:30080/runs/48007630429/shell/shard/05/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T13:23:17Z  4a318d2f86b5  0307b5546f4a  PASS     48007610322 / 289627
+  PR #8941; author @soheejung-cs; title: [CBRD-28116] Use the index-based MIN/MAX scan in correlated subqueries and with HAVING, and fix EXISTS with HAVING and MIN/MAX with ROWNUM; base: develop; head: CBRD-28116; https://github.com/CUBRID/cubrid/pull/8941
+  http://192.168.1.48:30080/runs/48007610322/shell/shard/05/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T12:59:43Z  eb17bc1560c7  a56ba7c559d7  PASS     48007551737 / 289727
+  PR #8962; author @soheejung-cs; title: [CBRD-28639] End the scans below a parallel scan that the leader started before marking them ended; base: develop; head: CBRD-28639; https://github.com/CUBRID/cubrid/pull/8962
+  http://192.168.1.48:30080/runs/48007551737/shell/shard/05/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T12:59:43Z  eb17bc1560c7  a56ba7c559d7  PASS     48007551737 / 288813
+  PR #8962; author @soheejung-cs; title: [CBRD-28639] End the scans below a parallel scan that the leader started before marking them ended; base: develop; head: CBRD-28639; https://github.com/CUBRID/cubrid/pull/8962
+  http://192.168.1.48:30080/runs/48007551737/shell/shard/05/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T12:59:38Z  d75ef1f45113  a1740fc67497  PASS     48007587537 / 289677
+  PR #8966; author @soheejung-cs; title: [CBRD-28613] Do not fold the DECODE equality of a NULL constant and an operand that is not a constant; base: develop; head: CBRD-28613; https://github.com/CUBRID/cubrid/pull/8966
+  http://192.168.1.48:30080/runs/48007587537/shell/shard/05/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T12:59:38Z  d75ef1f45113  a1740fc67497  PASS     48007587537 / 288753
+  PR #8966; author @soheejung-cs; title: [CBRD-28613] Do not fold the DECODE equality of a NULL constant and an operand that is not a constant; base: develop; head: CBRD-28613; https://github.com/CUBRID/cubrid/pull/8966
+  http://192.168.1.48:30080/runs/48007587537/shell/shard/05/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T12:46:44Z  d33560e63dde  a02be61b3e9d  PASS     48006677512 / 288873
+  PR #8950; author @soheejung-cs; title: [CBRD-28318] Match two string MCV lists by sorting one side under the join collation, so an equi-join on histogrammed VARCHAR columns compiles in milliseconds; base: develop; head: CBRD-28318; https://github.com/CUBRID/cubrid/pull/8950
+  http://192.168.1.48:30080/runs/48006677512/shell/shard/05/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T12:40:27Z  73c9823607ac  52ea6923cf7a  PASS     48005880629 / 288933
+  PR #9028; author @soheejung-cs; title: [CBRD-28575] Take NO_DESC_IDX over USE_DESC_IDX when an analytic function decides to skip its sort; base: develop; head: CBRD-28575; https://github.com/CUBRID/cubrid/pull/9028
+  http://192.168.1.48:30080/runs/48005880629/shell/shard/05/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T12:20:18Z  6bd7822fb826  ecfb1979fea0  PASS     48005541719 / 288999
+  PR #8970; author @soheejung-cs; title: [CBRD-28637] Leave a value out of the plan cache key only when its string is long, so a long folded expression no longer keeps the statement from being prepared; base: develop; head: CBRD-28637; https://github.com/CUBRID/cubrid/pull/8970
+  http://192.168.1.48:30080/runs/48005541719/shell/shard/21/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T12:09:06Z  fd54479bb265  a228207b16ae  PASS     48005386718 / 289049
+  PR #9036; author @soheejung-cs; title: [CBRD-28603] Cast a bind copy that MERGE's equality reduction puts into its UPDATE WHERE to the column's type; base: develop; head: CBRD-28603; https://github.com/CUBRID/cubrid/pull/9036
+  http://192.168.1.48:30080/runs/48005386718/shell/shard/21/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T11:58:00Z  99d07bdfd878  f5febf0e1ef5  PASS     48002402483 / 289085
+  PR #8741; author @kwangsoochae; title: [CBRD-27743] Judge a remote DML sink in one place, with the columns of its target; base: develop; head: CBRD-27743_dblink_dml_sink_policy_unify; https://github.com/CUBRID/cubrid/pull/8741
+  http://192.168.1.48:30080/runs/48002402483/shell/shard/06/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T11:58:00Z  99d07bdfd878  f5febf0e1ef5  PASS     48002402483 / 288041
+  PR #8741; author @kwangsoochae; title: [CBRD-27743] Judge a remote DML sink in one place, with the columns of its target; base: develop; head: CBRD-27743_dblink_dml_sink_policy_unify; https://github.com/CUBRID/cubrid/pull/8741
+  http://192.168.1.48:30080/runs/48002402483/shell/shard/06/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T11:31:18Z  5c1fbd0d0cb6  2036a99c8776  PASS     48000798059 / 288161
+  PR #9009; author @beyondykk9; title: [CBRD-28686] Show distributed (2PC) transactions with cubrid tranlist --global; base: develop; head: CBRD-28686; https://github.com/CUBRID/cubrid/pull/9009
+  http://192.168.1.48:30080/runs/48000798059/shell/shard/10/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T11:08:57Z  4eb2ee5dd93e  d3eb43dcbf82  PASS     47999991294 / 288267
+  PR #8936; author @Hamkua; title: [CBRD-28291] Unnesting a multi-table EXISTS subquery evaluates a reference to the query two levels out only once; base: develop; head: CBRD-28291; https://github.com/CUBRID/cubrid/pull/8936
+  http://192.168.1.48:30080/runs/47999991294/shell/shard/16/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T10:59:32Z  e4c3c1ccb708  4f4012a39539  FAIL     47998464429 / 287126
+  PR #9030; author @vimkim; title: [CBRD-28187] Cache permanent-volume sector bitmaps for OOS reads; base: develop; head: CBRD-28187; https://github.com/CUBRID/cubrid/pull/9030
+  http://192.168.1.48:30080/runs/47998464429/shell/shard/26/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T10:47:18Z  051b23b0b7f2  78eceefccb23  PASS     47998310674 / 287186
+  PR #8913; author @H2SU; title: [CBRD-26939] Read the OOS values of a DML from the log in cdc and flashback, not from the OOS file; base: develop; head: CBRD-26939; https://github.com/CUBRID/cubrid/pull/8913
+  http://192.168.1.48:30080/runs/47998310674/shell/shard/26/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T10:32:45Z  4b052275c38a  bf186e32d62e  PASS     47998259301 / 287346
+  PR #9026; author @ctshim; title: [CBRD-28554] Key a LOB locator that CUBRID did not generate by the whole locator in the transaction's locator tree; base: develop; head: CBRD-28554_LOB-locators-same-substring-after-dot-witin-transaction; https://github.com/CUBRID/cubrid/pull/9026
+  http://192.168.1.48:30080/runs/47998259301/shell/shard/26/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T10:24:47Z  c063689898c5  9dd5c47e4f20  PASS     47998308236 / 287236
+  PR #8908; author @ctshim; title: [CBRD-28488] Write no user or group statements when unloaddb runs without DBA privilege; base: develop; head: CBRD-28488_issue-of-member-hierarchy-flattening; https://github.com/CUBRID/cubrid/pull/8908
+  http://192.168.1.48:30080/runs/47998308236/shell/shard/26/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T10:05:22Z  f29e5bfd7a6a  05913435d48b  PASS     47998290235 / 287293
+  PR #8994; author @ctshim; title: [CBRD-28672] incorrect row count in SA mode loaddb; base: develop; head: CBRD-28672_incorrect-row-count-in-SAmode-loaddb; https://github.com/CUBRID/cubrid/pull/8994
+  http://192.168.1.48:30080/runs/47998290235/shell/shard/33/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T10:05:22Z  f29e5bfd7a6a  05913435d48b  PASS     47998290235 / 286276
+  PR #8994; author @ctshim; title: [CBRD-28672] incorrect row count in SA mode loaddb; base: develop; head: CBRD-28672_incorrect-row-count-in-SAmode-loaddb; https://github.com/CUBRID/cubrid/pull/8994
+  http://192.168.1.48:30080/runs/47998290235/shell/shard/33/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T09:55:06Z  64360880fd11  c46c8ce49614  PASS     47998300350 / 286188
+  PR #8999; author @ctshim; title: [CBRD-28668] Fill db_datetime_to_string() by hand instead of snprintf to speed up DATETIME text output; base: develop; head: CBRD-28668_enhance-speed-to-db_datetime_to_string; https://github.com/CUBRID/cubrid/pull/8999
+  http://192.168.1.48:30080/runs/47998300350/shell/shard/05/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T09:47:19Z  bdbff33b6c7a  981d7d0f299e  PASS     47998272458 / 286308
+  PR #9023; author @ctshim; title: [CBRD-26638] Add the csql --echo option and echo each SQL statement right before its result; base: develop; head: CBRD-26638_add-echo-argument-on-csql; https://github.com/CUBRID/cubrid/pull/9023
+  http://192.168.1.48:30080/runs/47998272458/shell/shard/05/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T09:34:30Z  ef6582603305  a8ab60929388  PASS     47998046177 / 286428
+  PR #9004; author @H2SU; title: [CBRD-27801] Fix HA replication stopping at an UPDATE of a row with OOS values under a composite primary key; base: develop; head: CBRD-27801; https://github.com/CUBRID/cubrid/pull/9004
+  http://192.168.1.48:30080/runs/47998046177/shell/shard/05/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T09:17:46Z  e4f99270061d  f221aa932d97  PASS     47997266211 / 286538
+  PR #8677; author @ctshim; title: [CBRD-28240] Speed up the fetch of unloaddb: read heaps in file order with read-ahead, and fetch a class over several connections on one snapshot, shared out of -t; base: develop; head: CBRD-28240_support-multi-fetcher; https://github.com/CUBRID/cubrid/pull/8677
+  http://192.168.1.48:30080/runs/47997266211/shell/shard/05/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T08:56:03Z  924eba89cc60  a1f57c06d111  PASS     47996707200 / 285147
+  PR #8362; author @youngjinj; title: [CBRD-27529] Evaluate uncorrelated IN and NOT IN subquery filters with a hash lookup instead of a list scan per row; base: develop; head: CBRD-27529; https://github.com/CUBRID/cubrid/pull/8362
+  http://192.168.1.48:30080/runs/47996707200/shell/shard/02/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T08:47:56Z  96ae8fdfc333  bcc17ce3fee0  PASS     47996700095 / 285207
+  PR #8920; author @youngjinj; title: [CBRD-28444] Use the key position of the ORDER BY column for multi range optimization on a function index; base: develop; head: CBRD-28444; https://github.com/CUBRID/cubrid/pull/8920
+  http://192.168.1.48:30080/runs/47996700095/shell/shard/02/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T08:36:30Z  e4716a2c7424  60442ca04d08  PASS     47996609371 / 285267
+  PR #9003; author @InChiJun; title: [CBRD-28313] Report an error with the server name when the server cannot set up the connection to master, instead of failing silently; base: develop; head: CBRD-28313; https://github.com/CUBRID/cubrid/pull/9003
+  http://192.168.1.48:30080/runs/47996609371/shell/shard/02/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T08:22:05Z  4cdc9ff55329  8537b9ea0e28  PASS     47995979920 / 285317
+  PR #8968; author @soheejung-cs; title: [CBRD-28602] Parallel workers take the XASL their main thread executes, not one found again through the main thread's unpack info or the XASL_ID; base: develop; head: CBRD-28602; https://github.com/CUBRID/cubrid/pull/8968
+  http://192.168.1.48:30080/runs/47995979920/shell/shard/02/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T08:09:44Z  fe7f992761d7  b170ced69e87  FAIL     47995793299 / 285367
+  PR #8992; author @beyondykk9; title: [CBRD-27980] NATURAL JOIN does not merge common columns into one column in the result; base: develop; head: CBRD-27980; https://github.com/CUBRID/cubrid/pull/8992
+  http://192.168.1.48:30080/runs/47995793299/shell/shard/02/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T07:56:45Z  81aba338cd2c  e332a1da350e  PASS     47995454473 / 284369
+  PR #8935; author @Hamkua; title: [CBRD-28293] LEFT OUTER JOIN inside an EXISTS subquery is rewritten to an inner join when the outer query has several tables; base: develop; head: CBRD-28293; https://github.com/CUBRID/cubrid/pull/8935
+  http://192.168.1.48:30080/runs/47995454473/shell/shard/02/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T07:43:02Z  134ff43f4e4a  e29d4e650f50  PASS     47994006610 / 284532
+  PR #8525; author @youngjinj; title: [CBRD-28060] Make hashing follow comparison and remove its inefficiencies; base: develop; head: CBRD-28060; https://github.com/CUBRID/cubrid/pull/8525
+  http://192.168.1.48:30080/runs/47994006610/shell/shard/45/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T07:35:17Z  257f19e567a7  202091b9a36d  PASS     47994009965 / 284472
+  PR #8985; author @youngjinj; title: [CBRD-28638] End the list cache uses that a main query starts on cached subquery results; base: develop; head: CBRD-28638; https://github.com/CUBRID/cubrid/pull/8985
+  http://192.168.1.48:30080/runs/47994009965/shell/shard/45/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T07:25:40Z  112df2f62c61  26ea81e9eebd  PASS     47993922572 / 284559
+  PR #8568; author @childyouth; title: [CBRD-27607] Leave the statement clock unchanged in client-side CURRENT_DATE and read UNIX_TIMESTAMP() from its epoch; base: develop; head: CBRD-27607; https://github.com/CUBRID/cubrid/pull/8568
+  http://192.168.1.48:30080/runs/47993922572/shell/shard/22/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T06:38:30Z  cfe928d7aca2  1261c36307b8  PASS     47992913087 / 283055
+  PR #8000; author @Hamkua; title: [CBRD-27375] GROUP BY 절이 PK/유니크 키를 모두 포함하고 ORDER BY가 있으면 GROUP BY 연산을 제거하는 최적화; base: develop; head: CBRD-27375; https://github.com/CUBRID/cubrid/pull/8000
+  http://192.168.1.48:30080/runs/47992913087/shell/shard/22/test-results/linux_shell_64bit_optdebug.xml
+2026-12-07T22:27:22Z  9faa9e2336f9  57d4cbaad659  PASS     47883022666 / 277144
+  PR #9013; author @hgryoo; title: [CBRD-28399] Throw from the standard block allocators on a failed allocation and report it where a record is built; base: develop; head: CBRD-28399; https://github.com/CUBRID/cubrid/pull/9013
+  http://192.168.1.48:30080/runs/47883022666/shell/shard/25/test-results/linux_shell_64bit_optdebug.xml
+unknown               af80ff1004fd  481210725131  PASS     48276616206 / 326984
+  PR #9069; author @jihyekim-0; title: [CBRD-28114] Copy the upper bound of a ROWNUM-only WHERE into the ordered derived table it reads; base: develop; head: CBRD-28114; https://github.com/CUBRID/cubrid/pull/9069
+  http://192.168.1.48:30080/runs/48276616206/shell/shard/21/test-results/linux_shell_64bit_optdebug.xml
+unknown               40a0100687ee  e478de42bf88  FAIL     48448224464 / 324014
+  PR #8000; author @Hamkua; title: [CBRD-27375] GROUP BY 절이 PK/유니크 키를 모두 포함하고 ORDER BY가 있으면 GROUP BY 연산을 제거하는 최적화; base: develop; head: CBRD-27375; https://github.com/CUBRID/cubrid/pull/8000
+  http://192.168.1.48:30080/runs/48448224464/shell/shard/30/test-results/linux_shell_64bit_optdebug.xml
+unknown               5e2da44bf0cf  d8cfe58f6ba5  PASS     48277089809 / 313264
+  PR #9034; author @soheejung-cs; title: [CBRD-28113] Compiling a query on a wide table takes time in proportion to its column count (1,000 columns: 70-270 ms against 1-3 ms on 11.4); base: develop; head: CBRD-28113; https://github.com/CUBRID/cubrid/pull/9034
+  http://192.168.1.48:30080/runs/48277089809/shell/shard/15/test-results/linux_shell_64bit_optdebug.xml
+unknown               3032c926b24f  e56379251fc8  PASS     48012765488 / 290191
+  PR #8575; author @childyouth; title: [CBRD-27609] Fetch the statement clock when a view translation brings in a clock function; base: develop; head: CBRD-27609; https://github.com/CUBRID/cubrid/pull/8575
+  http://192.168.1.48:30080/runs/48012765488/shell/shard/44/test-results/linux_shell_64bit_optdebug.xml
+unknown               2e528344811e  1974a78d0cac  PASS     47993443246 / 284609
+  PR #9012; author @youngjinj; title: [CBRD-28465] Type the values of an IN list, IN subquery and = ANY/ALL by the = rule; base: develop; head: CBRD-28465; https://github.com/CUBRID/cubrid/pull/9012
+  http://192.168.1.48:30080/runs/47993443246/shell/shard/22/test-results/linux_shell_64bit_optdebug.xml

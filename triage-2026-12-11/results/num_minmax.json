@@ -1,0 +1,51 @@
+{
+ "id": "num_minmax",
+ "path": "medium/_02_xtests/cases/num_minmax.sql",
+ "suite": "medium",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "verdict": "draft_subtask",
+ "origin_issue": "CUBRIDQA-1704",
+ "summary": "[TC][flaky] _02_xtests/6670.sql: CTP 출력 형식 변경 뒤 FLOAT·NUMERIC 값 표기가 medium 답지와 달라 매번 NOK가 된다",
+ "draft_file": "issues/flaky-2026-12-6670.md",
+ "comment_file": null,
+ "existing_issue": null,
+ "dup_candidates": [
+  "(none relevant; candidate-find top 20 are unrelated [TC][flaky]/[seems-broken] Sub-tasks of CBRD-28582)"
+ ],
+ "failure_signature": "NUMERIC 0 printed 0.0000000000, answer has 0E-10 (2 statements; CTP #820 toPlainString; deterministic on CTP >= 2306858dd4)",
+ "relates_with": [
+  "_02_xtests-6670",
+  "test_to_number_QA"
+ ],
+ "proposed_commands": [
+  "cubrid-tcr link medium/_02_xtests/cases/num_minmax.sql --suite medium --issue <NEW_KEY> --relation tracks"
+ ],
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/diagnose-num_minmax.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/history-num_minmax.json.gz",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/run-table.tsv",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/ctp-per-run.tsv",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/medium-jobs.tsv",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/failures-48655124362.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/failures-48502266499.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/junit-48502266499.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/junit-48580309172.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/junit-48655124362.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/plan-log-48499198900.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/plan-log-48583768219.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/plan-log-48502266499.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/plan-log-48580309172.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/medium-job-log-48502266499.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/medium-failures-since-1209.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/dup-candidates.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/medium_02_xtests/dry-run-create.json"
+ ],
+ "notes": "Shares the draft of _02_xtests-6670 (create runs once there); here only link to the same <NEW_KEY>. Hypothesis VERIFIED. Root cause: CTP cubrid-testtools#820 (CUBRIDQA-1704/APIS-1143, merged 2026-12-10 07:56:02Z as 2617cc414e; jar deployed 08:01:49Z as 2306858dd4) changed ConsoleDAO output: NUMERIC via BigDecimal.toPlainString, FLOAT/DOUBLE via JDK19 shortest-repr (JavaNumberFormat). cubrid-testcases bfe6a0dcd (#4938) regenerated only sql/ answers; medium/_02_xtests answers 6670/num_minmax/test_to_number_QA still hold 1.11111111E12, 0E-10, 0E-15/1.23E-13. Per-run CTP sha (medium job log) for every medium job started >=07:50Z on 12-10 (69 runs): 66 on CTP 2306858dd4 -> 66 FAIL / 0 PASS; PASS only on a77adcccc0 (07:53Z, pre-#820), 2617cc414e (PR 9106, medium 07:59-08:03Z: source merged, jar not yet deployed), 61c09f21f0 (PR 7566 15:51Z, CTP branch feature/package, lacks #820). TC commit irrelevant: fails on TC containing bfe6a0dcd 36, lacking 30; all debug, shard 00; 66 distinct engines, 42 PRs (44 runs) + 22 develop workflow_dispatch. So after ~13:40Z no run with up-to-date TC develop passed except PR 7566 on old feature/package CTP. Diffs identical across runs 48502266499 (08:21Z) and 48655124362 (21:52Z) (JUnit XML from the CI artifact server; tcc evidence keeps only summary_info). The strict-flaky label came from engine b1ce09dd3a/TC 74086f935a (PR 9099): PASS run 48346105348 (old CTP) vs FAIL 48558072759 (new CTP) - not intermittency. No other medium TC started failing at that time (medium failures since 12-09: only these 3 persistent; others singletons that predate). Coverage search: CUBRIDQA-1704 (Open, Task, sql answer consolidation; no medium mention in description/3 comments), APIS-1143 (Develop, driver/CTP side) - neither covers medium answers; no open cubrid-testcases PR touches these answers (only tc/pr-9133 temp commit e37ad6cab deleting the 3 TCs '[TEMP, revert before merge]'). cubrid-jira-dup: no duplicate. Hence draft_subtask, not existing. One draft for 3 TCs: same cause, same fix (regenerate 3 answers), always fail/pass together; per-TC Sub-tasks would be 3 identical issues. Body lists all 3 paths (<=5); num_minmax and test_to_number_QA point to the same draft_file and only get cubrid-tcr link to the same NEW_KEY. Alternative for reviewer: comment on CUBRIDQA-1704 instead of a CBRD Sub-task (QA owns CTP/answers). Title uses _02_xtests/6670.sql (immediate parent 'cases' is generic; caller-directed). Tag [TC][flaky] records the bucket at filing time though the true behavior is deterministic failure on new CTP.",
+ "gate": {
+  "dup_clear": true,
+  "checks_clean": true,
+  "dry_run_ok": true,
+  "evidence_runs": 69
+ }
+}

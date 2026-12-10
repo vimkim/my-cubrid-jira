@@ -1,0 +1,48 @@
+{
+  "id": "cbrd_28399",
+  "suite": "shell",
+  "bucket": "untriaged_repeated",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_26_2h/cbrd_28399/cases/cbrd_28399.sh",
+  "verdict": "real_defect",
+  "origin_issue": "CBRD-28399",
+  "summary": "[TC][seems-broken] cbrd_28399.sh: CBRD-28312 이후 서버 DML이 12400바이트 레코드 버퍼를 malloc하지 않아 시나리오 2~6과 8~12가 매번 NOK가 된다",
+  "draft_file": "issues/seems-broken-2026-12-cbrd_28399.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "scenarios 2-6 see no 12400/12404-byte record buffer malloc and 8-12 get no OOM because server DML builds the record in the per-thread 16KB scratch added by CBRD-28312 (#9033); loaddb scenarios 1/7 pass",
+  "relates_with": [
+    "CBRD-28399",
+    "CBRD-28312"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary '[TC][seems-broken] cbrd_28399.sh: CBRD-28312 이후 서버 DML이 12400바이트 레코드 버퍼를 malloc하지 않아 시나리오 2~6과 8~12가 매번 NOK가 된다' --description-file issues/seems-broken-2026-12-cbrd_28399.md --output json --yes",
+    "cubrid-jira link <NEW_KEY> --type Relates --to CBRD-28399 --yes",
+    "cubrid-jira link <NEW_KEY> --type Relates --to CBRD-28312 --yes",
+    "cubrid-tcr link shell/_06_issues/_26_2h/cbrd_28399/cases/cbrd_28399.sh --suite shell --issue <NEW_KEY> --relation tracks --signature cbrd28399-no-12400-record-buffer-malloc",
+    "cubrid-tcr link shell/_06_issues/_26_2h/cbrd_28399/cases/cbrd_28399.sh --suite shell --issue CBRD-28399 --relation origin",
+    "cubrid-tcr note shell/_06_issues/_26_2h/cbrd_28399/cases/cbrd_28399.sh --suite shell --body '2026-12-11 triage: 간헐 실패가 아니라 CBRD-28312(PR #9033, develop a8903508d3)가 서버 DML 레코드 버퍼를 스레드별 16KB 스크래치로 바꾼 뒤의 결정적 실패다. a8903508d3 포함 엔진 107 FAIL/0 PASS(72 PR, develop 8회), CBRD-28399 수정만 포함 엔진 211 PASS/0 FAIL. develop 7cba3fe9e4 PASS -> a8903508d3 FAIL. 12345바이트 VARCHAR 행(12400B)이 스크래치에 들어가 시나리오 2~6에서 12400/12404B malloc이 없고 8~12에서 OOM이 나지 않는다. loaddb(1, 7)는 통과. 2026-12-10 노트의 reason unstable은 잘못 적용됨. TC 수정 추적: <NEW_KEY>.' --ref https://github.com/CUBRID/cubrid/actions/runs/48336699466"
+  ],
+  "evidence": [
+    "triage-2026-12-11/evidence/cbrd_28399/diagnose.json",
+    "triage-2026-12-11/evidence/cbrd_28399/history.json.gz",
+    "triage-2026-12-11/evidence/cbrd_28399/occ_table.tsv",
+    "triage-2026-12-11/evidence/cbrd_28399/fix_ancestry.json",
+    "triage-2026-12-11/evidence/cbrd_28399/ancestry_9013_9033.tsv",
+    "triage-2026-12-11/evidence/cbrd_28399/explain_48336699466.txt",
+    "triage-2026-12-11/evidence/cbrd_28399/run48336699466_cbrd_28399_segment.xml",
+    "triage-2026-12-11/evidence/cbrd_28399/run48513700992_cbrd_28399_segment.xml",
+    "triage-2026-12-11/evidence/cbrd_28399/run48547679316_cbrd_28399_segment.xml",
+    "triage-2026-12-11/evidence/cbrd_28399/run48048225657_cbrd_28399_segment.xml",
+    "triage-2026-12-11/evidence/cbrd_28399/dup_candidates.json",
+    "triage-2026-12-11/evidence/cbrd_28399/dry_run.json"
+  ],
+  "gate": {
+    "dup_clear": true,
+    "checks_clean": true,
+    "dry_run_ok": true,
+    "evidence_runs": 3
+  },
+  "notes": "Deterministic, not intermittent. Outcome splits exactly on ancestry of CBRD-28312 merge a8903508d3 (2026-12-09 22:52 KST): with it 107 FAIL/0 PASS (72 PRs, 8 develop runs); with CBRD-28399 fix 5d89ad57b5 but without a8903508d3 211 PASS/0 FAIL (34 develop runs); without 5d89ad57b5 9 FAIL (old SIGSEGV symptom, stale base) + 1 PASS (PR #9013 head). 2 develop dispatch FAILs (48513700992, 48513708389) have engine SHAs missing from local clone but same symptom. 0 mixed engine+TC groups. Failing runs inspected: 48336699466 (develop a8903508d3, shard 23), 48513700992 (develop dispatch, shard 27), 48547679316 (PR #9049, shard 46): identical NOK set (20/42: 4,7,10,13,16,23,24,26,27,28,30,31,32,34,35,36,38,39,40,42), different runner hosts, no core. Cause: #9033 heap_pending_record(THREAD_ENTRY*) attaches per-thread scratch malloc(IO_MAX_PAGE_SIZE=16384); the 12400B record fits, so the shim never sees 12400; loaddb uses default ctor so scenarios 1/7 still pass. TC needs updating (TC fix), engine OOM handling for >16KB rows unverified -> ANALYSIS question. #9033's own PR CI run 48048225657 already showed scenario 2-6 NOK (mixed with pre-#9013 crash, misattributed as other-PR failure). Existing TCR note (2026-12-10, reason unstable) misapplied: the TC is not in an unstable folder, and 'intermittent regardless of engine revision' is wrong; proposed note corrects it without --reason. TC PR tc/pr-9133 temporarily deletes this TC for CI (commits f85d14213, 46344468e) -- context only. CBRD-28312 assignee is the user (Daehyun Kim); triage may route the fix there or to the TC author hgryoo."
+}

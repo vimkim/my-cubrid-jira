@@ -1,0 +1,33 @@
+{
+ "id": "cbrd_22721",
+ "suite": "sql",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "path": "sql/_13_issues/_19_1h/cases/cbrd_22721.sql",
+ "verdict": "draft_subtask",
+ "origin_issue": "CBRD-22721",
+ "summary": "[TC][flaky] cbrd_22721.sql: BENCHMARK 실행 시간 비교가 드물게 NOK가 되어 정답과 달라진다",
+ "draft_file": "issues/flaky-2026-12-cbrd_22721.md",
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "Rare nok (2/2037 in 14d) at normal 23-24ms duration; TC compares BENCHMARK() elapsed time with 0 and with another BENCHMARK; no diff retained",
+ "relates_with": [],
+ "dup_candidates": [],
+ "proposed_commands": [
+  "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary \"[TC][flaky] cbrd_22721.sql: BENCHMARK 실행 시간 비교가 드물게 NOK가 되어 정답과 달라진다\" --description-file /home/vimkim/gh/my-cubrid-jira-triage-2026-12/issues/flaky-2026-12-cbrd_22721.md --yes --output json",
+  "cubrid-tcr link sql/_13_issues/_19_1h/cases/cbrd_22721.sql --suite sql --issue <NEW_KEY> --relation tracks"
+ ],
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/cbrd_22721/diag22721.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/cbrd_22721/h22721-all.json.gz",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/cbrd_22721/dup22721.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/cbrd_22721/dry22721.json"
+ ],
+ "notes": "Fails: 44460264113 & 44476454513 (PR 7374, same engine/TC), 47122424038 (PR 8887, only nok in shard 03), 48542044744 (PR 9000, shard 00 had 9 other unrelated noks; this TC ran at normal duration). Strict flaky mixing group 1. CBRD-22729 (Closed) related, not covering.",
+ "gate": {
+  "dup_clear": true,
+  "checks_clean": true,
+  "dry_run_ok": true,
+  "evidence_runs": 2
+ }
+}

@@ -1,0 +1,2023 @@
+﻿2026-12-10T15:31:51.5312143Z Current runner version: '2.339.0'
+2026-12-10T15:31:51.5318896Z Runner name: 'cubrid-arc-light-kn6f7-runner-gqp4p'
+2026-12-10T15:31:51.5320102Z Runner group name: 'Default'
+2026-12-10T15:31:51.5321476Z Machine name: 'cubrid-arc-light-kn6f7-runner-gqp4p'
+2026-12-10T15:31:51.5324775Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T15:31:51.5327112Z Metadata: read
+2026-12-10T15:31:51.5327887Z ##[endgroup]
+2026-12-10T15:31:51.5330135Z Secret source: Actions
+2026-12-10T15:31:51.5331532Z Cache mode: write
+2026-12-10T15:31:51.5332511Z Prepare workflow directory
+2026-12-10T15:31:51.5916498Z Prepare all required actions
+2026-12-10T15:31:51.5963261Z Getting action download info
+2026-12-10T15:31:52.6071504Z Download action repository 'actions/create-github-app-token@v3' (SHA:f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc)
+2026-12-10T15:31:53.1642747Z Uses: CUBRID/cubrid/.github/workflows/gha-ci-suite.yml@refs/heads/develop (76748341be88e7b585e39c0c1b7b50c9f3f20f8e)
+2026-12-10T15:31:53.1647828Z ##[group] Inputs
+2026-12-10T15:31:53.1649396Z   suite: medium
+2026-12-10T15:31:53.1663776Z   ci_env: {"CI_ROOT":"/home/ci/shared","CI_BUILD_ROOT":"/home/ci/shared/builds","TIMINGS":"/home/ci/shared/timings/shell.tsv","CTP_SEED":"/home/ci/seed/test/cubrid-testtools","BUILD_META":".gha-ci-build.meta","ARTIFACT_URL_BASE":"http://192.168.1.48:30080","COUNT_RESULTS":"count() {\n  if [ -f \"$1/test_status.data\" ]; then\n    awk -F= '/total_executed_case_count/ {e = $2 + 0} /total_success_case_count/ {s = $2 + 0}\n      /total_fail_case_count/ {f = $2 + 0} /total_skip_case_count/ {k = $2 + 0}\n      END {printf \"found=yes exec=%d pass=%d fail=%d skip=%d\\n\", e, s, f, k}' \"$1/test_status.data\"\n  elif [ -f \"$1/summary_info\" ]; then\n    awk '/:nok[[:space:]]+[0-9]+ms$/ {f++; next} /:ok[[:space:]]+[0-9]+ms$/ {s++; next} /:[[:space:]]+[0-9]+ms$/ {k++}\n      END {printf \"found=yes exec=%d pass=%d fail=%d skip=%d\\n\", s + f, s, f, k}' \"$1/summary_info\"\n  elif ls \"$1\"/test-results/*.xml > /dev/null 2>&1; then\n    # Same input layout and CDATA rule as collect's FAILED_AWK.\n    awk 'FNR == 1 {in_cdata = 0}\n      in_cdata { if (index($0, \"]]></\")) in_cdata = 0; next }\n      { c = index($0, \"<![CDATA[\"); tags = c ? substr($0, 1, c - 1) : $0\n        if (c && !index($0, \"]]></\")) in_cdata = 1 }\n      tags ~ /<testcase/ {e++} tags ~ /<(failure|error)[ >\\/]/ {f++} tags ~ /<skipped[ >\\/]/ {k++}\n      END {printf \"found=yes exec=%d pass=%d fail=%d skip=%d\\n\", e - k, e - k - f, f, k}' \"$1\"/test-results/*.xml\n  else\n    echo \"found=no exec=0 pass=0 fail=0 skip=0\"\n  fi\n}\n","OVERLAY":"overlay() {   # <lower> <rw dir> <mount point>\n  mkdir -p \"$2/upper\" \"$2/work\" \"$3\"\n  mount -t overlay overlay -o \"lowerdir=$1,upperdir=$2/upper,workdir=$2/work\" \"$3\"\n}\n","SUITES":"{\n  \"shell\": {\n    \"tc_repo\": \"cubrid-testcases-private-ex\", \"tc_private\": \"yes\",\n    \"tc_seed\": \"/home/ci/seed/test/cubrid-testcases-private-ex\",\n    \"tc_subdir\": \"shell\", \"build_mode\": \"debug\",\n    \"unit\": \"case\", \"par_default\": \"50\", \"runner\": \"cubrid-arc\",\n    \"exclude\": \"_25_unstable\", \"status_ctx\": \"gha-ci: test_shell\"\n  },\n  \"sql\": {\n    \"tc_repo\": \"cubrid-testcases\", \"tc_private\": \"no\",\n    \"tc_seed\": \"/home/ci/seed/test/cubrid-testcases\",\n    \"tc_subdir\": \"sql\", \"build_mode\": \"debug\",\n    \"unit\": \"dir\", \"par_default\": \"10\", \"runner\": \"cubrid-arc\",\n    \"exclude\": \"\", \"status_ctx\": \"gha-ci: test_sql\"\n  },\n  \"medium\": {\n    \"tc_repo\": \"cubrid-testcases\", \"tc_private\": \"no\",\n    \"tc_seed\": \"/home/ci/seed/test/cubrid-testcases\",\n    \"tc_subdir\": \"medium\", \"build_mode\": \"debug\",\n    \"unit\": \"dir\", \"par_default\": \"1\", \"runner\": \"cubrid-arc-light\",\n    \"exclude\": \"\", \"status_ctx\": \"gha-ci: test_medium\"\n  },\n  \"sql_by_cci\": {\n    \"tc_repo\": \"cubrid-testcases\", \"tc_private\": \"no\",\n    \"tc_seed\": \"/home/ci/seed/test/cubrid-testcases\",\n    \"tc_subdir\": \"sql\", \"build_mode\": \"release\",\n    \"unit\": \"dir\", \"par_default\": \"10\", \"runner\": \"cubrid-arc\",\n    \"exclude\": \"\", \"status_ctx\": \"gha-ci: test_sql_by_cci\"\n  }\n}"}
+2026-12-10T15:31:53.1678523Z   shards: [{"suite":"medium","i":"00","runner":"cubrid-arc-light"}]
+2026-12-10T15:31:53.1679669Z   sha: 6d83da97f72bb59232e0db105e5f5410a8e1150e
+2026-12-10T15:31:53.1680662Z   pr: 
+2026-12-10T15:31:53.1681399Z   post_status: true
+2026-12-10T15:31:53.1682230Z   rerun_from: 
+2026-12-10T15:31:53.1682988Z   build_ns: develop
+2026-12-10T15:31:53.1683765Z   build_result: success
+2026-12-10T15:31:53.1684610Z   plan_result: success
+2026-12-10T15:31:53.1685433Z   rundir: /home/ci/shared/runs/48580309172
+2026-12-10T15:31:53.1686446Z   build_run_ids: {"debug":"48474751239","release":"48474751239"}
+2026-12-10T15:31:53.1687557Z   ctp_sha: 2306858dd432a1a57598856d87873a488a947774
+2026-12-10T15:31:53.1688502Z   ctp_branch: develop
+2026-12-10T15:31:53.1689698Z   force_build: false
+2026-12-10T15:31:53.1690564Z   limit: 0
+2026-12-10T15:31:53.1691344Z   sabotage: none
+2026-12-10T15:31:53.1692108Z   nightly: true
+2026-12-10T15:31:53.1692873Z ##[endgroup]
+2026-12-10T15:31:53.1693727Z Complete job name: medium / shard medium 00
+2026-12-10T15:31:53.2120004Z A job started hook has been configured by the self-hosted runner administrator
+2026-12-10T15:31:53.2225485Z ##[group]Run '/opt/job-hook/hook.sh'
+2026-12-10T15:31:53.2236583Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T15:31:53.2238541Z ##[endgroup]
+2026-12-10T15:31:53.2446857Z [job-hook] ==============================================
+2026-12-10T15:31:53.2542803Z [job-hook] 시작 2026-12-10T15:31:53Z  pid=84  uid=1001
+2026-12-10T15:31:53.2543993Z [job-hook] 이벤트     : workflow_dispatch
+2026-12-10T15:31:53.2544882Z [job-hook] 저장소     : CUBRID/cubrid
+2026-12-10T15:31:53.2545804Z [job-hook] actor      : github-actions[bot]
+2026-12-10T15:31:53.2546855Z [job-hook] ref        : refs/heads/develop
+2026-12-10T15:31:53.2547793Z [job-hook] 워크플로   : gha-ci
+2026-12-10T15:31:53.2548901Z [job-hook] workflowRef: CUBRID/cubrid/.github/workflows/gha-ci.yml@refs/heads/develop
+2026-12-10T15:31:53.2550211Z [job-hook] job        : shard
+2026-12-10T15:31:53.2551288Z [job-hook] run        : 48580309172 시도 1
+2026-12-10T15:31:53.2552340Z [job-hook] 러너       : cubrid-arc-light-kn6f7-runner-gqp4p
+2026-12-10T15:31:53.2553441Z [job-hook] hostname   : cubrid-arc-light-kn6f7-runner-gqp4p
+2026-12-10T15:31:53.2554775Z [job-hook] payload    : /home/runner/_work/_temp/_github_workflow/event.json (8039 바이트)
+2026-12-10T15:31:53.2555971Z [job-hook] 정책 파일  : /opt/job-hook/policy
+2026-12-10T15:31:53.2556945Z [job-hook] 모드       : enforce
+2026-12-10T15:31:53.2557874Z [job-hook] 허용 이벤트: issue_comment push workflow_dispatch
+2026-12-10T15:31:53.2558889Z [job-hook] 허용 ref   : refs/heads/develop
+2026-12-10T15:31:53.2559840Z [job-hook] 판정       : 통과
+2026-12-10T15:31:53.2560743Z [job-hook] ==============================================
+2026-12-10T15:31:53.2846193Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T15:31:53.2848654Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T15:31:53.2849682Z ##[endgroup]
+2026-12-10T15:31:58.2139006Z ##[group]Run attr() { jq -r --arg s "$SUITE" --arg k "$1" '.[$s][$k] // ""' <<<"$SUITES"; }
+2026-12-10T15:31:58.2140074Z attr() { jq -r --arg s "$SUITE" --arg k "$1" '.[$s][$k] // ""' <<<"$SUITES"; }
+2026-12-10T15:31:58.2140878Z {
+2026-12-10T15:31:58.2141458Z   echo "TC_DIR=$WORKDIR/$(attr tc_repo)"
+2026-12-10T15:31:58.2142199Z   echo "TC_ROOT=$WORKDIR/$(attr tc_repo)/$(attr tc_subdir)"
+2026-12-10T15:31:58.2142930Z   echo "BUILD_MODE=$(attr build_mode)"
+2026-12-10T15:31:58.2143539Z   echo "TC_SEED=$(attr tc_seed)"
+2026-12-10T15:31:58.2144215Z   echo "STAMP=$STAMPS/shard-$SUITE-$IDX.tsv"
+2026-12-10T15:31:58.2144891Z } >> "$GITHUB_ENV"
+2026-12-10T15:31:58.2145502Z echo "tc_private=$(attr tc_private)" >> "$GITHUB_OUTPUT"
+2026-12-10T15:31:58.2146588Z shell: bash --noprofile --norc -euo pipefail {0}
+2026-12-10T15:31:58.2147466Z env:
+2026-12-10T15:31:58.2147973Z   CI_ROOT: /home/ci/shared
+2026-12-10T15:31:58.2148667Z   CI_BUILD_ROOT: /home/ci/shared/builds
+2026-12-10T15:31:58.2149330Z   TIMINGS: /home/ci/shared/timings/shell.tsv
+2026-12-10T15:31:58.2150041Z   STAMPS: /home/ci/shared/runs/48580309172/stamps/1
+2026-12-10T15:31:58.2150841Z   CTP_SEED: /home/ci/seed/test/cubrid-testtools
+2026-12-10T15:31:58.2151478Z   BUILD_META: .gha-ci-build.meta
+2026-12-10T15:31:58.2152215Z   ARTIFACT_URL_BASE: http://192.168.1.48:30080
+2026-12-10T15:31:58.2155930Z   COUNT_RESULTS: count() {
+  if [ -f "$1/test_status.data" ]; then
+    awk -F= '/total_executed_case_count/ {e = $2 + 0} /total_success_case_count/ {s = $2 + 0}
+      /total_fail_case_count/ {f = $2 + 0} /total_skip_case_count/ {k = $2 + 0}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e, s, f, k}' "$1/test_status.data"
+  elif [ -f "$1/summary_info" ]; then
+    awk '/:nok[[:space:]]+[0-9]+ms$/ {f++; next} /:ok[[:space:]]+[0-9]+ms$/ {s++; next} /:[[:space:]]+[0-9]+ms$/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", s + f, s, f, k}' "$1/summary_info"
+  elif ls "$1"/test-results/*.xml > /dev/null 2>&1; then
+    # Same input layout and CDATA rule as collect's FAILED_AWK.
+    awk 'FNR == 1 {in_cdata = 0}
+      in_cdata { if (index($0, "]]></")) in_cdata = 0; next }
+      { c = index($0, "<![CDATA["); tags = c ? substr($0, 1, c - 1) : $0
+        if (c && !index($0, "]]></")) in_cdata = 1 }
+      tags ~ /<testcase/ {e++} tags ~ /<(failure|error)[ >\/]/ {f++} tags ~ /<skipped[ >\/]/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e - k, e - k - f, f, k}' "$1"/test-results/*.xml
+  else
+    echo "found=no exec=0 pass=0 fail=0 skip=0"
+  fi
+}
+
+2026-12-10T15:31:58.2160405Z   OVERLAY: overlay() {   # <lower> <rw dir> <mount point>
+  mkdir -p "$2/upper" "$2/work" "$3"
+  mount -t overlay overlay -o "lowerdir=$1,upperdir=$2/upper,workdir=$2/work" "$3"
+}
+
+2026-12-10T15:31:58.2164809Z   SUITES: {
+  "shell": {
+    "tc_repo": "cubrid-testcases-private-ex", "tc_private": "yes",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases-private-ex",
+    "tc_subdir": "shell", "build_mode": "debug",
+    "unit": "case", "par_default": "50", "runner": "cubrid-arc",
+    "exclude": "_25_unstable", "status_ctx": "gha-ci: test_shell"
+  },
+  "sql": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "debug",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql"
+  },
+  "medium": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "medium", "build_mode": "debug",
+    "unit": "dir", "par_default": "1", "runner": "cubrid-arc-light",
+    "exclude": "", "status_ctx": "gha-ci: test_medium"
+  },
+  "sql_by_cci": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "release",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql_by_cci"
+  }
+}
+2026-12-10T15:31:58.2168821Z   WORKDIR: /home
+2026-12-10T15:31:58.2169371Z   CUBRID_DIR: /home/CUBRID
+2026-12-10T15:31:58.2169968Z   RUNDIR: /home/ci/shared/runs/48580309172
+2026-12-10T15:31:58.2170606Z   SUITE: medium
+2026-12-10T15:31:58.2171134Z   IDX: 00
+2026-12-10T15:31:58.2171664Z   BUILD_NS: develop
+2026-12-10T15:31:58.2172210Z   PLAN_DIR: /home/ci/shared/runs/48580309172/medium/plan
+2026-12-10T15:31:58.2172936Z   SHARD_DIR: /home/ci/shared/runs/48580309172/medium/shard/00
+2026-12-10T15:31:58.2173628Z ##[endgroup]
+2026-12-10T15:31:58.2297015Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T15:31:58.2298733Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T15:31:58.2299376Z ##[endgroup]
+2026-12-10T15:31:58.7590411Z ##[group]Run # plan does not run again under "Re-run failed jobs", so nothing made this attempt's stamps.
+2026-12-10T15:31:58.7591963Z # plan does not run again under "Re-run failed jobs", so nothing made this attempt's stamps.
+2026-12-10T15:31:58.7592847Z mkdir -p "$(dirname "$STAMP")"
+2026-12-10T15:31:58.7593499Z printf 'start\t%s\n' "$(date -u +%s)" > "$STAMP"
+2026-12-10T15:31:58.7594286Z if [ -f "$PLAN_DIR/shards/$IDX.kill" ]; then
+2026-12-10T15:31:58.7595139Z   echo "::error::sabotage=kill-shard: shard $IDX is dying on purpose, with its share intact"
+2026-12-10T15:31:58.7595869Z   exit 1
+2026-12-10T15:31:58.7596453Z fi
+2026-12-10T15:31:58.7597139Z # Without shareProcessNamespace, `cubrid server stop` hangs to the job timeout.
+2026-12-10T15:31:58.7597908Z pid1=$(ps -p 1 -o comm= | tr -d ' ')
+2026-12-10T15:31:58.7598567Z [ "$pid1" = pause ] || {
+2026-12-10T15:31:58.7599480Z   echo "::error::PID 1 is $pid1, not pause: the pod template lacks shareProcessNamespace: true"; exit 1; }
+2026-12-10T15:31:58.7600567Z shell: bash --noprofile --norc -euo pipefail {0}
+2026-12-10T15:31:58.7601198Z env:
+2026-12-10T15:31:58.7601789Z   CI_ROOT: /home/ci/shared
+2026-12-10T15:31:58.7602510Z   CI_BUILD_ROOT: /home/ci/shared/builds
+2026-12-10T15:31:58.7603205Z   TIMINGS: /home/ci/shared/timings/shell.tsv
+2026-12-10T15:31:58.7603904Z   STAMPS: /home/ci/shared/runs/48580309172/stamps/1
+2026-12-10T15:31:58.7604557Z   CTP_SEED: /home/ci/seed/test/cubrid-testtools
+2026-12-10T15:31:58.7605183Z   BUILD_META: .gha-ci-build.meta
+2026-12-10T15:31:58.7605869Z   ARTIFACT_URL_BASE: http://192.168.1.48:30080
+2026-12-10T15:31:58.7609712Z   COUNT_RESULTS: count() {
+  if [ -f "$1/test_status.data" ]; then
+    awk -F= '/total_executed_case_count/ {e = $2 + 0} /total_success_case_count/ {s = $2 + 0}
+      /total_fail_case_count/ {f = $2 + 0} /total_skip_case_count/ {k = $2 + 0}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e, s, f, k}' "$1/test_status.data"
+  elif [ -f "$1/summary_info" ]; then
+    awk '/:nok[[:space:]]+[0-9]+ms$/ {f++; next} /:ok[[:space:]]+[0-9]+ms$/ {s++; next} /:[[:space:]]+[0-9]+ms$/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", s + f, s, f, k}' "$1/summary_info"
+  elif ls "$1"/test-results/*.xml > /dev/null 2>&1; then
+    # Same input layout and CDATA rule as collect's FAILED_AWK.
+    awk 'FNR == 1 {in_cdata = 0}
+      in_cdata { if (index($0, "]]></")) in_cdata = 0; next }
+      { c = index($0, "<![CDATA["); tags = c ? substr($0, 1, c - 1) : $0
+        if (c && !index($0, "]]></")) in_cdata = 1 }
+      tags ~ /<testcase/ {e++} tags ~ /<(failure|error)[ >\/]/ {f++} tags ~ /<skipped[ >\/]/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e - k, e - k - f, f, k}' "$1"/test-results/*.xml
+  else
+    echo "found=no exec=0 pass=0 fail=0 skip=0"
+  fi
+}
+
+2026-12-10T15:31:58.7614346Z   OVERLAY: overlay() {   # <lower> <rw dir> <mount point>
+  mkdir -p "$2/upper" "$2/work" "$3"
+  mount -t overlay overlay -o "lowerdir=$1,upperdir=$2/upper,workdir=$2/work" "$3"
+}
+
+2026-12-10T15:31:58.7618949Z   SUITES: {
+  "shell": {
+    "tc_repo": "cubrid-testcases-private-ex", "tc_private": "yes",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases-private-ex",
+    "tc_subdir": "shell", "build_mode": "debug",
+    "unit": "case", "par_default": "50", "runner": "cubrid-arc",
+    "exclude": "_25_unstable", "status_ctx": "gha-ci: test_shell"
+  },
+  "sql": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "debug",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql"
+  },
+  "medium": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "medium", "build_mode": "debug",
+    "unit": "dir", "par_default": "1", "runner": "cubrid-arc-light",
+    "exclude": "", "status_ctx": "gha-ci: test_medium"
+  },
+  "sql_by_cci": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "release",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql_by_cci"
+  }
+}
+2026-12-10T15:31:58.7623378Z   WORKDIR: /home
+2026-12-10T15:31:58.7623999Z   CUBRID_DIR: /home/CUBRID
+2026-12-10T15:31:58.7624621Z   RUNDIR: /home/ci/shared/runs/48580309172
+2026-12-10T15:31:58.7625244Z   SUITE: medium
+2026-12-10T15:31:58.7625808Z   IDX: 00
+2026-12-10T15:31:58.7626417Z   BUILD_NS: develop
+2026-12-10T15:31:58.7627094Z   PLAN_DIR: /home/ci/shared/runs/48580309172/medium/plan
+2026-12-10T15:31:58.7628119Z   SHARD_DIR: /home/ci/shared/runs/48580309172/medium/shard/00
+2026-12-10T15:31:58.7628891Z   TC_DIR: /home/cubrid-testcases
+2026-12-10T15:31:58.7629550Z   TC_ROOT: /home/cubrid-testcases/medium
+2026-12-10T15:31:58.7630159Z   BUILD_MODE: debug
+2026-12-10T15:31:58.7630890Z   TC_SEED: /home/ci/seed/test/cubrid-testcases
+2026-12-10T15:31:58.7631636Z   STAMP: /home/ci/shared/runs/48580309172/stamps/1/shard-medium-00.tsv
+2026-12-10T15:31:58.7632341Z ##[endgroup]
+2026-12-10T15:31:58.7662254Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T15:31:58.7663812Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T15:31:58.7664475Z ##[endgroup]
+2026-12-10T15:31:59.2881681Z ##[group]Run f="$PLAN_DIR/shards/$IDX.list"
+2026-12-10T15:31:59.2882325Z f="$PLAN_DIR/shards/$IDX.list"
+2026-12-10T15:31:59.2882974Z [ -f "$f" ] || { echo "::error::my share file is missing: $f"; exit 1; }
+2026-12-10T15:31:59.2883752Z [ -s "$f" ] || { echo "::error::my share is empty: $f"; exit 1; }
+2026-12-10T15:31:59.2884500Z want=$(awk -F'\t' -v i="$IDX" '$1 == i {print $2}' "$PLAN_DIR/plan.tsv")
+2026-12-10T15:31:59.2885284Z [ -n "$want" ] || { echo "::error::shard $IDX is not in $PLAN_DIR/plan.tsv"; exit 1; }
+2026-12-10T15:31:59.2885972Z echo "n=$want" >> "$GITHUB_OUTPUT"
+2026-12-10T15:31:59.2886680Z shell: bash --noprofile --norc -euo pipefail {0}
+2026-12-10T15:31:59.2887347Z env:
+2026-12-10T15:31:59.2887852Z   CI_ROOT: /home/ci/shared
+2026-12-10T15:31:59.2888348Z   CI_BUILD_ROOT: /home/ci/shared/builds
+2026-12-10T15:31:59.2888920Z   TIMINGS: /home/ci/shared/timings/shell.tsv
+2026-12-10T15:31:59.2889557Z   STAMPS: /home/ci/shared/runs/48580309172/stamps/1
+2026-12-10T15:31:59.2890109Z   CTP_SEED: /home/ci/seed/test/cubrid-testtools
+2026-12-10T15:31:59.2890754Z   BUILD_META: .gha-ci-build.meta
+2026-12-10T15:31:59.2891477Z   ARTIFACT_URL_BASE: http://192.168.1.48:30080
+2026-12-10T15:31:59.2895038Z   COUNT_RESULTS: count() {
+  if [ -f "$1/test_status.data" ]; then
+    awk -F= '/total_executed_case_count/ {e = $2 + 0} /total_success_case_count/ {s = $2 + 0}
+      /total_fail_case_count/ {f = $2 + 0} /total_skip_case_count/ {k = $2 + 0}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e, s, f, k}' "$1/test_status.data"
+  elif [ -f "$1/summary_info" ]; then
+    awk '/:nok[[:space:]]+[0-9]+ms$/ {f++; next} /:ok[[:space:]]+[0-9]+ms$/ {s++; next} /:[[:space:]]+[0-9]+ms$/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", s + f, s, f, k}' "$1/summary_info"
+  elif ls "$1"/test-results/*.xml > /dev/null 2>&1; then
+    # Same input layout and CDATA rule as collect's FAILED_AWK.
+    awk 'FNR == 1 {in_cdata = 0}
+      in_cdata { if (index($0, "]]></")) in_cdata = 0; next }
+      { c = index($0, "<![CDATA["); tags = c ? substr($0, 1, c - 1) : $0
+        if (c && !index($0, "]]></")) in_cdata = 1 }
+      tags ~ /<testcase/ {e++} tags ~ /<(failure|error)[ >\/]/ {f++} tags ~ /<skipped[ >\/]/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e - k, e - k - f, f, k}' "$1"/test-results/*.xml
+  else
+    echo "found=no exec=0 pass=0 fail=0 skip=0"
+  fi
+}
+
+2026-12-10T15:31:59.2899267Z   OVERLAY: overlay() {   # <lower> <rw dir> <mount point>
+  mkdir -p "$2/upper" "$2/work" "$3"
+  mount -t overlay overlay -o "lowerdir=$1,upperdir=$2/upper,workdir=$2/work" "$3"
+}
+
+2026-12-10T15:31:59.2903411Z   SUITES: {
+  "shell": {
+    "tc_repo": "cubrid-testcases-private-ex", "tc_private": "yes",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases-private-ex",
+    "tc_subdir": "shell", "build_mode": "debug",
+    "unit": "case", "par_default": "50", "runner": "cubrid-arc",
+    "exclude": "_25_unstable", "status_ctx": "gha-ci: test_shell"
+  },
+  "sql": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "debug",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql"
+  },
+  "medium": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "medium", "build_mode": "debug",
+    "unit": "dir", "par_default": "1", "runner": "cubrid-arc-light",
+    "exclude": "", "status_ctx": "gha-ci: test_medium"
+  },
+  "sql_by_cci": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "release",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql_by_cci"
+  }
+}
+2026-12-10T15:31:59.2907740Z   WORKDIR: /home
+2026-12-10T15:31:59.2908426Z   CUBRID_DIR: /home/CUBRID
+2026-12-10T15:31:59.2909002Z   RUNDIR: /home/ci/shared/runs/48580309172
+2026-12-10T15:31:59.2909580Z   SUITE: medium
+2026-12-10T15:31:59.2910119Z   IDX: 00
+2026-12-10T15:31:59.2910788Z   BUILD_NS: develop
+2026-12-10T15:31:59.2911337Z   PLAN_DIR: /home/ci/shared/runs/48580309172/medium/plan
+2026-12-10T15:31:59.2911978Z   SHARD_DIR: /home/ci/shared/runs/48580309172/medium/shard/00
+2026-12-10T15:31:59.2912630Z   TC_DIR: /home/cubrid-testcases
+2026-12-10T15:31:59.2913163Z   TC_ROOT: /home/cubrid-testcases/medium
+2026-12-10T15:31:59.2913792Z   BUILD_MODE: debug
+2026-12-10T15:31:59.2914321Z   TC_SEED: /home/ci/seed/test/cubrid-testcases
+2026-12-10T15:31:59.2914996Z   STAMP: /home/ci/shared/runs/48580309172/stamps/1/shard-medium-00.tsv
+2026-12-10T15:31:59.2915615Z ##[endgroup]
+2026-12-10T15:31:59.2965011Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T15:31:59.2966325Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T15:31:59.2966897Z ##[endgroup]
+2026-12-10T15:31:59.7958103Z ##[group]Run eval "$OVERLAY"
+2026-12-10T15:31:59.7958742Z eval "$OVERLAY"
+2026-12-10T15:31:59.7959231Z for seed in "$TC_SEED" "$CTP_SEED"; do
+2026-12-10T15:31:59.7959826Z   [ -d "$seed/.git" ] || {
+2026-12-10T15:31:59.7960681Z     echo "::error::no node copy at $seed; gha-node-seed swaps it, so it can be absent for a moment"
+2026-12-10T15:31:59.7961408Z     exit 1; }
+2026-12-10T15:31:59.7961885Z done
+2026-12-10T15:31:59.7962418Z overlay "$TC_SEED" /rw/tc "$TC_DIR"
+2026-12-10T15:31:59.7963169Z overlay "$CTP_SEED" /rw/ctp "$WORKDIR/cubrid-testtools"
+2026-12-10T15:31:59.7963999Z [ -x "$CTP_HOME/bin/ctp.sh" ] || { echo "::error::no CTP at the image's CTP_HOME ($CTP_HOME)"; exit 1; }
+2026-12-10T15:31:59.7964707Z 
+2026-12-10T15:31:59.7965238Z want_brid=$(jq -r --arg m "$BUILD_MODE" '.[$m] // ""' <<<"$BRIDS")
+2026-12-10T15:31:59.7966027Z base="$CI_BUILD_ROOT/$BUILD_NS/$SHA/$BUILD_MODE"
+2026-12-10T15:31:59.7966772Z lower=/build-lower/CUBRID
+2026-12-10T15:31:59.7967300Z mkdir -p /build-lower
+2026-12-10T15:31:59.7967792Z t0=$(date +%s)
+2026-12-10T15:31:59.7968343Z if [ -f "$base/CUBRID.tar.gz" ]; then
+2026-12-10T15:31:59.7968930Z   tar -xzf "$base/CUBRID.tar.gz" -C /build-lower
+2026-12-10T15:31:59.7969498Z elif [ -d "$base/CUBRID" ]; then
+2026-12-10T15:31:59.7970080Z   # published before the archive
+2026-12-10T15:31:59.7970715Z   cp -a "$base/CUBRID" "$lower"
+2026-12-10T15:31:59.7971230Z else
+2026-12-10T15:31:59.7971781Z   echo "::error::no build: $base/CUBRID.tar.gz"; exit 1
+2026-12-10T15:31:59.7972356Z fi
+2026-12-10T15:31:59.7973028Z echo "build unpacked in $(( $(date +%s) - t0 ))s"
+2026-12-10T15:31:59.7973705Z overlay "$lower" /build-rw "$CUBRID_DIR"
+2026-12-10T15:31:59.7974320Z 
+2026-12-10T15:31:59.7974827Z m="$CUBRID_DIR/$BUILD_META"
+2026-12-10T15:31:59.7975519Z [ -f "$m" ] || { echo "::error::no $BUILD_META inside the mounted CUBRID"; exit 1; }
+2026-12-10T15:31:59.7976194Z got_sha=$(awk -F= '/^sha=/ {print $2}' "$m")
+2026-12-10T15:31:59.7976800Z got_brid=$(awk -F= '/^run_id=/ {print $2}' "$m")
+2026-12-10T15:31:59.7977387Z [ "$got_sha" = "$SHA" ] || {
+2026-12-10T15:31:59.7978028Z   echo "::error::the build read has sha $got_sha, not plan's $SHA"; exit 1; }
+2026-12-10T15:31:59.7978666Z [ "$got_brid" = "$want_brid" ] || {
+2026-12-10T15:31:59.7979435Z   echo "::error::the build read was made by run $got_brid, not the one plan verified ($want_brid)"; exit 1; }
+2026-12-10T15:31:59.7980166Z mkdir -p "$SHARD_DIR"
+2026-12-10T15:31:59.7980785Z cp -f "$m" "$SHARD_DIR/build.read"
+2026-12-10T15:31:59.7981560Z shell: bash --noprofile --norc -euo pipefail {0}
+2026-12-10T15:31:59.7982104Z env:
+2026-12-10T15:31:59.7982563Z   CI_ROOT: /home/ci/shared
+2026-12-10T15:31:59.7983104Z   CI_BUILD_ROOT: /home/ci/shared/builds
+2026-12-10T15:31:59.7983633Z   TIMINGS: /home/ci/shared/timings/shell.tsv
+2026-12-10T15:31:59.7984239Z   STAMPS: /home/ci/shared/runs/48580309172/stamps/1
+2026-12-10T15:31:59.7984853Z   CTP_SEED: /home/ci/seed/test/cubrid-testtools
+2026-12-10T15:31:59.7985404Z   BUILD_META: .gha-ci-build.meta
+2026-12-10T15:31:59.7985936Z   ARTIFACT_URL_BASE: http://192.168.1.48:30080
+2026-12-10T15:31:59.7989549Z   COUNT_RESULTS: count() {
+  if [ -f "$1/test_status.data" ]; then
+    awk -F= '/total_executed_case_count/ {e = $2 + 0} /total_success_case_count/ {s = $2 + 0}
+      /total_fail_case_count/ {f = $2 + 0} /total_skip_case_count/ {k = $2 + 0}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e, s, f, k}' "$1/test_status.data"
+  elif [ -f "$1/summary_info" ]; then
+    awk '/:nok[[:space:]]+[0-9]+ms$/ {f++; next} /:ok[[:space:]]+[0-9]+ms$/ {s++; next} /:[[:space:]]+[0-9]+ms$/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", s + f, s, f, k}' "$1/summary_info"
+  elif ls "$1"/test-results/*.xml > /dev/null 2>&1; then
+    # Same input layout and CDATA rule as collect's FAILED_AWK.
+    awk 'FNR == 1 {in_cdata = 0}
+      in_cdata { if (index($0, "]]></")) in_cdata = 0; next }
+      { c = index($0, "<![CDATA["); tags = c ? substr($0, 1, c - 1) : $0
+        if (c && !index($0, "]]></")) in_cdata = 1 }
+      tags ~ /<testcase/ {e++} tags ~ /<(failure|error)[ >\/]/ {f++} tags ~ /<skipped[ >\/]/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e - k, e - k - f, f, k}' "$1"/test-results/*.xml
+  else
+    echo "found=no exec=0 pass=0 fail=0 skip=0"
+  fi
+}
+
+2026-12-10T15:31:59.7994243Z   OVERLAY: overlay() {   # <lower> <rw dir> <mount point>
+  mkdir -p "$2/upper" "$2/work" "$3"
+  mount -t overlay overlay -o "lowerdir=$1,upperdir=$2/upper,workdir=$2/work" "$3"
+}
+
+2026-12-10T15:31:59.7998404Z   SUITES: {
+  "shell": {
+    "tc_repo": "cubrid-testcases-private-ex", "tc_private": "yes",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases-private-ex",
+    "tc_subdir": "shell", "build_mode": "debug",
+    "unit": "case", "par_default": "50", "runner": "cubrid-arc",
+    "exclude": "_25_unstable", "status_ctx": "gha-ci: test_shell"
+  },
+  "sql": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "debug",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql"
+  },
+  "medium": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "medium", "build_mode": "debug",
+    "unit": "dir", "par_default": "1", "runner": "cubrid-arc-light",
+    "exclude": "", "status_ctx": "gha-ci: test_medium"
+  },
+  "sql_by_cci": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "release",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql_by_cci"
+  }
+}
+2026-12-10T15:31:59.8002564Z   WORKDIR: /home
+2026-12-10T15:31:59.8003390Z   CUBRID_DIR: /home/CUBRID
+2026-12-10T15:31:59.8003970Z   RUNDIR: /home/ci/shared/runs/48580309172
+2026-12-10T15:31:59.8004584Z   SUITE: medium
+2026-12-10T15:31:59.8005078Z   IDX: 00
+2026-12-10T15:31:59.8005568Z   BUILD_NS: develop
+2026-12-10T15:31:59.8006101Z   PLAN_DIR: /home/ci/shared/runs/48580309172/medium/plan
+2026-12-10T15:31:59.8006736Z   SHARD_DIR: /home/ci/shared/runs/48580309172/medium/shard/00
+2026-12-10T15:31:59.8007360Z   TC_DIR: /home/cubrid-testcases
+2026-12-10T15:31:59.8007917Z   TC_ROOT: /home/cubrid-testcases/medium
+2026-12-10T15:31:59.8008441Z   BUILD_MODE: debug
+2026-12-10T15:31:59.8008962Z   TC_SEED: /home/ci/seed/test/cubrid-testcases
+2026-12-10T15:31:59.8009621Z   STAMP: /home/ci/shared/runs/48580309172/stamps/1/shard-medium-00.tsv
+2026-12-10T15:31:59.8010297Z   SHA: 6d83da97f72bb59232e0db105e5f5410a8e1150e
+2026-12-10T15:31:59.8010976Z   BRIDS: {"debug":"48474751239","release":"48474751239"}
+2026-12-10T15:31:59.8011554Z ##[endgroup]
+2026-12-10T15:31:59.8036517Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T15:31:59.8038079Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T15:31:59.8038664Z ##[endgroup]
+2026-12-10T15:32:09.7502290Z build unpacked in 9s
+2026-12-10T15:32:09.7934684Z ##[group]Run [ -z "$GHI_TOKEN" ] || echo "::add-mask::$GHI_TOKEN"
+2026-12-10T15:32:09.7935441Z [ -z "$GHI_TOKEN" ] || echo "::add-mask::$GHI_TOKEN"
+2026-12-10T15:32:09.7936091Z . "$PLAN_DIR/split.meta"
+2026-12-10T15:32:09.7936796Z wan() { awk 'NR>2 {n=$1; sub(/:.*/,"",n); if (n!="lo") r+=$2} END {print r+0}' /proc/net/dev; }
+2026-12-10T15:32:09.7937481Z rx0=$(wan)
+2026-12-10T15:32:09.7938050Z git config --global fetch.unpackLimit 1
+2026-12-10T15:32:09.7938845Z # Commits, not branches: tc/pr-<N> and probe/* are gone once their work ends.
+2026-12-10T15:32:09.7939692Z BRANCH_TESTCASES="$tc_sha" BRANCH_TESTTOOLS="$WANT_CTP_SHA" /entrypoint.sh checkout "$SUITE"
+2026-12-10T15:32:09.7940792Z echo "refresh WAN: $(( ($(wan) - rx0) / 1048576 )) MB · /rw $(df -h /rw | awk 'END {print $3}') used"
+2026-12-10T15:32:09.7941891Z printf 'tc_sha=%s\ntc_branch=%s\n' "$(git -C "$TC_DIR" rev-parse HEAD)" "$tc_branch" > "$SHARD_DIR/tc.read"
+2026-12-10T15:32:09.7943227Z shell: bash --noprofile --norc -euo pipefail {0}
+2026-12-10T15:32:09.7943800Z env:
+2026-12-10T15:32:09.7944326Z   CI_ROOT: /home/ci/shared
+2026-12-10T15:32:09.7944879Z   CI_BUILD_ROOT: /home/ci/shared/builds
+2026-12-10T15:32:09.7945443Z   TIMINGS: /home/ci/shared/timings/shell.tsv
+2026-12-10T15:32:09.7946304Z   STAMPS: /home/ci/shared/runs/48580309172/stamps/1
+2026-12-10T15:32:09.7946899Z   CTP_SEED: /home/ci/seed/test/cubrid-testtools
+2026-12-10T15:32:09.7947538Z   BUILD_META: .gha-ci-build.meta
+2026-12-10T15:32:09.7948211Z   ARTIFACT_URL_BASE: http://192.168.1.48:30080
+2026-12-10T15:32:09.7951970Z   COUNT_RESULTS: count() {
+  if [ -f "$1/test_status.data" ]; then
+    awk -F= '/total_executed_case_count/ {e = $2 + 0} /total_success_case_count/ {s = $2 + 0}
+      /total_fail_case_count/ {f = $2 + 0} /total_skip_case_count/ {k = $2 + 0}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e, s, f, k}' "$1/test_status.data"
+  elif [ -f "$1/summary_info" ]; then
+    awk '/:nok[[:space:]]+[0-9]+ms$/ {f++; next} /:ok[[:space:]]+[0-9]+ms$/ {s++; next} /:[[:space:]]+[0-9]+ms$/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", s + f, s, f, k}' "$1/summary_info"
+  elif ls "$1"/test-results/*.xml > /dev/null 2>&1; then
+    # Same input layout and CDATA rule as collect's FAILED_AWK.
+    awk 'FNR == 1 {in_cdata = 0}
+      in_cdata { if (index($0, "]]></")) in_cdata = 0; next }
+      { c = index($0, "<![CDATA["); tags = c ? substr($0, 1, c - 1) : $0
+        if (c && !index($0, "]]></")) in_cdata = 1 }
+      tags ~ /<testcase/ {e++} tags ~ /<(failure|error)[ >\/]/ {f++} tags ~ /<skipped[ >\/]/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e - k, e - k - f, f, k}' "$1"/test-results/*.xml
+  else
+    echo "found=no exec=0 pass=0 fail=0 skip=0"
+  fi
+}
+
+2026-12-10T15:32:09.7956466Z   OVERLAY: overlay() {   # <lower> <rw dir> <mount point>
+  mkdir -p "$2/upper" "$2/work" "$3"
+  mount -t overlay overlay -o "lowerdir=$1,upperdir=$2/upper,workdir=$2/work" "$3"
+}
+
+2026-12-10T15:32:09.7960710Z   SUITES: {
+  "shell": {
+    "tc_repo": "cubrid-testcases-private-ex", "tc_private": "yes",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases-private-ex",
+    "tc_subdir": "shell", "build_mode": "debug",
+    "unit": "case", "par_default": "50", "runner": "cubrid-arc",
+    "exclude": "_25_unstable", "status_ctx": "gha-ci: test_shell"
+  },
+  "sql": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "debug",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql"
+  },
+  "medium": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "medium", "build_mode": "debug",
+    "unit": "dir", "par_default": "1", "runner": "cubrid-arc-light",
+    "exclude": "", "status_ctx": "gha-ci: test_medium"
+  },
+  "sql_by_cci": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "release",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql_by_cci"
+  }
+}
+2026-12-10T15:32:09.7964533Z   WORKDIR: /home
+2026-12-10T15:32:09.7965031Z   CUBRID_DIR: /home/CUBRID
+2026-12-10T15:32:09.7965629Z   RUNDIR: /home/ci/shared/runs/48580309172
+2026-12-10T15:32:09.7966243Z   SUITE: medium
+2026-12-10T15:32:09.7966738Z   IDX: 00
+2026-12-10T15:32:09.7967236Z   BUILD_NS: develop
+2026-12-10T15:32:09.7967821Z   PLAN_DIR: /home/ci/shared/runs/48580309172/medium/plan
+2026-12-10T15:32:09.7968458Z   SHARD_DIR: /home/ci/shared/runs/48580309172/medium/shard/00
+2026-12-10T15:32:09.7969132Z   TC_DIR: /home/cubrid-testcases
+2026-12-10T15:32:09.7969711Z   TC_ROOT: /home/cubrid-testcases/medium
+2026-12-10T15:32:09.7970260Z   BUILD_MODE: debug
+2026-12-10T15:32:09.7970900Z   TC_SEED: /home/ci/seed/test/cubrid-testcases
+2026-12-10T15:32:09.7971674Z   STAMP: /home/ci/shared/runs/48580309172/stamps/1/shard-medium-00.tsv
+2026-12-10T15:32:09.7972291Z   GHI_TOKEN: 
+2026-12-10T15:32:09.7972850Z   WANT_CTP_SHA: 2306858dd432a1a57598856d87873a488a947774
+2026-12-10T15:32:09.7973479Z ##[endgroup]
+2026-12-10T15:32:09.8000463Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T15:32:09.8001942Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T15:32:09.8002546Z ##[endgroup]
+2026-12-10T15:32:10.3900936Z [checkout] cubrid-testtools is already here at develop -> 2306858dd432a1a57598856d87873a488a947774; moving it to 2306858dd432a1a57598856d87873a488a947774 tip
+2026-12-10T15:32:10.8922941Z From https://github.com/CUBRID/cubrid-testtools
+2026-12-10T15:32:10.8923767Z  * branch            2306858dd432a1a57598856d87873a488a947774 -> FETCH_HEAD
+2026-12-10T15:32:11.1015499Z HEAD is now at 2306858 Deploy new build artifacts refer to 2617cc414e5429638f9c9e241c0a63d69fff0cd4
+2026-12-10T15:32:11.1134433Z [checkout] cubrid-testtools @ 2306858dd432a1a57598856d87873a488a947774 -> 2306858dd432a1a57598856d87873a488a947774 Deploy new build artifacts refer to 2617cc414e5429638f9c9e241c0a63d69fff0cd4
+2026-12-10T15:32:11.1200196Z [checkout] cubrid-testcases is already here at develop -> 4decd774ee3d865b2bface71269ef85d6e4101d5; moving it to e2cc911dba03a45f09bb13607418b2459530bc9e tip
+2026-12-10T15:32:11.9930661Z From https://github.com/CUBRID/cubrid-testcases
+2026-12-10T15:32:11.9931868Z  * branch                e2cc911dba03a45f09bb13607418b2459530bc9e -> FETCH_HEAD
+2026-12-10T15:32:13.9826787Z HEAD is now at e2cc911db [CBRD-28754] Add a sql TC: TZ_OFFSET of a column and a COLLATE cast keep their results where the value is read after its row (#4889)
+2026-12-10T15:32:14.1003929Z [checkout] cubrid-testcases @ e2cc911dba03a45f09bb13607418b2459530bc9e -> e2cc911dba03a45f09bb13607418b2459530bc9e [CBRD-28754] Add a sql TC: TZ_OFFSET of a column and a COLLATE cast keep their results where the value is read after its row (#4889)
+2026-12-10T15:32:14.1059655Z refresh WAN: 0 MB · /rw 40M used
+2026-12-10T15:32:14.1368212Z ##[group]Run . "$PLAN_DIR/split.meta"
+2026-12-10T15:32:14.1369138Z . "$PLAN_DIR/split.meta"
+2026-12-10T15:32:14.1370110Z /entrypoint.sh keep "$unit" "$TC_ROOT" "$PLAN_DIR/shards/$IDX.list"
+2026-12-10T15:32:14.1371508Z shell: bash --noprofile --norc -euo pipefail {0}
+2026-12-10T15:32:14.1372277Z env:
+2026-12-10T15:32:14.1372970Z   CI_ROOT: /home/ci/shared
+2026-12-10T15:32:14.1373625Z   CI_BUILD_ROOT: /home/ci/shared/builds
+2026-12-10T15:32:14.1374379Z   TIMINGS: /home/ci/shared/timings/shell.tsv
+2026-12-10T15:32:14.1375194Z   STAMPS: /home/ci/shared/runs/48580309172/stamps/1
+2026-12-10T15:32:14.1375974Z   CTP_SEED: /home/ci/seed/test/cubrid-testtools
+2026-12-10T15:32:14.1376760Z   BUILD_META: .gha-ci-build.meta
+2026-12-10T15:32:14.1377553Z   ARTIFACT_URL_BASE: http://192.168.1.48:30080
+2026-12-10T15:32:14.1383257Z   COUNT_RESULTS: count() {
+  if [ -f "$1/test_status.data" ]; then
+    awk -F= '/total_executed_case_count/ {e = $2 + 0} /total_success_case_count/ {s = $2 + 0}
+      /total_fail_case_count/ {f = $2 + 0} /total_skip_case_count/ {k = $2 + 0}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e, s, f, k}' "$1/test_status.data"
+  elif [ -f "$1/summary_info" ]; then
+    awk '/:nok[[:space:]]+[0-9]+ms$/ {f++; next} /:ok[[:space:]]+[0-9]+ms$/ {s++; next} /:[[:space:]]+[0-9]+ms$/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", s + f, s, f, k}' "$1/summary_info"
+  elif ls "$1"/test-results/*.xml > /dev/null 2>&1; then
+    # Same input layout and CDATA rule as collect's FAILED_AWK.
+    awk 'FNR == 1 {in_cdata = 0}
+      in_cdata { if (index($0, "]]></")) in_cdata = 0; next }
+      { c = index($0, "<![CDATA["); tags = c ? substr($0, 1, c - 1) : $0
+        if (c && !index($0, "]]></")) in_cdata = 1 }
+      tags ~ /<testcase/ {e++} tags ~ /<(failure|error)[ >\/]/ {f++} tags ~ /<skipped[ >\/]/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e - k, e - k - f, f, k}' "$1"/test-results/*.xml
+  else
+    echo "found=no exec=0 pass=0 fail=0 skip=0"
+  fi
+}
+
+2026-12-10T15:32:14.1388783Z   OVERLAY: overlay() {   # <lower> <rw dir> <mount point>
+  mkdir -p "$2/upper" "$2/work" "$3"
+  mount -t overlay overlay -o "lowerdir=$1,upperdir=$2/upper,workdir=$2/work" "$3"
+}
+
+2026-12-10T15:32:14.1393884Z   SUITES: {
+  "shell": {
+    "tc_repo": "cubrid-testcases-private-ex", "tc_private": "yes",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases-private-ex",
+    "tc_subdir": "shell", "build_mode": "debug",
+    "unit": "case", "par_default": "50", "runner": "cubrid-arc",
+    "exclude": "_25_unstable", "status_ctx": "gha-ci: test_shell"
+  },
+  "sql": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "debug",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql"
+  },
+  "medium": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "medium", "build_mode": "debug",
+    "unit": "dir", "par_default": "1", "runner": "cubrid-arc-light",
+    "exclude": "", "status_ctx": "gha-ci: test_medium"
+  },
+  "sql_by_cci": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "release",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql_by_cci"
+  }
+}
+2026-12-10T15:32:14.1399781Z   WORKDIR: /home
+2026-12-10T15:32:14.1400465Z   CUBRID_DIR: /home/CUBRID
+2026-12-10T15:32:14.1401077Z   RUNDIR: /home/ci/shared/runs/48580309172
+2026-12-10T15:32:14.1401635Z   SUITE: medium
+2026-12-10T15:32:14.1402126Z   IDX: 00
+2026-12-10T15:32:14.1402596Z   BUILD_NS: develop
+2026-12-10T15:32:14.1403178Z   PLAN_DIR: /home/ci/shared/runs/48580309172/medium/plan
+2026-12-10T15:32:14.1403913Z   SHARD_DIR: /home/ci/shared/runs/48580309172/medium/shard/00
+2026-12-10T15:32:14.1404960Z   TC_DIR: /home/cubrid-testcases
+2026-12-10T15:32:14.1405660Z   TC_ROOT: /home/cubrid-testcases/medium
+2026-12-10T15:32:14.1406266Z   BUILD_MODE: debug
+2026-12-10T15:32:14.1406788Z   TC_SEED: /home/ci/seed/test/cubrid-testcases
+2026-12-10T15:32:14.1407514Z   STAMP: /home/ci/shared/runs/48580309172/stamps/1/shard-medium-00.tsv
+2026-12-10T15:32:14.1408299Z ##[endgroup]
+2026-12-10T15:32:14.1443647Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T15:32:14.1445909Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T15:32:14.1446543Z ##[endgroup]
+2026-12-10T15:32:14.7461764Z ##[group]Run rc=0
+2026-12-10T15:32:14.7462314Z rc=0
+2026-12-10T15:32:14.7462809Z /entrypoint.sh test "$SUITE" || rc=$?
+2026-12-10T15:32:14.7463419Z echo "rc=$rc" >> "$GITHUB_OUTPUT"
+2026-12-10T15:32:14.7464146Z shell: bash --noprofile --norc -euo pipefail {0}
+2026-12-10T15:32:14.7464686Z env:
+2026-12-10T15:32:14.7465188Z   CI_ROOT: /home/ci/shared
+2026-12-10T15:32:14.7465696Z   CI_BUILD_ROOT: /home/ci/shared/builds
+2026-12-10T15:32:14.7466257Z   TIMINGS: /home/ci/shared/timings/shell.tsv
+2026-12-10T15:32:14.7466850Z   STAMPS: /home/ci/shared/runs/48580309172/stamps/1
+2026-12-10T15:32:14.7467458Z   CTP_SEED: /home/ci/seed/test/cubrid-testtools
+2026-12-10T15:32:14.7467995Z   BUILD_META: .gha-ci-build.meta
+2026-12-10T15:32:14.7468604Z   ARTIFACT_URL_BASE: http://192.168.1.48:30080
+2026-12-10T15:32:14.7472245Z   COUNT_RESULTS: count() {
+  if [ -f "$1/test_status.data" ]; then
+    awk -F= '/total_executed_case_count/ {e = $2 + 0} /total_success_case_count/ {s = $2 + 0}
+      /total_fail_case_count/ {f = $2 + 0} /total_skip_case_count/ {k = $2 + 0}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e, s, f, k}' "$1/test_status.data"
+  elif [ -f "$1/summary_info" ]; then
+    awk '/:nok[[:space:]]+[0-9]+ms$/ {f++; next} /:ok[[:space:]]+[0-9]+ms$/ {s++; next} /:[[:space:]]+[0-9]+ms$/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", s + f, s, f, k}' "$1/summary_info"
+  elif ls "$1"/test-results/*.xml > /dev/null 2>&1; then
+    # Same input layout and CDATA rule as collect's FAILED_AWK.
+    awk 'FNR == 1 {in_cdata = 0}
+      in_cdata { if (index($0, "]]></")) in_cdata = 0; next }
+      { c = index($0, "<![CDATA["); tags = c ? substr($0, 1, c - 1) : $0
+        if (c && !index($0, "]]></")) in_cdata = 1 }
+      tags ~ /<testcase/ {e++} tags ~ /<(failure|error)[ >\/]/ {f++} tags ~ /<skipped[ >\/]/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e - k, e - k - f, f, k}' "$1"/test-results/*.xml
+  else
+    echo "found=no exec=0 pass=0 fail=0 skip=0"
+  fi
+}
+
+2026-12-10T15:32:14.7476605Z   OVERLAY: overlay() {   # <lower> <rw dir> <mount point>
+  mkdir -p "$2/upper" "$2/work" "$3"
+  mount -t overlay overlay -o "lowerdir=$1,upperdir=$2/upper,workdir=$2/work" "$3"
+}
+
+2026-12-10T15:32:14.7482660Z   SUITES: {
+  "shell": {
+    "tc_repo": "cubrid-testcases-private-ex", "tc_private": "yes",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases-private-ex",
+    "tc_subdir": "shell", "build_mode": "debug",
+    "unit": "case", "par_default": "50", "runner": "cubrid-arc",
+    "exclude": "_25_unstable", "status_ctx": "gha-ci: test_shell"
+  },
+  "sql": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "debug",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql"
+  },
+  "medium": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "medium", "build_mode": "debug",
+    "unit": "dir", "par_default": "1", "runner": "cubrid-arc-light",
+    "exclude": "", "status_ctx": "gha-ci: test_medium"
+  },
+  "sql_by_cci": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "release",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql_by_cci"
+  }
+}
+2026-12-10T15:32:14.7487174Z   WORKDIR: /home
+2026-12-10T15:32:14.7487692Z   CUBRID_DIR: /home/CUBRID
+2026-12-10T15:32:14.7488257Z   RUNDIR: /home/ci/shared/runs/48580309172
+2026-12-10T15:32:14.7488851Z   SUITE: medium
+2026-12-10T15:32:14.7489318Z   IDX: 00
+2026-12-10T15:32:14.7489815Z   BUILD_NS: develop
+2026-12-10T15:32:14.7490504Z   PLAN_DIR: /home/ci/shared/runs/48580309172/medium/plan
+2026-12-10T15:32:14.7491179Z   SHARD_DIR: /home/ci/shared/runs/48580309172/medium/shard/00
+2026-12-10T15:32:14.7491984Z   TC_DIR: /home/cubrid-testcases
+2026-12-10T15:32:14.7492558Z   TC_ROOT: /home/cubrid-testcases/medium
+2026-12-10T15:32:14.7493136Z   BUILD_MODE: debug
+2026-12-10T15:32:14.7493654Z   TC_SEED: /home/ci/seed/test/cubrid-testcases
+2026-12-10T15:32:14.7494357Z   STAMP: /home/ci/shared/runs/48580309172/stamps/1/shard-medium-00.tsv
+2026-12-10T15:32:14.7494993Z   CIRCLE_NODE_INDEX: 00
+2026-12-10T15:32:14.7495521Z ##[endgroup]
+2026-12-10T15:32:14.7727847Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T15:32:14.7728979Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T15:32:14.7729368Z ##[endgroup]
+2026-12-10T15:32:15.2831264Z [env] /home/CUBRID/share/scripts/cubrid.sh set: LD_LIBRARY_PATH MALLOC_TRIM_THRESHOLD_ PATH
+2026-12-10T15:32:15.3125181Z [provenance] CUBRID 11.5.0 (11.5.0.3366-6d83da9) (64bit optdebug build for Linux) (Dec 10 2026 13:50:37)
+2026-12-10T15:32:15.3207076Z [provenance] cubrid-testtools @ develop -> 2306858dd432a1a57598856d87873a488a947774 Deploy new build artifacts refer to 2617cc414e5429638f9c9e241c0a63d69fff0cd4
+2026-12-10T15:32:15.3353795Z [provenance] cubrid-testcases @ develop -> e2cc911dba03a45f09bb13607418b2459530bc9e [CBRD-28754] Add a sql TC: TZ_OFFSET of a column and a COLLATE cast keep their results where the value is read after its row (#4889)
+2026-12-10T15:32:15.3372405Z [conf] conf/medium_runtime.conf <- conf/medium_dev.conf
+2026-12-10T15:32:15.4090640Z 
+2026-12-10T15:32:15.4091310Z ====================================== MEDIUM ==========================================
+2026-12-10T15:32:15.4196071Z [MEDIUM] TEST STARTED (Fri Dec 11 00:32:15 KST 2026)
+2026-12-10T15:32:15.4196394Z 
+2026-12-10T15:32:15.4196734Z [MEDIUM] CONFIG FILE: /home/cubrid-testtools/CTP/conf/medium_runtime.conf
+2026-12-10T15:32:15.4645415Z [sql/cubrid.conf]
+2026-12-10T15:32:15.4645958Z max_plan_cache_entries=1000
+2026-12-10T15:32:15.4646508Z unicode_input_normalization=no
+2026-12-10T15:32:15.4646925Z ha_mode=yes
+2026-12-10T15:32:15.4647317Z create_table_reuseoid=no
+2026-12-10T15:32:15.4647726Z test_mode=yes
+2026-12-10T15:32:15.4648064Z lock_timeout=10sec
+2026-12-10T15:32:15.4648378Z cubrid_port_id=1822
+2026-12-10T15:32:15.4648582Z 
+2026-12-10T15:32:15.4648719Z [sql/cubrid_ha.conf]
+2026-12-10T15:32:15.4649041Z ha_mode=yes
+2026-12-10T15:32:15.4649337Z ha_port_id=59901
+2026-12-10T15:32:15.4649655Z ha_apply_max_mem_size=300
+2026-12-10T15:32:15.4649860Z 
+2026-12-10T15:32:15.4650001Z [sql/cubrid_broker.conf]
+2026-12-10T15:32:15.4650204Z 
+2026-12-10T15:32:15.4650482Z [sql/cubrid_broker.conf/%BROKER1]
+2026-12-10T15:32:15.4650855Z BROKER_PORT=33120
+2026-12-10T15:32:15.4651192Z APPL_SERVER_SHM_ID=33120
+2026-12-10T15:32:15.4651441Z 
+2026-12-10T15:32:15.4651587Z [sql]
+2026-12-10T15:32:15.4651960Z data_file=${HOME}/cubrid-testcases/medium/files/mdb.tar.gz
+2026-12-10T15:32:15.4652422Z scenario=${HOME}/cubrid-testcases/medium
+2026-12-10T15:32:15.4653263Z test_category=medium
+2026-12-10T15:32:15.4653602Z need_make_locale=yes
+2026-12-10T15:32:15.4653948Z db_charset=en_US
+2026-12-10T15:32:15.4654468Z testcase_exclude_from_file=${CTP_HOME}/conf/exclusions.txt
+2026-12-10T15:32:15.4654924Z enable_memory_leak=no
+2026-12-10T15:32:15.4655266Z jdbc_config_file=test_default.xml
+2026-12-10T15:32:15.4655523Z 
+2026-12-10T15:32:15.4655706Z [sql/cubrid_broker.conf/%query_editor]
+2026-12-10T15:32:15.4656087Z SERVICE=OFF
+2026-12-10T15:32:15.4656243Z 
+2026-12-10T15:32:15.4656415Z [sql/cubrid_broker.conf/broker]
+2026-12-10T15:32:15.4656882Z MASTER_SHM_ID=33122
+2026-12-10T15:32:15.4657114Z 
+2026-12-10T15:32:15.4657118Z 
+2026-12-10T15:32:15.4657281Z ----------END OF FILE----------
+2026-12-10T15:32:16.2897560Z stop database mdb
+2026-12-10T15:32:16.3075963Z Could not connect to master server on localhost
+2026-12-10T15:32:18.3580992Z delete database mdb
+2026-12-10T15:32:18.3722673Z Database "mdb" is unknown, or the file "databases.txt" cannot be accessed.
+2026-12-10T15:32:20.6745465Z Filtering out deprecated parameters for CUBRID 11.5+
+2026-12-10T15:32:21.6336067Z start config ha
+2026-12-10T15:32:22.0186100Z make locale now
+2026-12-10T15:32:22.0249835Z  Running make_locale.sh with parameters:
+2026-12-10T15:32:22.0250819Z          BUILD_TARGET    = 64bit
+2026-12-10T15:32:22.0251331Z          BUILD_MODE      = debug
+2026-12-10T15:32:22.0251831Z          SELECTED_LOCALE = all_locales
+2026-12-10T15:32:22.0252182Z 
+2026-12-10T15:32:22.0252387Z Generating locale C file for all_locales
+2026-12-10T15:32:41.9270809Z Compiling locale library
+2026-12-10T15:32:41.9289202Z Building shared object for platform 64bit, in debug mode, with tag all_locales
+2026-12-10T15:32:49.3441227Z Done.
+2026-12-10T15:32:49.3441868Z Moving /home/CUBRID/locales/loclib/libcubrid_all_locales.so to /home/CUBRID/lib
+2026-12-10T15:32:49.3464685Z Done.
+2026-12-10T15:32:49.3465389Z Removing locale C source file /home/CUBRID/locales/loclib/locale.c
+2026-12-10T15:32:49.3516475Z Done.
+2026-12-10T15:32:49.3517521Z The library for selected locale(s) has been created at /home/CUBRID/lib/libcubrid_all_locales.so
+2026-12-10T15:32:49.3518749Z To check compatibility and synchronize your existing databases, run:
+2026-12-10T15:32:49.3519675Z 	cubrid synccolldb <database-name>
+2026-12-10T15:32:49.5687376Z MAKE mdb DATABASE (default size)...
+2026-12-10T15:32:49.5728104Z cubrid createdb  mdb en_US
+2026-12-10T15:32:50.5449963Z Load Initial Data...
+2026-12-10T15:32:50.5532342Z mdb_indexes
+2026-12-10T15:32:50.5532830Z mdb_objects
+2026-12-10T15:32:50.5625288Z mdb_schema
+2026-12-10T15:32:56.6697602Z optimizedb mdb...
+2026-12-10T15:32:58.2529805Z start database mdb
+2026-12-10T15:32:58.2720613Z ++ cubrid service is not running.
+2026-12-10T15:32:59.2828446Z @ cubrid master start
+2026-12-10T15:33:00.2830712Z ++ cubrid master start: success
+2026-12-10T15:33:00.2831203Z @ cubrid broker start
+2026-12-10T15:33:00.7705250Z ++ cubrid broker start: success
+2026-12-10T15:33:01.7867647Z start database mdb
+2026-12-10T15:33:15.8895230Z restart broker...
+2026-12-10T15:33:19.8221525Z Result Root Dir:/home/cubrid-testtools/CTP/sql/result/y2026/m12/schedule_linux_medium_64bit_1100331957_11.5.0.3366-6d83da9
+2026-12-10T15:33:19.9020592Z 
+2026-12-10T15:33:19.9020672Z 
+2026-12-10T15:33:20.4501414Z ---------------execute begin--------------------
+2026-12-10T15:33:20.5065907Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/2439.sql (1/975 0.10%) [OK]
+2026-12-10T15:33:20.5324622Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/3219.sql (2/975 0.21%) [OK]
+2026-12-10T15:33:20.5823792Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/3277.sql (3/975 0.31%) [OK]
+2026-12-10T15:33:20.5995003Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/3280.sql (4/975 0.41%) [OK]
+2026-12-10T15:33:20.6171647Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/3307.sql (5/975 0.51%) [OK]
+2026-12-10T15:33:20.6788825Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/3992.sql (6/975 0.62%) [OK]
+2026-12-10T15:33:20.7080054Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/4003.sql (7/975 0.72%) [OK]
+2026-12-10T15:33:20.7251935Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/4175.sql (8/975 0.82%) [OK]
+2026-12-10T15:33:20.7674503Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/4413.sql (9/975 0.92%) [OK]
+2026-12-10T15:33:20.8221416Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/4778.sql (10/975 1.03%) [OK]
+2026-12-10T15:33:20.8400082Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/4915.sql (11/975 1.13%) [OK]
+2026-12-10T15:33:20.8691316Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/5059.sql (12/975 1.23%) [OK]
+2026-12-10T15:33:20.9075891Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/6203.sql (13/975 1.33%) [OK]
+2026-12-10T15:33:20.9245960Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/6209.sql (14/975 1.44%) [OK]
+2026-12-10T15:33:20.9366967Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/6502.sql (15/975 1.54%) [OK]
+2026-12-10T15:33:20.9720981Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/7016.sql (16/975 1.64%) [OK]
+2026-12-10T15:33:20.9965870Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/7135.sql (17/975 1.74%) [OK]
+2026-12-10T15:33:21.0071465Z [00:33:20] Testing /home/cubrid-testcases/medium/_01_fixed/cases/7140.sql (18/975 1.85%) [OK]
+2026-12-10T15:33:21.0817835Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/7234.sql (19/975 1.95%) [OK]
+2026-12-10T15:33:21.0882412Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/7254.sql (20/975 2.05%) [OK]
+2026-12-10T15:33:21.1218487Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/7405a.sql (21/975 2.15%) [OK]
+2026-12-10T15:33:21.1665334Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/7405b.sql (22/975 2.26%) [OK]
+2026-12-10T15:33:21.1815606Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/7544x.sql (23/975 2.36%) [OK]
+2026-12-10T15:33:21.1916383Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/8064.sql (24/975 2.46%) [OK]
+2026-12-10T15:33:21.2079121Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/8178.sql (25/975 2.56%) [OK]
+2026-12-10T15:33:21.2459528Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/8182.sql (26/975 2.67%) [OK]
+2026-12-10T15:33:21.2742158Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/8359.sql (27/975 2.77%) [OK]
+2026-12-10T15:33:21.2825803Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/8538.sql (28/975 2.87%) [OK]
+2026-12-10T15:33:21.2872997Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/add_user.sql (29/975 2.97%) [OK]
+2026-12-10T15:33:21.3139091Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/alter.sql (30/975 3.08%) [OK]
+2026-12-10T15:33:21.3452021Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/alterv.sql (31/975 3.18%) [OK]
+2026-12-10T15:33:21.3551440Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/b_b.sql (32/975 3.28%) [OK]
+2026-12-10T15:33:21.3640760Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/betw1.sql (33/975 3.38%) [OK]
+2026-12-10T15:33:21.5252855Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/bigins.sql (34/975 3.49%) [OK]
+2026-12-10T15:33:21.5905682Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/clshar.sql (35/975 3.59%) [OK]
+2026-12-10T15:33:21.5973350Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/corr1.sql (36/975 3.69%) [OK]
+2026-12-10T15:33:21.6040697Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/corr2.sql (37/975 3.79%) [OK]
+2026-12-10T15:33:21.6161948Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/corr3.sql (38/975 3.90%) [OK]
+2026-12-10T15:33:21.6243445Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/count.sql (39/975 4.00%) [OK]
+2026-12-10T15:33:21.6542539Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/cubridsus-2222.sql (40/975 4.10%) [OK]
+2026-12-10T15:33:21.6758947Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/date.sql (41/975 4.21%) [OK]
+2026-12-10T15:33:21.6924632Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/derpath.sql (42/975 4.31%) [OK]
+2026-12-10T15:33:21.7077753Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/drop.sql (43/975 4.41%) [OK]
+2026-12-10T15:33:21.7117919Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/f_agg1.sql (44/975 4.51%) [OK]
+2026-12-10T15:33:21.7159524Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fandor.sql (45/975 4.62%) [OK]
+2026-12-10T15:33:21.7619416Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fcreat1.sql (46/975 4.72%) [OK]
+2026-12-10T15:33:21.7867356Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fdel1.sql (47/975 4.82%) [OK]
+2026-12-10T15:33:21.8288513Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fderiv1.sql (48/975 4.92%) [OK]
+2026-12-10T15:33:21.8712033Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fderiv2.sql (49/975 5.03%) [OK]
+2026-12-10T15:33:21.9010917Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fderiv3.sql (50/975 5.13%) [OK]
+2026-12-10T15:33:21.9133154Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/findex1.sql (51/975 5.23%) [OK]
+2026-12-10T15:33:21.9234094Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/finsert1.sql (52/975 5.33%) [OK]
+2026-12-10T15:33:21.9408266Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/finsert2.sql (53/975 5.44%) [OK]
+2026-12-10T15:33:21.9555343Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/flabel1.sql (54/975 5.54%) [OK]
+2026-12-10T15:33:21.9605276Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fpath1.sql (55/975 5.64%) [OK]
+2026-12-10T15:33:21.9776942Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fpath2.sql (56/975 5.74%) [OK]
+2026-12-10T15:33:21.9858841Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fpath3.sql (57/975 5.85%) [OK]
+2026-12-10T15:33:22.0011054Z [00:33:21] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fpath5.sql (58/975 5.95%) [OK]
+2026-12-10T15:33:22.0152479Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fpath6.sql (59/975 6.05%) [OK]
+2026-12-10T15:33:22.0374612Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fpath7.sql (60/975 6.15%) [OK]
+2026-12-10T15:33:22.1028228Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fset1.sql (61/975 6.26%) [OK]
+2026-12-10T15:33:22.1093606Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fset2.sql (62/975 6.36%) [OK]
+2026-12-10T15:33:22.1158045Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fset3.sql (63/975 6.46%) [OK]
+2026-12-10T15:33:22.1303220Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fslctr1.sql (64/975 6.56%) [OK]
+2026-12-10T15:33:22.1491891Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/funion1.sql (65/975 6.67%) [OK]
+2026-12-10T15:33:22.1532781Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/funion2.sql (66/975 6.77%) [OK]
+2026-12-10T15:33:22.1603851Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fupdat1.sql (67/975 6.87%) [OK]
+2026-12-10T15:33:22.1691879Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fupdat2.sql (68/975 6.97%) [OK]
+2026-12-10T15:33:22.1825297Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fupdat3.sql (69/975 7.08%) [OK]
+2026-12-10T15:33:22.2010500Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fview1.sql (70/975 7.18%) [OK]
+2026-12-10T15:33:22.3704393Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fview10.sql (71/975 7.28%) [OK]
+2026-12-10T15:33:22.3851372Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fview11.sql (72/975 7.38%) [OK]
+2026-12-10T15:33:22.4035306Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fview12.sql (73/975 7.49%) [OK]
+2026-12-10T15:33:22.4158543Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fview13.sql (74/975 7.59%) [OK]
+2026-12-10T15:33:22.4564526Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fview15.sql (75/975 7.69%) [OK]
+2026-12-10T15:33:22.4994124Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fview1_1.sql (76/975 7.79%) [OK]
+2026-12-10T15:33:22.5088263Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fview2.sql (77/975 7.90%) [OK]
+2026-12-10T15:33:22.5313709Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fview3.sql (78/975 8.00%) [OK]
+2026-12-10T15:33:22.5398213Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fview4.sql (79/975 8.10%) [OK]
+2026-12-10T15:33:22.5717039Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fview5.sql (80/975 8.21%) [OK]
+2026-12-10T15:33:22.5771325Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fview6.sql (81/975 8.31%) [OK]
+2026-12-10T15:33:22.5826736Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fview7.sql (82/975 8.41%) [OK]
+2026-12-10T15:33:22.5910791Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fview8.sql (83/975 8.51%) [OK]
+2026-12-10T15:33:22.6073949Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/fview9.sql (84/975 8.62%) [OK]
+2026-12-10T15:33:22.6106000Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/ins_sh1.sql (85/975 8.72%) [OK]
+2026-12-10T15:33:22.6680946Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/insert.sql (86/975 8.82%) [OK]
+2026-12-10T15:33:22.6763595Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/invert1.sql (87/975 8.92%) [OK]
+2026-12-10T15:33:22.6902313Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/lostdata.sql (88/975 9.03%) [OK]
+2026-12-10T15:33:22.7027500Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/money.sql (89/975 9.13%) [OK]
+2026-12-10T15:33:22.7158324Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/mset.sql (90/975 9.23%) [OK]
+2026-12-10T15:33:22.7493671Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/mset2.sql (91/975 9.33%) [OK]
+2026-12-10T15:33:22.7607556Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/nullstr.sql (92/975 9.44%) [OK]
+2026-12-10T15:33:22.7723034Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/objnull.sql (93/975 9.54%) [OK]
+2026-12-10T15:33:22.7923045Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/objvobj.sql (94/975 9.64%) [OK]
+2026-12-10T15:33:22.8051695Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/prtnull.sql (95/975 9.74%) [OK]
+2026-12-10T15:33:22.8420875Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/reshared.sql (96/975 9.85%) [OK]
+2026-12-10T15:33:22.8513175Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/school.sql (97/975 9.95%) [OK]
+2026-12-10T15:33:22.8752045Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/select.sql (98/975 10.05%) [OK]
+2026-12-10T15:33:22.8797715Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/select1.sql (99/975 10.15%) [OK]
+2026-12-10T15:33:22.8893342Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/seqcomp.sql (100/975 10.26%) [OK]
+2026-12-10T15:33:22.8949813Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/setder2.sql (101/975 10.36%) [OK]
+2026-12-10T15:33:22.9015549Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/setneq1.sql (102/975 10.46%) [OK]
+2026-12-10T15:33:22.9076824Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/settyp.sql (103/975 10.56%) [OK]
+2026-12-10T15:33:22.9140877Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/settyp2.sql (104/975 10.67%) [OK]
+2026-12-10T15:33:22.9229332Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/setvobj.sql (105/975 10.77%) [OK]
+2026-12-10T15:33:22.9597342Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/subcl1.sql (106/975 10.87%) [OK]
+2026-12-10T15:33:22.9672327Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/subq1.sql (107/975 10.97%) [OK]
+2026-12-10T15:33:22.9866556Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/subq2.sql (108/975 11.08%) [OK]
+2026-12-10T15:33:22.9981698Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/symetry.sql (109/975 11.18%) [OK]
+2026-12-10T15:33:23.0070147Z [00:33:22] Testing /home/cubrid-testcases/medium/_01_fixed/cases/trig1.sql (110/975 11.28%) [OK]
+2026-12-10T15:33:23.0168029Z [00:33:23] Testing /home/cubrid-testcases/medium/_01_fixed/cases/upclsobj.sql (111/975 11.38%) [OK]
+2026-12-10T15:33:23.0464158Z [00:33:23] Testing /home/cubrid-testcases/medium/_01_fixed/cases/vid.sql (112/975 11.49%) [OK]
+2026-12-10T15:33:23.0563681Z [00:33:23] Testing /home/cubrid-testcases/medium/_01_fixed/cases/xseqs.sql (113/975 11.59%) [OK]
+2026-12-10T15:33:23.1009951Z [00:33:23] Testing /home/cubrid-testcases/medium/_01_fixed/cases/xsets.sql (114/975 11.69%) [OK]
+2026-12-10T15:33:23.1183409Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/10002_count_hierarchy.sql (115/975 11.79%) [OK]
+2026-12-10T15:33:23.1394768Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/10002_count_join3way.sql (116/975 11.90%) [OK]
+2026-12-10T15:33:23.1526595Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/10002_count_set.sql (117/975 12.00%) [OK]
+2026-12-10T15:33:23.1737429Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/10002_count_star.sql (118/975 12.10%) [OK]
+2026-12-10T15:33:23.1977006Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/10010_vclass_join.sql (119/975 12.21%) [OK]
+2026-12-10T15:33:23.2179371Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/10010_vclass_set.sql (120/975 12.31%) [OK]
+2026-12-10T15:33:23.2241513Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/10011_10012_core.sql (121/975 12.41%) [OK]
+2026-12-10T15:33:23.2784702Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/10011_10012_deficient_set.sql (122/975 12.51%) [OK]
+2026-12-10T15:33:23.2978436Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/10011_10012_null_set.sql (123/975 12.62%) [OK]
+2026-12-10T15:33:23.3113845Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/3184.sql (124/975 12.72%) [OK]
+2026-12-10T15:33:23.3314672Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/3248.sql (125/975 12.82%) [OK]
+2026-12-10T15:33:23.3423377Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/3350.sql (126/975 12.92%) [OK]
+2026-12-10T15:33:23.3675326Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/3695.sql (127/975 13.03%) [OK]
+2026-12-10T15:33:23.3787437Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/3846.sql (128/975 13.13%) [OK]
+2026-12-10T15:33:23.3856356Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/3974a.sql (129/975 13.23%) [OK]
+2026-12-10T15:33:23.3957924Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/3986.sql (130/975 13.33%) [OK]
+2026-12-10T15:33:23.4218383Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/4010.sql (131/975 13.44%) [OK]
+2026-12-10T15:33:23.4308123Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/4175.sql (132/975 13.54%) [OK]
+2026-12-10T15:33:23.4560821Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/4242.sql (133/975 13.64%) [OK]
+2026-12-10T15:33:23.5020735Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/4305.sql (134/975 13.74%) [OK]
+2026-12-10T15:33:23.5187709Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/4386.sql (135/975 13.85%) [OK]
+2026-12-10T15:33:23.5589688Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/4413.sql (136/975 13.95%) [OK]
+2026-12-10T15:33:23.5682801Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/4474.sql (137/975 14.05%) [OK]
+2026-12-10T15:33:23.5821723Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/4770.sql (138/975 14.15%) [OK]
+2026-12-10T15:33:23.6201752Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/4916.sql (139/975 14.26%) [OK]
+2026-12-10T15:33:23.6413399Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/5059.sql (140/975 14.36%) [OK]
+2026-12-10T15:33:23.6623082Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/5280.sql (141/975 14.46%) [OK]
+2026-12-10T15:33:23.6690304Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/5502.sql (142/975 14.56%) [OK]
+2026-12-10T15:33:23.6771566Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/5528.sql (143/975 14.67%) [OK]
+2026-12-10T15:33:23.7494307Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/5552.sql (144/975 14.77%) [OK]
+2026-12-10T15:33:23.7654005Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/5563.sql (145/975 14.87%) [OK]
+2026-12-10T15:33:23.7710105Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/5658.sql (146/975 14.97%) [OK]
+2026-12-10T15:33:23.7846391Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/5674.sql (147/975 15.08%) [OK]
+2026-12-10T15:33:23.7925255Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/5743.sql (148/975 15.18%) [OK]
+2026-12-10T15:33:23.8544504Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/5800.sql (149/975 15.28%) [OK]
+2026-12-10T15:33:23.8677142Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/5801.sql (150/975 15.38%) [OK]
+2026-12-10T15:33:23.8780855Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/5829.sql (151/975 15.49%) [OK]
+2026-12-10T15:33:23.9116166Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/5830.sql (152/975 15.59%) [OK]
+2026-12-10T15:33:23.9222466Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/5843.sql (153/975 15.69%) [OK]
+2026-12-10T15:33:23.9435623Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/5945.sql (154/975 15.79%) [OK]
+2026-12-10T15:33:23.9652822Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/5978.sql (155/975 15.90%) [OK]
+2026-12-10T15:33:23.9985846Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6055.sql (156/975 16.00%) [OK]
+2026-12-10T15:33:24.0631194Z [00:33:23] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6152.sql (157/975 16.10%) [OK]
+2026-12-10T15:33:24.1104989Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6304.sql (158/975 16.21%) [OK]
+2026-12-10T15:33:24.1178961Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6305.sql (159/975 16.31%) [OK]
+2026-12-10T15:33:24.1281831Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6326.sql (160/975 16.41%) [OK]
+2026-12-10T15:33:24.1369796Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6328.sql (161/975 16.51%) [OK]
+2026-12-10T15:33:24.2059664Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6356.sql (162/975 16.62%) [OK]
+2026-12-10T15:33:24.2123325Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6367.sql (163/975 16.72%) [OK]
+2026-12-10T15:33:24.2372686Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6368.sql (164/975 16.82%) [OK]
+2026-12-10T15:33:24.2556151Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6391.sql (165/975 16.92%) [OK]
+2026-12-10T15:33:24.2651230Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6396.sql (166/975 17.03%) [OK]
+2026-12-10T15:33:24.2738750Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6430.sql (167/975 17.13%) [OK]
+2026-12-10T15:33:24.2923624Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6529.sql (168/975 17.23%) [OK]
+2026-12-10T15:33:24.4110923Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6560.sql (169/975 17.33%) [OK]
+2026-12-10T15:33:24.4236614Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6659.sql (170/975 17.44%) [OK]
+2026-12-10T15:33:24.4507422Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6668.sql (171/975 17.54%) [OK]
+2026-12-10T15:33:24.4819852Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6670.sql (172/975 17.64%) [NOK]
+2026-12-10T15:33:24.4966637Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6741.sql (173/975 17.74%) [OK]
+2026-12-10T15:33:24.5066526Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6778.sql (174/975 17.85%) [OK]
+2026-12-10T15:33:24.5233914Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6908.sql (175/975 17.95%) [OK]
+2026-12-10T15:33:24.5374205Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6969.sql (176/975 18.05%) [OK]
+2026-12-10T15:33:24.5981666Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6971.sql (177/975 18.15%) [OK]
+2026-12-10T15:33:24.6368700Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6971a.sql (178/975 18.26%) [OK]
+2026-12-10T15:33:24.6470255Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6980.sql (179/975 18.36%) [OK]
+2026-12-10T15:33:24.6829126Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6980_1.sql (180/975 18.46%) [OK]
+2026-12-10T15:33:24.6975897Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6991.sql (181/975 18.56%) [OK]
+2026-12-10T15:33:24.7073078Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/6999.sql (182/975 18.67%) [OK]
+2026-12-10T15:33:24.7341806Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7059.sql (183/975 18.77%) [OK]
+2026-12-10T15:33:24.7533593Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7064.sql (184/975 18.87%) [OK]
+2026-12-10T15:33:24.7828439Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7086.sql (185/975 18.97%) [OK]
+2026-12-10T15:33:24.8006866Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7088.sql (186/975 19.08%) [OK]
+2026-12-10T15:33:24.9553996Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7105.sql (187/975 19.18%) [OK]
+2026-12-10T15:33:24.9907051Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7134.sql (188/975 19.28%) [OK]
+2026-12-10T15:33:25.0775059Z [00:33:24] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7144.sql (189/975 19.38%) [OK]
+2026-12-10T15:33:25.1025842Z [00:33:25] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7210.sql (190/975 19.49%) [OK]
+2026-12-10T15:33:25.1151614Z [00:33:25] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7327.sql (191/975 19.59%) [OK]
+2026-12-10T15:33:25.2593878Z [00:33:25] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7457.sql (192/975 19.69%) [OK]
+2026-12-10T15:33:25.2690576Z [00:33:25] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7521.sql (193/975 19.79%) [OK]
+2026-12-10T15:33:25.3047862Z [00:33:25] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7522.sql (194/975 19.90%) [OK]
+2026-12-10T15:33:25.7375165Z [00:33:25] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7540.sql (195/975 20.00%) [OK]
+2026-12-10T15:33:25.9037917Z [00:33:25] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7612.sql (196/975 20.10%) [OK]
+2026-12-10T15:33:25.9174036Z [00:33:25] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7830.sql (197/975 20.21%) [OK]
+2026-12-10T15:33:25.9471834Z [00:33:25] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7845.sql (198/975 20.31%) [OK]
+2026-12-10T15:33:26.2385760Z [00:33:25] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7846.sql (199/975 20.41%) [OK]
+2026-12-10T15:33:26.2519130Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7863.sql (200/975 20.51%) [OK]
+2026-12-10T15:33:26.2725304Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/7904.sql (201/975 20.62%) [OK]
+2026-12-10T15:33:26.3951260Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/add_months.sql (202/975 20.72%) [OK]
+2026-12-10T15:33:26.4001697Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/agg1.sql (203/975 20.82%) [OK]
+2026-12-10T15:33:26.4054517Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/agg2.sql (204/975 20.92%) [OK]
+2026-12-10T15:33:26.4103572Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/agg3.sql (205/975 21.03%) [OK]
+2026-12-10T15:33:26.4153248Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/agg4.sql (206/975 21.13%) [OK]
+2026-12-10T15:33:26.4197762Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/agg5.sql (207/975 21.23%) [OK]
+2026-12-10T15:33:26.4237610Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/agg6.sql (208/975 21.33%) [OK]
+2026-12-10T15:33:26.4296108Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/agg7.sql (209/975 21.44%) [OK]
+2026-12-10T15:33:26.4351937Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/agg8.sql (210/975 21.54%) [OK]
+2026-12-10T15:33:26.4408142Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/agg9.sql (211/975 21.64%) [OK]
+2026-12-10T15:33:26.4527654Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/alter1.sql (212/975 21.74%) [OK]
+2026-12-10T15:33:26.4713775Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/alter3.sql (213/975 21.85%) [OK]
+2026-12-10T15:33:26.4740635Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/alter4.sql (214/975 21.95%) [OK]
+2026-12-10T15:33:26.4863557Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/altrdrop.sql (215/975 22.05%) [OK]
+2026-12-10T15:33:26.5001822Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/batuniq.sql (216/975 22.15%) [OK]
+2026-12-10T15:33:26.5177826Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/between.sql (217/975 22.26%) [OK]
+2026-12-10T15:33:26.5383111Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/between1.sql (218/975 22.36%) [OK]
+2026-12-10T15:33:26.6501750Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/big_bstr.sql (219/975 22.46%) [OK]
+2026-12-10T15:33:26.6842737Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/big_str.sql (220/975 22.56%) [OK]
+2026-12-10T15:33:26.7796257Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/case_op.sql (221/975 22.67%) [OK]
+2026-12-10T15:33:26.7882754Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cast1.sql (222/975 22.77%) [OK]
+2026-12-10T15:33:27.0185312Z [00:33:26] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cast2.sql (223/975 22.87%) [OK]
+2026-12-10T15:33:27.0297285Z [00:33:27] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cast_op.sql (224/975 22.97%) [OK]
+2026-12-10T15:33:27.3015327Z [00:33:27] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cat1.sql (225/975 23.08%) [OK]
+2026-12-10T15:33:27.3627818Z [00:33:27] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cat10.sql (226/975 23.18%) [OK]
+2026-12-10T15:33:27.8398678Z [00:33:27] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cat11.sql (227/975 23.28%) [OK]
+2026-12-10T15:33:27.9988916Z [00:33:27] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cat12.sql (228/975 23.38%) [OK]
+2026-12-10T15:33:28.0300292Z [00:33:27] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cat13.sql (229/975 23.49%) [OK]
+2026-12-10T15:33:28.0975639Z [00:33:28] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cat13_1.sql (230/975 23.59%) [OK]
+2026-12-10T15:33:28.2149914Z [00:33:28] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cat14.sql (231/975 23.69%) [OK]
+2026-12-10T15:33:28.3954902Z [00:33:28] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cat2.sql (232/975 23.79%) [OK]
+2026-12-10T15:33:28.4511531Z [00:33:28] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cat3.sql (233/975 23.90%) [OK]
+2026-12-10T15:33:28.7032741Z [00:33:28] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cat4.sql (234/975 24.00%) [OK]
+2026-12-10T15:33:28.8371882Z [00:33:28] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cat5.sql (235/975 24.10%) [OK]
+2026-12-10T15:33:29.0017093Z [00:33:28] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cat6.sql (236/975 24.21%) [OK]
+2026-12-10T15:33:29.0745317Z [00:33:29] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cat7.sql (237/975 24.31%) [OK]
+2026-12-10T15:33:29.1321785Z [00:33:29] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cat8.sql (238/975 24.41%) [OK]
+2026-12-10T15:33:29.2477956Z [00:33:29] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cat9.sql (239/975 24.51%) [OK]
+2026-12-10T15:33:29.2639945Z [00:33:29] Testing /home/cubrid-testcases/medium/_02_xtests/cases/char_idx.sql (240/975 24.62%) [OK]
+2026-12-10T15:33:29.2721077Z [00:33:29] Testing /home/cubrid-testcases/medium/_02_xtests/cases/check10.sql (241/975 24.72%) [OK]
+2026-12-10T15:33:29.2807404Z [00:33:29] Testing /home/cubrid-testcases/medium/_02_xtests/cases/check14.sql (242/975 24.82%) [OK]
+2026-12-10T15:33:29.2898875Z [00:33:29] Testing /home/cubrid-testcases/medium/_02_xtests/cases/check19.sql (243/975 24.92%) [OK]
+2026-12-10T15:33:29.2992451Z [00:33:29] Testing /home/cubrid-testcases/medium/_02_xtests/cases/clspath.sql (244/975 25.03%) [OK]
+2026-12-10T15:33:29.3144358Z [00:33:29] Testing /home/cubrid-testcases/medium/_02_xtests/cases/coerce1.sql (245/975 25.13%) [OK]
+2026-12-10T15:33:30.4025367Z [00:33:29] Testing /home/cubrid-testcases/medium/_02_xtests/cases/const.sql (246/975 25.23%) [OK]
+2026-12-10T15:33:30.4239634Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/const2.sql (247/975 25.33%) [OK]
+2026-12-10T15:33:30.5015532Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/constb.sql (248/975 25.44%) [OK]
+2026-12-10T15:33:30.5099290Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/constr1.sql (249/975 25.54%) [OK]
+2026-12-10T15:33:30.5270945Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/countrew.sql (250/975 25.64%) [OK]
+2026-12-10T15:33:30.5322822Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cpred1.sql (251/975 25.74%) [OK]
+2026-12-10T15:33:30.5371351Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cpred2.sql (252/975 25.85%) [OK]
+2026-12-10T15:33:30.5414719Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cpred3.sql (253/975 25.95%) [OK]
+2026-12-10T15:33:30.5461263Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/cpred4.sql (254/975 26.05%) [OK]
+2026-12-10T15:33:30.5569712Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/datestr1.sql (255/975 26.15%) [OK]
+2026-12-10T15:33:30.5717131Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/default.sql (256/975 26.26%) [OK]
+2026-12-10T15:33:30.5796541Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/del1.sql (257/975 26.36%) [OK]
+2026-12-10T15:33:30.5872603Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/del10.sql (258/975 26.46%) [OK]
+2026-12-10T15:33:30.5939288Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/del11.sql (259/975 26.56%) [OK]
+2026-12-10T15:33:30.6011206Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/del12.sql (260/975 26.67%) [OK]
+2026-12-10T15:33:30.6078776Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/del2.sql (261/975 26.77%) [OK]
+2026-12-10T15:33:30.6124409Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/del3.sql (262/975 26.87%) [OK]
+2026-12-10T15:33:30.6177510Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/del4.sql (263/975 26.97%) [OK]
+2026-12-10T15:33:30.6249387Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/del5.sql (264/975 27.08%) [OK]
+2026-12-10T15:33:30.6313997Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/del6.sql (265/975 27.18%) [OK]
+2026-12-10T15:33:30.6371765Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/del7.sql (266/975 27.28%) [OK]
+2026-12-10T15:33:30.6459950Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/del8.sql (267/975 27.38%) [OK]
+2026-12-10T15:33:30.6560982Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/del9.sql (268/975 27.49%) [OK]
+2026-12-10T15:33:30.6601042Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/del_mon.sql (269/975 27.59%) [OK]
+2026-12-10T15:33:30.6704850Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/der2.sql (270/975 27.69%) [OK]
+2026-12-10T15:33:30.6814222Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/derived1.sql (271/975 27.79%) [OK]
+2026-12-10T15:33:30.6865924Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/derived2.sql (272/975 27.90%) [OK]
+2026-12-10T15:33:30.8761754Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/distinct.sql (273/975 28.00%) [OK]
+2026-12-10T15:33:30.9073023Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/dotstar.sql (274/975 28.10%) [OK]
+2026-12-10T15:33:30.9219801Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/dropcase.sql (275/975 28.21%) [OK]
+2026-12-10T15:33:30.9337118Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/ev_some.sql (276/975 28.31%) [OK]
+2026-12-10T15:33:30.9493897Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/excview.sql (277/975 28.41%) [OK]
+2026-12-10T15:33:31.0562055Z [00:33:30] Testing /home/cubrid-testcases/medium/_02_xtests/cases/extr_op.sql (278/975 28.51%) [OK]
+2026-12-10T15:33:31.0595296Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/finduser.sql (279/975 28.62%) [OK]
+2026-12-10T15:33:31.0677630Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/float32.sql (280/975 28.72%) [OK]
+2026-12-10T15:33:31.1266299Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/funion3.sql (281/975 28.82%) [OK]
+2026-12-10T15:33:31.2077979Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/funion4.sql (282/975 28.92%) [OK]
+2026-12-10T15:33:31.2148206Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group1.sql (283/975 29.03%) [OK]
+2026-12-10T15:33:31.2194444Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group10.sql (284/975 29.13%) [OK]
+2026-12-10T15:33:31.2243028Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group11.sql (285/975 29.23%) [OK]
+2026-12-10T15:33:31.2291759Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group12.sql (286/975 29.33%) [OK]
+2026-12-10T15:33:31.2349418Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group13.sql (287/975 29.44%) [OK]
+2026-12-10T15:33:31.2402544Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group14.sql (288/975 29.54%) [OK]
+2026-12-10T15:33:31.2456795Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group15.sql (289/975 29.64%) [OK]
+2026-12-10T15:33:31.2507404Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group16.sql (290/975 29.74%) [OK]
+2026-12-10T15:33:31.2550470Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group17.sql (291/975 29.85%) [OK]
+2026-12-10T15:33:31.2590115Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group18.sql (292/975 29.95%) [OK]
+2026-12-10T15:33:31.2623967Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group19.sql (293/975 30.05%) [OK]
+2026-12-10T15:33:31.2673530Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group2.sql (294/975 30.15%) [OK]
+2026-12-10T15:33:31.2718383Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group3.sql (295/975 30.26%) [OK]
+2026-12-10T15:33:31.2774827Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group4.sql (296/975 30.36%) [OK]
+2026-12-10T15:33:31.2826059Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group5.sql (297/975 30.46%) [OK]
+2026-12-10T15:33:31.2899613Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group6.sql (298/975 30.56%) [OK]
+2026-12-10T15:33:31.2964879Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group7.sql (299/975 30.67%) [OK]
+2026-12-10T15:33:31.3013413Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group8.sql (300/975 30.77%) [OK]
+2026-12-10T15:33:31.3061538Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/group9.sql (301/975 30.87%) [OK]
+2026-12-10T15:33:31.3118833Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/groupby_num.sql (302/975 30.97%) [OK]
+2026-12-10T15:33:33.6291982Z [00:33:31] Testing /home/cubrid-testcases/medium/_02_xtests/cases/heavy_outerjoin.sql (303/975 31.08%) [OK]
+2026-12-10T15:33:33.6616462Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/host_der.sql (304/975 31.18%) [OK]
+2026-12-10T15:33:33.7044633Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/idxjoin.sql (305/975 31.28%) [OK]
+2026-12-10T15:33:33.7277041Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/idxjoin2.sql (306/975 31.38%) [OK]
+2026-12-10T15:33:33.7477677Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/in_pred.sql (307/975 31.49%) [OK]
+2026-12-10T15:33:33.7783010Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/index.sql (308/975 31.59%) [OK]
+2026-12-10T15:33:33.7952086Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/index1.sql (309/975 31.69%) [OK]
+2026-12-10T15:33:33.8300934Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/index_join_order.sql (310/975 31.79%) [OK]
+2026-12-10T15:33:33.8994476Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/index_join_order2.sql (311/975 31.90%) [OK]
+2026-12-10T15:33:33.9055671Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/insdef1.sql (312/975 32.00%) [OK]
+2026-12-10T15:33:33.9125089Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/insert10.sql (313/975 32.10%) [OK]
+2026-12-10T15:33:33.9186394Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/insert11.sql (314/975 32.21%) [OK]
+2026-12-10T15:33:33.9285565Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/insert12.sql (315/975 32.31%) [OK]
+2026-12-10T15:33:33.9346939Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/insert13.sql (316/975 32.41%) [OK]
+2026-12-10T15:33:33.9396572Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/insert14.sql (317/975 32.51%) [OK]
+2026-12-10T15:33:33.9446249Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/insert15.sql (318/975 32.62%) [OK]
+2026-12-10T15:33:33.9496832Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/insert16.sql (319/975 32.72%) [OK]
+2026-12-10T15:33:33.9600110Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/insert17.sql (320/975 32.82%) [OK]
+2026-12-10T15:33:34.2800233Z [00:33:33] Testing /home/cubrid-testcases/medium/_02_xtests/cases/insert18.sql (321/975 32.92%) [OK]
+2026-12-10T15:33:34.2864568Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/inserts1.sql (322/975 33.03%) [OK]
+2026-12-10T15:33:34.2921878Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/inserts2.sql (323/975 33.13%) [OK]
+2026-12-10T15:33:34.2960946Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/inserts3.sql (324/975 33.23%) [OK]
+2026-12-10T15:33:34.3006827Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/inserts4.sql (325/975 33.33%) [OK]
+2026-12-10T15:33:34.3063611Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/inserts5.sql (326/975 33.44%) [OK]
+2026-12-10T15:33:34.3105801Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/inserts6.sql (327/975 33.54%) [OK]
+2026-12-10T15:33:34.3139884Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/inserts7.sql (328/975 33.64%) [OK]
+2026-12-10T15:33:34.3190773Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/inserts8.sql (329/975 33.74%) [OK]
+2026-12-10T15:33:34.3239062Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/inserts9.sql (330/975 33.85%) [OK]
+2026-12-10T15:33:34.3362370Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/insnotn1.sql (331/975 33.95%) [OK]
+2026-12-10T15:33:34.5191327Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/instnum.sql (332/975 34.05%) [OK]
+2026-12-10T15:33:34.5284823Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/instnum2.sql (333/975 34.15%) [OK]
+2026-12-10T15:33:34.5368412Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/internat.sql (334/975 34.26%) [OK]
+2026-12-10T15:33:34.5393878Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/isol1.sql (335/975 34.36%) [OK]
+2026-12-10T15:33:34.5733526Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/join_test_script.sql (336/975 34.46%) [OK]
+2026-12-10T15:33:34.5780370Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/joins1.sql (337/975 34.56%) [OK]
+2026-12-10T15:33:34.5924583Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/joins10.sql (338/975 34.67%) [OK]
+2026-12-10T15:33:34.6077930Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/joins12.sql (339/975 34.77%) [OK]
+2026-12-10T15:33:34.6131695Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/joins2.sql (340/975 34.87%) [OK]
+2026-12-10T15:33:34.6181228Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/joins3.sql (341/975 34.97%) [OK]
+2026-12-10T15:33:34.6242817Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/joins4.sql (342/975 35.08%) [OK]
+2026-12-10T15:33:34.6296683Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/joins6.sql (343/975 35.18%) [OK]
+2026-12-10T15:33:34.6366445Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/joins7.sql (344/975 35.28%) [OK]
+2026-12-10T15:33:34.6450271Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/joins8.sql (345/975 35.38%) [OK]
+2026-12-10T15:33:34.6680722Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/joins9.sql (346/975 35.49%) [OK]
+2026-12-10T15:33:34.6789772Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/key_filter.sql (347/975 35.59%) [OK]
+2026-12-10T15:33:34.7632982Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/key_filter_overflow.sql (348/975 35.69%) [OK]
+2026-12-10T15:33:34.7811616Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/largenum.sql (349/975 35.79%) [OK]
+2026-12-10T15:33:34.8328379Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/last_day.sql (350/975 35.90%) [OK]
+2026-12-10T15:33:34.8443212Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/like1.sql (351/975 36.00%) [OK]
+2026-12-10T15:33:34.8527067Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/like_whole.sql (352/975 36.10%) [OK]
+2026-12-10T15:33:34.8608237Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/list.sql (353/975 36.21%) [OK]
+2026-12-10T15:33:34.8651259Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/login1.sql (354/975 36.31%) [OK]
+2026-12-10T15:33:34.9539776Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/lpad.sql (355/975 36.41%) [OK]
+2026-12-10T15:33:35.0432187Z [00:33:34] Testing /home/cubrid-testcases/medium/_02_xtests/cases/ltrim.sql (356/975 36.51%) [OK]
+2026-12-10T15:33:35.0541149Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/many_or.sql (357/975 36.62%) [OK]
+2026-12-10T15:33:35.0713646Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/max_rew.sql (358/975 36.72%) [OK]
+2026-12-10T15:33:35.0808033Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/maxtime.sql (359/975 36.82%) [OK]
+2026-12-10T15:33:35.1512715Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/merge1.sql (360/975 36.92%) [OK]
+2026-12-10T15:33:35.1559928Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/messeq.sql (361/975 37.03%) [OK]
+2026-12-10T15:33:35.1735920Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/mindex_null.sql (362/975 37.13%) [OK]
+2026-12-10T15:33:35.1905728Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/mindex_partial.sql (363/975 37.23%) [OK]
+2026-12-10T15:33:35.2124104Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/mix2.sql (364/975 37.33%) [OK]
+2026-12-10T15:33:35.2491242Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/months_between.sql (365/975 37.44%) [OK]
+2026-12-10T15:33:35.2556134Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/mset1.sql (366/975 37.54%) [OK]
+2026-12-10T15:33:35.2587572Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/na_test.sql (367/975 37.64%) [OK]
+2026-12-10T15:33:35.2672843Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/nameres1.sql (368/975 37.74%) [OK]
+2026-12-10T15:33:35.2726869Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/nameres2.sql (369/975 37.85%) [OK]
+2026-12-10T15:33:35.2892206Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/nameres3.sql (370/975 37.95%) [OK]
+2026-12-10T15:33:35.2964863Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/nameres4.sql (371/975 38.05%) [OK]
+2026-12-10T15:33:35.3019973Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/negate.sql (372/975 38.15%) [OK]
+2026-12-10T15:33:35.3091730Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/nest_set.sql (373/975 38.26%) [OK]
+2026-12-10T15:33:35.3603579Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/nested1.sql (374/975 38.36%) [OK]
+2026-12-10T15:33:35.3745365Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/nfixscn.sql (375/975 38.46%) [OK]
+2026-12-10T15:33:35.4002838Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/nodetitle.sql (376/975 38.56%) [OK]
+2026-12-10T15:33:35.4189444Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/nullpath.sql (377/975 38.67%) [OK]
+2026-12-10T15:33:35.4362490Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/num_minmax.sql (378/975 38.77%) [NOK]
+2026-12-10T15:33:35.4512147Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/numops.sql (379/975 38.87%) [OK]
+2026-12-10T15:33:35.4631867Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/nxtscan1.sql (380/975 38.97%) [OK]
+2026-12-10T15:33:35.4712752Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/obunique.sql (381/975 39.08%) [OK]
+2026-12-10T15:33:35.4790221Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/opt1.sql (382/975 39.18%) [OK]
+2026-12-10T15:33:35.4946469Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/opt_dt.sql (383/975 39.28%) [OK]
+2026-12-10T15:33:35.5056417Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/opt_in.sql (384/975 39.38%) [OK]
+2026-12-10T15:33:35.5127477Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/order1.sql (385/975 39.49%) [OK]
+2026-12-10T15:33:35.5174033Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/order10.sql (386/975 39.59%) [OK]
+2026-12-10T15:33:35.5217733Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/order11.sql (387/975 39.69%) [OK]
+2026-12-10T15:33:35.5244698Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/order12.sql (388/975 39.79%) [OK]
+2026-12-10T15:33:35.5291680Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/order13.sql (389/975 39.90%) [OK]
+2026-12-10T15:33:35.5368746Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/order2.sql (390/975 40.00%) [OK]
+2026-12-10T15:33:35.5433209Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/order3.sql (391/975 40.10%) [OK]
+2026-12-10T15:33:35.5474559Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/order4.sql (392/975 40.21%) [OK]
+2026-12-10T15:33:35.5560076Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/order5.sql (393/975 40.31%) [OK]
+2026-12-10T15:33:35.5613782Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/order6.sql (394/975 40.41%) [OK]
+2026-12-10T15:33:35.5660404Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/order7.sql (395/975 40.51%) [OK]
+2026-12-10T15:33:35.5708595Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/order8.sql (396/975 40.62%) [OK]
+2026-12-10T15:33:35.5750072Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/order9.sql (397/975 40.72%) [OK]
+2026-12-10T15:33:35.5813291Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/orderby_num.sql (398/975 40.82%) [OK]
+2026-12-10T15:33:35.6530919Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/outer_inner.sql (399/975 40.92%) [OK]
+2026-12-10T15:33:35.7544483Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/outerjoin1.sql (400/975 41.03%) [OK]
+2026-12-10T15:33:35.8595401Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/outerjoin2.sql (401/975 41.13%) [OK]
+2026-12-10T15:33:35.8742088Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/parsenum.sql (402/975 41.23%) [OK]
+2026-12-10T15:33:35.8821471Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/pathder.sql (403/975 41.33%) [OK]
+2026-12-10T15:33:35.9048034Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/pr3159.sql (404/975 41.44%) [OK]
+2026-12-10T15:33:35.9143400Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/pr3637.sql (405/975 41.54%) [OK]
+2026-12-10T15:33:35.9198443Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/pr5256.sql (406/975 41.64%) [OK]
+2026-12-10T15:33:35.9238727Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/pred1.sql (407/975 41.74%) [OK]
+2026-12-10T15:33:35.9293021Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/pred2.sql (408/975 41.85%) [OK]
+2026-12-10T15:33:35.9331695Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/pred3.sql (409/975 41.95%) [OK]
+2026-12-10T15:33:35.9394784Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/pred4.sql (410/975 42.05%) [OK]
+2026-12-10T15:33:35.9432839Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/pred5.sql (411/975 42.15%) [OK]
+2026-12-10T15:33:35.9467379Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/pred6.sql (412/975 42.26%) [OK]
+2026-12-10T15:33:35.9506602Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/pred7.sql (413/975 42.36%) [OK]
+2026-12-10T15:33:35.9550138Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/pred8.sql (414/975 42.46%) [OK]
+2026-12-10T15:33:35.9597567Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/pred9.sql (415/975 42.56%) [OK]
+2026-12-10T15:33:35.9855876Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/prefix.sql (416/975 42.67%) [OK]
+2026-12-10T15:33:35.9940054Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/primarykey.sql (417/975 42.77%) [OK]
+2026-12-10T15:33:35.9971545Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/quant1.sql (418/975 42.87%) [OK]
+2026-12-10T15:33:36.0035402Z [00:33:35] Testing /home/cubrid-testcases/medium/_02_xtests/cases/quant2.sql (419/975 42.97%) [OK]
+2026-12-10T15:33:36.0085315Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/quant3.sql (420/975 43.08%) [OK]
+2026-12-10T15:33:36.0135988Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/quant4.sql (421/975 43.18%) [OK]
+2026-12-10T15:33:36.1619643Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/replace.sql (422/975 43.28%) [OK]
+2026-12-10T15:33:36.1964222Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/rownum.sql (423/975 43.38%) [OK]
+2026-12-10T15:33:36.2057973Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/rownum_subquery.sql (424/975 43.49%) [OK]
+2026-12-10T15:33:36.3205179Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/rpad.sql (425/975 43.59%) [OK]
+2026-12-10T15:33:36.4078477Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/rtrim.sql (426/975 43.69%) [OK]
+2026-12-10T15:33:36.4267356Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/savepts1.sql (427/975 43.79%) [OK]
+2026-12-10T15:33:36.4568816Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/scnbtree.sql (428/975 43.90%) [OK]
+2026-12-10T15:33:36.4707589Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/seq1.sql (429/975 44.00%) [OK]
+2026-12-10T15:33:36.4916734Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/seq2.sql (430/975 44.10%) [OK]
+2026-12-10T15:33:36.5007266Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/seq3.sql (431/975 44.21%) [OK]
+2026-12-10T15:33:36.5288786Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/seq4.sql (432/975 44.31%) [OK]
+2026-12-10T15:33:36.5390140Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/seqstr.sql (433/975 44.41%) [OK]
+2026-12-10T15:33:36.5456471Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/set1.sql (434/975 44.51%) [OK]
+2026-12-10T15:33:36.5723861Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/set2.sql (435/975 44.62%) [OK]
+2026-12-10T15:33:36.5828340Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/set3.sql (436/975 44.72%) [OK]
+2026-12-10T15:33:36.5917657Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/set4.sql (437/975 44.82%) [OK]
+2026-12-10T15:33:36.5960241Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/setcast1.sql (438/975 44.92%) [OK]
+2026-12-10T15:33:36.6345769Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/setjn1.sql (439/975 45.03%) [OK]
+2026-12-10T15:33:36.6417231Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/setops1.sql (440/975 45.13%) [OK]
+2026-12-10T15:33:36.6499594Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/setops2.sql (441/975 45.23%) [OK]
+2026-12-10T15:33:36.6552887Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/setops3.sql (442/975 45.33%) [OK]
+2026-12-10T15:33:36.6721378Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/setops4.sql (443/975 45.44%) [OK]
+2026-12-10T15:33:36.6956834Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/setops5.sql (444/975 45.54%) [OK]
+2026-12-10T15:33:36.7197227Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/setops6.sql (445/975 45.64%) [OK]
+2026-12-10T15:33:36.7446043Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/setops7.sql (446/975 45.74%) [OK]
+2026-12-10T15:33:36.7705271Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/setops8.sql (447/975 45.85%) [OK]
+2026-12-10T15:33:36.7799110Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/settyp3.sql (448/975 45.95%) [OK]
+2026-12-10T15:33:36.8203024Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/sort.sql (449/975 46.05%) [OK]
+2026-12-10T15:33:36.9771165Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/sort_test_script.sql (450/975 46.15%) [OK]
+2026-12-10T15:33:36.9818288Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred1.sql (451/975 46.26%) [OK]
+2026-12-10T15:33:37.0002149Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred10.sql (452/975 46.36%) [OK]
+2026-12-10T15:33:37.0055175Z [00:33:36] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred11.sql (453/975 46.46%) [OK]
+2026-12-10T15:33:37.0108538Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred12.sql (454/975 46.56%) [OK]
+2026-12-10T15:33:37.0145709Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred13.sql (455/975 46.67%) [OK]
+2026-12-10T15:33:37.0336211Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred14.sql (456/975 46.77%) [OK]
+2026-12-10T15:33:37.0537739Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred15.sql (457/975 46.87%) [OK]
+2026-12-10T15:33:37.0615647Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred16.sql (458/975 46.97%) [OK]
+2026-12-10T15:33:37.0660288Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred17.sql (459/975 47.08%) [OK]
+2026-12-10T15:33:37.0813062Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred18.sql (460/975 47.18%) [OK]
+2026-12-10T15:33:37.0982701Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred19.sql (461/975 47.28%) [OK]
+2026-12-10T15:33:37.1019072Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred2.sql (462/975 47.38%) [OK]
+2026-12-10T15:33:37.1054174Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred3.sql (463/975 47.49%) [OK]
+2026-12-10T15:33:37.1079343Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred4.sql (464/975 47.59%) [OK]
+2026-12-10T15:33:37.1116913Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred5.sql (465/975 47.69%) [OK]
+2026-12-10T15:33:37.1153656Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred6.sql (466/975 47.79%) [OK]
+2026-12-10T15:33:37.1193552Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred7.sql (467/975 47.90%) [OK]
+2026-12-10T15:33:37.1231691Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred8.sql (468/975 48.00%) [OK]
+2026-12-10T15:33:37.1409924Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/spred9.sql (469/975 48.10%) [OK]
+2026-12-10T15:33:37.1622274Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/str_func.sql (470/975 48.21%) [OK]
+2026-12-10T15:33:37.2373405Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/str_ops.sql (471/975 48.31%) [OK]
+2026-12-10T15:33:37.2457396Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/strlen.sql (472/975 48.41%) [OK]
+2026-12-10T15:33:37.2804884Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/sum_gby.sql (473/975 48.51%) [OK]
+2026-12-10T15:33:37.2992632Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_add_months_QA.sql (474/975 48.62%) [OK]
+2026-12-10T15:33:37.3194104Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_add_months_table.sql (475/975 48.72%) [OK]
+2026-12-10T15:33:37.3439529Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_last_day_QA.sql (476/975 48.82%) [OK]
+2026-12-10T15:33:37.3622297Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_last_day_table.sql (477/975 48.92%) [OK]
+2026-12-10T15:33:37.3965225Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_lpad_QA.sql (478/975 49.03%) [OK]
+2026-12-10T15:33:37.4335786Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_lpad_table.sql (479/975 49.13%) [OK]
+2026-12-10T15:33:37.4766982Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_ltrim_QA.sql (480/975 49.23%) [OK]
+2026-12-10T15:33:37.5022976Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_ltrim_table.sql (481/975 49.33%) [OK]
+2026-12-10T15:33:37.5424714Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_months_between_QA.sql (482/975 49.44%) [OK]
+2026-12-10T15:33:37.5632121Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_months_between_table.sql (483/975 49.54%) [OK]
+2026-12-10T15:33:37.5989761Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_replace_QA.sql (484/975 49.64%) [OK]
+2026-12-10T15:33:37.6346958Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_replace_table.sql (485/975 49.74%) [OK]
+2026-12-10T15:33:37.6709035Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_rpad_QA.sql (486/975 49.85%) [OK]
+2026-12-10T15:33:37.7063078Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_rpad_table.sql (487/975 49.95%) [OK]
+2026-12-10T15:33:37.7405640Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_rtrim_QA.sql (488/975 50.05%) [OK]
+2026-12-10T15:33:37.7639985Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_rtrim_table.sql (489/975 50.15%) [OK]
+2026-12-10T15:33:37.7793712Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_sys_date_time_timestamp_QA.sql (490/975 50.26%) [OK]
+2026-12-10T15:33:37.8095108Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_to_char_from_date_QA.sql (491/975 50.36%) [OK]
+2026-12-10T15:33:37.8304173Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_to_char_from_date_table.sql (492/975 50.46%) [OK]
+2026-12-10T15:33:38.4308396Z [00:33:37] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_to_char_from_number_QA_p1.sql (493/975 50.56%) [OK]
+2026-12-10T15:33:38.4547500Z [00:33:38] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_to_char_from_number_table.sql (494/975 50.67%) [OK]
+2026-12-10T15:33:38.4783833Z [00:33:38] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_to_date_table.sql (495/975 50.77%) [OK]
+2026-12-10T15:33:38.5137638Z [00:33:38] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_to_date_time_timestamp_QA.sql (496/975 50.87%) [OK]
+2026-12-10T15:33:38.7130934Z [00:33:38] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_to_number_QA.sql (497/975 50.97%) [NOK]
+2026-12-10T15:33:38.7332551Z [00:33:38] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_to_number_table.sql (498/975 51.08%) [OK]
+2026-12-10T15:33:38.7611352Z [00:33:38] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_to_time_table.sql (499/975 51.18%) [OK]
+2026-12-10T15:33:38.7847474Z [00:33:38] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_to_timestamp_table.sql (500/975 51.28%) [OK]
+2026-12-10T15:33:38.8012475Z [00:33:38] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_translate_QA.sql (501/975 51.38%) [OK]
+2026-12-10T15:33:38.8297866Z [00:33:38] Testing /home/cubrid-testcases/medium/_02_xtests/cases/test_translate_table.sql (502/975 51.49%) [OK]
+2026-12-10T15:33:38.8319013Z [00:33:38] Testing /home/cubrid-testcases/medium/_02_xtests/cases/timeout1.sql (503/975 51.59%) [OK]
+2026-12-10T15:33:38.8871278Z [00:33:38] Testing /home/cubrid-testcases/medium/_02_xtests/cases/to_char_date.sql (504/975 51.69%) [OK]
+2026-12-10T15:33:39.1419391Z [00:33:38] Testing /home/cubrid-testcases/medium/_02_xtests/cases/to_char_number.sql (505/975 51.79%) [OK]
+2026-12-10T15:33:39.1694032Z [00:33:39] Testing /home/cubrid-testcases/medium/_02_xtests/cases/to_char_order_by.sql (506/975 51.90%) [OK]
+2026-12-10T15:33:39.1910928Z [00:33:39] Testing /home/cubrid-testcases/medium/_02_xtests/cases/to_char_piece_p2.sql (507/975 52.00%) [OK]
+2026-12-10T15:33:39.1998030Z [00:33:39] Testing /home/cubrid-testcases/medium/_02_xtests/cases/to_char_sc.sql (508/975 52.10%) [OK]
+2026-12-10T15:33:39.2500988Z [00:33:39] Testing /home/cubrid-testcases/medium/_02_xtests/cases/to_date.sql (509/975 52.21%) [OK]
+2026-12-10T15:33:39.2599162Z [00:33:39] Testing /home/cubrid-testcases/medium/_02_xtests/cases/to_date_order_by.sql (510/975 52.31%) [OK]
+2026-12-10T15:33:39.2702965Z [00:33:39] Testing /home/cubrid-testcases/medium/_02_xtests/cases/to_number_order_by.sql (511/975 52.41%) [OK]
+2026-12-10T15:33:40.8168637Z [00:33:39] Testing /home/cubrid-testcases/medium/_02_xtests/cases/to_number_p1.sql (512/975 52.51%) [OK]
+2026-12-10T15:33:40.8779356Z [00:33:40] Testing /home/cubrid-testcases/medium/_02_xtests/cases/to_time.sql (513/975 52.62%) [OK]
+2026-12-10T15:33:40.8898846Z [00:33:40] Testing /home/cubrid-testcases/medium/_02_xtests/cases/to_time_order_by.sql (514/975 52.72%) [OK]
+2026-12-10T15:33:40.9371626Z [00:33:40] Testing /home/cubrid-testcases/medium/_02_xtests/cases/to_timestamp.sql (515/975 52.82%) [OK]
+2026-12-10T15:33:40.9458462Z [00:33:40] Testing /home/cubrid-testcases/medium/_02_xtests/cases/to_timestamp_order_by.sql (516/975 52.92%) [OK]
+2026-12-10T15:33:41.0219434Z [00:33:40] Testing /home/cubrid-testcases/medium/_02_xtests/cases/translate.sql (517/975 53.03%) [OK]
+2026-12-10T15:33:41.0341866Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/trgview.sql (518/975 53.13%) [OK]
+2026-12-10T15:33:41.0460765Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/trigger_tochar.sql (519/975 53.23%) [OK]
+2026-12-10T15:33:41.0487635Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/trimtype.sql (520/975 53.33%) [OK]
+2026-12-10T15:33:41.0720123Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/udi_view.sql (521/975 53.44%) [OK]
+2026-12-10T15:33:41.0854371Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/unindex.sql (522/975 53.54%) [OK]
+2026-12-10T15:33:41.0940943Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/union1.sql (523/975 53.64%) [OK]
+2026-12-10T15:33:41.1101294Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/union_derived.sql (524/975 53.74%) [OK]
+2026-12-10T15:33:41.1133395Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/union_orderby.sql (525/975 53.85%) [OK]
+2026-12-10T15:33:41.1213172Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/unique1.sql (526/975 53.95%) [OK]
+2026-12-10T15:33:41.1823063Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/unique2.sql (527/975 54.05%) [OK]
+2026-12-10T15:33:41.1974446Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/unique3.sql (528/975 54.15%) [OK]
+2026-12-10T15:33:41.2208509Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/unique4.sql (529/975 54.26%) [OK]
+2026-12-10T15:33:41.2303562Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/upchk10.sql (530/975 54.36%) [OK]
+2026-12-10T15:33:41.2398376Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/upchk14.sql (531/975 54.46%) [OK]
+2026-12-10T15:33:41.2463363Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/updat1.sql (532/975 54.56%) [OK]
+2026-12-10T15:33:41.2522251Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/updat10.sql (533/975 54.67%) [OK]
+2026-12-10T15:33:41.2574425Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/updat11.sql (534/975 54.77%) [OK]
+2026-12-10T15:33:41.2634156Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/updat12.sql (535/975 54.87%) [OK]
+2026-12-10T15:33:41.2687159Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/updat13.sql (536/975 54.97%) [OK]
+2026-12-10T15:33:41.2735613Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/updat14.sql (537/975 55.08%) [OK]
+2026-12-10T15:33:41.2803895Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/updat2.sql (538/975 55.18%) [OK]
+2026-12-10T15:33:41.2857750Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/updat3.sql (539/975 55.28%) [OK]
+2026-12-10T15:33:41.2895089Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/updat4.sql (540/975 55.38%) [OK]
+2026-12-10T15:33:41.2951657Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/updat5.sql (541/975 55.49%) [OK]
+2026-12-10T15:33:41.2991077Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/updat6.sql (542/975 55.59%) [OK]
+2026-12-10T15:33:41.3038185Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/updat7.sql (543/975 55.69%) [OK]
+2026-12-10T15:33:41.3087361Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/updat8.sql (544/975 55.79%) [OK]
+2026-12-10T15:33:41.3131369Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/updat9.sql (545/975 55.90%) [OK]
+2026-12-10T15:33:41.3162214Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/uppaths.sql (546/975 56.00%) [OK]
+2026-12-10T15:33:41.3214547Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/user_cycle.sql (547/975 56.10%) [OK]
+2026-12-10T15:33:41.3689958Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/usingidx1.sql (548/975 56.21%) [OK]
+2026-12-10T15:33:41.4736669Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/usingidx2.sql (549/975 56.31%) [OK]
+2026-12-10T15:33:41.4842947Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/view3.sql (550/975 56.41%) [OK]
+2026-12-10T15:33:41.4945454Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/view_union_type.sql (551/975 56.51%) [OK]
+2026-12-10T15:33:41.5071790Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/viewauth.sql (552/975 56.62%) [OK]
+2026-12-10T15:33:41.5433032Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/viewauth_1.sql (553/975 56.72%) [OK]
+2026-12-10T15:33:41.5828832Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/viewder.sql (554/975 56.82%) [OK]
+2026-12-10T15:33:41.6100237Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/vobj_obj.sql (555/975 56.92%) [OK]
+2026-12-10T15:33:41.6470455Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/vselctor.sql (556/975 57.03%) [OK]
+2026-12-10T15:33:42.2322503Z [00:33:41] Testing /home/cubrid-testcases/medium/_02_xtests/cases/xmother.sql (557/975 57.13%) [OK]
+2026-12-10T15:33:42.2506148Z [00:33:42] Testing /home/cubrid-testcases/medium/_02_xtests/cases/xseq.sql (558/975 57.23%) [OK]
+2026-12-10T15:33:42.2669353Z [00:33:42] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/4749.sql (559/975 57.33%) [OK]
+2026-12-10T15:33:42.8132555Z [00:33:42] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/allindex.sql (560/975 57.44%) [OK]
+2026-12-10T15:33:43.9361745Z [00:33:42] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/bigindex.sql (561/975 57.54%) [OK]
+2026-12-10T15:33:45.0978052Z [00:33:43] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/bigndxst.sql (562/975 57.64%) [OK]
+2026-12-10T15:33:47.9147387Z [00:33:45] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/bigndxun.sql (563/975 57.74%) [OK]
+2026-12-10T15:33:47.9755974Z [00:33:47] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/c2000nx.sql (564/975 57.85%) [OK]
+2026-12-10T15:33:48.0568647Z [00:33:47] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/c2000nxl.sql (565/975 57.95%) [OK]
+2026-12-10T15:33:48.3839567Z [00:33:48] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/colpsnx.sql (566/975 58.05%) [OK]
+2026-12-10T15:33:48.6911713Z [00:33:48] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/colpsnxl.sql (567/975 58.15%) [OK]
+2026-12-10T15:33:48.8151704Z [00:33:48] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/grp_idx.sql (568/975 58.26%) [OK]
+2026-12-10T15:33:49.3133877Z [00:33:48] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/int_idx.sql (569/975 58.36%) [OK]
+2026-12-10T15:33:49.7849861Z [00:33:49] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/int_idxl.sql (570/975 58.46%) [OK]
+2026-12-10T15:33:50.1163550Z [00:33:49] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/manyknx.sql (571/975 58.56%) [OK]
+2026-12-10T15:33:50.3908744Z [00:33:50] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/manyknxl.sql (572/975 58.67%) [OK]
+2026-12-10T15:33:50.7670103Z [00:33:50] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/num_idx.sql (573/975 58.77%) [OK]
+2026-12-10T15:33:51.1424584Z [00:33:50] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/num_idxl.sql (574/975 58.87%) [OK]
+2026-12-10T15:33:51.1709500Z [00:33:51] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/t_schema.sql (575/975 58.97%) [OK]
+2026-12-10T15:33:51.5817257Z [00:33:51] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/vcharnx.sql (576/975 59.08%) [OK]
+2026-12-10T15:33:51.9844341Z [00:33:51] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/vcharnxl.sql (577/975 59.18%) [OK]
+2026-12-10T15:33:51.9899842Z [00:33:51] Testing /home/cubrid-testcases/medium/_03_full_mdb/cases/zzzgrant.sql (578/975 59.28%) [OK]
+2026-12-10T15:33:52.0056124Z [00:33:51] Testing /home/cubrid-testcases/medium/_04_full/cases/6165b.sql (579/975 59.38%) [OK]
+2026-12-10T15:33:52.0298906Z [00:33:52] Testing /home/cubrid-testcases/medium/_04_full/cases/6165c.sql (580/975 59.49%) [OK]
+2026-12-10T15:33:52.1454116Z [00:33:52] Testing /home/cubrid-testcases/medium/_04_full/cases/6165d.sql (581/975 59.59%) [OK]
+2026-12-10T15:33:52.1587548Z [00:33:52] Testing /home/cubrid-testcases/medium/_04_full/cases/6165e.sql (582/975 59.69%) [OK]
+2026-12-10T15:33:53.1424731Z [00:33:52] Testing /home/cubrid-testcases/medium/_04_full/cases/6682a.sql (583/975 59.79%) [OK]
+2026-12-10T15:33:54.5993716Z [00:33:53] Testing /home/cubrid-testcases/medium/_04_full/cases/6682b.sql (584/975 59.90%) [OK]
+2026-12-10T15:33:55.3062659Z [00:33:54] Testing /home/cubrid-testcases/medium/_04_full/cases/6682c.sql (585/975 60.00%) [OK]
+2026-12-10T15:33:57.1166972Z [00:33:55] Testing /home/cubrid-testcases/medium/_04_full/cases/7015.sql (586/975 60.10%) [OK]
+2026-12-10T15:33:57.1180647Z [00:33:57] Testing /home/cubrid-testcases/medium/_04_full/cases/merges.sql (587/975 60.21%) [OK]
+2026-12-10T15:33:58.3122600Z [00:33:57] Testing /home/cubrid-testcases/medium/_04_full/cases/reps.sql (588/975 60.31%) [OK]
+2026-12-10T15:33:58.3141340Z [00:33:58] Testing /home/cubrid-testcases/medium/_04_full/cases/server-concurrent-sortmerge.sql (589/975 60.41%) [OK]
+2026-12-10T15:33:58.3175611Z [00:33:58] Testing /home/cubrid-testcases/medium/_04_full/cases/sesnsch.sql (590/975 60.51%) [OK]
+2026-12-10T15:33:58.4013635Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/1787.sql (591/975 60.62%) [OK]
+2026-12-10T15:33:58.4158712Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/3318.sql (592/975 60.72%) [OK]
+2026-12-10T15:33:58.4202961Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/3976.sql (593/975 60.82%) [OK]
+2026-12-10T15:33:58.4316371Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/4013a.sql (594/975 60.92%) [OK]
+2026-12-10T15:33:58.4483428Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/4013b.sql (595/975 61.03%) [OK]
+2026-12-10T15:33:58.4565487Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/4013c.sql (596/975 61.13%) [OK]
+2026-12-10T15:33:58.4642627Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/4013d.sql (597/975 61.23%) [OK]
+2026-12-10T15:33:58.4716344Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/4013e.sql (598/975 61.33%) [OK]
+2026-12-10T15:33:58.4791294Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/4013f.sql (599/975 61.44%) [OK]
+2026-12-10T15:33:58.4902326Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/4013g.sql (600/975 61.54%) [OK]
+2026-12-10T15:33:58.5181213Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/4031.sql (601/975 61.64%) [OK]
+2026-12-10T15:33:58.5253002Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/4058.sql (602/975 61.74%) [OK]
+2026-12-10T15:33:58.5334363Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/4318a.sql (603/975 61.85%) [OK]
+2026-12-10T15:33:58.5428868Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/4318b.sql (604/975 61.95%) [OK]
+2026-12-10T15:33:58.5511466Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/4396a.sql (605/975 62.05%) [OK]
+2026-12-10T15:33:58.5577257Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/4396b.sql (606/975 62.15%) [OK]
+2026-12-10T15:33:58.5650171Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/4994.sql (607/975 62.26%) [OK]
+2026-12-10T15:33:58.5721565Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/5009.sql (608/975 62.36%) [OK]
+2026-12-10T15:33:58.5883453Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/5251.sql (609/975 62.46%) [OK]
+2026-12-10T15:33:58.5953427Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/5771.sql (610/975 62.56%) [OK]
+2026-12-10T15:33:58.6102702Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/5989.sql (611/975 62.67%) [OK]
+2026-12-10T15:33:58.6246789Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/6216.sql (612/975 62.77%) [OK]
+2026-12-10T15:33:58.6417843Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/6218.sql (613/975 62.87%) [OK]
+2026-12-10T15:33:58.6785816Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/6360.sql (614/975 62.97%) [OK]
+2026-12-10T15:33:58.6872329Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/6432.sql (615/975 63.08%) [OK]
+2026-12-10T15:33:58.7093357Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/6454.sql (616/975 63.18%) [OK]
+2026-12-10T15:33:58.7159852Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/6562.sql (617/975 63.28%) [OK]
+2026-12-10T15:33:58.7331106Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/6583.sql (618/975 63.38%) [OK]
+2026-12-10T15:33:58.7416372Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/6600.sql (619/975 63.49%) [OK]
+2026-12-10T15:33:58.7509260Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/6763.sql (620/975 63.59%) [OK]
+2026-12-10T15:33:58.7692655Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/6853.sql (621/975 63.69%) [OK]
+2026-12-10T15:33:58.7777802Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/6876.sql (622/975 63.79%) [OK]
+2026-12-10T15:33:58.7856594Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/6978.sql (623/975 63.90%) [OK]
+2026-12-10T15:33:58.8335906Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/6978_1.sql (624/975 64.00%) [OK]
+2026-12-10T15:33:58.8370644Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/7112.sql (625/975 64.10%) [OK]
+2026-12-10T15:33:58.8573754Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/7181.sql (626/975 64.21%) [OK]
+2026-12-10T15:33:58.8691726Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/7211.sql (627/975 64.31%) [OK]
+2026-12-10T15:33:58.8902325Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/7223.sql (628/975 64.41%) [OK]
+2026-12-10T15:33:58.9224146Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/7225.sql (629/975 64.51%) [OK]
+2026-12-10T15:33:58.9262509Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/7256.sql (630/975 64.62%) [OK]
+2026-12-10T15:33:58.9716003Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/7405b.sql (631/975 64.72%) [OK]
+2026-12-10T15:33:58.9768998Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/7596.sql (632/975 64.82%) [OK]
+2026-12-10T15:33:58.9889878Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/8064.sql (633/975 64.92%) [OK]
+2026-12-10T15:33:59.0412258Z [00:33:58] Testing /home/cubrid-testcases/medium/_05_err_x/cases/8319.sql (634/975 65.03%) [OK]
+2026-12-10T15:33:59.0537806Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/8825.sql (635/975 65.13%) [OK]
+2026-12-10T15:33:59.0564513Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter01.sql (636/975 65.23%) [OK]
+2026-12-10T15:33:59.0618630Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter02.sql (637/975 65.33%) [OK]
+2026-12-10T15:33:59.0659852Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter02a.sql (638/975 65.44%) [OK]
+2026-12-10T15:33:59.0717197Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter03.sql (639/975 65.54%) [OK]
+2026-12-10T15:33:59.0811876Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter05.sql (640/975 65.64%) [OK]
+2026-12-10T15:33:59.0830182Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter06.sql (641/975 65.74%) [OK]
+2026-12-10T15:33:59.0856143Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter07.sql (642/975 65.85%) [OK]
+2026-12-10T15:33:59.0880304Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter08.sql (643/975 65.95%) [OK]
+2026-12-10T15:33:59.0991046Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter09.sql (644/975 66.05%) [OK]
+2026-12-10T15:33:59.1014416Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter10.sql (645/975 66.15%) [OK]
+2026-12-10T15:33:59.1037099Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter11.sql (646/975 66.26%) [OK]
+2026-12-10T15:33:59.1135356Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter12.sql (647/975 66.36%) [OK]
+2026-12-10T15:33:59.1160071Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter13.sql (648/975 66.46%) [OK]
+2026-12-10T15:33:59.1183329Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter14.sql (649/975 66.56%) [OK]
+2026-12-10T15:33:59.1210406Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter15.sql (650/975 66.67%) [OK]
+2026-12-10T15:33:59.1225032Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter16.sql (651/975 66.77%) [OK]
+2026-12-10T15:33:59.1252829Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter17.sql (652/975 66.87%) [OK]
+2026-12-10T15:33:59.1272744Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter18.sql (653/975 66.97%) [OK]
+2026-12-10T15:33:59.1298734Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter19.sql (654/975 67.08%) [OK]
+2026-12-10T15:33:59.1325193Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter20.sql (655/975 67.18%) [OK]
+2026-12-10T15:33:59.1350263Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter21.sql (656/975 67.28%) [OK]
+2026-12-10T15:33:59.1371133Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter22.sql (657/975 67.38%) [OK]
+2026-12-10T15:33:59.1389352Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter23.sql (658/975 67.49%) [OK]
+2026-12-10T15:33:59.1458701Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter24.sql (659/975 67.59%) [OK]
+2026-12-10T15:33:59.1524650Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter25.sql (660/975 67.69%) [OK]
+2026-12-10T15:33:59.1590934Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter26.sql (661/975 67.79%) [OK]
+2026-12-10T15:33:59.1613846Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter27.sql (662/975 67.90%) [OK]
+2026-12-10T15:33:59.1631208Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter29.sql (663/975 68.00%) [OK]
+2026-12-10T15:33:59.1656636Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter30.sql (664/975 68.10%) [OK]
+2026-12-10T15:33:59.1713576Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter33.sql (665/975 68.21%) [OK]
+2026-12-10T15:33:59.1739759Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter35.sql (666/975 68.31%) [OK]
+2026-12-10T15:33:59.1836891Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter36.sql (667/975 68.41%) [OK]
+2026-12-10T15:33:59.1910961Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter37.sql (668/975 68.51%) [OK]
+2026-12-10T15:33:59.1984308Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter38.sql (669/975 68.62%) [OK]
+2026-12-10T15:33:59.2011198Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter39.sql (670/975 68.72%) [OK]
+2026-12-10T15:33:59.2032224Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter4.sql (671/975 68.82%) [OK]
+2026-12-10T15:33:59.2058118Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter40.sql (672/975 68.92%) [OK]
+2026-12-10T15:33:59.2136702Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter42.sql (673/975 69.03%) [OK]
+2026-12-10T15:33:59.2207355Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter43.sql (674/975 69.13%) [OK]
+2026-12-10T15:33:59.2208088Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/alter44.sql (675/975 69.23%) [OK]
+2026-12-10T15:33:59.2286863Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/auth17.sql (676/975 69.33%) [OK]
+2026-12-10T15:33:59.2368814Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/auth18.sql (677/975 69.44%) [OK]
+2026-12-10T15:33:59.2483353Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/auth29.sql (678/975 69.54%) [OK]
+2026-12-10T15:33:59.2502976Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/auth30.sql (679/975 69.64%) [OK]
+2026-12-10T15:33:59.2572690Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/auth31.sql (680/975 69.74%) [OK]
+2026-12-10T15:33:59.2650675Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/auth33.sql (681/975 69.85%) [OK]
+2026-12-10T15:33:59.2651416Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/auth35.sql (682/975 69.95%) [OK]
+2026-12-10T15:33:59.2739181Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/bit1.sql (683/975 70.05%) [OK]
+2026-12-10T15:33:59.2935886Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/bounds.sql (684/975 70.15%) [OK]
+2026-12-10T15:33:59.2967071Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/cast1.sql (685/975 70.26%) [OK]
+2026-12-10T15:33:59.3977853Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/cast2.sql (686/975 70.36%) [OK]
+2026-12-10T15:33:59.4021906Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/cast3.sql (687/975 70.46%) [OK]
+2026-12-10T15:33:59.4203917Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/castbit.sql (688/975 70.56%) [OK]
+2026-12-10T15:33:59.4377806Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check1.sql (689/975 70.67%) [OK]
+2026-12-10T15:33:59.4476952Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check11.sql (690/975 70.77%) [OK]
+2026-12-10T15:33:59.4590443Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check12.sql (691/975 70.87%) [OK]
+2026-12-10T15:33:59.4731400Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check13.sql (692/975 70.97%) [OK]
+2026-12-10T15:33:59.4854526Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check15.sql (693/975 71.08%) [OK]
+2026-12-10T15:33:59.5703663Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check17.sql (694/975 71.18%) [OK]
+2026-12-10T15:33:59.5844730Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check18.sql (695/975 71.28%) [OK]
+2026-12-10T15:33:59.5947499Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check2.sql (696/975 71.38%) [OK]
+2026-12-10T15:33:59.6159461Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check20.sql (697/975 71.49%) [OK]
+2026-12-10T15:33:59.6236986Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check21.sql (698/975 71.59%) [OK]
+2026-12-10T15:33:59.6414561Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check22.sql (699/975 71.69%) [OK]
+2026-12-10T15:33:59.6537043Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check3.sql (700/975 71.79%) [OK]
+2026-12-10T15:33:59.6672206Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check4.sql (701/975 71.90%) [OK]
+2026-12-10T15:33:59.6823453Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check5.sql (702/975 72.00%) [OK]
+2026-12-10T15:33:59.6977859Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check6.sql (703/975 72.10%) [OK]
+2026-12-10T15:33:59.7123886Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check7.sql (704/975 72.21%) [OK]
+2026-12-10T15:33:59.7271222Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check8.sql (705/975 72.31%) [OK]
+2026-12-10T15:33:59.7428460Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/check9.sql (706/975 72.41%) [OK]
+2026-12-10T15:33:59.7449369Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/clust1.sql (707/975 72.51%) [OK]
+2026-12-10T15:33:59.7568534Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr01.sql (708/975 72.62%) [OK]
+2026-12-10T15:33:59.7637994Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr02.sql (709/975 72.72%) [OK]
+2026-12-10T15:33:59.7673951Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr03.sql (710/975 72.82%) [OK]
+2026-12-10T15:33:59.7699593Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr05.sql (711/975 72.92%) [OK]
+2026-12-10T15:33:59.7734159Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr06.sql (712/975 73.03%) [OK]
+2026-12-10T15:33:59.7782199Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr09.sql (713/975 73.13%) [OK]
+2026-12-10T15:33:59.7814370Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr10.sql (714/975 73.23%) [OK]
+2026-12-10T15:33:59.7854188Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr11.sql (715/975 73.33%) [OK]
+2026-12-10T15:33:59.7887846Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr12.sql (716/975 73.44%) [OK]
+2026-12-10T15:33:59.7936410Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr13.sql (717/975 73.54%) [OK]
+2026-12-10T15:33:59.7960008Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr16.sql (718/975 73.64%) [OK]
+2026-12-10T15:33:59.7992722Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr17.sql (719/975 73.74%) [OK]
+2026-12-10T15:33:59.8032812Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr18.sql (720/975 73.85%) [OK]
+2026-12-10T15:33:59.8069837Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr19.sql (721/975 73.95%) [OK]
+2026-12-10T15:33:59.8106589Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr20.sql (722/975 74.05%) [OK]
+2026-12-10T15:33:59.8182438Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr21.sql (723/975 74.15%) [OK]
+2026-12-10T15:33:59.8625399Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr22.sql (724/975 74.26%) [OK]
+2026-12-10T15:33:59.8650377Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr23.sql (725/975 74.36%) [OK]
+2026-12-10T15:33:59.8837735Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr24.sql (726/975 74.46%) [OK]
+2026-12-10T15:33:59.9191347Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr25.sql (727/975 74.56%) [OK]
+2026-12-10T15:33:59.9607526Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr26.sql (728/975 74.67%) [OK]
+2026-12-10T15:33:59.9616943Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr4.sql (729/975 74.77%) [OK]
+2026-12-10T15:33:59.9671312Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/constr7b.sql (730/975 74.87%) [OK]
+2026-12-10T15:33:59.9691984Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/create1.sql (731/975 74.97%) [OK]
+2026-12-10T15:33:59.9713052Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/create2.sql (732/975 75.08%) [OK]
+2026-12-10T15:33:59.9731622Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/delet1.sql (733/975 75.18%) [OK]
+2026-12-10T15:33:59.9756953Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/delet2.sql (734/975 75.28%) [OK]
+2026-12-10T15:33:59.9780687Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/delet4.sql (735/975 75.38%) [OK]
+2026-12-10T15:33:59.9828732Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/delet5.sql (736/975 75.49%) [OK]
+2026-12-10T15:33:59.9840763Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/deriv1.sql (737/975 75.59%) [OK]
+2026-12-10T15:33:59.9859496Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/deriv2.sql (738/975 75.69%) [OK]
+2026-12-10T15:33:59.9886884Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/deriv3.sql (739/975 75.79%) [OK]
+2026-12-10T15:33:59.9912614Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/deriv4.sql (740/975 75.90%) [OK]
+2026-12-10T15:33:59.9938392Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/deriv5.sql (741/975 76.00%) [OK]
+2026-12-10T15:33:59.9957807Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/deriv6.sql (742/975 76.10%) [OK]
+2026-12-10T15:33:59.9983658Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/drop03.sql (743/975 76.21%) [OK]
+2026-12-10T15:34:00.0003704Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/drop04.sql (744/975 76.31%) [OK]
+2026-12-10T15:34:00.0033530Z [00:33:59] Testing /home/cubrid-testcases/medium/_05_err_x/cases/drop05.sql (745/975 76.41%) [OK]
+2026-12-10T15:34:00.0075167Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/drop1.sql (746/975 76.51%) [OK]
+2026-12-10T15:34:00.0112102Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/drop2.sql (747/975 76.62%) [OK]
+2026-12-10T15:34:00.0146143Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/drop3.sql (748/975 76.72%) [OK]
+2026-12-10T15:34:00.0193769Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/drop4.sql (749/975 76.82%) [OK]
+2026-12-10T15:34:00.0195029Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/drop5.sql (750/975 76.92%) [OK]
+2026-12-10T15:34:00.0210718Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/drop6.sql (751/975 77.03%) [OK]
+2026-12-10T15:34:00.0229945Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/dropown.sql (752/975 77.13%) [OK]
+2026-12-10T15:34:00.0294971Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/dupli1.sql (753/975 77.23%) [OK]
+2026-12-10T15:34:00.0317317Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/err007.sql (754/975 77.33%) [OK]
+2026-12-10T15:34:00.0369641Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/err039.sql (755/975 77.44%) [OK]
+2026-12-10T15:34:00.0417473Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/err041.sql (756/975 77.54%) [OK]
+2026-12-10T15:34:00.0444675Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/err077.sql (757/975 77.64%) [OK]
+2026-12-10T15:34:00.0571016Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/err081.sql (758/975 77.74%) [OK]
+2026-12-10T15:34:00.0597169Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/err_cum.sql (759/975 77.85%) [OK]
+2026-12-10T15:34:00.0669317Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/errt01.sql (760/975 77.95%) [OK]
+2026-12-10T15:34:00.0689449Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/grant1.sql (761/975 78.05%) [OK]
+2026-12-10T15:34:00.0705178Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/group10.sql (762/975 78.15%) [OK]
+2026-12-10T15:34:00.0724744Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/index1.sql (763/975 78.26%) [OK]
+2026-12-10T15:34:00.0746696Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/index2.sql (764/975 78.36%) [OK]
+2026-12-10T15:34:00.0771324Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/insert1.sql (765/975 78.46%) [OK]
+2026-12-10T15:34:00.0815076Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/insert2.sql (766/975 78.56%) [OK]
+2026-12-10T15:34:00.0855980Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/insert3.sql (767/975 78.67%) [OK]
+2026-12-10T15:34:00.0896488Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/insert4.sql (768/975 78.77%) [OK]
+2026-12-10T15:34:00.0957823Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/insert5.sql (769/975 78.87%) [OK]
+2026-12-10T15:34:00.0981297Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/insert6.sql (770/975 78.97%) [OK]
+2026-12-10T15:34:00.1006421Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/insundef.sql (771/975 79.08%) [OK]
+2026-12-10T15:34:00.1083757Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/invert1.sql (772/975 79.18%) [OK]
+2026-12-10T15:34:00.1123012Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/label1.sql (773/975 79.28%) [OK]
+2026-12-10T15:34:00.1155224Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/login2.sql (774/975 79.38%) [OK]
+2026-12-10T15:34:00.1193322Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/member1.sql (775/975 79.49%) [OK]
+2026-12-10T15:34:00.1224356Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/member2.sql (776/975 79.59%) [OK]
+2026-12-10T15:34:00.1257965Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/method1.sql (777/975 79.69%) [OK]
+2026-12-10T15:34:00.1329299Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/minus1.sql (778/975 79.79%) [OK]
+2026-12-10T15:34:00.1360051Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/num.sql (779/975 79.90%) [OK]
+2026-12-10T15:34:00.1396984Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/overflow.sql (780/975 80.00%) [OK]
+2026-12-10T15:34:00.1443278Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/pass1.sql (781/975 80.10%) [OK]
+2026-12-10T15:34:00.1473026Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/pr3095.sql (782/975 80.21%) [OK]
+2026-12-10T15:34:00.1499978Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/pr3110.sql (783/975 80.31%) [OK]
+2026-12-10T15:34:00.6914728Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/qparith.sql (784/975 80.41%) [OK]
+2026-12-10T15:34:00.6933950Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/revoke1.sql (785/975 80.51%) [OK]
+2026-12-10T15:34:00.7004003Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/savep.sql (786/975 80.62%) [OK]
+2026-12-10T15:34:00.7579546Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/selctor1.sql (787/975 80.72%) [OK]
+2026-12-10T15:34:00.7821908Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/selctor2.sql (788/975 80.82%) [OK]
+2026-12-10T15:34:00.8022412Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/selctor3.sql (789/975 80.92%) [OK]
+2026-12-10T15:34:00.8040717Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/sem1.sql (790/975 81.03%) [OK]
+2026-12-10T15:34:00.8065265Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/set1.sql (791/975 81.13%) [OK]
+2026-12-10T15:34:00.8194674Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/set2.sql (792/975 81.23%) [OK]
+2026-12-10T15:34:00.8216127Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/stats1.sql (793/975 81.33%) [OK]
+2026-12-10T15:34:00.8396071Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/strlen.sql (794/975 81.44%) [OK]
+2026-12-10T15:34:00.8507325Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/subq1.sql (795/975 81.54%) [OK]
+2026-12-10T15:34:00.8527036Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/syn1.sql (796/975 81.64%) [OK]
+2026-12-10T15:34:00.8550404Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/syn3.sql (797/975 81.74%) [OK]
+2026-12-10T15:34:00.8579361Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/syn4.sql (798/975 81.85%) [OK]
+2026-12-10T15:34:00.8602457Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/syn5.sql (799/975 81.95%) [OK]
+2026-12-10T15:34:00.8619062Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/syn7.sql (800/975 82.05%) [OK]
+2026-12-10T15:34:00.8634596Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/syn8.sql (801/975 82.15%) [OK]
+2026-12-10T15:34:00.8832128Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/syntax1.sql (802/975 82.26%) [OK]
+2026-12-10T15:34:00.8931768Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/time1.sql (803/975 82.36%) [OK]
+2026-12-10T15:34:00.9019889Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/union1.sql (804/975 82.46%) [OK]
+2026-12-10T15:34:00.9048709Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/union2.sql (805/975 82.56%) [OK]
+2026-12-10T15:34:00.9141539Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/unique1.sql (806/975 82.67%) [OK]
+2026-12-10T15:34:00.9243927Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/unique3.sql (807/975 82.77%) [OK]
+2026-12-10T15:34:00.9372826Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/upcheck1.sql (808/975 82.87%) [OK]
+2026-12-10T15:34:00.9521919Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/upcheck2.sql (809/975 82.97%) [OK]
+2026-12-10T15:34:00.9647923Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/upcheck3.sql (810/975 83.08%) [OK]
+2026-12-10T15:34:00.9824545Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/upcheck4.sql (811/975 83.18%) [OK]
+2026-12-10T15:34:00.9963623Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/upcheck5.sql (812/975 83.28%) [OK]
+2026-12-10T15:34:01.0085822Z [00:34:00] Testing /home/cubrid-testcases/medium/_05_err_x/cases/upcheck6.sql (813/975 83.38%) [OK]
+2026-12-10T15:34:01.0210537Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/upcheck7.sql (814/975 83.49%) [OK]
+2026-12-10T15:34:01.0387838Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/upcheck8.sql (815/975 83.59%) [OK]
+2026-12-10T15:34:01.0551791Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/upcheck9.sql (816/975 83.69%) [OK]
+2026-12-10T15:34:01.0578467Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat01.sql (817/975 83.79%) [OK]
+2026-12-10T15:34:01.0599691Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat02.sql (818/975 83.90%) [OK]
+2026-12-10T15:34:01.0619843Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat03.sql (819/975 84.00%) [OK]
+2026-12-10T15:34:01.0660726Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat04.sql (820/975 84.10%) [OK]
+2026-12-10T15:34:01.0696975Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat05.sql (821/975 84.21%) [OK]
+2026-12-10T15:34:01.0717031Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat08.sql (822/975 84.31%) [OK]
+2026-12-10T15:34:01.0742424Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat09.sql (823/975 84.41%) [OK]
+2026-12-10T15:34:01.0786440Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat10.sql (824/975 84.51%) [OK]
+2026-12-10T15:34:01.0818306Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat11.sql (825/975 84.62%) [OK]
+2026-12-10T15:34:01.0853654Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat11a.sql (826/975 84.72%) [OK]
+2026-12-10T15:34:01.0855225Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat12.sql (827/975 84.82%) [OK]
+2026-12-10T15:34:01.0879972Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat13.sql (828/975 84.92%) [OK]
+2026-12-10T15:34:01.0904506Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat14.sql (829/975 85.03%) [OK]
+2026-12-10T15:34:01.0927235Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat15.sql (830/975 85.13%) [OK]
+2026-12-10T15:34:01.0951771Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat16.sql (831/975 85.23%) [OK]
+2026-12-10T15:34:01.0978461Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat17.sql (832/975 85.33%) [OK]
+2026-12-10T15:34:01.1024581Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat18.sql (833/975 85.44%) [OK]
+2026-12-10T15:34:01.1040947Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat19.sql (834/975 85.54%) [OK]
+2026-12-10T15:34:01.1065280Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/updat4.sql (835/975 85.64%) [OK]
+2026-12-10T15:34:01.1091825Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/utime1.sql (836/975 85.74%) [OK]
+2026-12-10T15:34:01.1130987Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/var1.sql (837/975 85.85%) [OK]
+2026-12-10T15:34:01.1207787Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/view1.sql (838/975 85.95%) [OK]
+2026-12-10T15:34:01.1263888Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/view2.sql (839/975 86.05%) [OK]
+2026-12-10T15:34:01.1368134Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/view4.sql (840/975 86.15%) [OK]
+2026-12-10T15:34:01.1442888Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/view5.sql (841/975 86.26%) [OK]
+2026-12-10T15:34:01.1509102Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/view7.sql (842/975 86.36%) [OK]
+2026-12-10T15:34:01.1539536Z [00:34:01] Testing /home/cubrid-testcases/medium/_05_err_x/cases/where1.sql (843/975 86.46%) [OK]
+2026-12-10T15:34:01.1676587Z [00:34:01] Testing /home/cubrid-testcases/medium/_06_fulltests/cases/6165b.sql (844/975 86.56%) [OK]
+2026-12-10T15:34:01.1900068Z [00:34:01] Testing /home/cubrid-testcases/medium/_06_fulltests/cases/6165c.sql (845/975 86.67%) [OK]
+2026-12-10T15:34:01.3007044Z [00:34:01] Testing /home/cubrid-testcases/medium/_06_fulltests/cases/6165d.sql (846/975 86.77%) [OK]
+2026-12-10T15:34:01.3115277Z [00:34:01] Testing /home/cubrid-testcases/medium/_06_fulltests/cases/6165e.sql (847/975 86.87%) [OK]
+2026-12-10T15:34:02.2708114Z [00:34:01] Testing /home/cubrid-testcases/medium/_06_fulltests/cases/6682a.sql (848/975 86.97%) [OK]
+2026-12-10T15:34:03.7564362Z [00:34:02] Testing /home/cubrid-testcases/medium/_06_fulltests/cases/6682b.sql (849/975 87.08%) [OK]
+2026-12-10T15:34:04.4882429Z [00:34:03] Testing /home/cubrid-testcases/medium/_06_fulltests/cases/6682c.sql (850/975 87.18%) [OK]
+2026-12-10T15:34:06.3516200Z [00:34:04] Testing /home/cubrid-testcases/medium/_06_fulltests/cases/7015.sql (851/975 87.28%) [OK]
+2026-12-10T15:34:11.2825673Z [00:34:06] Testing /home/cubrid-testcases/medium/_06_fulltests/cases/merges.sql (852/975 87.38%) [OK]
+2026-12-10T15:34:12.4647945Z [00:34:11] Testing /home/cubrid-testcases/medium/_06_fulltests/cases/reps.sql (853/975 87.49%) [OK]
+2026-12-10T15:34:23.3433843Z [00:34:12] Testing /home/cubrid-testcases/medium/_06_fulltests/cases/srvconsm.sql (854/975 87.59%) [OK]
+2026-12-10T15:34:23.3671885Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D006_qset0.sql (855/975 87.69%) [OK]
+2026-12-10T15:34:23.3822630Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D007_qset1.sql (856/975 87.79%) [OK]
+2026-12-10T15:34:23.3977271Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D008_qset2.sql (857/975 87.90%) [OK]
+2026-12-10T15:34:23.4116697Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D009_qset3.sql (858/975 88.00%) [OK]
+2026-12-10T15:34:23.4314173Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D010_qset4.sql (859/975 88.10%) [OK]
+2026-12-10T15:34:23.4454583Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D011_qset5.sql (860/975 88.21%) [OK]
+2026-12-10T15:34:23.4551568Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D012_qset6.sql (861/975 88.31%) [OK]
+2026-12-10T15:34:23.4672306Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D013_qset7.sql (862/975 88.41%) [OK]
+2026-12-10T15:34:23.4771822Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D014_qset8.sql (863/975 88.51%) [OK]
+2026-12-10T15:34:23.4892628Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D015_qset9.sql (864/975 88.62%) [OK]
+2026-12-10T15:34:23.4946656Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D016_qset10.sql (865/975 88.72%) [OK]
+2026-12-10T15:34:23.5111245Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D017_qset11.sql (866/975 88.82%) [OK]
+2026-12-10T15:34:23.5353635Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D018_qset12.sql (867/975 88.92%) [OK]
+2026-12-10T15:34:23.5404774Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D019_qset13.sql (868/975 89.03%) [OK]
+2026-12-10T15:34:23.5591850Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D020_qset14.sql (869/975 89.13%) [OK]
+2026-12-10T15:34:23.5634105Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D021_qset15.sql (870/975 89.23%) [OK]
+2026-12-10T15:34:23.5736989Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D022_qset16.sql (871/975 89.33%) [OK]
+2026-12-10T15:34:23.5838823Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D023_qset17.sql (872/975 89.44%) [OK]
+2026-12-10T15:34:23.5913870Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D024_qset18.sql (873/975 89.54%) [OK]
+2026-12-10T15:34:23.6001829Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D025_qset19.sql (874/975 89.64%) [OK]
+2026-12-10T15:34:23.6168669Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D026_qset20.sql (875/975 89.74%) [OK]
+2026-12-10T15:34:23.6308045Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D027_qset21.sql (876/975 89.85%) [OK]
+2026-12-10T15:34:23.6452511Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D028_qset22.sql (877/975 89.95%) [OK]
+2026-12-10T15:34:23.6515217Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D029_qset23.sql (878/975 90.05%) [OK]
+2026-12-10T15:34:23.6591350Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D030_qset24.sql (879/975 90.15%) [OK]
+2026-12-10T15:34:23.6739926Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D031_qset25.sql (880/975 90.26%) [OK]
+2026-12-10T15:34:23.6901716Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D032_qset26.sql (881/975 90.36%) [OK]
+2026-12-10T15:34:23.7082234Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D033_qset27.sql (882/975 90.46%) [OK]
+2026-12-10T15:34:23.7669170Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D034_insab1.sql (883/975 90.56%) [OK]
+2026-12-10T15:34:23.7787991Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D035_insnullab1.sql (884/975 90.67%) [OK]
+2026-12-10T15:34:23.8085611Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D036_qset27.sql (885/975 90.77%) [OK]
+2026-12-10T15:34:23.8716801Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D037_uabset28.sql (886/975 90.87%) [OK]
+2026-12-10T15:34:23.8877820Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D038_uabset29.sql (887/975 90.97%) [OK]
+2026-12-10T15:34:23.9345073Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D039_uabset30.sql (888/975 91.08%) [OK]
+2026-12-10T15:34:23.9622384Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D040_uabset31.sql (889/975 91.18%) [OK]
+2026-12-10T15:34:23.9776949Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D041_qset27.sql (890/975 91.28%) [OK]
+2026-12-10T15:34:24.0124223Z [00:34:23] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D042_dabset32.sql (891/975 91.38%) [OK]
+2026-12-10T15:34:24.0334783Z [00:34:24] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D043_dabset33.sql (892/975 91.49%) [OK]
+2026-12-10T15:34:24.0937710Z [00:34:24] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D044_dabset34.sql (893/975 91.59%) [OK]
+2026-12-10T15:34:24.1183835Z [00:34:24] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D045_dabset35.sql (894/975 91.69%) [OK]
+2026-12-10T15:34:24.1374594Z [00:34:24] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D046_qset27.sql (895/975 91.79%) [OK]
+2026-12-10T15:34:24.1850181Z [00:34:24] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D047_insab1.sql (896/975 91.90%) [OK]
+2026-12-10T15:34:24.2126424Z [00:34:24] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D048_insnullab1.sql (897/975 92.00%) [OK]
+2026-12-10T15:34:24.2241962Z [00:34:24] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D049_qset27.sql (898/975 92.10%) [OK]
+2026-12-10T15:34:24.2832939Z [00:34:24] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D050_uabset28.sql (899/975 92.21%) [OK]
+2026-12-10T15:34:24.2993736Z [00:34:24] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D051_uabset29.sql (900/975 92.31%) [OK]
+2026-12-10T15:34:24.3386742Z [00:34:24] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D052_uabset30.sql (901/975 92.41%) [OK]
+2026-12-10T15:34:24.3495665Z [00:34:24] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D053_uabset31.sql (902/975 92.51%) [OK]
+2026-12-10T15:34:24.3634176Z [00:34:24] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D054_qset27.sql (903/975 92.62%) [OK]
+2026-12-10T15:34:24.3949601Z [00:34:24] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D055_dabset32.sql (904/975 92.72%) [OK]
+2026-12-10T15:34:24.4075992Z [00:34:24] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D056_dabset33.sql (905/975 92.82%) [OK]
+2026-12-10T15:34:24.4620077Z [00:34:24] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D057_dabset34.sql (906/975 92.92%) [OK]
+2026-12-10T15:34:24.4765930Z [00:34:24] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D058_dabset35.sql (907/975 93.03%) [OK]
+2026-12-10T15:34:24.4897297Z [00:34:24] Testing /home/cubrid-testcases/medium/_07_mc_dep/cases/D059_qset27.sql (908/975 93.13%) [OK]
+2026-12-10T15:34:24.5286818Z [00:34:24] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I004_bulkinsco.sql (909/975 93.23%) [OK]
+2026-12-10T15:34:24.5630657Z [00:34:24] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I005_bulkinsab.sql (910/975 93.33%) [OK]
+2026-12-10T15:34:24.6377744Z [00:34:24] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I006_bulkupdco.sql (911/975 93.44%) [OK]
+2026-12-10T15:34:24.6666359Z [00:34:24] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I007_bulkupdab.sql (912/975 93.54%) [OK]
+2026-12-10T15:34:24.7202383Z [00:34:24] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I008_bulkdelco.sql (913/975 93.64%) [OK]
+2026-12-10T15:34:24.7550038Z [00:34:24] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I009_bulkdelab.sql (914/975 93.74%) [OK]
+2026-12-10T15:34:24.9273842Z [00:34:24] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I010_alter1.sql (915/975 93.85%) [OK]
+2026-12-10T15:34:24.9940252Z [00:34:24] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I011_alter2.sql (916/975 93.95%) [OK]
+2026-12-10T15:34:25.1995589Z [00:34:24] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I014_dub1.sql (917/975 94.05%) [OK]
+2026-12-10T15:34:25.2756455Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I015_dub2.sql (918/975 94.15%) [OK]
+2026-12-10T15:34:25.2931778Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I016_dub3.sql (919/975 94.26%) [OK]
+2026-12-10T15:34:25.3931838Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I017_relink.sql (920/975 94.36%) [OK]
+2026-12-10T15:34:25.4006974Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I018_qset0.sql (921/975 94.46%) [OK]
+2026-12-10T15:34:25.4155787Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I019_qset1.sql (922/975 94.56%) [OK]
+2026-12-10T15:34:25.4367172Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I020_qset2.sql (923/975 94.67%) [OK]
+2026-12-10T15:34:25.4566067Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I021_qset3.sql (924/975 94.77%) [OK]
+2026-12-10T15:34:25.4748049Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I022_qset4.sql (925/975 94.87%) [OK]
+2026-12-10T15:34:25.4892932Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I023_qset5.sql (926/975 94.97%) [OK]
+2026-12-10T15:34:25.4973720Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I024_qset6.sql (927/975 95.08%) [OK]
+2026-12-10T15:34:25.5135997Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I025_qset7.sql (928/975 95.18%) [OK]
+2026-12-10T15:34:25.5207376Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I026_qset8.sql (929/975 95.28%) [OK]
+2026-12-10T15:34:25.6620271Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I027_qset9.sql (930/975 95.38%) [OK]
+2026-12-10T15:34:25.6686185Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I028_qset10.sql (931/975 95.49%) [OK]
+2026-12-10T15:34:25.6947660Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I029_qset11.sql (932/975 95.59%) [OK]
+2026-12-10T15:34:25.7914311Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I030_qset12.sql (933/975 95.69%) [OK]
+2026-12-10T15:34:25.7963089Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I031_qset13.sql (934/975 95.79%) [OK]
+2026-12-10T15:34:25.9067011Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I032_qset14.sql (935/975 95.90%) [OK]
+2026-12-10T15:34:25.9118580Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I033_qset15.sql (936/975 96.00%) [OK]
+2026-12-10T15:34:25.9252765Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I034_qset16.sql (937/975 96.10%) [OK]
+2026-12-10T15:34:25.9424802Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I035_qset17.sql (938/975 96.21%) [OK]
+2026-12-10T15:34:25.9536354Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I036_qset18.sql (939/975 96.31%) [OK]
+2026-12-10T15:34:25.9640883Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I037_qset19.sql (940/975 96.41%) [OK]
+2026-12-10T15:34:25.9937067Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I038_qset20.sql (941/975 96.51%) [OK]
+2026-12-10T15:34:26.0075083Z [00:34:25] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I039_qset21.sql (942/975 96.62%) [OK]
+2026-12-10T15:34:26.0493976Z [00:34:26] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I040_qset22.sql (943/975 96.72%) [OK]
+2026-12-10T15:34:26.0565817Z [00:34:26] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I041_qset23.sql (944/975 96.82%) [OK]
+2026-12-10T15:34:26.0652952Z [00:34:26] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I042_qset24.sql (945/975 96.92%) [OK]
+2026-12-10T15:34:26.1288444Z [00:34:26] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I043_qset25.sql (946/975 97.03%) [OK]
+2026-12-10T15:34:26.2614471Z [00:34:26] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I044_qset26.sql (947/975 97.13%) [OK]
+2026-12-10T15:34:26.2793124Z [00:34:26] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I045_qset27.sql (948/975 97.23%) [OK]
+2026-12-10T15:34:26.2939422Z [00:34:26] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I046_insab.sql (949/975 97.33%) [OK]
+2026-12-10T15:34:26.3019666Z [00:34:26] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I047_insnullab.sql (950/975 97.44%) [OK]
+2026-12-10T15:34:26.3251548Z [00:34:26] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I048_qset27.sql (951/975 97.54%) [OK]
+2026-12-10T15:34:26.3477909Z [00:34:26] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I049_insco.sql (952/975 97.64%) [OK]
+2026-12-10T15:34:26.3601015Z [00:34:26] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I050_insnullco.sql (953/975 97.74%) [OK]
+2026-12-10T15:34:26.3762968Z [00:34:26] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I051_qset27.sql (954/975 97.85%) [OK]
+2026-12-10T15:34:26.4842183Z [00:34:26] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I052_uabset28.sql (955/975 97.95%) [OK]
+2026-12-10T15:34:26.4993388Z [00:34:26] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I053_uabset29.sql (956/975 98.05%) [OK]
+2026-12-10T15:34:26.6632364Z [00:34:26] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I054_uabset30.sql (957/975 98.15%) [OK]
+2026-12-10T15:34:27.1203331Z [00:34:26] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I055_uabset31.sql (958/975 98.26%) [OK]
+2026-12-10T15:34:27.1509001Z [00:34:27] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I056_qset27.sql (959/975 98.36%) [OK]
+2026-12-10T15:34:27.2274073Z [00:34:27] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I057_ucoset28.sql (960/975 98.46%) [OK]
+2026-12-10T15:34:27.2594116Z [00:34:27] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I058_ucoset29.sql (961/975 98.56%) [OK]
+2026-12-10T15:34:27.4209189Z [00:34:27] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I059_ucoset30.sql (962/975 98.67%) [OK]
+2026-12-10T15:34:27.6914805Z [00:34:27] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I060_ucoset31.sql (963/975 98.77%) [OK]
+2026-12-10T15:34:27.7151362Z [00:34:27] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I061_qset27.sql (964/975 98.87%) [OK]
+2026-12-10T15:34:27.8028713Z [00:34:27] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I062_dabset32.sql (965/975 98.97%) [OK]
+2026-12-10T15:34:27.8123975Z [00:34:27] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I063_dabset33.sql (966/975 99.08%) [OK]
+2026-12-10T15:34:27.8818812Z [00:34:27] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I064_dabset34.sql (967/975 99.18%) [OK]
+2026-12-10T15:34:28.1202939Z [00:34:27] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I065_dabset35.sql (968/975 99.28%) [OK]
+2026-12-10T15:34:28.1479665Z [00:34:28] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I066_qset27.sql (969/975 99.38%) [OK]
+2026-12-10T15:34:28.2099151Z [00:34:28] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I067_dcoset32.sql (970/975 99.49%) [OK]
+2026-12-10T15:34:28.2133325Z [00:34:28] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I068_dcoset33.sql (971/975 99.59%) [OK]
+2026-12-10T15:34:28.2232395Z [00:34:28] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I069_dcoset34.sql (972/975 99.69%) [OK]
+2026-12-10T15:34:28.3717806Z [00:34:28] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I070_dcoset35.sql (973/975 99.79%) [OK]
+2026-12-10T15:34:28.3927010Z [00:34:28] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I071_qset27.sql (974/975 99.90%) [OK]
+2026-12-10T15:34:28.7969766Z [00:34:28] Testing /home/cubrid-testcases/medium/_08_mc_ind/cases/I072_dropix.sql (975/975 100.00%) [OK]
+2026-12-10T15:34:28.9302769Z ---------------execute end  --------------------
+2026-12-10T15:34:29.2754802Z 
+2026-12-10T15:34:29.2755588Z -----------------------
+2026-12-10T15:34:29.2756055Z Fail:3
+2026-12-10T15:34:29.2756380Z Success:972
+2026-12-10T15:34:29.2756699Z Total:975
+2026-12-10T15:34:29.2757004Z Elapse Time:65980
+2026-12-10T15:34:29.2757516Z Test Log:/home/cubrid-testtools/CTP/sql/log/medium_11.5.0.3366-6d83da9_1796916735.log
+2026-12-10T15:34:29.2758401Z Test Result Directory:/home/cubrid-testtools/CTP/sql/result/y2026/m12/schedule_linux_medium_64bit_1100331957_11.5.0.3366-6d83da9
+2026-12-10T15:34:29.2759082Z -----------------------
+2026-12-10T15:34:29.2759292Z 
+2026-12-10T15:34:29.2855049Z stop database mdb
+2026-12-10T15:34:34.5879072Z delete database mdb
+2026-12-10T15:34:37.3086617Z -----------------------
+2026-12-10T15:34:37.3087160Z Testing End!
+2026-12-10T15:34:37.3087478Z -----------------------
+2026-12-10T15:34:37.3101319Z [MEDIUM] TEST END (Fri Dec 11 00:34:37 KST 2026)
+2026-12-10T15:34:37.3101821Z [MEDIUM] ELAPSE TIME: 141 seconds
+2026-12-10T15:34:37.3299282Z [report] collected 1 JUnit XML file(s) into /tmp/tests
+2026-12-10T15:34:37.3399039Z [provenance] CUBRID 11.5.0 (11.5.0.3366-6d83da9) (64bit optdebug build for Linux) (Dec 10 2026 13:50:37)
+2026-12-10T15:34:37.3534297Z [provenance] cubrid-testtools @ develop -> 2306858dd432a1a57598856d87873a488a947774 Deploy new build artifacts refer to 2617cc414e5429638f9c9e241c0a63d69fff0cd4
+2026-12-10T15:34:37.3680840Z [provenance] cubrid-testcases @ develop -> e2cc911dba03a45f09bb13607418b2459530bc9e [CBRD-28754] Add a sql TC: TZ_OFFSET of a column and a COLLATE cast keep their results where the value is read after its row (#4889)
+2026-12-10T15:34:37.3885747Z ** There are 3 failed Testcases on this test.
+2026-12-10T15:34:37.3886241Z ** All failed Testcases are listed below:
+2026-12-10T15:34:37.3908771Z  - medium/_02_xtests/cases/6670.sql
+2026-12-10T15:34:37.3909323Z  - medium/_02_xtests/cases/num_minmax.sql
+2026-12-10T15:34:37.3910121Z  - medium/_02_xtests/cases/test_to_number_QA.sql
+2026-12-10T15:34:37.3910871Z ** See the JUnit report in /tmp/tests for per-case queries, diffs and source links.
+2026-12-10T15:34:37.4207540Z ##[group]Run /entrypoint.sh results "$SUITE" "$SHARD_DIR" || echo "::warning::could not copy all of the results"
+2026-12-10T15:34:37.4208772Z /entrypoint.sh results "$SUITE" "$SHARD_DIR" || echo "::warning::could not copy all of the results"
+2026-12-10T15:34:37.4209396Z eval "$COUNT_RESULTS"
+2026-12-10T15:34:37.4209771Z eval "$(count "$SHARD_DIR")"
+2026-12-10T15:34:37.4210268Z # Only on failure: a green 50-shard run would write 50 archives nobody reads.
+2026-12-10T15:34:37.4211055Z if [ "${TEST_RC:-1}" != 0 ] || [ "$found" = no ] || [ "$fail" -gt 0 ]; then
+2026-12-10T15:34:37.4211741Z   /entrypoint.sh evidence "$SUITE" "$SHARD_DIR" 10G || echo "::warning::could not keep all of the failure evidence"
+2026-12-10T15:34:37.4212557Z   cp -f "$PLAN_DIR/shards/$IDX.list" "$SHARD_DIR/tc.list" || echo "::warning::no share list for shard $IDX"
+2026-12-10T15:34:37.4213127Z fi
+2026-12-10T15:34:37.4213536Z # Without it collect counts this shard as dead.
+2026-12-10T15:34:37.4214175Z printf 'suite=%s\nidx=%s\nassigned=%s\ntest_rc=%s\n' "$SUITE" "$IDX" "$WANT" "${TEST_RC:-}" > "$SHARD_DIR/shard.done"
+2026-12-10T15:34:37.4214810Z printf 'end\t%s\n' "$(date -u +%s)" >> "$STAMP"
+2026-12-10T15:34:37.4215482Z peak=$(cat /sys/fs/cgroup/memory.peak /sys/fs/cgroup/memory/memory.max_usage_in_bytes 2>/dev/null | head -1 || :)
+2026-12-10T15:34:37.4216140Z used() { df -h "$1" | awk 'END {print $3 "/" $2}'; }
+2026-12-10T15:34:37.4217064Z echo "memory peak ${peak:+$(awk -v b="$peak" 'BEGIN {printf "%.1f GiB", b / 1073741824}')} · /rw $(used /rw) · /build-rw $(used /build-rw) · /build-lower $(du -sh /build-lower 2>/dev/null | cut -f1)"
+2026-12-10T15:34:37.4218037Z shell: bash --noprofile --norc -euo pipefail {0}
+2026-12-10T15:34:37.4218444Z env:
+2026-12-10T15:34:37.4218782Z   CI_ROOT: /home/ci/shared
+2026-12-10T15:34:37.4219160Z   CI_BUILD_ROOT: /home/ci/shared/builds
+2026-12-10T15:34:37.4219566Z   TIMINGS: /home/ci/shared/timings/shell.tsv
+2026-12-10T15:34:37.4219990Z   STAMPS: /home/ci/shared/runs/48580309172/stamps/1
+2026-12-10T15:34:37.4220517Z   CTP_SEED: /home/ci/seed/test/cubrid-testtools
+2026-12-10T15:34:37.4220921Z   BUILD_META: .gha-ci-build.meta
+2026-12-10T15:34:37.4221322Z   ARTIFACT_URL_BASE: http://192.168.1.48:30080
+2026-12-10T15:34:37.4224546Z   COUNT_RESULTS: count() {
+  if [ -f "$1/test_status.data" ]; then
+    awk -F= '/total_executed_case_count/ {e = $2 + 0} /total_success_case_count/ {s = $2 + 0}
+      /total_fail_case_count/ {f = $2 + 0} /total_skip_case_count/ {k = $2 + 0}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e, s, f, k}' "$1/test_status.data"
+  elif [ -f "$1/summary_info" ]; then
+    awk '/:nok[[:space:]]+[0-9]+ms$/ {f++; next} /:ok[[:space:]]+[0-9]+ms$/ {s++; next} /:[[:space:]]+[0-9]+ms$/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", s + f, s, f, k}' "$1/summary_info"
+  elif ls "$1"/test-results/*.xml > /dev/null 2>&1; then
+    # Same input layout and CDATA rule as collect's FAILED_AWK.
+    awk 'FNR == 1 {in_cdata = 0}
+      in_cdata { if (index($0, "]]></")) in_cdata = 0; next }
+      { c = index($0, "<![CDATA["); tags = c ? substr($0, 1, c - 1) : $0
+        if (c && !index($0, "]]></")) in_cdata = 1 }
+      tags ~ /<testcase/ {e++} tags ~ /<(failure|error)[ >\/]/ {f++} tags ~ /<skipped[ >\/]/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e - k, e - k - f, f, k}' "$1"/test-results/*.xml
+  else
+    echo "found=no exec=0 pass=0 fail=0 skip=0"
+  fi
+}
+
+2026-12-10T15:34:37.4228493Z   OVERLAY: overlay() {   # <lower> <rw dir> <mount point>
+  mkdir -p "$2/upper" "$2/work" "$3"
+  mount -t overlay overlay -o "lowerdir=$1,upperdir=$2/upper,workdir=$2/work" "$3"
+}
+
+2026-12-10T15:34:37.4233366Z   SUITES: {
+  "shell": {
+    "tc_repo": "cubrid-testcases-private-ex", "tc_private": "yes",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases-private-ex",
+    "tc_subdir": "shell", "build_mode": "debug",
+    "unit": "case", "par_default": "50", "runner": "cubrid-arc",
+    "exclude": "_25_unstable", "status_ctx": "gha-ci: test_shell"
+  },
+  "sql": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "debug",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql"
+  },
+  "medium": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "medium", "build_mode": "debug",
+    "unit": "dir", "par_default": "1", "runner": "cubrid-arc-light",
+    "exclude": "", "status_ctx": "gha-ci: test_medium"
+  },
+  "sql_by_cci": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "release",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql_by_cci"
+  }
+}
+2026-12-10T15:34:37.4238058Z   WORKDIR: /home
+2026-12-10T15:34:37.4238534Z   CUBRID_DIR: /home/CUBRID
+2026-12-10T15:34:37.4239051Z   RUNDIR: /home/ci/shared/runs/48580309172
+2026-12-10T15:34:37.4239566Z   SUITE: medium
+2026-12-10T15:34:37.4240030Z   IDX: 00
+2026-12-10T15:34:37.4240540Z   BUILD_NS: develop
+2026-12-10T15:34:37.4241036Z   PLAN_DIR: /home/ci/shared/runs/48580309172/medium/plan
+2026-12-10T15:34:37.4241684Z   SHARD_DIR: /home/ci/shared/runs/48580309172/medium/shard/00
+2026-12-10T15:34:37.4242337Z   TC_DIR: /home/cubrid-testcases
+2026-12-10T15:34:37.4242889Z   TC_ROOT: /home/cubrid-testcases/medium
+2026-12-10T15:34:37.4243401Z   BUILD_MODE: debug
+2026-12-10T15:34:37.4243883Z   TC_SEED: /home/ci/seed/test/cubrid-testcases
+2026-12-10T15:34:37.4244810Z   STAMP: /home/ci/shared/runs/48580309172/stamps/1/shard-medium-00.tsv
+2026-12-10T15:34:37.4245469Z   WANT: 975
+2026-12-10T15:34:37.4245850Z   TEST_RC: 1
+2026-12-10T15:34:37.4246236Z ##[endgroup]
+2026-12-10T15:34:37.4276619Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T15:34:37.4277839Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T15:34:37.4278365Z ##[endgroup]
+2026-12-10T15:34:38.1971630Z memory peak 4.2 GiB · /rw 55M/32G · /build-rw 42M/16G · /build-lower 1.2G
+2026-12-10T15:34:38.2159657Z ##[group]Run eval "$COUNT_RESULTS"
+2026-12-10T15:34:38.2160230Z eval "$COUNT_RESULTS"
+2026-12-10T15:34:38.2160896Z eval "$(count "$SHARD_DIR")"
+2026-12-10T15:34:38.2161507Z [ "$found" = yes ] || { echo "::error::no CTP result file: the tests did not run"; exit 1; }
+2026-12-10T15:34:38.2162137Z echo "assigned $WANT / run $exec / failed $fail / skipped $skip"
+2026-12-10T15:34:38.2162636Z [ $((exec + skip)) -ge "$WANT" ] || {
+2026-12-10T15:34:38.2163190Z   echo "::error::assigned $WANT but only $((exec + skip)) handled: cases went missing"; exit 1; }
+2026-12-10T15:34:38.2163831Z [ "$fail" -eq 0 ] || { echo "::error::$fail failed"; exit 1; }
+2026-12-10T15:34:38.2164394Z shell: bash --noprofile --norc -euo pipefail {0}
+2026-12-10T15:34:38.2164793Z env:
+2026-12-10T15:34:38.2165121Z   CI_ROOT: /home/ci/shared
+2026-12-10T15:34:38.2165479Z   CI_BUILD_ROOT: /home/ci/shared/builds
+2026-12-10T15:34:38.2165934Z   TIMINGS: /home/ci/shared/timings/shell.tsv
+2026-12-10T15:34:38.2166357Z   STAMPS: /home/ci/shared/runs/48580309172/stamps/1
+2026-12-10T15:34:38.2166792Z   CTP_SEED: /home/ci/seed/test/cubrid-testtools
+2026-12-10T15:34:38.2167249Z   BUILD_META: .gha-ci-build.meta
+2026-12-10T15:34:38.2167679Z   ARTIFACT_URL_BASE: http://192.168.1.48:30080
+2026-12-10T15:34:38.2171255Z   COUNT_RESULTS: count() {
+  if [ -f "$1/test_status.data" ]; then
+    awk -F= '/total_executed_case_count/ {e = $2 + 0} /total_success_case_count/ {s = $2 + 0}
+      /total_fail_case_count/ {f = $2 + 0} /total_skip_case_count/ {k = $2 + 0}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e, s, f, k}' "$1/test_status.data"
+  elif [ -f "$1/summary_info" ]; then
+    awk '/:nok[[:space:]]+[0-9]+ms$/ {f++; next} /:ok[[:space:]]+[0-9]+ms$/ {s++; next} /:[[:space:]]+[0-9]+ms$/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", s + f, s, f, k}' "$1/summary_info"
+  elif ls "$1"/test-results/*.xml > /dev/null 2>&1; then
+    # Same input layout and CDATA rule as collect's FAILED_AWK.
+    awk 'FNR == 1 {in_cdata = 0}
+      in_cdata { if (index($0, "]]></")) in_cdata = 0; next }
+      { c = index($0, "<![CDATA["); tags = c ? substr($0, 1, c - 1) : $0
+        if (c && !index($0, "]]></")) in_cdata = 1 }
+      tags ~ /<testcase/ {e++} tags ~ /<(failure|error)[ >\/]/ {f++} tags ~ /<skipped[ >\/]/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e - k, e - k - f, f, k}' "$1"/test-results/*.xml
+  else
+    echo "found=no exec=0 pass=0 fail=0 skip=0"
+  fi
+}
+
+2026-12-10T15:34:38.2175581Z   OVERLAY: overlay() {   # <lower> <rw dir> <mount point>
+  mkdir -p "$2/upper" "$2/work" "$3"
+  mount -t overlay overlay -o "lowerdir=$1,upperdir=$2/upper,workdir=$2/work" "$3"
+}
+
+2026-12-10T15:34:38.2179611Z   SUITES: {
+  "shell": {
+    "tc_repo": "cubrid-testcases-private-ex", "tc_private": "yes",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases-private-ex",
+    "tc_subdir": "shell", "build_mode": "debug",
+    "unit": "case", "par_default": "50", "runner": "cubrid-arc",
+    "exclude": "_25_unstable", "status_ctx": "gha-ci: test_shell"
+  },
+  "sql": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "debug",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql"
+  },
+  "medium": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "medium", "build_mode": "debug",
+    "unit": "dir", "par_default": "1", "runner": "cubrid-arc-light",
+    "exclude": "", "status_ctx": "gha-ci: test_medium"
+  },
+  "sql_by_cci": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "release",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql_by_cci"
+  }
+}
+2026-12-10T15:34:38.2183553Z   WORKDIR: /home
+2026-12-10T15:34:38.2183932Z   CUBRID_DIR: /home/CUBRID
+2026-12-10T15:34:38.2184605Z   RUNDIR: /home/ci/shared/runs/48580309172
+2026-12-10T15:34:38.2185172Z   SUITE: medium
+2026-12-10T15:34:38.2185516Z   IDX: 00
+2026-12-10T15:34:38.2185857Z   BUILD_NS: develop
+2026-12-10T15:34:38.2186336Z   PLAN_DIR: /home/ci/shared/runs/48580309172/medium/plan
+2026-12-10T15:34:38.2186891Z   SHARD_DIR: /home/ci/shared/runs/48580309172/medium/shard/00
+2026-12-10T15:34:38.2187417Z   TC_DIR: /home/cubrid-testcases
+2026-12-10T15:34:38.2187859Z   TC_ROOT: /home/cubrid-testcases/medium
+2026-12-10T15:34:38.2188278Z   BUILD_MODE: debug
+2026-12-10T15:34:38.2188668Z   TC_SEED: /home/ci/seed/test/cubrid-testcases
+2026-12-10T15:34:38.2189234Z   STAMP: /home/ci/shared/runs/48580309172/stamps/1/shard-medium-00.tsv
+2026-12-10T15:34:38.2189760Z   WANT: 975
+2026-12-10T15:34:38.2190112Z ##[endgroup]
+2026-12-10T15:34:38.2212012Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T15:34:38.2213059Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T15:34:38.2213462Z ##[endgroup]
+2026-12-10T15:34:38.7779541Z assigned 975 / run 975 / failed 3 / skipped 0
+2026-12-10T15:34:38.7807037Z ##[error]3 failed
+2026-12-10T15:34:38.7830414Z ##[error]Error: failed to run script step: command terminated with non-zero exit code: command terminated with exit code 1
+2026-12-10T15:34:38.7960692Z ##[error]Process completed with exit code 1.
+2026-12-10T15:34:38.7991063Z ##[error]Executing the custom container implementation failed. Please contact your self hosted runner administrator.
+2026-12-10T15:34:38.8070878Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T15:34:38.8072266Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T15:34:38.8072755Z ##[endgroup]
+2026-12-10T15:34:42.3799267Z Cleaning up orphan processes

@@ -1,0 +1,48 @@
+{
+ "id": "cbrd_28680",
+ "suite": "sql",
+ "bucket": "untriaged_repeated",
+ "triage_stage": "analyze",
+ "path": "sql/_13_issues/_26_2h/cases/cbrd_28680.sql",
+ "verdict": "real_defect",
+ "origin_issue": "CBRD-28680",
+ "summary": "[TC][seems-broken] cbrd_28680.sql: NATURAL JOIN 공통 컬럼 병합(CBRD-27980) 뒤 Case 10의 SELECT * ... ORDER BY 1, 4가 -494로 실패한다",
+ "draft_file": "issues/seems-broken-2026-12-cbrd_28680.md",
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "Case 10 'select /*+ use_hash|use_nl */ * from nj_dept natural join nj_budget order by 1, 4' -> Error:-494 on every engine containing CBRD-27980 8f9d0b64d7 (SELECT * NATURAL JOIN now merges id into one column, 3 columns, ORDER BY position 4 out of range); answer still expects 4 columns",
+ "relates_with": [],
+ "dup_candidates": [
+  "CBRD-27980 (Resolved, cause; does not cover the TC fix)",
+  "CBRD-28777 (unrelated seems-broken)",
+  "CBRD-28606 (unrelated)"
+ ],
+ "proposed_commands": [
+  "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary \"[TC][seems-broken] cbrd_28680.sql: NATURAL JOIN 공통 컬럼 병합(CBRD-27980) 뒤 Case 10의 SELECT * ... ORDER BY 1, 4가 -494로 실패한다\" --description-file issues/seems-broken-2026-12-cbrd_28680.md --output json --yes",
+  "cubrid-jira link <NEW_KEY> --type Relates --to CBRD-28680 --yes",
+  "cubrid-jira link <NEW_KEY> --type Relates --to CBRD-27980 --yes",
+  "cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28680.sql --suite sql --issue <NEW_KEY> --relation tracks",
+  "cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28680.sql --suite sql --ref run:48567965269 --body \"CBRD-28582 triage 2026-12-11: <NEW_KEY>로 추적한다. 실패 원인은 CBRD-27980(NATURAL JOIN 공통 컬럼 병합, 엔진 8f9d0b64d7 #8992, 2026-12-10 09:12 KST)이다. 이 TC(9ce4629bd #4855, 하루 전 추가)는 CBRD-27980 TC 수정 765a89ca6(#4817)에 포함되지 않아 Case 10의 'select * from nj_dept natural join nj_budget order by 1, 4'가 병합 후 3열이라 Error:-494로 실패한다(use_hash, use_nl 모두). 8f9d0b64d7 포함 엔진 73 run 전부 실패(PR 57개 + develop 기반 dispatch 48513700992/48513708389), d106c50fa9만 있고 8f9d0b64d7 없는 엔진 66 run 전부 통과. CTP 전환(bfe6a0dcd)과 무관(있든 없든 같은 diff). 2026-12-10 노트의 '원인 미확정'을 대체한다. rebase로 해결되지 않으며 TC 수정이 필요하다.\""
+ ],
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/cbrd_28680/diagnose.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/cbrd_28680/history.json.gz",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/cbrd_28680/ancestry.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/cbrd_28680/split-summary.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/cbrd_28680/failure-48567965269.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/cbrd_28680/failure-48554046852.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/cbrd_28680/failure-48547679316.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/cbrd_28680/failure-48442884399.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/cbrd_28680/explain-48567965269.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/cbrd_28680/dup.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/cbrd_28680/dryrun.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-11/evidence/cbrd_28680/dl/"
+ ],
+ "notes": "Split is exact along engine ancestry of CBRD-27980 8f9d0b64d7 (merged 2026-12-10 00:12Z), not CBRD-28680 fix d106c50fa9 nor CTP/bfe6a0dcd: 8f9d0b64d7=Y -> 73 FAIL / 0 PASS runs (57 PRs + 2 develop-based workflow_dispatch runs 48513700992, 48513708389 whose engines 749cf28b9d/e6e9ffa1db are ahead of 8f9d0b64d7 per GitHub compare); d106c50fa9=Y & 8f9d0b64d7=N -> 66 PASS / 0 FAIL runs (36 PRs + 19 develop push runs); d106c50fa9=N -> 3 FAIL (cub_server core qdata_check_output_column, yesterday's finding, fixed by CBRD-28680) + 1 PASS (PR #9053 pre-TC). Among 8f9d0b64d7 engines, TC revisions with bfe6a0dcd: 31 obs FAIL, without: 53 obs FAIL -> CTP switch irrelevant. Retained JUnit failure output (4 runs: 48567965269 #9090, 48554046852 #9145, 48547679316 #9049, 48442884399 #8886 pre-CTP) identical: only Case 10's two statements differ, Error:-494. 765a89ca6 (CBRD-27980 TC revision, 14 cases) shortened ORDER BY positions for SELECT * NATURAL JOIN but missed cbrd_28680 (added 2026-12-09 09:39Z). Develop HEAD 76748341be contains both fixes -> develop itself fails deterministically. No develop push run after 8f9d0b64d7 is indexed for this TC, but the 2 develop-based dispatches and 71 PR runs fail. xmilex-git's tc/pr-9121 (68c4b1337) and tc/pr-9133 (e37ad6cab) temporarily delete cbrd_28680 as 'always-failing' (TEMP, revert before merge) - workaround only, no fix on cubrid-testcases develop. CBRD-28680 description cites cbrd_27378_oracle 'select * from emp@srv1 natural join salary@srv1 order by 1, 4' which may hit the same post-27980 mismatch (not checked). Supersedes vimkim 2026-12-10 TCR note (cause unknown).",
+ "gate": {
+  "dup_clear": true,
+  "checks_clean": true,
+  "dry_run_ok": true,
+  "evidence_runs": 4
+ }
+}

@@ -1,0 +1,1057 @@
+﻿2026-12-10T08:18:24.8312158Z Current runner version: '2.338.2'
+2026-12-10T08:18:24.8318585Z Runner name: 'cubrid-arc-light-kn6f7-runner-k55th'
+2026-12-10T08:18:24.8319754Z Runner group name: 'Default'
+2026-12-10T08:18:24.8321005Z Machine name: 'cubrid-arc-light-kn6f7-runner-k55th'
+2026-12-10T08:18:24.8324535Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T08:18:24.8326861Z Metadata: read
+2026-12-10T08:18:24.8327745Z ##[endgroup]
+2026-12-10T08:18:24.8330005Z Secret source: Actions
+2026-12-10T08:18:24.8331290Z Cache mode: read
+2026-12-10T08:18:24.8332390Z Prepare workflow directory
+2026-12-10T08:18:24.8909516Z Prepare all required actions
+2026-12-10T08:18:24.8956741Z Getting action download info
+2026-12-10T08:18:25.9313129Z Download action repository 'actions/create-github-app-token@v3' (SHA:f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc)
+2026-12-10T08:18:26.9235241Z Complete job name: plan
+2026-12-10T08:18:26.9746255Z A job started hook has been configured by the self-hosted runner administrator
+2026-12-10T08:18:26.9893146Z ##[group]Run '/opt/job-hook/hook.sh'
+2026-12-10T08:18:26.9904864Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T08:18:26.9907120Z ##[endgroup]
+2026-12-10T08:18:27.0079775Z [job-hook] ==============================================
+2026-12-10T08:18:27.0188795Z [job-hook] 시작 2026-12-10T08:18:27Z  pid=87  uid=1001
+2026-12-10T08:18:27.0192275Z [job-hook] 이벤트     : issue_comment
+2026-12-10T08:18:27.0195038Z [job-hook] 저장소     : CUBRID/cubrid
+2026-12-10T08:18:27.0197641Z [job-hook] actor      : hornetmj
+2026-12-10T08:18:27.0200685Z [job-hook] ref        : refs/heads/develop
+2026-12-10T08:18:27.0203197Z [job-hook] 워크플로   : gha-ci
+2026-12-10T08:18:27.0206542Z [job-hook] workflowRef: CUBRID/cubrid/.github/workflows/gha-ci.yml@refs/heads/develop
+2026-12-10T08:18:27.0210276Z [job-hook] job        : plan
+2026-12-10T08:18:27.0213195Z [job-hook] run        : 48502266499 시도 1
+2026-12-10T08:18:27.0216358Z [job-hook] 러너       : cubrid-arc-light-kn6f7-runner-k55th
+2026-12-10T08:18:27.0219856Z [job-hook] hostname   : cubrid-arc-light-kn6f7-runner-k55th
+2026-12-10T08:18:27.0223956Z [job-hook] payload    : /home/runner/_work/_temp/_github_workflow/event.json (29164 바이트)
+2026-12-10T08:18:27.0227771Z [job-hook] 정책 파일  : /opt/job-hook/policy
+2026-12-10T08:18:27.0230551Z [job-hook] 모드       : enforce
+2026-12-10T08:18:27.0233353Z [job-hook] 허용 이벤트: issue_comment push workflow_dispatch
+2026-12-10T08:18:27.0236577Z [job-hook] 허용 ref   : refs/heads/develop
+2026-12-10T08:18:27.0239447Z [job-hook] 판정       : 통과
+2026-12-10T08:18:27.0241714Z [job-hook] ==============================================
+2026-12-10T08:18:27.0606480Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T08:18:27.0610885Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T08:18:27.0612861Z ##[endgroup]
+2026-12-10T08:18:27.2358985Z (node:93) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T08:18:27.2362395Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T08:18:27.2428309Z (node:93) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T08:18:36.8141033Z ##[group]Run if [ -n "$IN_PAR" ] \
+2026-12-10T08:18:36.8142652Z if [ -n "$IN_PAR" ] \
+2026-12-10T08:18:36.8143720Z    && { [[ ! "$IN_PAR" =~ ^[0-9]{1,3}$ ]] || [ "$IN_PAR" -lt 1 ] || [ "$IN_PAR" -gt 256 ]; }; then
+2026-12-10T08:18:36.8144661Z   echo "::error::parallelism must be an integer in 1..256"; exit 1
+2026-12-10T08:18:36.8145467Z fi
+2026-12-10T08:18:36.8146133Z if [[ ! "$IN_LIMIT" =~ ^[0-9]{1,5}$ ]]; then
+2026-12-10T08:18:36.8147302Z   echo "::error::limit must be an integer"; exit 1
+2026-12-10T08:18:36.8148388Z fi
+2026-12-10T08:18:36.8149615Z case "$IN_SAB" in
+2026-12-10T08:18:36.8150642Z   none|empty-shard|lose-shard|kill-shard) ;;
+2026-12-10T08:18:36.8152809Z   *) echo "::error::sabotage must be none|empty-shard|lose-shard|kill-shard"; exit 1 ;;
+2026-12-10T08:18:36.8154205Z esac
+2026-12-10T08:18:36.8155474Z if [ -n "$IN_RERUN" ] && [[ ! "$IN_RERUN" =~ ^[0-9]{1,20}$ ]]; then
+2026-12-10T08:18:36.8156602Z   echo "::error::rerun_from must be a run id (integer)"; exit 1
+2026-12-10T08:18:36.8157906Z fi
+2026-12-10T08:18:36.8158778Z echo "par=$IN_PAR" >> "$GITHUB_OUTPUT"
+2026-12-10T08:18:36.8159671Z echo "limit=$IN_LIMIT" >> "$GITHUB_OUTPUT"
+2026-12-10T08:18:36.8160827Z mkdir -p "$STAMPS"
+2026-12-10T08:18:36.8161811Z printf 'start\t%s\n' "$(date -u +%s)" > "$STAMPS/plan.tsv"
+2026-12-10T08:18:36.8164089Z shell: bash --noprofile --norc -euo pipefail {0}
+2026-12-10T08:18:36.8165250Z env:
+2026-12-10T08:18:36.8166183Z   CTX_BUILD_RELEASE: gha-ci: build (release)
+2026-12-10T08:18:36.8167062Z   CTX_BUILD_DEBUG: gha-ci: build (debug)
+2026-12-10T08:18:36.8168060Z   CI_ROOT: /home/ci/shared
+2026-12-10T08:18:36.8168724Z   CI_BUILD_ROOT: /home/ci/shared/builds
+2026-12-10T08:18:36.8170718Z   TIMINGS: /home/ci/shared/timings/shell.tsv
+2026-12-10T08:18:36.8171958Z   STAMPS: /home/ci/shared/runs/48502266499/stamps/1
+2026-12-10T08:18:36.8172888Z   CTP_SEED: /home/ci/seed/test/cubrid-testtools
+2026-12-10T08:18:36.8174033Z   BUILD_SENTINEL: .complete
+2026-12-10T08:18:36.8174964Z   BUILD_META: .gha-ci-build.meta
+2026-12-10T08:18:36.8175658Z   ARTIFACT_URL_BASE: http://192.168.1.48:30080
+2026-12-10T08:18:36.8179619Z   COUNT_RESULTS: count() {
+  if [ -f "$1/test_status.data" ]; then
+    awk -F= '/total_executed_case_count/ {e = $2 + 0} /total_success_case_count/ {s = $2 + 0}
+      /total_fail_case_count/ {f = $2 + 0} /total_skip_case_count/ {k = $2 + 0}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e, s, f, k}' "$1/test_status.data"
+  elif [ -f "$1/summary_info" ]; then
+    awk '/:nok[[:space:]]+[0-9]+ms$/ {f++; next} /:ok[[:space:]]+[0-9]+ms$/ {s++; next} /:[[:space:]]+[0-9]+ms$/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", s + f, s, f, k}' "$1/summary_info"
+  elif ls "$1"/test-results/*.xml > /dev/null 2>&1; then
+    # Same input layout and CDATA rule as collect's FAILED_AWK.
+    awk 'FNR == 1 {in_cdata = 0}
+      in_cdata { if (index($0, "]]></")) in_cdata = 0; next }
+      { c = index($0, "<![CDATA["); tags = c ? substr($0, 1, c - 1) : $0
+        if (c && !index($0, "]]></")) in_cdata = 1 }
+      tags ~ /<testcase/ {e++} tags ~ /<(failure|error)[ >\/]/ {f++} tags ~ /<skipped[ >\/]/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e - k, e - k - f, f, k}' "$1"/test-results/*.xml
+  else
+    echo "found=no exec=0 pass=0 fail=0 skip=0"
+  fi
+}
+
+2026-12-10T08:18:36.8187176Z   SAME_RECIPE: same_recipe() { [ -f "$1/$BUILD_SENTINEL" ] && grep -sqxF "recipe=$BUILD_RECIPE" "$1/build.meta"; }
+
+2026-12-10T08:18:36.8189446Z   OVERLAY: overlay() {   # <lower> <rw dir> <mount point>
+  mkdir -p "$2/upper" "$2/work" "$3"
+  mount -t overlay overlay -o "lowerdir=$1,upperdir=$2/upper,workdir=$2/work" "$3"
+}
+
+2026-12-10T08:18:36.8197244Z   SUITES: {
+  "shell": {
+    "tc_repo": "cubrid-testcases-private-ex", "tc_private": "yes",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases-private-ex",
+    "tc_subdir": "shell", "build_mode": "debug",
+    "unit": "case", "par_default": "50", "runner": "cubrid-arc",
+    "exclude": "_25_unstable", "status_ctx": "gha-ci: test_shell"
+  },
+  "sql": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "debug",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql"
+  },
+  "medium": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "medium", "build_mode": "debug",
+    "unit": "dir", "par_default": "1", "runner": "cubrid-arc-light",
+    "exclude": "", "status_ctx": "gha-ci: test_medium"
+  },
+  "sql_by_cci": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "release",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql_by_cci"
+  }
+}
+2026-12-10T08:18:36.8204397Z   WORKDIR: /home
+2026-12-10T08:18:36.8205573Z   BUILD_NS: pr
+2026-12-10T08:18:36.8206479Z   SUITES_RUN: medium shell sql sql_by_cci
+2026-12-10T08:18:36.8207639Z   IN_PAR: 
+2026-12-10T08:18:36.8208602Z   IN_LIMIT: 0
+2026-12-10T08:18:36.8209570Z   IN_SAB: none
+2026-12-10T08:18:36.8210301Z   IN_RERUN: 
+2026-12-10T08:18:36.8210872Z ##[endgroup]
+2026-12-10T08:18:36.8318310Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T08:18:36.8319957Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T08:18:36.8320569Z ##[endgroup]
+2026-12-10T08:18:37.0283183Z (node:106) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T08:18:37.0284963Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T08:18:37.0360254Z (node:106) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T08:18:37.2553712Z ##[group]Run attr() { jq -r --arg s "$1" --arg k "$2" '.[$s][$k] // ""' <<<"$SUITES"; }
+2026-12-10T08:18:37.2555057Z attr() { jq -r --arg s "$1" --arg k "$2" '.[$s][$k] // ""' <<<"$SUITES"; }
+2026-12-10T08:18:37.2556170Z unusable() {   # <dir> <mode>: why the suites cannot read it, or nothing
+2026-12-10T08:18:37.2557158Z   if [ ! -f "$1/$BUILD_SENTINEL" ]; then
+2026-12-10T08:18:37.2558134Z     echo "the build is not finished publishing (no sentinel): $1"
+2026-12-10T08:18:37.2559202Z   elif [ ! -f "$1/CUBRID.tar.gz" ] && [ ! -d "$1/CUBRID" ]; then
+2026-12-10T08:18:37.2560192Z     echo "no CUBRID archive or tree: $1"
+2026-12-10T08:18:37.2561005Z   elif [ ! -f "$1/build.meta" ]; then
+2026-12-10T08:18:37.2562010Z     echo "no build.meta: $1. Re-run with force_build=true"
+2026-12-10T08:18:37.2562912Z   else
+2026-12-10T08:18:37.2563858Z     meta_sha=$(awk -F= '/^sha=/ {print $2}' "$1/build.meta")
+2026-12-10T08:18:37.2565017Z     want=$(cat "$CI_ROOT/runs/$GITHUB_RUN_ID/build/$2/recipe" 2>/dev/null) || want=''
+2026-12-10T08:18:37.2566067Z     got=$(sed -n 's/^recipe=//p' "$1/build.meta")
+2026-12-10T08:18:37.2566910Z     if [ "$meta_sha" != "$SHA" ]; then
+2026-12-10T08:18:37.2567934Z       echo "meta sha($meta_sha) differs from the sha gate resolved($SHA)"
+2026-12-10T08:18:37.2568983Z     elif [ -z "$want" ] || [ "$got" != "$want" ]; then
+2026-12-10T08:18:37.2570278Z       echo "the published build was made with '${got:-no recorded recipe}', not this run's '${want:-unknown}'. Re-run the failed build job"
+2026-12-10T08:18:37.2571611Z     fi
+2026-12-10T08:18:37.2572256Z   fi
+2026-12-10T08:18:37.2572895Z }
+2026-12-10T08:18:37.2573619Z ids='{}'; recipes='{}'
+2026-12-10T08:18:37.2574513Z for mode in $(for s in $SUITES_RUN; do attr "$s" build_mode; done | sort -u); do
+2026-12-10T08:18:37.2575545Z   dir="$CI_BUILD_ROOT/$BUILD_NS/$SHA/$mode"
+2026-12-10T08:18:37.2576419Z   why=$(unusable "$dir" "$mode")
+2026-12-10T08:18:37.2577209Z   if [ -z "$why" ]; then
+2026-12-10T08:18:37.2578274Z     ids=$(jq -c --arg m "$mode" --arg id "$(awk -F= '/^run_id=/ {print $2}' "$dir/build.meta")" '.[$m] = $id' <<<"$ids")
+2026-12-10T08:18:37.2579758Z     recipes=$(jq -c --arg m "$mode" --arg r "$(sed -n 's/^recipe=//p' "$dir/build.meta")" '.[$m] = $r' <<<"$recipes")
+2026-12-10T08:18:37.2580865Z   elif [ "$mode" = debug ]; then
+2026-12-10T08:18:37.2581777Z     echo "::error::$why"; exit 1
+2026-12-10T08:18:37.2582829Z   else
+2026-12-10T08:18:37.2583494Z     echo "::warning::$why"
+2026-12-10T08:18:37.2584219Z   fi
+2026-12-10T08:18:37.2584883Z done
+2026-12-10T08:18:37.2585618Z echo "build_run_ids=$ids" >> "$GITHUB_OUTPUT"
+2026-12-10T08:18:37.2586551Z echo "build_recipes=$recipes" >> "$GITHUB_OUTPUT"
+2026-12-10T08:18:37.2587749Z shell: bash --noprofile --norc -euo pipefail {0}
+2026-12-10T08:18:37.2588551Z env:
+2026-12-10T08:18:37.2589246Z   CTX_BUILD_RELEASE: gha-ci: build (release)
+2026-12-10T08:18:37.2590107Z   CTX_BUILD_DEBUG: gha-ci: build (debug)
+2026-12-10T08:18:37.2590874Z   CI_ROOT: /home/ci/shared
+2026-12-10T08:18:37.2591682Z   CI_BUILD_ROOT: /home/ci/shared/builds
+2026-12-10T08:18:37.2592533Z   TIMINGS: /home/ci/shared/timings/shell.tsv
+2026-12-10T08:18:37.2593353Z   STAMPS: /home/ci/shared/runs/48502266499/stamps/1
+2026-12-10T08:18:37.2594168Z   CTP_SEED: /home/ci/seed/test/cubrid-testtools
+2026-12-10T08:18:37.2595029Z   BUILD_SENTINEL: .complete
+2026-12-10T08:18:37.2595736Z   BUILD_META: .gha-ci-build.meta
+2026-12-10T08:18:37.2596545Z   ARTIFACT_URL_BASE: http://192.168.1.48:30080
+2026-12-10T08:18:37.2602271Z   COUNT_RESULTS: count() {
+  if [ -f "$1/test_status.data" ]; then
+    awk -F= '/total_executed_case_count/ {e = $2 + 0} /total_success_case_count/ {s = $2 + 0}
+      /total_fail_case_count/ {f = $2 + 0} /total_skip_case_count/ {k = $2 + 0}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e, s, f, k}' "$1/test_status.data"
+  elif [ -f "$1/summary_info" ]; then
+    awk '/:nok[[:space:]]+[0-9]+ms$/ {f++; next} /:ok[[:space:]]+[0-9]+ms$/ {s++; next} /:[[:space:]]+[0-9]+ms$/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", s + f, s, f, k}' "$1/summary_info"
+  elif ls "$1"/test-results/*.xml > /dev/null 2>&1; then
+    # Same input layout and CDATA rule as collect's FAILED_AWK.
+    awk 'FNR == 1 {in_cdata = 0}
+      in_cdata { if (index($0, "]]></")) in_cdata = 0; next }
+      { c = index($0, "<![CDATA["); tags = c ? substr($0, 1, c - 1) : $0
+        if (c && !index($0, "]]></")) in_cdata = 1 }
+      tags ~ /<testcase/ {e++} tags ~ /<(failure|error)[ >\/]/ {f++} tags ~ /<skipped[ >\/]/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e - k, e - k - f, f, k}' "$1"/test-results/*.xml
+  else
+    echo "found=no exec=0 pass=0 fail=0 skip=0"
+  fi
+}
+
+2026-12-10T08:18:37.2608513Z   SAME_RECIPE: same_recipe() { [ -f "$1/$BUILD_SENTINEL" ] && grep -sqxF "recipe=$BUILD_RECIPE" "$1/build.meta"; }
+
+2026-12-10T08:18:37.2610280Z   OVERLAY: overlay() {   # <lower> <rw dir> <mount point>
+  mkdir -p "$2/upper" "$2/work" "$3"
+  mount -t overlay overlay -o "lowerdir=$1,upperdir=$2/upper,workdir=$2/work" "$3"
+}
+
+2026-12-10T08:18:37.2616790Z   SUITES: {
+  "shell": {
+    "tc_repo": "cubrid-testcases-private-ex", "tc_private": "yes",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases-private-ex",
+    "tc_subdir": "shell", "build_mode": "debug",
+    "unit": "case", "par_default": "50", "runner": "cubrid-arc",
+    "exclude": "_25_unstable", "status_ctx": "gha-ci: test_shell"
+  },
+  "sql": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "debug",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql"
+  },
+  "medium": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "medium", "build_mode": "debug",
+    "unit": "dir", "par_default": "1", "runner": "cubrid-arc-light",
+    "exclude": "", "status_ctx": "gha-ci: test_medium"
+  },
+  "sql_by_cci": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "release",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql_by_cci"
+  }
+}
+2026-12-10T08:18:37.2623393Z   WORKDIR: /home
+2026-12-10T08:18:37.2624137Z   BUILD_NS: pr
+2026-12-10T08:18:37.2624838Z   SUITES_RUN: medium shell sql sql_by_cci
+2026-12-10T08:18:37.2625640Z   SHA: 244559bbd7bd356be3f59ec6816c0f6625d6d34a
+2026-12-10T08:18:37.2626486Z ##[endgroup]
+2026-12-10T08:18:37.2662715Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T08:18:37.2664777Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T08:18:37.2665632Z ##[endgroup]
+2026-12-10T08:18:37.4353370Z (node:114) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T08:18:37.4424434Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T08:18:37.4425912Z (node:114) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T08:18:37.7606531Z ##[warning]Input 'app-id' has been deprecated with message: Use 'client-id' instead.
+2026-12-10T08:18:37.7725856Z ##[group]Run actions/create-github-app-token@v3
+2026-12-10T08:18:37.7726542Z with:
+2026-12-10T08:18:37.7727589Z   app-id: ***
+2026-12-10T08:18:37.7734284Z   private-key: ***
+
+2026-12-10T08:18:37.7734915Z   repositories: cubrid-testcases-private-ex
+2026-12-10T08:18:37.7735613Z   owner: CUBRID
+2026-12-10T08:18:37.7736136Z   permission-contents: read
+2026-12-10T08:18:37.7736711Z   skip-token-revoke: false
+2026-12-10T08:18:37.7737322Z   github-api-url: https://api.github.com
+2026-12-10T08:18:37.7737925Z env:
+2026-12-10T08:18:37.7738457Z   CTX_BUILD_RELEASE: gha-ci: build (release)
+2026-12-10T08:18:37.7739105Z   CTX_BUILD_DEBUG: gha-ci: build (debug)
+2026-12-10T08:18:37.7739668Z   CI_ROOT: /home/ci/shared
+2026-12-10T08:18:37.7740209Z   CI_BUILD_ROOT: /home/ci/shared/builds
+2026-12-10T08:18:37.7740829Z   TIMINGS: /home/ci/shared/timings/shell.tsv
+2026-12-10T08:18:37.7741642Z   STAMPS: /home/ci/shared/runs/48502266499/stamps/1
+2026-12-10T08:18:37.7742308Z   CTP_SEED: /home/ci/seed/test/cubrid-testtools
+2026-12-10T08:18:37.7742900Z   BUILD_SENTINEL: .complete
+2026-12-10T08:18:37.7743464Z   BUILD_META: .gha-ci-build.meta
+2026-12-10T08:18:37.7744036Z   ARTIFACT_URL_BASE: http://192.168.1.48:30080
+2026-12-10T08:18:37.7747378Z   COUNT_RESULTS: count() {
+  if [ -f "$1/test_status.data" ]; then
+    awk -F= '/total_executed_case_count/ {e = $2 + 0} /total_success_case_count/ {s = $2 + 0}
+      /total_fail_case_count/ {f = $2 + 0} /total_skip_case_count/ {k = $2 + 0}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e, s, f, k}' "$1/test_status.data"
+  elif [ -f "$1/summary_info" ]; then
+    awk '/:nok[[:space:]]+[0-9]+ms$/ {f++; next} /:ok[[:space:]]+[0-9]+ms$/ {s++; next} /:[[:space:]]+[0-9]+ms$/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", s + f, s, f, k}' "$1/summary_info"
+  elif ls "$1"/test-results/*.xml > /dev/null 2>&1; then
+    # Same input layout and CDATA rule as collect's FAILED_AWK.
+    awk 'FNR == 1 {in_cdata = 0}
+      in_cdata { if (index($0, "]]></")) in_cdata = 0; next }
+      { c = index($0, "<![CDATA["); tags = c ? substr($0, 1, c - 1) : $0
+        if (c && !index($0, "]]></")) in_cdata = 1 }
+      tags ~ /<testcase/ {e++} tags ~ /<(failure|error)[ >\/]/ {f++} tags ~ /<skipped[ >\/]/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e - k, e - k - f, f, k}' "$1"/test-results/*.xml
+  else
+    echo "found=no exec=0 pass=0 fail=0 skip=0"
+  fi
+}
+
+2026-12-10T08:18:37.7751119Z   SAME_RECIPE: same_recipe() { [ -f "$1/$BUILD_SENTINEL" ] && grep -sqxF "recipe=$BUILD_RECIPE" "$1/build.meta"; }
+
+2026-12-10T08:18:37.7752331Z   OVERLAY: overlay() {   # <lower> <rw dir> <mount point>
+  mkdir -p "$2/upper" "$2/work" "$3"
+  mount -t overlay overlay -o "lowerdir=$1,upperdir=$2/upper,workdir=$2/work" "$3"
+}
+
+2026-12-10T08:18:37.7756424Z   SUITES: {
+  "shell": {
+    "tc_repo": "cubrid-testcases-private-ex", "tc_private": "yes",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases-private-ex",
+    "tc_subdir": "shell", "build_mode": "debug",
+    "unit": "case", "par_default": "50", "runner": "cubrid-arc",
+    "exclude": "_25_unstable", "status_ctx": "gha-ci: test_shell"
+  },
+  "sql": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "debug",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql"
+  },
+  "medium": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "medium", "build_mode": "debug",
+    "unit": "dir", "par_default": "1", "runner": "cubrid-arc-light",
+    "exclude": "", "status_ctx": "gha-ci: test_medium"
+  },
+  "sql_by_cci": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "release",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql_by_cci"
+  }
+}
+2026-12-10T08:18:37.7760308Z   WORKDIR: /home
+2026-12-10T08:18:37.7760863Z   BUILD_NS: pr
+2026-12-10T08:18:37.7761375Z   SUITES_RUN: medium shell sql sql_by_cci
+2026-12-10T08:18:37.7762014Z ##[endgroup]
+2026-12-10T08:18:37.7847798Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T08:18:37.7849307Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T08:18:37.7849872Z ##[endgroup]
+2026-12-10T08:18:37.9559192Z (node:122) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T08:18:37.9560293Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T08:18:37.9631225Z (node:122) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T08:18:38.1501710Z Inputs 'owner' and 'repositories' are set. Creating token for the following repositories:
+2026-12-10T08:18:38.1502547Z - CUBRID/cubrid-testcases-private-ex
+2026-12-10T08:18:38.8315825Z ##[group]Run echo "::add-mask::$GHI_TOKEN"
+2026-12-10T08:18:38.8317194Z echo "::add-mask::$GHI_TOKEN"
+2026-12-10T08:18:38.8318018Z eval "$OVERLAY"
+2026-12-10T08:18:38.8318952Z attr() { jq -r --arg s "$1" --arg k "$2" '.[$s][$k] // ""' <<<"$SUITES"; }
+2026-12-10T08:18:38.8319882Z probe_branch() {
+2026-12-10T08:18:38.8320663Z   local i rc
+2026-12-10T08:18:38.8321362Z   for i in 1 2 3 4 5; do
+2026-12-10T08:18:38.8322189Z     rc=0
+2026-12-10T08:18:38.8323085Z     git ls-remote --exit-code --heads "$1" "$2" >/dev/null 2>&1 || rc=$?
+2026-12-10T08:18:38.8324019Z     [ "$rc" -eq 0 ] && return 0
+2026-12-10T08:18:38.8324846Z     [ "$rc" -eq 2 ] && return 2
+2026-12-10T08:18:38.8325801Z     echo "::warning::ls-remote '$2' failed (attempt $i, exit $rc); retrying"
+2026-12-10T08:18:38.8326793Z     sleep $((i * 3))
+2026-12-10T08:18:38.8327560Z   done
+2026-12-10T08:18:38.8328390Z   return 1
+2026-12-10T08:18:38.8329053Z }
+2026-12-10T08:18:38.8329958Z # The entrypoint drops the same global key on exit, so each use puts it back.
+2026-12-10T08:18:38.8330940Z use_token() {
+2026-12-10T08:18:38.8332152Z   git config --global url."https://x-access-token:${GHI_TOKEN}@github.com/".insteadof \
+2026-12-10T08:18:38.8333211Z     https://github.com/
+2026-12-10T08:18:38.8333962Z }
+2026-12-10T08:18:38.8334906Z wan() { awk 'NR>2 {n=$1; sub(/:.*/,"",n); if (n!="lo") r+=$2} END {print r+0}' /proc/net/dev; }
+2026-12-10T08:18:38.8335861Z 
+2026-12-10T08:18:38.8336702Z if [ -n "$INPUT_PR" ] && [[ ! "$INPUT_PR" =~ ^[0-9]{1,7}$ ]]; then
+2026-12-10T08:18:38.8337690Z   echo "::error::pr must be an integer"; exit 1
+2026-12-10T08:18:38.8338549Z fi
+2026-12-10T08:18:38.8339588Z 
+2026-12-10T08:18:38.8340512Z # No fallback to develop: the failures would be reported against a tree nobody asked for.
+2026-12-10T08:18:38.8341883Z CTP_REPO=https://github.com/CUBRID/cubrid-testtools.git
+2026-12-10T08:18:38.8342855Z CTP_BRANCH="${INPUT_TT:-develop}"
+2026-12-10T08:18:38.8343650Z if [ -n "$INPUT_TT" ]; then
+2026-12-10T08:18:38.8344473Z   use_token
+2026-12-10T08:18:38.8345180Z   probe_rc=0
+2026-12-10T08:18:38.8346014Z   probe_branch "$CTP_REPO" "$CTP_BRANCH" || probe_rc=$?
+2026-12-10T08:18:38.8346928Z   case "$probe_rc" in
+2026-12-10T08:18:38.8347662Z     0) ;;
+2026-12-10T08:18:38.8348750Z     2) echo "::error::cubrid-testtools has no branch '$CTP_BRANCH'. Push it there first, or drop testtools="; exit 1 ;;
+2026-12-10T08:18:38.8350129Z     *) echo "::error::could not reach $CTP_REPO after 5 attempts"; exit 1 ;;
+2026-12-10T08:18:38.8351767Z   esac
+2026-12-10T08:18:38.8352611Z fi
+2026-12-10T08:18:38.8353379Z 
+2026-12-10T08:18:38.8354377Z # Else a small fetch touches the node copy's packs, copying them whole into /rw.
+2026-12-10T08:18:38.8355400Z git config --global fetch.unpackLimit 1
+2026-12-10T08:18:38.8356267Z 
+2026-12-10T08:18:38.8356912Z if [ -d "$CTP_SEED/.git" ]; then
+2026-12-10T08:18:38.8357788Z   overlay "$CTP_SEED" /rw/ctp "$WORKDIR/cubrid-testtools"
+2026-12-10T08:18:38.8358912Z   git -C "$WORKDIR/cubrid-testtools" remote set-url origin "$CTP_REPO"
+2026-12-10T08:18:38.8359832Z else
+2026-12-10T08:18:38.8360803Z   echo "::warning::no usable CTP seed at $CTP_SEED; the entrypoint will clone"
+2026-12-10T08:18:38.8362067Z   rm -rf "$WORKDIR/cubrid-testtools"
+2026-12-10T08:18:38.8362849Z fi
+2026-12-10T08:18:38.8363489Z 
+2026-12-10T08:18:38.8364178Z rx0=$(wan)
+2026-12-10T08:18:38.8365197Z # sql and medium share a repo: a second checkout would move the tree under the split.
+2026-12-10T08:18:38.8366540Z done_repos=''
+2026-12-10T08:18:38.8367240Z for suite in $SUITES_RUN; do
+2026-12-10T08:18:38.8368100Z   repo=$(attr "$suite" tc_repo)
+2026-12-10T08:18:38.8368967Z   case " $done_repos " in *" $repo "*) continue ;; esac
+2026-12-10T08:18:38.8369855Z 
+2026-12-10T08:18:38.8370514Z   seed=$(attr "$suite" tc_seed)
+2026-12-10T08:18:38.8371246Z   dir="$WORKDIR/$repo"
+2026-12-10T08:18:38.8372154Z   [ -d "$seed" ] || {
+2026-12-10T08:18:38.8373286Z     echo "::error::no testcase seed for $suite: $seed; gha-node-seed swaps it, so it can be absent for a moment"
+2026-12-10T08:18:38.8374411Z     exit 1; }
+2026-12-10T08:18:38.8375092Z   overlay "$seed" "/rw/$repo" "$dir"
+2026-12-10T08:18:38.8376049Z 
+2026-12-10T08:18:38.8376656Z   use_token
+2026-12-10T08:18:38.8377605Z   # No fallback to develop: the verdict would be against the wrong cases.
+2026-12-10T08:18:38.8378831Z   TC_REPO_URL="https://github.com/CUBRID/${repo}.git"
+2026-12-10T08:18:38.8379896Z   if [ -n "$INPUT_PR" ]; then TC_BRANCH="tc/pr-${INPUT_PR}"; else TC_BRANCH=develop; fi
+2026-12-10T08:18:38.8380934Z   probe_rc=0
+2026-12-10T08:18:38.8381838Z   probe_branch "$TC_REPO_URL" "$TC_BRANCH" || probe_rc=$?
+2026-12-10T08:18:38.8382733Z   case "$probe_rc" in
+2026-12-10T08:18:38.8383450Z     0) ;;
+2026-12-10T08:18:38.8384539Z     2) echo "::error::$repo has no $TC_BRANCH. TC Branch Sync creates tc/pr-<N> when the pull request opens"; exit 1 ;;
+2026-12-10T08:18:38.8385902Z     *) echo "::error::could not reach $TC_REPO_URL after 5 attempts"; exit 1 ;;
+2026-12-10T08:18:38.8386789Z   esac
+2026-12-10T08:18:38.8387410Z 
+2026-12-10T08:18:38.8388124Z   export BRANCH_TESTCASES="$TC_BRANCH"
+2026-12-10T08:18:38.8389439Z   # Only the node mirror answers as of a past instant: the entrypoint fetches --depth 1.
+2026-12-10T08:18:38.8390525Z   if [ -n "$TC_UNTIL" ]; then
+2026-12-10T08:18:38.8391276Z     mirror="${seed}.git"
+2026-12-10T08:18:38.8392358Z     [ -d "$mirror" ] || { echo "::error::no mirror for $repo: $mirror"; exit 1; }
+2026-12-10T08:18:38.8393519Z     # By commit date a quiet repo looks dead; the hourly refresh rewrites FETCH_HEAD.
+2026-12-10T08:18:38.8394703Z     [ "$(stat -c %Y "$mirror/FETCH_HEAD")" -ge "$(date -u -d "$TC_UNTIL" +%s)" ] || {
+2026-12-10T08:18:38.8395972Z       echo "::error::$repo mirror predates the cutoff $TC_UNTIL; gha-node-seed is behind"; exit 1; }
+2026-12-10T08:18:38.8397328Z     BRANCH_TESTCASES=$(git -C "$mirror" rev-list -1 --first-parent --before="$TC_UNTIL" "$TC_BRANCH")
+2026-12-10T08:18:38.8398560Z     [ -n "$BRANCH_TESTCASES" ] || {
+2026-12-10T08:18:38.8399526Z       echo "::error::$repo has no $TC_BRANCH commit at or before $TC_UNTIL"; exit 1; }
+2026-12-10T08:18:38.8400580Z   fi
+2026-12-10T08:18:38.8401378Z   BRANCH_TESTTOOLS="$CTP_BRANCH" /entrypoint.sh checkout "$suite"
+2026-12-10T08:18:38.8402337Z 
+2026-12-10T08:18:38.8403109Z   git -C "$dir" rev-parse HEAD > "/tmp/tc.$repo.sha"
+2026-12-10T08:18:38.8404075Z   printf '%s\n' "$TC_BRANCH" > "/tmp/tc.$repo.branch"
+2026-12-10T08:18:38.8404998Z   done_repos="$done_repos $repo"
+2026-12-10T08:18:38.8405727Z done
+2026-12-10T08:18:38.8406308Z 
+2026-12-10T08:18:38.8406982Z if [ -n "$RERUN_FROM" ]; then
+2026-12-10T08:18:38.8407704Z   for suite in $SUITES_RUN; do
+2026-12-10T08:18:38.8408544Z     repo=$(attr "$suite" tc_repo)
+2026-12-10T08:18:38.8409321Z     dir="$WORKDIR/$repo"
+2026-12-10T08:18:38.8410067Z     : > "/tmp/tc.$suite.diff"
+2026-12-10T08:18:38.8410881Z     : > "/tmp/tc.$suite.since"
+2026-12-10T08:18:38.8412054Z     meta="$CI_ROOT/runs/$RERUN_FROM/$suite/plan/split.meta"
+2026-12-10T08:18:38.8413074Z     # The split step says why the source run is unusable.
+2026-12-10T08:18:38.8413967Z     [ -f "$meta" ] || continue
+2026-12-10T08:18:38.8414849Z     since=$(sed -n "s/^tc_sha='\(.*\)'\$/\1/p" "$meta")
+2026-12-10T08:18:38.8415752Z     [[ "$since" =~ ^[0-9a-f]{40}$ ]] || {
+2026-12-10T08:18:38.8416984Z       echo "::error::run $RERUN_FROM recorded no $suite tc commit, so what changed since is unknown. Use /run $suite"; exit 1; }
+2026-12-10T08:18:38.8418448Z     if ! git -C "$dir" cat-file -e "$since^{commit}" 2>/dev/null; then
+2026-12-10T08:18:38.8419308Z       use_token
+2026-12-10T08:18:38.8420299Z       git -C "$dir" fetch -q --depth 1 "https://github.com/CUBRID/${repo}.git" "$since" || {
+2026-12-10T08:18:38.8421717Z         echo "::error::could not fetch $repo $since, the tc commit run $RERUN_FROM read"; exit 1; }
+2026-12-10T08:18:38.8422795Z     fi
+2026-12-10T08:18:38.8423978Z     git -C "$dir" diff --name-status -M "$since" HEAD -- "$(attr "$suite" tc_subdir)/" > "/tmp/tc.$suite.diff"
+2026-12-10T08:18:38.8425107Z     echo "$since" > "/tmp/tc.$suite.since"
+2026-12-10T08:18:38.8426283Z     echo "$suite: $(wc -l < "/tmp/tc.$suite.diff") paths changed in $(cat "/tmp/tc.$repo.branch") since $since"
+2026-12-10T08:18:38.8427446Z   done
+2026-12-10T08:18:38.8428084Z fi
+2026-12-10T08:18:38.8429028Z echo "refresh WAN: $(( ($(wan) - rx0) / 1048576 )) MB · /rw $(df -h /rw | awk 'END {print $3}') used"
+2026-12-10T08:18:38.8430022Z {
+2026-12-10T08:18:38.8430869Z   echo "ctp_sha=$(git -C "$WORKDIR/cubrid-testtools" rev-parse HEAD)"
+2026-12-10T08:18:38.8431922Z   echo "ctp_branch=$CTP_BRANCH"
+2026-12-10T08:18:38.8432705Z } >> "$GITHUB_OUTPUT"
+2026-12-10T08:18:38.8433990Z shell: bash --noprofile --norc -euo pipefail {0}
+2026-12-10T08:18:38.8434833Z env:
+2026-12-10T08:18:38.8435565Z   CTX_BUILD_RELEASE: gha-ci: build (release)
+2026-12-10T08:18:38.8436457Z   CTX_BUILD_DEBUG: gha-ci: build (debug)
+2026-12-10T08:18:38.8437203Z   CI_ROOT: /home/ci/shared
+2026-12-10T08:18:38.8437976Z   CI_BUILD_ROOT: /home/ci/shared/builds
+2026-12-10T08:18:38.8438760Z   TIMINGS: /home/ci/shared/timings/shell.tsv
+2026-12-10T08:18:38.8439653Z   STAMPS: /home/ci/shared/runs/48502266499/stamps/1
+2026-12-10T08:18:38.8440527Z   CTP_SEED: /home/ci/seed/test/cubrid-testtools
+2026-12-10T08:18:38.8441396Z   BUILD_SENTINEL: .complete
+2026-12-10T08:18:38.8442251Z   BUILD_META: .gha-ci-build.meta
+2026-12-10T08:18:38.8443017Z   ARTIFACT_URL_BASE: http://192.168.1.48:30080
+2026-12-10T08:18:38.8448528Z   COUNT_RESULTS: count() {
+  if [ -f "$1/test_status.data" ]; then
+    awk -F= '/total_executed_case_count/ {e = $2 + 0} /total_success_case_count/ {s = $2 + 0}
+      /total_fail_case_count/ {f = $2 + 0} /total_skip_case_count/ {k = $2 + 0}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e, s, f, k}' "$1/test_status.data"
+  elif [ -f "$1/summary_info" ]; then
+    awk '/:nok[[:space:]]+[0-9]+ms$/ {f++; next} /:ok[[:space:]]+[0-9]+ms$/ {s++; next} /:[[:space:]]+[0-9]+ms$/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", s + f, s, f, k}' "$1/summary_info"
+  elif ls "$1"/test-results/*.xml > /dev/null 2>&1; then
+    # Same input layout and CDATA rule as collect's FAILED_AWK.
+    awk 'FNR == 1 {in_cdata = 0}
+      in_cdata { if (index($0, "]]></")) in_cdata = 0; next }
+      { c = index($0, "<![CDATA["); tags = c ? substr($0, 1, c - 1) : $0
+        if (c && !index($0, "]]></")) in_cdata = 1 }
+      tags ~ /<testcase/ {e++} tags ~ /<(failure|error)[ >\/]/ {f++} tags ~ /<skipped[ >\/]/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e - k, e - k - f, f, k}' "$1"/test-results/*.xml
+  else
+    echo "found=no exec=0 pass=0 fail=0 skip=0"
+  fi
+}
+
+2026-12-10T08:18:38.8454876Z   SAME_RECIPE: same_recipe() { [ -f "$1/$BUILD_SENTINEL" ] && grep -sqxF "recipe=$BUILD_RECIPE" "$1/build.meta"; }
+
+2026-12-10T08:18:38.8456559Z   OVERLAY: overlay() {   # <lower> <rw dir> <mount point>
+  mkdir -p "$2/upper" "$2/work" "$3"
+  mount -t overlay overlay -o "lowerdir=$1,upperdir=$2/upper,workdir=$2/work" "$3"
+}
+
+2026-12-10T08:18:38.8462927Z   SUITES: {
+  "shell": {
+    "tc_repo": "cubrid-testcases-private-ex", "tc_private": "yes",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases-private-ex",
+    "tc_subdir": "shell", "build_mode": "debug",
+    "unit": "case", "par_default": "50", "runner": "cubrid-arc",
+    "exclude": "_25_unstable", "status_ctx": "gha-ci: test_shell"
+  },
+  "sql": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "debug",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql"
+  },
+  "medium": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "medium", "build_mode": "debug",
+    "unit": "dir", "par_default": "1", "runner": "cubrid-arc-light",
+    "exclude": "", "status_ctx": "gha-ci: test_medium"
+  },
+  "sql_by_cci": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "release",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql_by_cci"
+  }
+}
+2026-12-10T08:18:38.8469272Z   WORKDIR: /home
+2026-12-10T08:18:38.8469968Z   BUILD_NS: pr
+2026-12-10T08:18:38.8470749Z   SUITES_RUN: medium shell sql sql_by_cci
+2026-12-10T08:18:38.8475755Z   GHI_TOKEN: ***
+2026-12-10T08:18:38.8476408Z   INPUT_PR: 8544
+2026-12-10T08:18:38.8477127Z   INPUT_TT: 
+2026-12-10T08:18:38.8477774Z   TC_UNTIL: 
+2026-12-10T08:18:38.8478422Z   RERUN_FROM: 
+2026-12-10T08:18:38.8479127Z ##[endgroup]
+2026-12-10T08:18:38.8513317Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T08:18:38.8515318Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T08:18:38.8516118Z ##[endgroup]
+2026-12-10T08:18:39.0407278Z (node:131) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T08:18:39.0408851Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T08:18:39.0476820Z (node:131) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T08:18:39.9921271Z [checkout] cubrid-testtools is already here at develop -> 2617cc414e5429638f9c9e241c0a63d69fff0cd4; moving it to develop tip
+2026-12-10T08:18:40.8158359Z From https://github.com/CUBRID/cubrid-testtools
+2026-12-10T08:18:40.8159486Z  * branch            develop    -> FETCH_HEAD
+2026-12-10T08:18:40.8687601Z  + 2617cc4...2306858 develop    -> origin/develop  (forced update)
+2026-12-10T08:18:41.0823787Z HEAD is now at 2306858 Deploy new build artifacts refer to 2617cc414e5429638f9c9e241c0a63d69fff0cd4
+2026-12-10T08:18:41.0945753Z [checkout] cubrid-testtools @ develop -> 2306858dd432a1a57598856d87873a488a947774 Deploy new build artifacts refer to 2617cc414e5429638f9c9e241c0a63d69fff0cd4
+2026-12-10T08:18:41.1004299Z [checkout] cubrid-testcases is already here at develop -> bfe6a0dcd9ae917919947fed5a45d3bf8ff01a31; moving it to tc/pr-8544 tip
+2026-12-10T08:18:41.1005455Z [warn] cubrid-testcases was checked out from develop, not tc/pr-8544
+2026-12-10T08:18:42.2017338Z From https://github.com/CUBRID/cubrid-testcases
+2026-12-10T08:18:42.2018289Z  * branch                tc/pr-8544 -> FETCH_HEAD
+2026-12-10T08:18:42.2655566Z  + a2408a4b1...e1cca17f9 tc/pr-8544 -> origin/tc/pr-8544  (forced update)
+2026-12-10T08:18:43.6058471Z HEAD is now at e1cca17f9 Merge develop e2cc911dba03 (code PR #8544 base dd84074ab806) into tc/pr-8544
+2026-12-10T08:18:43.7013336Z [checkout] cubrid-testcases @ tc/pr-8544 -> e1cca17f93e1792648c2b5c5045c04323cb7583e Merge develop e2cc911dba03 (code PR #8544 base dd84074ab806) into tc/pr-8544
+2026-12-10T08:18:44.4970963Z [checkout] cubrid-testtools is already here at develop -> 2306858dd432a1a57598856d87873a488a947774; moving it to develop tip
+2026-12-10T08:18:45.1710928Z From https://github.com/CUBRID/cubrid-testtools
+2026-12-10T08:18:45.1711955Z  * branch            develop    -> FETCH_HEAD
+2026-12-10T08:18:45.1791685Z HEAD is now at 2306858 Deploy new build artifacts refer to 2617cc414e5429638f9c9e241c0a63d69fff0cd4
+2026-12-10T08:18:45.1899423Z [checkout] cubrid-testtools @ develop -> 2306858dd432a1a57598856d87873a488a947774 Deploy new build artifacts refer to 2617cc414e5429638f9c9e241c0a63d69fff0cd4
+2026-12-10T08:18:45.1954768Z [checkout] cubrid-testcases-private-ex is already here at develop -> a418b83a835b914364c98f701061c4e1c9f9e05e; moving it to tc/pr-8544 tip
+2026-12-10T08:18:45.1955889Z [warn] cubrid-testcases-private-ex was checked out from develop, not tc/pr-8544
+2026-12-10T08:18:46.2391640Z From https://github.com/CUBRID/cubrid-testcases-private-ex
+2026-12-10T08:18:46.2392593Z  * branch                tc/pr-8544 -> FETCH_HEAD
+2026-12-10T08:18:46.3034261Z  + 7e3fb463e...04e2e5463 tc/pr-8544 -> origin/tc/pr-8544  (forced update)
+2026-12-10T08:18:47.3047792Z HEAD is now at 04e2e5463 Merge develop c0aed2ec3e07 (code PR #8544 base dd84074ab806) into tc/pr-8544
+2026-12-10T08:18:47.4120999Z [checkout] cubrid-testcases-private-ex @ tc/pr-8544 -> 04e2e546309fe3be21b66947e7cfaf5fa526504f Merge develop c0aed2ec3e07 (code PR #8544 base dd84074ab806) into tc/pr-8544
+2026-12-10T08:18:47.4314236Z refresh WAN: 0 MB · /rw 44M used
+2026-12-10T08:18:47.4496181Z ##[group]Run eval "$COUNT_RESULTS"
+2026-12-10T08:18:47.4497792Z eval "$COUNT_RESULTS"
+2026-12-10T08:18:47.4498440Z attr() { jq -r --arg s "$1" --arg k "$2" '.[$s][$k] // ""' <<<"$SUITES"; }
+2026-12-10T08:18:47.4499337Z rundir="$CI_ROOT/runs/${GITHUB_RUN_ID}"
+2026-12-10T08:18:47.4499981Z : > /tmp/matrix.jsonl
+2026-12-10T08:18:47.4500510Z 
+2026-12-10T08:18:47.4500967Z for suite in $SUITES_RUN; do
+2026-12-10T08:18:47.4501670Z   repo=$(attr "$suite" tc_repo)
+2026-12-10T08:18:47.4502264Z   unit=$(attr "$suite" unit)
+2026-12-10T08:18:47.4502789Z   excl=$(attr "$suite" exclude)
+2026-12-10T08:18:47.4503396Z   runner=$(attr "$suite" runner)
+2026-12-10T08:18:47.4503990Z   par="${PAR:-$(attr "$suite" par_default)}"
+2026-12-10T08:18:47.4504719Z   # One light-lane shard for a re-run: spread out, it would delay other PRs' first runs.
+2026-12-10T08:18:47.4505724Z   if [ -n "$RERUN_FROM" ]; then par=1; runner=cubrid-arc-light; fi
+2026-12-10T08:18:47.4506385Z   subdir=$(attr "$suite" tc_subdir)
+2026-12-10T08:18:47.4506949Z   dir="$WORKDIR/$repo"
+2026-12-10T08:18:47.4507477Z   root="$dir/$subdir"
+2026-12-10T08:18:47.4508022Z   out="$rundir/$suite"
+2026-12-10T08:18:47.4508738Z   recipe=$(jq -r --arg m "$(attr "$suite" build_mode)" '.[$m] // ""' <<<"$BUILD_RECIPES")
+2026-12-10T08:18:47.4509414Z   unrun=0; short=0; gone=0; nfail=0; changed=0
+2026-12-10T08:18:47.4509990Z 
+2026-12-10T08:18:47.4510608Z   # After the previous step's checkout: its reset --hard brings $excl back.
+2026-12-10T08:18:47.4511276Z   [ -z "$excl" ] || rm -rf "${root:?}/$excl"
+2026-12-10T08:18:47.4512236Z   # tc_subdir, not the suite: the image has no case rule for sql_by_cci.
+2026-12-10T08:18:47.4513043Z   /entrypoint.sh cases "$subdir" "$root" | sed "s#^$WORKDIR/##" | sort > /tmp/cases.list
+2026-12-10T08:18:47.4513694Z   case "$unit" in
+2026-12-10T08:18:47.4514290Z     case) cp /tmp/cases.list /tmp/all.list ;;
+2026-12-10T08:18:47.4514848Z     dir)
+2026-12-10T08:18:47.4515545Z       find "$root" -mindepth 1 -maxdepth 1 -type d -name '_*' | sed "s#^$WORKDIR/##" | sort > /tmp/all.list ;;
+2026-12-10T08:18:47.4516368Z     *) echo "::error::unknown unit '$unit' for suite $suite"; exit 1 ;;
+2026-12-10T08:18:47.4517001Z   esac
+2026-12-10T08:18:47.4517455Z 
+2026-12-10T08:18:47.4517919Z   if [ -n "$RERUN_FROM" ]; then
+2026-12-10T08:18:47.4518528Z     src="$CI_ROOT/runs/$RERUN_FROM/$suite/collect/failed.list"
+2026-12-10T08:18:47.4519111Z     rd="$CI_ROOT/runs/$RERUN_FROM"
+2026-12-10T08:18:47.4519735Z     if [ ! -f "$src" ]; then
+2026-12-10T08:18:47.4520259Z       if [ ! -d "$rd" ]; then
+2026-12-10T08:18:47.4520967Z         echo "::error::run $RERUN_FROM has no run directory: pruned 30 days after the run, or never a gha-ci run"
+2026-12-10T08:18:47.4521861Z       elif [ -d "$rd/$suite/results" ]; then
+2026-12-10T08:18:47.4522567Z         echo "::error::run $RERUN_FROM predates the run directory relayout. Use /run $suite"
+2026-12-10T08:18:47.4523294Z       elif [ ! -d "$rd/$suite/shard" ]; then
+2026-12-10T08:18:47.4524058Z         echo "::error::run $RERUN_FROM never ran the $suite suite. Take the id from a run that ran it, not from 'built by run'"
+2026-12-10T08:18:47.4524826Z       else
+2026-12-10T08:18:47.4525525Z         echo "::error::run $RERUN_FROM planned the suite but collect published no failure list (running, cancelled or dead)"
+2026-12-10T08:18:47.4526245Z       fi
+2026-12-10T08:18:47.4526736Z       exit 1
+2026-12-10T08:18:47.4527209Z     fi
+2026-12-10T08:18:47.4527658Z     srcdir="$rd/$suite"
+2026-12-10T08:18:47.4528498Z     prev_sha=$(find "$srcdir/shard" -mindepth 2 -maxdepth 2 -name build.read \
+2026-12-10T08:18:47.4529274Z       -exec awk -F= '/^sha=/ {print $2}' {} + 2>/dev/null | sort -u) || prev_sha=''
+2026-12-10T08:18:47.4530013Z     # A suite with no shard has no build.read: only plan recorded the commit.
+2026-12-10T08:18:47.4530968Z     [ -n "$prev_sha" ] || prev_sha=$(awk -F= '/^sha=/ {print $2}' "$srcdir/plan/split.meta" 2>/dev/null) || prev_sha=''
+2026-12-10T08:18:47.4531957Z     if [ "$(printf '%s' "$prev_sha" | grep -c . || :)" -ne 1 ] || [ "$prev_sha" != "$SHA" ]; then
+2026-12-10T08:18:47.4532825Z       echo "::error::run $RERUN_FROM tested '$(echo $prev_sha)', not this head $SHA. A re-run only re-runs the same commit"
+2026-12-10T08:18:47.4533616Z       exit 1
+2026-12-10T08:18:47.4534083Z     fi
+2026-12-10T08:18:47.4534772Z     prev_recipe=$(find "$srcdir/shard" -mindepth 2 -maxdepth 2 -name build.read \
+2026-12-10T08:18:47.4535621Z       -exec sed -n 's/^recipe=//p' {} + 2>/dev/null | sort -u) || prev_recipe=''
+2026-12-10T08:18:47.4536511Z     [ -n "$prev_recipe" ] || prev_recipe=$(sed -n "s/^build_recipe='\(.*\)'\$/\1/p" "$srcdir/plan/split.meta" 2>/dev/null) || prev_recipe=''
+2026-12-10T08:18:47.4537545Z     # A run from before recipes were recorded matches no build, and a buildless re-run of it must pass that on, not ''.
+2026-12-10T08:18:47.4538544Z     [ -n "$prev_recipe" ] || grep -q "^build_recipe=" "$srcdir/plan/split.meta" 2>/dev/null || prev_recipe='no recorded recipe'
+2026-12-10T08:18:47.4539489Z     # Nothing to keep the same when this run has no usable build, or when the source recorded
+2026-12-10T08:18:47.4540308Z     # build_recipe='', which means none of the results a re-run of it relies on came from a build.
+2026-12-10T08:18:47.4541380Z     if [ -n "$recipe" ] && ! grep -qx "build_recipe=''" "$srcdir/plan/split.meta" 2>/dev/null \
+2026-12-10T08:18:47.4542280Z        && [ "$prev_recipe" != "$recipe" ]; then
+2026-12-10T08:18:47.4743664Z       echo "::error::the recipe recorded for run $RERUN_FROM is '$(echo ${prev_recipe:-no recorded recipe})', not '$recipe'. A re-run only re-runs the same build. Use /run $suite"
+2026-12-10T08:18:47.4744643Z       exit 1
+2026-12-10T08:18:47.4745016Z     fi
+2026-12-10T08:18:47.4745497Z     # A shard with no result file left nothing in failed.list: carry its share.
+2026-12-10T08:18:47.4746010Z     : > /tmp/unrun.list
+2026-12-10T08:18:47.4746430Z     for sf in "$srcdir"/plan/shards/*.list; do
+2026-12-10T08:18:47.4746878Z       [ -f "$sf" ] || continue
+2026-12-10T08:18:47.4747294Z       i=$(basename "$sf" .list)
+2026-12-10T08:18:47.4747779Z       a=$(awk -F'\t' -v k="$i" '$1 == k {print $2}' "$srcdir/plan/plan.tsv")
+2026-12-10T08:18:47.4748412Z       h=$(eval "$(count "$srcdir/shard/$i")"; [ "$found" = yes ] && echo $((exec + skip)) || echo none)
+2026-12-10T08:18:47.4748950Z       if [ "$h" = none ]; then
+2026-12-10T08:18:47.4749357Z         cat "$sf" >> /tmp/unrun.list
+2026-12-10T08:18:47.4749764Z         unrun=$((unrun + ${a:-0}))
+2026-12-10T08:18:47.4750193Z       elif [ "${a:-0}" -gt "$h" ]; then
+2026-12-10T08:18:47.4750607Z         short=$((short + a - h))
+2026-12-10T08:18:47.4750975Z       fi
+2026-12-10T08:18:47.4751300Z     done
+2026-12-10T08:18:47.4751738Z     if [ -f "$srcdir/plan/plan.tsv" ]; then
+2026-12-10T08:18:47.4752182Z       while IFS=$'\t' read -r si scnt _; do
+2026-12-10T08:18:47.4752735Z         [ -n "$si" ] && [ ! -f "$srcdir/plan/shards/$si.list" ] && short=$((short + scnt))
+2026-12-10T08:18:47.4753255Z       done < "$srcdir/plan/plan.tsv"
+2026-12-10T08:18:47.4753639Z     fi
+2026-12-10T08:18:47.4754222Z     cut -f2 "$src" | sed "s#^#$repo/#" > /tmp/want.list
+2026-12-10T08:18:47.4754684Z     nfail=$(wc -l < /tmp/want.list)
+2026-12-10T08:18:47.4755188Z     # The whole directory: a case is not known to be safe on its own.
+2026-12-10T08:18:47.4755775Z     [ "$unit" != dir ] || sed -i "s#^\($repo/$subdir/[^/]*\)/.*#\1#" /tmp/want.list
+2026-12-10T08:18:47.4756391Z     cat /tmp/unrun.list >> /tmp/want.list
+2026-12-10T08:18:47.4756853Z     sort -u -o /tmp/want.list /tmp/want.list
+2026-12-10T08:18:47.4757583Z     [ "$short" -eq 0 ] || echo "::warning::run $RERUN_FROM left $short more cases assigned but never handled. Nothing names them, so this re-run cannot pass"
+2026-12-10T08:18:47.4758450Z     # A re-run's shards list cases even where the suite's unit is a directory.
+2026-12-10T08:18:47.4759148Z     sort -u /tmp/all.list /tmp/cases.list | grep -xF -f /tmp/want.list > /tmp/sel.list || : > /tmp/sel.list
+2026-12-10T08:18:47.4759932Z     # Deleted or renamed by the tc branch since, or a top-level directory it emptied: gone on purpose.
+2026-12-10T08:18:47.4760557Z     awk -F'\t' -v r="$repo/" -v s="$subdir" '$1 ~ /^[DR]/ {
+2026-12-10T08:18:47.4761112Z         print r $2; if (match($2, "^" s "/[^/]+/")) print r substr($2, 1, RLENGTH - 1) }' \
+2026-12-10T08:18:47.4761688Z       "/tmp/tc.$suite.diff" > /tmp/left.list
+2026-12-10T08:18:47.4762281Z     { grep -vxF -f /tmp/sel.list /tmp/want.list || :; } | { grep -vxF -f /tmp/left.list || :; } > /tmp/gone.list
+2026-12-10T08:18:47.4762866Z     gone=$(wc -l < /tmp/gone.list)
+2026-12-10T08:18:47.4763275Z     if [ "$gone" -gt 0 ]; then
+2026-12-10T08:18:47.4763959Z       echo "::warning::$gone are no longer in the tree, and the tc branch did not delete or rename them since, so this re-run cannot pass"
+2026-12-10T08:18:47.4764647Z       sed 's/^/  gone: /' /tmp/gone.list
+2026-12-10T08:18:47.4765036Z     fi
+2026-12-10T08:18:47.4765625Z     # By case, so keep holds just the cases/ directories named: a failed directory becomes its cases.
+2026-12-10T08:18:47.4766372Z     awk -F/ 'NR == FNR {d[$0]; next} $0 in d || ($1 "/" $2 "/" $3) in d' /tmp/sel.list /tmp/cases.list > /tmp/sel.cases
+2026-12-10T08:18:47.4767007Z     awk -F'\t' '$1 !~ /^D/ {print $NF}' "/tmp/tc.$suite.diff" \
+2026-12-10T08:18:47.4767644Z       | sed -nE "s#^(${subdir}/.*)/(cases|answers)/[^/]+\$#${repo}/\1/cases#p" | sort -u > /tmp/changed.dirs
+2026-12-10T08:18:47.4768390Z     awk 'NR == FNR {d[$0]; next} {p = $0; sub(/\/[^\/]*$/, "", p)} p in d' /tmp/changed.dirs /tmp/cases.list > /tmp/changed.list
+2026-12-10T08:18:47.4768982Z     changed=$(wc -l < /tmp/changed.list)
+2026-12-10T08:18:47.4769467Z     sort -u /tmp/sel.cases /tmp/changed.list > /tmp/sel.list
+2026-12-10T08:18:47.4769932Z     unit=case
+2026-12-10T08:18:47.4770289Z   elif [ "$LIMIT" -gt 0 ]; then
+2026-12-10T08:18:47.4770747Z     head -"$LIMIT" /tmp/all.list > /tmp/sel.list
+2026-12-10T08:18:47.4771163Z   else
+2026-12-10T08:18:47.4771574Z     cp /tmp/all.list /tmp/sel.list
+2026-12-10T08:18:47.4771968Z   fi
+2026-12-10T08:18:47.4772290Z 
+2026-12-10T08:18:47.4772712Z   awk -F/ -v unit="$unit" 'FILENAME == ARGV[1] {c[$1 "/" $2 "/" $3]++; next}
+2026-12-10T08:18:47.4773360Z     {printf "%s\t%d\n", $0, (unit == "case" ? 1 : c[$0] + 0)}' /tmp/cases.list /tmp/sel.list > /tmp/units.tsv
+2026-12-10T08:18:47.4773909Z   nunit=$(wc -l < /tmp/units.tsv)
+2026-12-10T08:18:47.4774387Z   total=$(awk -F'\t' '{s+=$2} END {print s+0}' /tmp/units.tsv)
+2026-12-10T08:18:47.4774843Z   if [ "$nunit" -eq 0 ]; then
+2026-12-10T08:18:47.4775447Z     [ -n "$RERUN_FROM" ] || { echo "::error::no cases at all: the glob matched nothing. Check the testcase tree"; exit 1; }
+2026-12-10T08:18:47.4776297Z     echo "::notice::$suite: nothing to re-run, so no shard"
+2026-12-10T08:18:47.4776731Z     par=0
+2026-12-10T08:18:47.4777049Z   fi
+2026-12-10T08:18:47.4777537Z   # More shards than units leaves the tail empty, and the matrix loop below rejects an empty shard.
+2026-12-10T08:18:47.4778173Z   if [ "$par" -gt "$nunit" ]; then
+2026-12-10T08:18:47.4778699Z     echo "::notice::parallelism $par exceeds the $nunit selected units; using $nunit shards"
+2026-12-10T08:18:47.4779213Z     par="$nunit"
+2026-12-10T08:18:47.4779545Z   fi
+2026-12-10T08:18:47.4779855Z 
+2026-12-10T08:18:47.4780218Z   rm -rf /tmp/shards; mkdir -p /tmp/shards
+2026-12-10T08:18:47.4780632Z   timed=0
+2026-12-10T08:18:47.4780963Z   if [ "$unit" = case ]; then
+2026-12-10T08:18:47.4781362Z     mkdir -p "$(dirname "$TIMINGS")"
+2026-12-10T08:18:47.4781952Z     [ -f "$TIMINGS" ] || : > "$TIMINGS"
+2026-12-10T08:18:47.4782376Z     if [ -s "$TIMINGS" ]; then
+2026-12-10T08:18:47.4782909Z       dflt=$(cut -f2 "$TIMINGS" | sort -n | awk '{a[NR]=$1} END {print (NR? a[int(NR/2)+1] : 10)}')
+2026-12-10T08:18:47.4783431Z     else
+2026-12-10T08:18:47.4784016Z       echo "::warning::timing data is empty, so LPT degrades to name order and the longest shard roughly doubles. Check $TIMINGS"
+2026-12-10T08:18:47.4784633Z       dflt=10
+2026-12-10T08:18:47.4784952Z     fi
+2026-12-10T08:18:47.4785296Z     awk -v dflt="$dflt" -v tf="$TIMINGS" '
+2026-12-10T08:18:47.4785696Z       BEGIN {
+2026-12-10T08:18:47.4786036Z         FS = "\t"
+2026-12-10T08:18:47.4786521Z         while ((getline line < tf) > 0) { n = split(line, a, "\t"); if (n >= 2) t[a[1]] = a[2] + 0 }
+2026-12-10T08:18:47.4787034Z         close(tf)
+2026-12-10T08:18:47.4787370Z       }
+2026-12-10T08:18:47.4787678Z       {
+2026-12-10T08:18:47.4788074Z         if ($1 in t) { sec = t[$1]; timed++ } else { sec = dflt }
+2026-12-10T08:18:47.4788551Z         printf "%015.3f\t%s\t%s\n", sec, $1, $2
+2026-12-10T08:18:47.4789015Z       }
+2026-12-10T08:18:47.4789387Z       END { print timed + 0 > "/tmp/timed.count" }
+2026-12-10T08:18:47.4789890Z     ' /tmp/units.tsv | sort -rn -k1,1 -k2,2 > /tmp/sorted.tsv
+2026-12-10T08:18:47.4790359Z     timed=$(cat /tmp/timed.count)
+2026-12-10T08:18:47.4790898Z     # A develop merge into the tc branch can bring in hundreds of cases. Past 90 minutes one
+2026-12-10T08:18:47.4791665Z     # shard nears the shard job's timeout-minutes (120). Not where a cases/ directory holds
+2026-12-10T08:18:47.4792314Z     # many cases: keep would run all of them on every shard that got one.
+2026-12-10T08:18:47.4792884Z     if [ -n "$RERUN_FROM" ] && [ "$(attr "$suite" unit)" = case ]; then
+2026-12-10T08:18:47.4793435Z       load=$(awk -F'\t' '{s += $1} END {printf "%d", s}' /tmp/sorted.tsv)
+2026-12-10T08:18:47.4793919Z       if [ "$load" -gt 5400 ]; then
+2026-12-10T08:18:47.4794332Z         par=$(( (load + 1799) / 1800 ))
+2026-12-10T08:18:47.4794773Z         max=$(attr "$suite" par_default)
+2026-12-10T08:18:47.4795205Z         [ "$par" -le "$max" ] || par="$max"
+2026-12-10T08:18:47.4795649Z         [ "$par" -le "$nunit" ] || par="$nunit"
+2026-12-10T08:18:47.4796088Z         runner=$(attr "$suite" runner)
+2026-12-10T08:18:47.4796724Z         echo "::notice::$suite: the re-run would take about $((load / 60)) minutes on one shard, so it runs on $par shards on $runner"
+2026-12-10T08:18:47.4797385Z       fi
+2026-12-10T08:18:47.4797721Z     fi
+2026-12-10T08:18:47.4798053Z     awk -v par="$par" '
+2026-12-10T08:18:47.4798519Z       BEGIN { FS = "\t"; for (i = 0; i < par; i++) load[i] = 0 }
+2026-12-10T08:18:47.4798955Z       {
+2026-12-10T08:18:47.4799387Z         best = 0
+2026-12-10T08:18:47.4799821Z         for (i = 1; i < par; i++) if (load[i] < load[best]) best = i
+2026-12-10T08:18:47.4800276Z         load[best] += $1
+2026-12-10T08:18:47.4800857Z         printf "%s\n", $2 >> sprintf("/tmp/shards/%02d.list", best)
+2026-12-10T08:18:47.4801504Z         cases[best] += $3
+2026-12-10T08:18:47.4801903Z         units[best]++
+2026-12-10T08:18:47.4802257Z       }
+2026-12-10T08:18:47.4802749Z       END { for (i = 0; i < par; i++) printf "%02d\t%d\t%d\t%.1f\n", i, cases[i] + 0, units[i] + 0, load[i] }
+2026-12-10T08:18:47.4803321Z     ' /tmp/sorted.tsv > /tmp/plan.tsv
+2026-12-10T08:18:47.4803716Z   else
+2026-12-10T08:18:47.4804054Z     awk -v par="$par" '
+2026-12-10T08:18:47.4804429Z       BEGIN { FS = "\t" }
+2026-12-10T08:18:47.4804810Z       { u[NR] = $1; c[NR] = $2 }
+2026-12-10T08:18:47.4805201Z       END {
+2026-12-10T08:18:47.4805549Z         for (i = 0; i < par; i++) {
+2026-12-10T08:18:47.4806010Z           lo = int(i * NR / par); hi = int((i + 1) * NR / par)
+2026-12-10T08:18:47.4806483Z           f = sprintf("/tmp/shards/%02d.list", i)
+2026-12-10T08:18:47.4806899Z           n = 0
+2026-12-10T08:18:47.4807326Z           for (k = lo + 1; k <= hi; k++) { print u[k] > f; n += c[k] }
+2026-12-10T08:18:47.4807771Z           close(f)
+2026-12-10T08:18:47.4808177Z           printf "%02d\t%d\t%d\t0\n", i, n, hi - lo
+2026-12-10T08:18:47.4808591Z         }
+2026-12-10T08:18:47.4808915Z       }
+2026-12-10T08:18:47.4809267Z     ' /tmp/units.tsv > /tmp/plan.tsv
+2026-12-10T08:18:47.4809655Z   fi
+2026-12-10T08:18:47.4809962Z 
+2026-12-10T08:18:47.4810349Z   got=$(awk -F'\t' '{s+=$2} END {print s+0}' /tmp/plan.tsv)
+2026-12-10T08:18:47.4810967Z   [ "$got" -eq "$total" ] || { echo "::error::guard 1 of 3: the split lost cases ($got != $total)"; exit 1; }
+2026-12-10T08:18:47.4811589Z 
+2026-12-10T08:18:47.4811990Z   mkdir -p "$out/plan/shards" "$out/shard" "$out/collect"
+2026-12-10T08:18:47.4812467Z   for i in $(seq 0 $((par - 1))); do
+2026-12-10T08:18:47.4812881Z     n=$(printf "%02d" "$i")
+2026-12-10T08:18:47.4813279Z     [ -f "/tmp/shards/$n.list" ] || {
+2026-12-10T08:18:47.4813870Z       echo "::error::no units assigned to shard $i of $suite (parallelism $par, units $nunit)"; exit 1; }
+2026-12-10T08:18:47.4814506Z     cp "/tmp/shards/$n.list" "$out/plan/shards/$n.list"
+2026-12-10T08:18:47.4815114Z     # No usable build: a shard would only stop at its build check. The share list stays for a re-run.
+2026-12-10T08:18:47.4815859Z     [ -z "$recipe" ] || printf '{"suite":"%s","i":"%02d","runner":"%s"}\n' "$suite" "$i" "$runner" >> /tmp/matrix.jsonl
+2026-12-10T08:18:47.4816407Z   done
+2026-12-10T08:18:47.4816769Z   cp /tmp/plan.tsv "$out/plan/plan.tsv"
+2026-12-10T08:18:47.4817204Z   cp /tmp/sel.list "$out/plan/cases.list"
+2026-12-10T08:18:47.4817703Z   [ -z "$RERUN_FROM" ] || cp /tmp/changed.list "$out/plan/changed.list"
+2026-12-10T08:18:47.4818209Z   # Quoted: shard and collect source it.
+2026-12-10T08:18:47.4818601Z   {
+2026-12-10T08:18:47.4818926Z     echo "total=$total"
+2026-12-10T08:18:47.4819307Z     echo "unit=$unit"
+2026-12-10T08:18:47.4819667Z     echo "sha=$SHA"
+2026-12-10T08:18:47.4820028Z     echo "units=$nunit"
+2026-12-10T08:18:47.4820395Z     echo "par=$par"
+2026-12-10T08:18:47.4820750Z     echo "timed=$timed"
+2026-12-10T08:18:47.4821157Z     echo "tc_sha='$(cat "/tmp/tc.$repo.sha")'"
+2026-12-10T08:18:47.4821764Z     echo "tc_branch='$(cat "/tmp/tc.$repo.branch")'"
+2026-12-10T08:18:47.4822314Z     echo "rerun_unrun=$unrun"
+2026-12-10T08:18:47.4822735Z     echo "rerun_short=$short"
+2026-12-10T08:18:47.4823139Z     echo "rerun_gone=$gone"
+2026-12-10T08:18:47.4823534Z     echo "rerun_failed=$nfail"
+2026-12-10T08:18:47.4823954Z     echo "rerun_changed=$changed"
+2026-12-10T08:18:47.4824535Z     echo "rerun_since='$(cat "/tmp/tc.$suite.since" 2>/dev/null || :)'"
+2026-12-10T08:18:47.4825207Z     # A re-run with no usable build keeps its source's recipe: a re-run of it relies on the same results.
+2026-12-10T08:18:47.4825831Z     echo "build_recipe='${recipe:-${prev_recipe:-}}'"
+2026-12-10T08:18:47.4826268Z   } > "$out/plan/split.meta"
+2026-12-10T08:18:47.4826632Z 
+2026-12-10T08:18:47.4826942Z   case "$SABOTAGE" in
+2026-12-10T08:18:47.4827303Z     empty-shard)
+2026-12-10T08:18:47.4827822Z       echo "::warning::sabotage=empty-shard: shard 00's share is emptied, so shard 00 must fail"
+2026-12-10T08:18:47.4828389Z       : > "$out/plan/shards/00.list" ;;
+2026-12-10T08:18:47.4828785Z     lose-shard)
+2026-12-10T08:18:47.4829290Z       echo "::warning::sabotage=lose-shard: shard 00's share file is deleted, so shard 00 must fail"
+2026-12-10T08:18:47.4829866Z       rm -f "$out/plan/shards/00.list" ;;
+2026-12-10T08:18:47.4830265Z     kill-shard)
+2026-12-10T08:18:47.4830782Z       echo "::warning::sabotage=kill-shard: shard 00 dies with its share intact, so shard 00 must fail"
+2026-12-10T08:18:47.4831358Z       : > "$out/plan/shards/00.kill" ;;
+2026-12-10T08:18:47.4831829Z   esac
+2026-12-10T08:18:47.4832143Z done
+2026-12-10T08:18:47.4832456Z 
+2026-12-10T08:18:47.4832773Z {
+2026-12-10T08:18:47.4833097Z   for suite in $SUITES_RUN; do
+2026-12-10T08:18:47.4833655Z     echo "shards_$suite=$(jq -sc --arg s "$suite" 'map(select(.suite == $s))' /tmp/matrix.jsonl)"
+2026-12-10T08:18:47.4834185Z   done
+2026-12-10T08:18:47.4834518Z   echo "rundir=$rundir"
+2026-12-10T08:18:47.4834889Z } >> "$GITHUB_OUTPUT"
+2026-12-10T08:18:47.4835325Z printf 'end\t%s\n' "$(date -u +%s)" >> "$STAMPS/plan.tsv"
+2026-12-10T08:18:47.4836041Z shell: bash --noprofile --norc -euo pipefail {0}
+2026-12-10T08:18:47.4836452Z env:
+2026-12-10T08:18:47.4836802Z   CTX_BUILD_RELEASE: gha-ci: build (release)
+2026-12-10T08:18:47.4837221Z   CTX_BUILD_DEBUG: gha-ci: build (debug)
+2026-12-10T08:18:47.4837604Z   CI_ROOT: /home/ci/shared
+2026-12-10T08:18:47.4837964Z   CI_BUILD_ROOT: /home/ci/shared/builds
+2026-12-10T08:18:47.4838360Z   TIMINGS: /home/ci/shared/timings/shell.tsv
+2026-12-10T08:18:47.4838778Z   STAMPS: /home/ci/shared/runs/48502266499/stamps/1
+2026-12-10T08:18:47.4839223Z   CTP_SEED: /home/ci/seed/test/cubrid-testtools
+2026-12-10T08:18:47.4839628Z   BUILD_SENTINEL: .complete
+2026-12-10T08:18:47.4839988Z   BUILD_META: .gha-ci-build.meta
+2026-12-10T08:18:47.4840409Z   ARTIFACT_URL_BASE: http://192.168.1.48:30080
+2026-12-10T08:18:47.4843696Z   COUNT_RESULTS: count() {
+  if [ -f "$1/test_status.data" ]; then
+    awk -F= '/total_executed_case_count/ {e = $2 + 0} /total_success_case_count/ {s = $2 + 0}
+      /total_fail_case_count/ {f = $2 + 0} /total_skip_case_count/ {k = $2 + 0}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e, s, f, k}' "$1/test_status.data"
+  elif [ -f "$1/summary_info" ]; then
+    awk '/:nok[[:space:]]+[0-9]+ms$/ {f++; next} /:ok[[:space:]]+[0-9]+ms$/ {s++; next} /:[[:space:]]+[0-9]+ms$/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", s + f, s, f, k}' "$1/summary_info"
+  elif ls "$1"/test-results/*.xml > /dev/null 2>&1; then
+    # Same input layout and CDATA rule as collect's FAILED_AWK.
+    awk 'FNR == 1 {in_cdata = 0}
+      in_cdata { if (index($0, "]]></")) in_cdata = 0; next }
+      { c = index($0, "<![CDATA["); tags = c ? substr($0, 1, c - 1) : $0
+        if (c && !index($0, "]]></")) in_cdata = 1 }
+      tags ~ /<testcase/ {e++} tags ~ /<(failure|error)[ >\/]/ {f++} tags ~ /<skipped[ >\/]/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e - k, e - k - f, f, k}' "$1"/test-results/*.xml
+  else
+    echo "found=no exec=0 pass=0 fail=0 skip=0"
+  fi
+}
+
+2026-12-10T08:18:47.4847455Z   SAME_RECIPE: same_recipe() { [ -f "$1/$BUILD_SENTINEL" ] && grep -sqxF "recipe=$BUILD_RECIPE" "$1/build.meta"; }
+
+2026-12-10T08:18:47.4848519Z   OVERLAY: overlay() {   # <lower> <rw dir> <mount point>
+  mkdir -p "$2/upper" "$2/work" "$3"
+  mount -t overlay overlay -o "lowerdir=$1,upperdir=$2/upper,workdir=$2/work" "$3"
+}
+
+2026-12-10T08:18:47.4852377Z   SUITES: {
+  "shell": {
+    "tc_repo": "cubrid-testcases-private-ex", "tc_private": "yes",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases-private-ex",
+    "tc_subdir": "shell", "build_mode": "debug",
+    "unit": "case", "par_default": "50", "runner": "cubrid-arc",
+    "exclude": "_25_unstable", "status_ctx": "gha-ci: test_shell"
+  },
+  "sql": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "debug",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql"
+  },
+  "medium": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "medium", "build_mode": "debug",
+    "unit": "dir", "par_default": "1", "runner": "cubrid-arc-light",
+    "exclude": "", "status_ctx": "gha-ci: test_medium"
+  },
+  "sql_by_cci": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "release",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql_by_cci"
+  }
+}
+2026-12-10T08:18:47.4855890Z   WORKDIR: /home
+2026-12-10T08:18:47.4856240Z   BUILD_NS: pr
+2026-12-10T08:18:47.4856599Z   SUITES_RUN: medium shell sql sql_by_cci
+2026-12-10T08:18:47.4857007Z   PAR: 
+2026-12-10T08:18:47.4857316Z   LIMIT: 0
+2026-12-10T08:18:47.4857630Z   SABOTAGE: none
+2026-12-10T08:18:47.4857959Z   RERUN_FROM: 
+2026-12-10T08:18:47.4858309Z   SHA: 244559bbd7bd356be3f59ec6816c0f6625d6d34a
+2026-12-10T08:18:47.4858915Z   BUILD_RECIPES: {"debug":"cubridci/cubridci:develop|-m optdebug","release":"cubridci/cubridci:develop|"}
+2026-12-10T08:18:47.4859493Z ##[endgroup]
+2026-12-10T08:18:47.4879749Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T08:18:47.4880815Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T08:18:47.4881240Z ##[endgroup]
+2026-12-10T08:18:47.6626486Z (node:140) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T08:18:47.6627338Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T08:18:47.6700286Z (node:140) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T08:18:49.3909039Z ##[group]Run {
+2026-12-10T08:18:49.3909461Z {
+2026-12-10T08:18:49.3909786Z   echo "## Split"
+2026-12-10T08:18:49.3910157Z   echo
+2026-12-10T08:18:49.3910599Z   echo "| suite | selected cases | units | shards | measured timings |"
+2026-12-10T08:18:49.3911141Z   echo "|---|---|---|---|---|"
+2026-12-10T08:18:49.3911728Z   for suite in $SUITES_RUN; do
+2026-12-10T08:18:49.3912269Z     . "$RUNDIR/$suite/plan/split.meta"
+2026-12-10T08:18:49.3912819Z     echo "| \`$suite\` | $total | $units | $par | $timed |"
+2026-12-10T08:18:49.3913255Z   done
+2026-12-10T08:18:49.3913573Z   echo
+2026-12-10T08:18:49.3913909Z   echo "| item | value |"
+2026-12-10T08:18:49.3914291Z   echo "|---|---|"
+2026-12-10T08:18:49.3914654Z   echo "| build SHA | \`$SHA\` |"
+2026-12-10T08:18:49.3915241Z   jq -r 'to_entries[] | "| \(.key) build | built by run `\(.value)` |"' <<<"$BRIDS"
+2026-12-10T08:18:49.3915768Z   echo "| current run | \`$GITHUB_RUN_ID\` |"
+2026-12-10T08:18:49.3916191Z } >> "$GITHUB_STEP_SUMMARY"
+2026-12-10T08:18:49.3917180Z shell: bash --noprofile --norc -euo pipefail {0}
+2026-12-10T08:18:49.3917599Z env:
+2026-12-10T08:18:49.3917967Z   CTX_BUILD_RELEASE: gha-ci: build (release)
+2026-12-10T08:18:49.3918390Z   CTX_BUILD_DEBUG: gha-ci: build (debug)
+2026-12-10T08:18:49.3918780Z   CI_ROOT: /home/ci/shared
+2026-12-10T08:18:49.3919144Z   CI_BUILD_ROOT: /home/ci/shared/builds
+2026-12-10T08:18:49.3919548Z   TIMINGS: /home/ci/shared/timings/shell.tsv
+2026-12-10T08:18:49.3919968Z   STAMPS: /home/ci/shared/runs/48502266499/stamps/1
+2026-12-10T08:18:49.3920412Z   CTP_SEED: /home/ci/seed/test/cubrid-testtools
+2026-12-10T08:18:49.3920817Z   BUILD_SENTINEL: .complete
+2026-12-10T08:18:49.3921178Z   BUILD_META: .gha-ci-build.meta
+2026-12-10T08:18:49.3921693Z   ARTIFACT_URL_BASE: http://192.168.1.48:30080
+2026-12-10T08:18:49.3924766Z   COUNT_RESULTS: count() {
+  if [ -f "$1/test_status.data" ]; then
+    awk -F= '/total_executed_case_count/ {e = $2 + 0} /total_success_case_count/ {s = $2 + 0}
+      /total_fail_case_count/ {f = $2 + 0} /total_skip_case_count/ {k = $2 + 0}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e, s, f, k}' "$1/test_status.data"
+  elif [ -f "$1/summary_info" ]; then
+    awk '/:nok[[:space:]]+[0-9]+ms$/ {f++; next} /:ok[[:space:]]+[0-9]+ms$/ {s++; next} /:[[:space:]]+[0-9]+ms$/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", s + f, s, f, k}' "$1/summary_info"
+  elif ls "$1"/test-results/*.xml > /dev/null 2>&1; then
+    # Same input layout and CDATA rule as collect's FAILED_AWK.
+    awk 'FNR == 1 {in_cdata = 0}
+      in_cdata { if (index($0, "]]></")) in_cdata = 0; next }
+      { c = index($0, "<![CDATA["); tags = c ? substr($0, 1, c - 1) : $0
+        if (c && !index($0, "]]></")) in_cdata = 1 }
+      tags ~ /<testcase/ {e++} tags ~ /<(failure|error)[ >\/]/ {f++} tags ~ /<skipped[ >\/]/ {k++}
+      END {printf "found=yes exec=%d pass=%d fail=%d skip=%d\n", e - k, e - k - f, f, k}' "$1"/test-results/*.xml
+  else
+    echo "found=no exec=0 pass=0 fail=0 skip=0"
+  fi
+}
+
+2026-12-10T08:18:49.3928422Z   SAME_RECIPE: same_recipe() { [ -f "$1/$BUILD_SENTINEL" ] && grep -sqxF "recipe=$BUILD_RECIPE" "$1/build.meta"; }
+
+2026-12-10T08:18:49.3929501Z   OVERLAY: overlay() {   # <lower> <rw dir> <mount point>
+  mkdir -p "$2/upper" "$2/work" "$3"
+  mount -t overlay overlay -o "lowerdir=$1,upperdir=$2/upper,workdir=$2/work" "$3"
+}
+
+2026-12-10T08:18:49.3933455Z   SUITES: {
+  "shell": {
+    "tc_repo": "cubrid-testcases-private-ex", "tc_private": "yes",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases-private-ex",
+    "tc_subdir": "shell", "build_mode": "debug",
+    "unit": "case", "par_default": "50", "runner": "cubrid-arc",
+    "exclude": "_25_unstable", "status_ctx": "gha-ci: test_shell"
+  },
+  "sql": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "debug",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql"
+  },
+  "medium": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "medium", "build_mode": "debug",
+    "unit": "dir", "par_default": "1", "runner": "cubrid-arc-light",
+    "exclude": "", "status_ctx": "gha-ci: test_medium"
+  },
+  "sql_by_cci": {
+    "tc_repo": "cubrid-testcases", "tc_private": "no",
+    "tc_seed": "/home/ci/seed/test/cubrid-testcases",
+    "tc_subdir": "sql", "build_mode": "release",
+    "unit": "dir", "par_default": "10", "runner": "cubrid-arc",
+    "exclude": "", "status_ctx": "gha-ci: test_sql_by_cci"
+  }
+}
+2026-12-10T08:18:49.3937014Z   WORKDIR: /home
+2026-12-10T08:18:49.3937359Z   BUILD_NS: pr
+2026-12-10T08:18:49.3937734Z   SUITES_RUN: medium shell sql sql_by_cci
+2026-12-10T08:18:49.3938179Z   RUNDIR: /home/ci/shared/runs/48502266499
+2026-12-10T08:18:49.3938629Z   SHA: 244559bbd7bd356be3f59ec6816c0f6625d6d34a
+2026-12-10T08:18:49.3939092Z   BRIDS: {"debug":"48502266499","release":"48502266499"}
+2026-12-10T08:18:49.3939651Z ##[endgroup]
+2026-12-10T08:18:49.3958780Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T08:18:49.3959816Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T08:18:49.3960249Z ##[endgroup]
+2026-12-10T08:18:49.5738830Z (node:149) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T08:18:49.5739627Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T08:18:49.5812921Z (node:149) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T08:18:49.8349099Z ##[warning]Input 'app-id' has been deprecated with message: Use 'client-id' instead.
+2026-12-10T08:18:49.8391787Z Post job cleanup.
+2026-12-10T08:18:49.8429748Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T08:18:49.8430858Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T08:18:49.8431298Z ##[endgroup]
+2026-12-10T08:18:50.0129808Z (node:157) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T08:18:50.0205599Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T08:18:50.0206856Z (node:157) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T08:18:50.7166463Z Token revoked
+2026-12-10T08:18:50.7812271Z ##[group]Run '/home/runner/k8s/index.js'
+2026-12-10T08:18:50.7814316Z shell: /home/runner/externals/node24/bin/node {0}
+2026-12-10T08:18:50.7815247Z ##[endgroup]
+2026-12-10T08:18:50.9654738Z (node:165) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T08:18:50.9725558Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T08:18:50.9727131Z (node:165) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T08:18:51.0586345Z Evaluate and set job outputs
+2026-12-10T08:18:51.0601788Z Set output 'shards_shell'
+2026-12-10T08:18:51.0605420Z Set output 'shards_sql'
+2026-12-10T08:18:51.0606873Z Set output 'shards_medium'
+2026-12-10T08:18:51.0609251Z Set output 'shards_sql_by_cci'
+2026-12-10T08:18:51.0610359Z Set output 'rundir'
+2026-12-10T08:18:51.0611575Z Set output 'build_run_ids'
+2026-12-10T08:18:51.0612773Z Set output 'ctp_sha'
+2026-12-10T08:18:51.0613878Z Set output 'ctp_branch'
+2026-12-10T08:18:51.0615280Z Cleaning up orphan processes

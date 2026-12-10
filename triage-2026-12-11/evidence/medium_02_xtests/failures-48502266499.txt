@@ -1,0 +1,270 @@
+===== 6670
+
+      <failure message="unexpected result" type="UnexpectedResult"><![CDATA[** Testcase : medium/_02_xtests/cases/6670.sql - https://github.com/CUBRID/cubrid-testcases/blob/e1cca17f93e1792648c2b5c5045c04323cb7583e/medium/_02_xtests/cases/6670.sql
+** Expected : medium/_02_xtests/answers/6670.answer - https://github.com/CUBRID/cubrid-testcases/blob/e1cca17f93e1792648c2b5c5045c04323cb7583e/medium/_02_xtests/answers/6670.answer
+
+[Query]
+select cast(c as set(float)) from test_class;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ cast(c as set(float))    
+-1.11111111E12,     
++1.1111111E12,     
+ 
+]]></failure>
+    
+===== num_minmax
+
+      <failure message="unexpected result" type="UnexpectedResult"><![CDATA[** Testcase : medium/_02_xtests/cases/num_minmax.sql - https://github.com/CUBRID/cubrid-testcases/blob/e1cca17f93e1792648c2b5c5045c04323cb7583e/medium/_02_xtests/cases/num_minmax.sql
+** Expected : medium/_02_xtests/answers/num_minmax.answer - https://github.com/CUBRID/cubrid-testcases/blob/e1cca17f93e1792648c2b5c5045c04323cb7583e/medium/_02_xtests/answers/num_minmax.answer
+
+[Query]
+select a from num order by a nulls first;
+
+[Diff]
+--- answer
++++ actual
+@@ -2,7 +2,7 @@
+ null     
+ -9876543210987654321012345678.0123456789     
+ -9876543210987654321012345678.0123456789     
+-0E-10     
++0.0000000000     
+ 5.0000000000     
+ 9876543210987654321012345678.0123456789     
+ 9876543210987654321012345678.0123456789     
+
+--- statement boundary ---
+[Query]
+select min(a), max(a) from num group by a order by a;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,7 +1,7 @@
+ min(a)    max(a)    
+ null     null     
+ -9876543210987654321012345678.0123456789     -9876543210987654321012345678.0123456789     
+-0E-10     0E-10     
++0.0000000000     0.0000000000     
+ 5.0000000000     5.0000000000     
+ 9876543210987654321012345678.0123456789     9876543210987654321012345678.0123456789     
+ 
+]]></failure>
+    
+===== test_to_number_QA
+
+      <failure message="unexpected result" type="UnexpectedResult"><![CDATA[** Testcase : medium/_02_xtests/cases/test_to_number_QA.sql - https://github.com/CUBRID/cubrid-testcases/blob/e1cca17f93e1792648c2b5c5045c04323cb7583e/medium/_02_xtests/cases/test_to_number_QA.sql
+** Expected : medium/_02_xtests/answers/test_to_number_QA.answer - https://github.com/CUBRID/cubrid-testcases/blob/e1cca17f93e1792648c2b5c5045c04323cb7583e/medium/_02_xtests/answers/test_to_number_QA.answer
+
+[Query]
+select to_number('1.234e-20','9.999eeee') from tb;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ to_number('1.234e-20', '9.999eeee')    
+-0E-15     
++0.000000000000000     
+ 
+
+--- statement boundary ---
+[Query]
+select to_number('-1.234e-20','9.999eeee') from tb;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ to_number('-1.234e-20', '9.999eeee')    
+-0E-15     
++0.000000000000000     
+ 
+
+--- statement boundary ---
+[Query]
+select to_number('$1.234e-20','c9.999eeee') from tb;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ to_number('$1.234e-20', 'c9.999eeee')    
+-0E-15     
++0.000000000000000     
+ 
+
+--- statement boundary ---
+[Query]
+select to_number('$-1.234e-20','c9.999eeee') from tb;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ to_number('$-1.234e-20', 'c9.999eeee')    
+-0E-15     
++0.000000000000000     
+ 
+
+--- statement boundary ---
+[Query]
+select to_number('$1.234e-20','c9.999eeee') from tb;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ to_number('$1.234e-20', 'c9.999eeee')    
+-0E-15     
++0.000000000000000     
+ 
+
+--- statement boundary ---
+[Query]
+select to_number('$-1.234e-20','c9.999eeee') from tb;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ to_number('$-1.234e-20', 'c9.999eeee')    
+-0E-15     
++0.000000000000000     
+ 
+
+--- statement boundary ---
+[Query]
+select to_number('-1.234e-20','s9.999eeee') from tb;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ to_number('-1.234e-20', 's9.999eeee')    
+-0E-15     
++0.000000000000000     
+ 
+
+--- statement boundary ---
+[Query]
+select to_number('+1.234e-20','s9.999eeee') from tb;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ to_number('+1.234e-20', 's9.999eeee')    
+-0E-15     
++0.000000000000000     
+ 
+
+--- statement boundary ---
+[Query]
+select to_number('1.234e-13','9.999eeee') from tb;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ to_number('1.234e-13', '9.999eeee')    
+-1.23E-13     
++0.000000000000123     
+ 
+
+--- statement boundary ---
+[Query]
+select to_number('1.234e-14','9.999eeee') from tb;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ to_number('1.234e-14', '9.999eeee')    
+-1.2E-14     
++0.000000000000012     
+ 
+
+--- statement boundary ---
+[Query]
+select to_number('1.234e-15','9.999eeee') from tb;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ to_number('1.234e-15', '9.999eeee')    
+-1E-15     
++0.000000000000001     
+ 
+
+--- statement boundary ---
+[Query]
+select to_number('1.234e-16','9.999eeee') from tb;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ to_number('1.234e-16', '9.999eeee')    
+-0E-15     
++0.000000000000000     
+ 
+
+--- statement boundary ---
+[Query]
+select to_number('.0e+10','999.99eeee') from tb;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ to_number('.0e+10', '999.99eeee')    
+-0E-15     
++0.000000000000000     
+ 
+
+--- statement boundary ---
+[Query]
+select to_number('.0','999.99eeee') from tb;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ to_number('.0', '999.99eeee')    
+-0E-15     
++0.000000000000000     
+ 
+
+--- statement boundary ---
+[Query]
+select to_number('.0e+','999.99eeee') from tb;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ to_number('.0e+', '999.99eeee')    
+-0E-15     
++0.000000000000000     
+ 
+
+--- statement boundary ---
+[Query]
+select to_number('.0e-','999.99eeee') from tb;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ to_number('.0e-', '999.99eeee')    
+-0E-15     
++0.000000000000000     
+ 
+]]></failure>
+    

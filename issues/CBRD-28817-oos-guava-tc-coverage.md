@@ -18,19 +18,21 @@
 
 ## Description
 
-QA 분석 결과의 분류와 필요한 것을 그대로 옮기고, 이슈별 계획과 상태를 함께 적는다. 상태는 `할 일`, `작성 중`, `TC PR`, `머지됨`, `사유 남김` 중 하나로 갱신한다.
+QA 분석 결과의 분류와 필요한 것을 그대로 옮기고, 이슈별 계획·근거와 상태를 함께 적는다. CI용 엔진 PR은 TC를 CI에서 돌리기 위한 빈 draft PR이며, TC PR을 먼저 머지한 뒤 머지하지 않고 닫는다. 상태는 `할 일`, `작성 중`, `TC PR`, `머지됨`, `사유 남김` 중 하나로 갱신한다.
 
-| 이슈 | QA 분류 | QA가 적은 필요한 것 | 계획 | 상태 |
+| 이슈 | QA 분류 | QA가 적은 필요한 것 | 계획·근거 | 상태 |
 |---|---|---|---|---|
-| CBRD-28254 | 1. 새 TC 작성 필요 | OOS 복합 인덱스 + 다른 가변 컬럼 DROP + 기존 행 DELETE/UPDATE | CTP SQL TC (`sql/_36_guava/cbrd_28254`) | 작성 중 |
+| CBRD-28254 | 1. 새 TC 작성 필요 | OOS 복합 인덱스 + 다른 가변 컬럼 DROP + 기존 행 DELETE/UPDATE | CTP SQL TC `sql/_36_guava/cbrd_28254`. TC PR [cubrid-testcases#4944](https://github.com/CUBRID/cubrid-testcases/pull/4944)(draft), CI용 엔진 PR [cubrid#9126](https://github.com/CUBRID/cubrid/pull/9126). `/run sql` 진행 중 | TC PR |
 | CBRD-26815 | 5. TC PR 머지 대기 | 열린 TC PR 머지 | draft TC PR 4개(cubrid-testcases #2779, #2785, cubrid-testcases-private-ex #3329, #3335) 중 살릴 PR을 정해 머지하고 나머지는 닫는다 | 할 일 |
-| CBRD-27424 | 2. 기존 TC 보완 | `csql -S` + `insert_execution_mode=0` | private-ex `shell/_40_guava/cbrd_26659/cbrd_26659_utility`에 해당 조건을 추가한다 | 할 일 |
-| CBRD-27933 | 3. 특수 환경 필요 | debug FI 700000 TC 가능 | debug FI TC | 할 일 |
-| CBRD-28377 | 3. 특수 환경 필요 | debug FI 1000000으로 -1123 주입 TC 가능 | debug FI TC | 할 일 |
-| CBRD-27827 | 3. 특수 환경 필요 | 동시 OOS INSERT 결과 판정 없음 | 결과 판정을 추가한 TC 또는 사유 | 할 일 |
+| CBRD-27424 | 2. 기존 TC 보완 | `csql -S` + `insert_execution_mode=0` | `shell/_40_guava/cbrd_26659/cbrd_26659_utility`에 CSQL workspace 쓰기 판정 41–48 추가(CS·SA). TC PR [cubrid-testcases-private-ex#5704](https://github.com/CUBRID/cubrid-testcases-private-ex/pull/5704)(리뷰 요청), CI용 엔진 PR [cubrid#9139](https://github.com/CUBRID/cubrid/pull/9139). `/run shell` 진행 중 | TC PR |
+| CBRD-27933 | 3. 특수 환경 필요 | debug FI 700000 TC 가능 | FI 번호는 develop에서 800000이다. 이 FI는 다른 스레드가 heap header를 잡고 있을 때만 결함 경로에 들어가 shell TC로 안정적으로 재현할 수 없다. 결함 경로는 단위 테스트 4개가 검증한다. 사유 [댓글](https://jira.cubrid.org/browse/CBRD-27933?focusedCommentId=4780951#comment-4780951) | 사유 남김 |
+| CBRD-28377 | 3. 특수 환경 필요 | debug FI 1000000으로 -1123 주입 TC 가능 | debug FI 1000000 shell TC `shell/_40_guava/cbrd_28377`. TC PR [cubrid-testcases-private-ex#5702](https://github.com/CUBRID/cubrid-testcases-private-ex/pull/5702)(draft), CI용 엔진 PR [cubrid#9137](https://github.com/CUBRID/cubrid/pull/9137). `/run shell` 진행 중 | TC PR |
+| CBRD-27827 | 3. 특수 환경 필요 | 동시 OOS INSERT 결과 판정 없음 | 경합 재현이 확률적이라 결정적 TC를 만들 수 없다. 사유 [댓글](https://jira.cubrid.org/browse/CBRD-27827?focusedCommentId=4780952#comment-4780952) | 사유 남김 |
 | CBRD-27858 | 3. 특수 환경 필요 | 계측 필요 | 사유 (재현에 계측이 필요함, 수정은 모델 검증으로 확인) | 할 일 |
-| CBRD-27860 | 3. 특수 환경 필요 | 타이밍 주입 필요 | TC 또는 사유 | 할 일 |
-| CBRD-26954 | 6. TC 권장 | 공간 증가 측정 | 측정 TC 또는 사유 | 할 일 |
+| CBRD-27860 | 3. 특수 환경 필요 | 타이밍 주입 필요 | 래치 순서를 고정할 FI가 없어 재현이 확률적이다. 결정적 단위 테스트로 검증했다. 사유 [댓글](https://jira.cubrid.org/browse/CBRD-27860?focusedCommentId=4780953#comment-4780953) | 사유 남김 |
+| CBRD-26954 | 6. TC 권장 | 공간 증가 측정 | INSERT만으로 결정적으로 드러나는 OOS 페이지 수 비교 shell TC `shell/_40_guava/cbrd_26954`. TC PR [cubrid-testcases-private-ex#5701](https://github.com/CUBRID/cubrid-testcases-private-ex/pull/5701)(리뷰 승인됨), CI용 엔진 PR [cubrid#9136](https://github.com/CUBRID/cubrid/pull/9136). `/run shell` 진행 중 | TC PR |
+
+마지막 갱신: 2026-12-10. TC PR 4건, 사유 남김 3건, 할 일 2건.
 
 ### 범위
 

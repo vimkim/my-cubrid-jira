@@ -22,7 +22,7 @@
 
 CUBRID의 Linux 빌드는 `3rdparty/CMakeLists.txt`에서 8개 라이브러리(OpenSSL, unixODBC, expat, libedit, re2, lz4, rapidjson, oneTBB)를 `ExternalProject`로 빌드한 뒤 엔진을 빌드한다. 문제는 두 가지다.
 
-1. **엔진 컴파일 장벽.** `cubrid`, `cubridsa`, `cubridcs`, `cascci`, `csql`, `cub_admin`이 `add_dependencies(... ${EP_TARGETS})`로 3rdparty 전체에 의존한다. Ninja 생성기는 이 의존을 각 오브젝트의 order-only 의존으로 옮기므로, 오브젝트 하나도 가장 늦게 끝나는 3rdparty(로컬에서는 OpenSSL 또는 unixODBC)를 기다린다. 3rdparty끼리는 서로 의존하지 않고 이미 동시에 시작한다. 장벽은 3rdparty와 엔진 사이에만 있다.
+1. **엔진 컴파일 장벽.** `cubrid`, `cubridsa`, `cubridcs`, `cascci`, `csql`, `cub_admin`이 `add_dependencies(... ${EP_TARGETS})` 로 3rdparty 전체에 의존한다. Ninja 생성기는 이 의존을 각 오브젝트의 order-only 의존으로 옮기므로, 오브젝트 하나도 가장 늦게 끝나는 3rdparty(로컬에서는 OpenSSL 또는 unixODBC)를 기다린다. 3rdparty끼리는 서로 의존하지 않고 이미 동시에 시작한다. 장벽은 3rdparty와 엔진 사이에만 있다.
 2. **불필요하고 순차적인 3rdparty 빌드 작업.**
    - unixODBC는 configure 옵션 없이 전체(드라이버 관리자, `isql`·`odbcinst` 등 도구, `libodbccr`, `libodbcinst`)를 빌드한다. CUBRID는 `cas_cgw`에서 `libodbc.so`와 헤더만 쓰고, 설치본에는 `libodbc.so`를 넣지 않는다(CBRD-27711).
    - re2는 `make` 기본 target으로 정적 라이브러리와 공유 라이브러리를 둘 다 빌드한다. CUBRID는 `libre2.a`만 쓴다.

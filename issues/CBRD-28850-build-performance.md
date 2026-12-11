@@ -1,16 +1,32 @@
 # [BUILD] 빌드 성능 개선: 3rdparty 빌드가 엔진 컴파일을 막지 않게 하고 3rdparty의 불필요한 빌드 작업을 줄인다
 
-**한 줄 요약**: Linux Ninja 빌드에서 엔진 오브젝트 컴파일이 8개 3rdparty 라이브러리 빌드가 모두 끝날 때까지 시작하지 못하고, 3rdparty 빌드는 CUBRID가 쓰지 않는 산출물까지 순차적으로 만든다. 이 두 낭비를 없애 cold 빌드와 ccache가 데워진 빌드의 시간을 줄인다.
+**한 줄 요약**: Linux Ninja 빌드에서 엔진 오브젝트 컴파일이 8개 3rdparty 라이브러리 빌드가 모두 끝날 때까지 시작하지 못하고, 3rdparty 빌드는 CUBRID가 쓰지 않는 산출물까지 순차적으로 만든다. 이 두 낭비를 없앤 PoC는 같은 커밋의 클린 빌드 시간을 ccache가 데워진 경우 41~44%, ccache가 없는 경우 10~31% 줄였다.
+
+## PoC 결과 요약
+
+같은 커밋(`develop` `6ec6ac955c`)의 Debug 클린 빌드를 변경 전후로 번갈아 측정했다. `MAKEFLAGS`는 지웠고, 3rdparty 버전과 최적화 수준은 바꾸지 않았다.
+
+| 조건 | 변경 전 (초) | PoC (초) | 단축 |
+|---|---|---|---|
+| 개발 서버 80코어, ccache 적중 98% 이상 (2회) | 44.8, 45.5 | 25.2, 25.5 | *44% (45.2초 → 25.4초)* |
+| CPU 8개(`taskset`)·`ninja -j10`, ccache 적중 (1회) | 49.0 | 29.1 | *41%* |
+| 개발 서버 80코어, ccache 없음 (3회) | 150.0, 151.1, 150.3 | 101.4, 103.1, 105.4 | *31% (150.5초 → 103.3초)* |
+| CPU 8개(`taskset`)·`ninja -j10`, ccache 없음 (1회) | 396.9 | 356.8 | *10%* |
+
+- ccache가 적중하는 빌드는 엔진 컴파일이 몇 초면 끝나므로 3rdparty 빌드가 임계 경로다. 이 경우 3rdparty 레시피 축소가 효과의 대부분이다. 마지막 3rdparty 단계가 끝나는 시점이 37.2초에서 18.6초로 당겨졌다.
+- ccache가 없는 빌드는 3rdparty를 기다리며 놀던 CPU를 엔진 컴파일이 채운다. 마지막 3rdparty 단계가 끝나기 전에 시작한 엔진 오브젝트가 4개에서 1,064개(80코어), 231개(CPU 8개)로 늘었다. CPU 8개에서는 전체 CPU 작업량이 상한이라 단축 폭이 작다.
+- CPU 8개 조건은 개발 서버에서 `taskset`으로 흉내 낸 것이다. 같은 서버에서 다른 사용자의 빌드가 함께 돌았다(load average 30~100). GHA CI 러너에서의 효과는 ANALYSIS에서 측정한다.
+- 변경 후 빌드에서 3rdparty 헤더를 include한 엔진 오브젝트 982개 모두가 해당 라이브러리의 헤더 준비 단계에 order-only 의존을 가진다. `build.ninja`의 의존 그래프와 `ninja -t deps`를 비교하는 검사로 확인했다.
 
 ## Issue Triage
 
 **이슈 수행 목적**: Linux Ninja 빌드에서 엔진 컴파일이 필요한 3rdparty 헤더가 준비되는 즉시 시작하고, 3rdparty는 CUBRID가 사용하는 산출물만 병렬로 빌드하도록 하여 개발자 빌드와 CI 빌드의 대기 시간을 줄인다.
 
-**이슈 수행 이유**: 엔진 target이 3rdparty 전체(`EP_TARGETS`)에 의존하므로, 엔진 오브젝트 1,547개 중 4개만 마지막 3rdparty가 끝나기 전에 시작한다. 그 구간에는 CPU 대부분이 논다. 3rdparty 쪽에서는 unixODBC의 도구와 드라이버, re2의 공유 라이브러리, OpenSSL의 `openssl` 명령, expat와 libedit의 예제처럼 CUBRID가 쓰지 않는 산출물을 만들고, 대부분의 `make`가 `-j` 없이 순차로 돈다. 80코어 개발 서버에서 장벽만 없앤 프로토타입은 ccache 없는 빌드를 평균 137.4초에서 103.1초로 줄였다.
+**이슈 수행 이유**: 엔진 target이 3rdparty 전체(`EP_TARGETS`)에 의존하므로, 엔진 오브젝트 1,547개 중 4개만 마지막 3rdparty가 끝나기 전에 시작한다. 그 구간에는 CPU 대부분이 논다. 3rdparty 쪽에서는 unixODBC의 도구와 드라이버, re2의 공유 라이브러리, OpenSSL의 `openssl` 명령, expat와 libedit의 예제처럼 CUBRID가 쓰지 않는 산출물을 만들고, 대부분의 `make`가 `-j` 없이 순차로 돈다. 장벽 제거와 레시피 축소를 함께 적용한 PoC는 80코어 개발 서버의 클린 빌드를 ccache가 적중할 때 44%, ccache가 없을 때 31% 줄였다.
 
-**영향**: 엔진 코드를 고칠 때마다 빌드를 기다리는 개발자와, PR마다 debug와 release 빌드를 수행하는 GHA CI가 영향을 받는다. 새 worktree나 빌드 디렉터리를 만들 때마다 3rdparty를 처음부터 다시 빌드하므로, ccache가 데워진 경우에도 빌드 시간의 대부분(32.6초 중 26.8초)이 3rdparty다. CI(CPU 8개)에서는 3rdparty 구간이 ninja 전체 250.8초 중 37.6초, ccache가 없으면 335.0초 중 93.9초였다(CBRD-27712의 측정). CI에서 이번 변경으로 줄어드는 양은 아직 측정하지 않았다.
+**영향**: 엔진 코드를 고칠 때마다 빌드를 기다리는 개발자와, PR마다 debug와 release 빌드를 수행하는 GHA CI가 영향을 받는다. 새 worktree나 빌드 디렉터리를 만들 때마다 3rdparty를 처음부터 다시 빌드하므로, ccache가 데워진 경우에도 빌드 시간의 대부분(32.6초 중 26.8초)이 3rdparty다. CI(CPU 8개)에서는 3rdparty 구간이 ninja 전체 250.8초 중 37.6초, ccache가 없으면 335.0초 중 93.9초였다(CBRD-27712의 측정). CPU 8개로 제한한 같은 서버의 PoC 측정에서는 ccache가 적중할 때 41%, ccache가 없을 때 10%가 줄었다. GHA CI 러너에서의 효과는 아직 측정하지 않았다.
 
-**이슈 수행 방안**: TBD - ANALYSIS 단계에서 해결 방안과 구현 범위를 결정한다. 아래 후보는 Linux Ninja 빌드만 대상으로 하는 PoC로 검증한다.
+**이슈 수행 방안**: TBD - ANALYSIS 단계에서 해결 방안과 구현 범위를 결정한다. Linux Ninja 빌드만 대상으로 한 PoC(`3rdparty/CMakeLists.txt`, `broker/CMakeLists.txt` 변경)로 아래 결과를 확인했다.
 
 ---
 
@@ -31,7 +47,16 @@ CUBRID의 Linux 빌드는 `3rdparty/CMakeLists.txt`에서 8개 라이브러리(O
    - rapidjson은 헤더만 쓰는데 CMake configure와 빌드를 수행한다.
    - expat, libedit, unixODBC, re2, lz4의 `BUILD_COMMAND`는 `-j` 없는 `make`다. CMake는 Ninja의 `-j`를 ExternalProject의 `make`에 넘기지 않으므로, 환경 변수 `MAKEFLAGS`가 없는 CI에서는 이들이 순차로 빌드된다.
 
-### 측정
+### PoC 변경 내용
+
+- 엔진 target은 3rdparty 전체 대신 라이브러리별 헤더 준비 단계에 의존한다. re2, lz4, rapidjson, oneTBB는 압축을 푼 소스의 헤더를 읽으므로 download 단계다. expat, libedit, OpenSSL은 공개 헤더만 `3rdparty/include`로 복사하는 headers 단계를 둔다. OpenSSL은 configure 직후 `make build_generated`로 생성 헤더를 만든 뒤 복사한다. 소스 디렉터리를 include 경로로 노출하면 libedit의 내부 헤더 `search.h`가 시스템 `<search.h>`를 가리는 것을 확인했기 때문이다.
+- 링크는 각 라이브러리의 build 단계가 만들고 `BUILD_BYPRODUCTS`로 선언한 아카이브를 파일 단위로 기다린다. install 단계는 unixODBC의 `libodbc.so`와 헤더를 제외하고 없앴다.
+- unixODBC 전체에는 gateway target(`cas_cgw_lib`, `cub_cas_cgw`)만 의존한다.
+- 3rdparty 레시피에서 CUBRID가 쓰지 않는 산출물을 빼고 `make -j`로 빌드한다(아래 라이브러리별 표의 후보).
+- oneTBB include 경로에 빠져 있던 `Source/libtbb/include`를 더했다. 지금까지는 oneTBB install 단계가 `3rdparty/include/oneapi`를 채워 이 누락이 드러나지 않았다.
+- 3rdparty 번들 빌드는 Ninja 생성기를 요구한다.
+
+### 초기 분석 측정
 
 환경: 80코어 개발 서버, Rocky Linux 9, GCC 11.5, CMake 3.26.5, Ninja 1.10.2, `develop` `dd84074ab8`, Debug 빌드(`CMakePresets.json`의 GCC debug 구성). 다른 사용자의 빌드가 같은 서버를 쓰고 있어(load average 20~150) cold 빌드는 변경 전후를 번갈아 각 4회 수행했다.
 

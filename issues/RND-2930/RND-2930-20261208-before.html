@@ -1,0 +1,173 @@
+<h2>dev2 서버 장애 관리 및 OOM 예방 가드 · 데몬 아키텍처</h2>
+
+<blockquote>
+<p><b>문서 목적</b>: 공용 개발 서버 <code>dev2</code>(물리 RAM 약 251 GiB, Podman 루트풀 컨테이너 36+개 운영)에서 발생하는 메모리 고갈·스래싱·강제 재시작을 막기 위한 <b>저장소 구조</b>, <b>호스트 다층 OOM 방어·진단·복구 데몬 아키텍처</b>, <b>일상 운영 및 개발팀 작업 가이드</b>를 정리한다. (상위 이슈: <a href="http://jira.cubrid.com/browse/RND-2534">RND-2534</a>)</p>
+</blockquote>
+
+<p><b>관련 저장소 및 문서</b></p>
+<ul>
+<li>저장소: <a href="https://github.com/vimkim/cubrid-dev2-server-failures">cubrid-dev2-server-failures</a> (<code>main</code> 기준 커밋 <code>defc882</code>)</li>
+<li>아키텍처 통합 문서: <a href="https://github.com/vimkim/cubrid-dev2-server-failures/blob/main/docs/architecture/README.md">docs/architecture/README.md</a></li>
+<li>2026-12-07 재시작 원인 분석 및 예방 조치 보고서: <a href="https://github.com/vimkim/cubrid-dev2-server-failures/blob/main/reports/2026-12-07-2300-restart.md">reports/2026-12-07-2300-restart.md</a></li>
+<li>메모리 보호 스택 설치·롤백 스크립트: <a href="https://github.com/vimkim/cubrid-dev2-server-failures/blob/main/scripts/install-dev2-memory-protection.sh">scripts/install-dev2-memory-protection.sh</a>, <a href="https://github.com/vimkim/cubrid-dev2-server-failures/blob/main/scripts/rollback-dev2-memory-protection.sh">scripts/rollback-dev2-memory-protection.sh</a></li>
+</ul>
+
+<h2>1. 저장소 아키텍처</h2>
+
+<p><span class="image-wrap"><img src="http://jira.cubrid.com/secure/attachment/27467/repo-architecture.png" alt="cubrid-dev2-server-failures 저장소 아키텍처" style="max-width:100%; height:auto; border: 1px solid #d0d7de;" /></span></p>
+<p>원본 벡터 SVG 첨부: <a href="http://jira.cubrid.com/secure/attachment/27469/repo-architecture.svg">repo-architecture.svg</a></p>
+
+<table cellspacing="0" class="jeditorTable" style="border-collapse:collapse; width:100%">
+<thead>
+<tr>
+<th>구분</th>
+<th>경로 / 파일</th>
+<th>역할</th>
+<th>권한 및 안전 원칙</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>작업 진입점</td>
+<td><code>justfile</code></td>
+<td>단위 테스트, 린트, 디스크 점검, <code>--dry-run</code>, 배포 레시피</td>
+<td><code>check</code> · <code>dry-run</code>은 비특권 실행</td>
+</tr>
+<tr>
+<td>장애 수집 · 검증</td>
+<td><code>scripts/new-incident.sh</code>, <code>collect-incident.sh</code>, <code>check-incident.sh</code></td>
+<td>장애 기간 스켈레톤 생성, 읽기 전용 호스트 증거 수집, 보고서 구조/해시 검증</td>
+<td>읽기 전용 프로브, <code>sudo</code> 필요</td>
+</tr>
+<tr>
+<td>디스크 점검</td>
+<td><code>src/dev2_disk_usage/</code>, <code>scripts/collect-root-disk-pressure.sh</code></td>
+<td><code>/home</code> 사용자·컨테이너별 사용량 및 <code>/</code> 압박 조사, Teams 공지 생성</td>
+<td>읽기 전용 <code>dust</code> 탐색</td>
+</tr>
+<tr>
+<td>호스트 배포 · 롤백</td>
+<td><code>scripts/install-dev2-memory-protection.sh</code>, <code>rollback-dev2-memory-protection.sh</code>, <code>configure-dev2-swap.sh</code></td>
+<td>다층 메모리 보호, <code>recovery-guard</code>, 32 GiB XFS 스왑파일 설치/롤백</td>
+<td><code>--dry-run</code> 확인 및 명시적 승인 후 <code>sudo</code> 실행</td>
+</tr>
+<tr>
+<td>가드 · 진단 데몬</td>
+<td><code>watchdog/dev2-container-oom-adj.*</code>, <code>dev2-diagnostics*</code>, <code>dev2-recovery-guard.*</code></td>
+<td>컨테이너 OOM 점수 보정, 비차단 이벤트/스냅샷 기록, 최후 리부트 가드</td>
+<td>호스트 <code>/usr/local/sbin/</code> 및 <code>systemd</code> 배포</td>
+</tr>
+<tr>
+<td>테스트 · 린트</td>
+<td><code>tests/</code>, <code>watchdog/test_*.py</code></td>
+<td>임시 fixture와 모의 cgroup/proc 기반 격리 단위 테스트 (총 72개)</td>
+<td>비특권 실행, 실서버 상태 변경 없음</td>
+</tr>
+<tr>
+<td>비공개 증거 저장소</td>
+<td><code>evidence/</code> (Git 미추적)</td>
+<td>원본 로그, <code>sha256sums.txt</code>, 후속 추출물(<code>derived/</code>)</td>
+<td>디렉터리 <code>0700</code>, 파일 <code>0600</code>, 외부 공유 금지</td>
+</tr>
+</tbody>
+</table>
+
+<h2>2. 호스트 가드 · 데몬 및 4단계 OOM 예방 아키텍처</h2>
+
+<p><span class="image-wrap"><img src="http://jira.cubrid.com/secure/attachment/27468/guard-daemon-architecture.png" alt="dev2 메모리 보호 가드 및 데몬 다층 방어 아키텍처" style="max-width:100%; height:auto; border: 1px solid #d0d7de;" /></span></p>
+<p>원본 벡터 SVG 첨부: <a href="http://jira.cubrid.com/secure/attachment/27470/guard-daemon-architecture.svg">guard-daemon-architecture.svg</a></p>
+
+<h3>왜 다층 방어로 설계했는가 (12/7 장애 교훈)</h3>
+<p>2026-12-07 22:51~22:59 장애에서는 <code>hornetmj1</code> 컨테이너 내부 자동화 작업이 <code>cub_server</code> 5개(총 107.72 GiB RAM)를 약 1분 만에 점유하며 서버가 마비되었습니다. 당시 (1) 컨테이너 메모리 상한 부재(38개 전부 <code>Memory=0</code>), (2) 36 GiB 스왑 만성 고갈(99.9%+), (3) 컨테이너 프로세스의 <code>oom_score_adj=-1000</code> 면역 및 <code>earlyoom -M 409600</code>(가용 0.16%까지 미작동), (4) <code>dev2-recovery-guard</code>(10% 이하 3분)의 임계치 역전과 재부팅 직전 로그 유실이 겹쳤습니다.</p>
+
+<table cellspacing="0" class="jeditorTable" style="border-collapse:collapse; width:100%">
+<thead>
+<tr>
+<th>방어 단계</th>
+<th>유닛 / 설정</th>
+<th>주기 · 임계치</th>
+<th>역할 및 컨테이너 SSH 세션 보존 설계</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>1차: cgroup v2 상한</b></td>
+<td><code>machine.slice</code> + <code>podman update</code> + <code>libpod-*.scope</code></td>
+<td>풀 <code>MemoryHigh=180G / MemoryMax=200G / SwapMax=16G</code><br>컨테이너 <code>MemoryHigh=48G / MemoryMax=64G / mem+swap=68G</code></td>
+<td>단일 컨테이너 폭주가 호스트 전체 251 GiB를 고갈시키지 못하도록 상한 부여(호스트 ~51 GiB 여유 확보). 기존 컨테이너 중단·재시작 없이 적용.</td>
+</tr>
+<tr>
+<td><b>2차: OOM 점수 보정</b></td>
+<td><code>dev2-container-oom-adj.timer</code> / <code>.service</code></td>
+<td><b>15초</b> 주기, 워크로드 <code>+500</code> / 인프라 <code>0</code></td>
+<td>컨테이너 내부 <code>cub_server</code>·빌드 프로세스는 <code>+500</code>으로 올려 가장 먼저 정리되게 하고, <code>systemd</code>·<code>sshd</code>·<code>systemd-journald</code>는 <code>0</code>으로 유지해 SSH 접근성을 보존.</td>
+</tr>
+<tr>
+<td><b>3차: 정밀 OOM 종료</b></td>
+<td><code>earlyoom.service</code> + <code>systemd-oomd.service</code></td>
+<td><code>earlyoom -m 8,5 -s 100,100</code> (가용 RAM <b>8% SIGTERM / 5% SIGKILL</b>), <code>Nice=-20</code>, <code>OOMScoreAdjust=-100</code></td>
+<td>컨테이너 cgroup 통째 종료(<code>ManagedOOMMemoryPressure=kill</code>)를 켜지 않아 SSH/tmux 세션이 끊어지지 않으며, 폭주 프로세스 <b>1개만</b> 정밀 종료. 호스트 <code>user.slice</code>/<code>system.slice</code>는 <code>avoid</code>, <code>sshd</code>/가드는 <code>omit</code> 및 <code>--avoid</code>로 보호.</td>
+</tr>
+<tr>
+<td><b>4차: 최후 복구 가드</b></td>
+<td><code>dev2-recovery-guard.service</code></td>
+<td><b>10초</b> 감시, RAM <code>≥90%</code> <b>180초</b> 지속 또는 루프백 SSH <b>300초</b> 장애 시 <code>reboot(2)</code><br>(복구 기준: RAM <code>≥15%</code> 300초 / SSH 5회 연속 성공)</td>
+<td>앞단 방어가 모두 실패해 서버가 응답 불능에 빠질 때만 최후 수단으로 재부팅. <code>Nice=-10</code>, <code>OOMScoreAdjust=-1000</code>, <code>CAP_SYS_BOOT</code>만 보유. (단, 완전한 커널 스톨 시 실행은 보장되지 않으며 외부 BMC가 보완)</td>
+</tr>
+<tr>
+<td><b>비차단 영구 진단</b></td>
+<td><code>dev2-diagnostics.service</code> + <code>dev2-diagnostics-snapshot.timer</code></td>
+<td>이벤트 <code>AF_UNIX DGRAM</code> 비차단 수신(<code>4×1 MiB</code>)<br>스냅샷 <b>30초</b> 주기(<code>32×16 MiB</code>, 총 516 MiB 순환)</td>
+<td><code>/var/lib/dev2-diagnostics/</code>에 상태 전이·재부팅 요청과 PSI·cgroup·프로세스·마운트 정보를 <code>fsync</code> 기록. 재부팅 권한(<code>CAP_SYS_BOOT</code>) 없음.</td>
+</tr>
+<tr>
+<td><b>스왑 완충</b></td>
+<td><code>scripts/configure-dev2-swap.sh</code></td>
+<td><code>/home/.swapfile</code> <b>32 GiB</b> XFS 스왑파일, <code>vm.swappiness=10</code></td>
+<td>기존 LVM 스왑과 함께 일시적 메모리 스파이크 완충.</td>
+</tr>
+</tbody>
+</table>
+
+<h2>3. 서버 관리 및 점검 절차</h2>
+
+<h3>일상 상태 점검 (무중단)</h3>
+<pre class="jeCodeBlock"><code class="language-bash"># 1. 보호·진단 유닛 6종 활성 확인
+systemctl is-active \
+  dev2-container-oom-adj.timer \
+  earlyoom.service \
+  systemd-oomd.service \
+  dev2-diagnostics.service \
+  dev2-diagnostics-snapshot.timer \
+  dev2-recovery-guard.service
+
+# 2. 컨테이너 풀 상한 및 가드 상태 확인
+systemctl show machine.slice -p MemoryHigh -p MemoryMax -p MemorySwapMax
+just guard-status
+
+# 3. 디스크 사용량 점검 및 Teams 공지 생성 (sudo 필요)
+just disk-usage-teams</code></pre>
+
+<h3>변경 배포 전 확인 및 롤백</h3>
+<pre class="jeCodeBlock"><code class="language-bash"># 변경 전 읽기 전용 dry-run 검증
+just memory-protection-dry-run
+just oom-adj-dry-run
+just swap-dry-run
+
+# 승인된 적용 및 문제 시 백업 기반 즉시 롤백
+sudo scripts/install-dev2-memory-protection.sh
+sudo scripts/rollback-dev2-memory-protection.sh /var/lib/dev2-recovery-guard/backups/memory-protection-TIMESTAMP</code></pre>
+
+<h3>장애 발생 시 원인 조사 흐름</h3>
+<ol>
+<li><code>scripts/new-incident.sh</code>(또는 <code>scripts/prepare-agent-evidence.sh</code>)로 장애 기간 스켈레톤 생성</li>
+<li><code>sudo scripts/collect-incident.sh --start ... --end ... --boot -1 --out evidence/...</code>로 읽기 전용 증거 수집 및 <code>sha256sums.txt</code> 보존</li>
+<li><code>reports/TEMPLATE.md</code> 기준으로 보고서 작성 후 <code>scripts/check-incident.sh REPORT.md evidence/...</code>로 검증</li>
+</ol>
+
+<h2>4. 개발팀 작업 시 OOM 예방 안내</h2>
+<ul>
+<li><b>컨테이너 상한(48G high / 64G max):</b> 대용량 병렬 빌드나 다중 <code>cub_server</code> 테스트가 상한을 초과하면 컨테이너나 SSH 세션은 유지되고 <b>폭주 프로세스 1개만</b> 종료됩니다.</li>
+<li><b>자동화 러너 백오프 권고:</b> 테스트 프로세스가 OOM으로 종료된 직후 대기 없이 즉시 재실행하면 메모리 스파이크가 반복되므로, 큐·에이전트 데몬에는 재시도 지연(back-off)과 동시 DB 기동 수 제한을 적용해야 합니다.</li>
+<li><b>신규 컨테이너 생성 시 정책 유지:</b> 새로 만드는 컨테이너에도 동일한 메모리 상한과 디스크 기반 <code>/tmp</code> 마운트를 적용해야 호스트 전체 보호 수준이 유지됩니다(세부 롤아웃 절차: <a href="https://github.com/vimkim/cubrid-dev2-server-failures/blob/main/docs/dev2-prevention-rollout.md">docs/dev2-prevention-rollout.md</a>).</li>
+</ul>

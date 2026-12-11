@@ -20,7 +20,7 @@
 
 영구 볼륨을 추가하면 이전 볼륨 헤더에 새 볼륨으로 가는 링크를 쓰고, 볼륨 0의 `boot_Db_parm`에 늘어난 볼륨 수를 저장한다. 삭제는 그 반대로 링크를 끊고 볼륨 수를 줄인다. 재기동은 `boot_Db_parm`을 읽은 뒤 `_vinf` 파일로 볼륨 목록을 얻고, `_vinf`가 없거나 깨졌거나 볼륨 수가 맞지 않으면 볼륨 헤더 링크를 따라가며 볼륨을 찾는다([`boot_find_rest_permanent_volumes`](https://github.com/CUBRID/cubrid/blob/dd84074ab80659cbc9300d01b36803c032a7a06c/src/transaction/boot_sr.c#L1065-L1131)). 찾은 수가 `boot_Db_parm`보다 적으면 `ER_BO_INCONSISTENT_NPERM_VOLUMES`로 재기동을 거부한다.
 
-이 판단은 DWB 복구([boot_sr.c:2464](https://github.com/CUBRID/cubrid/blob/dd84074ab80659cbc9300d01b36803c032a7a06c/src/transaction/boot_sr.c#L2464))와 로그 recovery보다 먼저 일어난다. 따라서 DWB 파일이나 로그에 올바른 페이지가 남아 있어도, 볼륨 파일에 실제로 기록된 링크와 `boot_Db_parm`이 어긋나면 재기동 단계에서 바로잡을 기회가 없다. 링크가 `boot_Db_parm`보다 먼저 디스크에 확정되어야 하는 이유다. `_vinf` 파일도 fsync 없이 다시 쓰이므로(`O_TRUNC` 후 `write`) 같은 사고에서 링크 탐색 경로로 떨어질 수 있다. 이 상호작용이 실제로 어떤 결과를 내는지는 ANALYSIS에서 확인할 사항이다.
+이 판단은 DWB 복구([boot_sr.c:2464](https://github.com/CUBRID/cubrid/blob/dd84074ab80659cbc9300d01b36803c032a7a06c/src/transaction/boot_sr.c#L2464))와 로그 recovery보다 먼저 일어난다. 따라서 DWB 파일이나 로그에 올바른 페이지가 남아 있어도, 볼륨 파일에 실제로 기록된 링크와 `boot_Db_parm`이 어긋나고 `_vinf`로도 볼륨 목록을 맞추지 못하면 재기동 단계에서 바로잡을 기회가 없다. 링크가 `boot_Db_parm`보다 먼저 디스크에 확정되어야 하는 이유다. `addvoldb`는 `_vinf` 파일에 새 볼륨 줄을 fsync 없이 덧붙이므로(`O_APPEND` 후 `write`), 같은 사고에서 `_vinf`가 이전 볼륨 수로 남으면 `boot_Db_parm`과 수가 맞지 않아 링크 탐색 경로로 떨어질 수 있다. 이 상호작용이 실제로 어떤 결과를 내는지는 ANALYSIS에서 확인할 사항이다.
 
 ### 원인 1: SA 모드에서 `dwb_synchronize`가 데이터 볼륨을 fsync하지 않는다
 

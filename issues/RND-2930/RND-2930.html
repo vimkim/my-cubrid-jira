@@ -6,7 +6,7 @@
 
 <p><b>관련 저장소 및 문서</b></p>
 <ul>
-<li>저장소: <a href="https://github.com/vimkim/cubrid-dev2-server-failures">cubrid-dev2-server-failures</a> (<code>main</code> 기준 커밋 <code>43ba7a7</code>)</li>
+<li>저장소: <a href="https://github.com/vimkim/cubrid-dev2-server-failures">cubrid-dev2-server-failures</a> (<code>main</code> 기준 커밋 <code>c15120f</code>)</li>
 <li>아키텍처 통합 문서: <a href="https://github.com/vimkim/cubrid-dev2-server-failures/blob/main/docs/architecture/README.md">docs/architecture/README.md</a></li>
 <li>호스트 변경 및 배포 런북: <a href="https://github.com/vimkim/cubrid-dev2-server-failures/blob/main/docs/host-changes.md">docs/host-changes.md</a></li>
 <li>2026-12-07 재시작 원인 분석 및 예방 조치 보고서: <a href="https://github.com/vimkim/cubrid-dev2-server-failures/blob/main/reports/2026-12-07-2300-restart.md">reports/2026-12-07-2300-restart.md</a></li>
@@ -86,7 +86,7 @@
 <p>2026-12-11 오후에는 <code>yeunjun1</code> 컨테이너가 <code>MemoryHigh=48G</code>에 걸려 <code>MemoryMax=64G</code>에 닿지 못한 채 4시간 동안 <code>reclaim_high</code> 무한 스래싱(<code>memory.events:high</code> 2,572만 회)을 일으키며 <code>machine.slice</code> 스왑(16 GiB)을 포화시켰고, 20:21경 컨테이너 바깥(호스트 측)에서 <code>+12.90 GiB</code> <code>AnonPages</code>가 급증하면서 <code>rl-home</code>/<code>rl-swap</code> I/O 및 <code>sshd</code>가 마비되어 <code>dev2-recovery-guard</code>가 20:27:03에 재부팅을 수행했습니다. 이를 해소하기 위해 <b>2026-12-12 00:23 KST</b>에 컨테이너 재시작 없이 다음 보강을 적용하고 <code>just status</code>로 전 항목 정상(<code>OK=18 / WARN=0 / INFO=2</code>)을 확인했습니다.</p>
 <ul>
 <li><code>MemoryHigh=48G</code> 스래싱 함정 제거(<code>machine.slice</code> 및 컨테이너 <code>MemoryHigh=infinity</code>) 및 전 컨테이너(31개 전체, 미제한이던 <code>vimkim1</code>·<code>vimkim2</code> 포함) <code>64G max / 스왑 0 / 4096 PIDs / 40 CPUs</code> 통일</li>
-<li><code>machine.slice</code> <code>MemorySwapMax=4G</code> 축소, 호스트 <code>user.slice</code> <code>MemoryMax=48G</code> 상한 적용</li>
+<li><code>machine.slice</code> <code>MemorySwapMax=4G</code> 축소, 호스트 <code>user.slice</code>는 <code>MemoryMax=infinity</code>(무제한) + <code>ManagedOOMPreference=avoid</code> 유지</li>
 <li><code>sshd.service</code> 자원 보호(<code>CPUWeight=10000</code>, <code>IOWeight=1000</code>, <code>MemoryMin=64M</code>) 및 <code>vm.vfs_cache_pressure=150</code> 적용</li>
 <li><code>dev2-diagnostics</code>에 <code>user.slice</code>/<code>system.slice</code> 요약, 비컨테이너 Top-10 RSS 추적, 컨테이너 <code>memory.full</code> PSI 관찰 전용 경고 이벤트 추가</li>
 </ul>
@@ -104,8 +104,8 @@
 <tr>
 <td><b>1차: cgroup v2 상한</b></td>
 <td><code>machine.slice</code> + <code>podman update</code> + <code>libpod-*.scope</code> + <code>user.slice</code></td>
-<td>풀 <code>MemoryHigh=infinity / MemoryMax=200G / SwapMax=4G</code><br>전 컨테이너(31/31) <code>MemoryHigh=infinity(max) / MemoryMax=64G / container swap=0 (--memory-swap 64G) / pids=4096 / cpus=40</code><br>호스트 <code>user.slice</code> <code>MemoryMax=48G</code> (<code>avoid</code>)</td>
-<td>무한 <code>reclaim_high</code> 스래싱 없이 <code>MemoryMax=64G</code> 도달 시 컨테이너 내부 폭주 워크로드만 정리. 스왑 0 및 CPU/PID 상한으로 <code>rl-home</code> I/O 및 코어 독점을 방지하고, 호스트 <code>user.slice</code> 급증도 48G로 차단.</td>
+<td>풀 <code>MemoryHigh=infinity / MemoryMax=200G / SwapMax=4G</code><br>전 컨테이너(31/31) <code>MemoryHigh=infinity(max) / MemoryMax=64G / container swap=0 (--memory-swap 64G) / pids=4096 / cpus=40</code><br>호스트 <code>user.slice</code> <code>MemoryMax=infinity</code> / <code>CPU=infinity</code> / <code>PIDs=infinity</code> (<code>avoid</code>)</td>
+<td>무한 <code>reclaim_high</code> 스래싱 없이 <code>MemoryMax=64G</code> 도달 시 컨테이너 내부 폭주 워크로드만 정리. 스왑 0 및 CPU/PID 상한으로 <code>rl-home</code> I/O 및 코어 독점을 방지하고, 호스트 <code>user.slice</code>는 무제한을 유지하되 <code>earlyoom</code>·<code>sshd</code> 보호로 대응.</td>
 </tr>
 <tr>
 <td><b>2차: OOM 점수 보정</b></td>
@@ -173,7 +173,7 @@ sudo scripts/rollback-dev2-memory-protection.sh /var/lib/dev2-recovery-guard/bac
 <h2>4. 개발팀 작업 시 OOM 예방 안내</h2>
 <ul>
 <li><b>컨테이너 상한(<code>64G max / 스왑 0 / 40 CPUs / 4096 PIDs</code>, <code>MemoryHigh</code> 해제):</b> 대용량 병렬 빌드나 다중 <code>cub_server</code> 테스트가 64 GiB를 초과하면 컨테이너나 SSH 세션은 유지되고 <b>폭주 워크로드 프로세스</b>만 종료됩니다.</li>
-<li><b>호스트 직접 실행(<code>user.slice</code>) 상한 48 GiB:</b> 컨테이너 바깥 호스트 셸에서 무거운 빌드나 DB를 직접 돌리면 48 GiB 상한에 걸리므로, 작업은 가급적 개인 컨테이너 내부에서 수행해 주세요.</li>
+<li><b>호스트 직접 실행(<code>user.slice</code>) 무제한:</b> 호스트 셸 직접 접속은 메모리·CPU·PID 상한이 없으며(<code>earlyoom</code>과 <code>sshd</code> 우선권으로 보호), 공용 환경 보호를 위해 대용량/격리 작업은 개인 컨테이너 사용을 권장합니다.</li>
 <li><b>자동화 러너 백오프 권고:</b> 테스트 프로세스가 OOM으로 종료된 직후 대기 없이 즉시 재실행하면 메모리 스파이크가 반복되므로, 큐·에이전트 데몬에는 재시도 지연(back-off)과 동시 DB 기동 수 제한을 적용해야 합니다.</li>
 <li><b>신규 컨테이너 생성 시 정책 유지:</b> 새로 만드는 컨테이너에도 동일한 메모리·스왑·CPU·PID 상한과 디스크 기반 <code>/tmp</code> 마운트를 적용해야 호스트 전체 보호 수준이 유지됩니다(세부 롤아웃 절차: <a href="https://github.com/vimkim/cubrid-dev2-server-failures/blob/main/docs/dev2-prevention-rollout.md">docs/dev2-prevention-rollout.md</a>).</li>
 </ul>

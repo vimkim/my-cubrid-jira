@@ -1,0 +1,10 @@
+#!/bin/bash
+# Test read,append,clear,list,shell_c,shell,run,x
+
+csql -udba csql03>outputa.log 2>&1 <<csqlcmd0
+;ch
+;sy
+;shell_c sleep 6000
+;shell
+csqlcmd0
+

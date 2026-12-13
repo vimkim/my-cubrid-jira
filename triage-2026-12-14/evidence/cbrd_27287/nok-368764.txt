@@ -1,0 +1,62 @@
+tc_sha=2d0404a1dc0230ea167404bd4a6bcbc498585ad8
+tc_branch=develop
+cbrd_27287-1 : OK  max_connection_worker=1
+cbrd_27287-2 : OK  fixture: functions work, 2000 rows
+cbrd_27287-3 : OK  fix round 1 (client held 0.3s): count, session variable and marker row intact, marker row committed, no send queue give-up
+cbrd_27287-4 : OK  fix round 2: count, session variable and marker row intact, marker row committed, no send queue give-up
+cbrd_27287-5 : OK  fix round 3: count, session variable and marker row intact, marker row committed, no send queue give-up
+cbrd_27287-6 : OK  fix round 4: count, session variable and marker row intact, marker row committed, no send queue give-up
+cbrd_27287-7 : OK  fix round 5: count, session variable and marker row intact, marker row committed, no send queue give-up
+cbrd_27287-8 : OK  fix JDBC round 1 (CAS held 0.3s): count and trace intact, no send queue give-up
+cbrd_27287-9 : OK  fix JDBC round 2: count and trace intact, no send queue give-up
+cbrd_27287-10 : OK  fix JDBC round 3: count and trace intact, no send queue give-up
+cbrd_27287-11 : NOK
+COUNT 2000
+TRACE NULL
+held CAS: none; send queue give-up lines in the server .err: before=0 after=0
+send queue full reasons before the round:
+send queue full reasons after the round:
+      2 only the callback channel may wait
+last 40 lines of /home/CUBRID/log/broker/sql_log/broker1_1.sql.log:
+26-12-14 01:14:28.255 (11) execute error:-199 tuple 0 time 0.711, EID = 2 ~ 5
+26-12-14 01:14:28.255 (0) auto_commit (server)
+26-12-14 01:14:28.255 (0) auto_rollback -2
+26-12-14 01:14:28.255 (0) *** elapsed time 0.712
+26-12-14 01:14:28.255 (0) disconnect
+26-12-14 01:14:28.255 (0) STATE idle
+26-12-14 01:14:28.257 (0) CLIENT IP 127.0.0.1
+26-12-14 01:14:28.257 (0) CLIENT VERSION 11.4.0.0104
+26-12-14 01:14:28.257 (0) session id for connection 27
+26-12-14 01:14:28.262 (0) session renewed: 27 -> 28 (expired or rejected)
+26-12-14 01:14:28.262 (0) connect db cw27287@localhost user dba url jdbc:cubrid:localhost:13091:cw27287:dba:********: session id 28
+26-12-14 01:14:28.262 (0) DEFAULT isolation_level 4, lock_timeout -1
+26-12-14 01:14:28.263 (12) prepare 8 select count(*) from cw_u1.cw_t where cw_u1.cw_f (a) > 0 and cw_u2.cw_g (a) > 0
+26-12-14 01:14:28.264 (12) prepare srv_h_id 12
+26-12-14 01:14:28.264 (12) set query timeout to 0 (no limit)
+26-12-14 01:14:28.264 (12) execute srv_h_id 12 select count(*) from cw_u1.cw_t where cw_u1.cw_f (a) > 0 and cw_u2.cw_g (a) > 0
+26-12-14 01:14:29.007 (12) execute 0 tuple 1 time 0.743
+26-12-14 01:14:29.007 (0) auto_commit (local)
+26-12-14 01:14:29.007 (0) auto_commit 0
+26-12-14 01:14:29.007 (0) *** elapsed time 0.745
+26-12-14 01:14:29.012 (12) cursor_close srv_h_id 12
+26-12-14 01:14:29.012 (0) close_req_handle srv_h_id 12
+26-12-14 01:14:29.012 (13) prepare 8 SHOW TRACE
+26-12-14 01:14:29.012 (13) prepare srv_h_id 13 (PC)
+26-12-14 01:14:29.013 (13) set query timeout to 0 (no limit)
+26-12-14 01:14:29.013 (13) execute srv_h_id 13 SHOW TRACE
+26-12-14 01:14:29.013 (13) execute 0 tuple 1 time 0.000
+26-12-14 01:14:29.013 (0) auto_commit (server)
+26-12-14 01:14:29.013 (0) auto_commit 0
+26-12-14 01:14:29.013 (0) *** elapsed time 0.001
+26-12-14 01:14:29.013 (13) cursor_close srv_h_id 13
+26-12-14 01:14:29.013 (0) check_cas 0
+26-12-14 01:14:29.013 (0) con_close
+26-12-14 01:14:29.013 (0) disconnect
+26-12-14 01:14:29.013 (0) STATE idle
+cbrd_27287-12 : OK  fix JDBC round 5: count and trace intact, no send queue give-up
+cbrd_27287-13 : OK  control, waiting off: the held client lost the connection after the server logged the send queue give-up
+cbrd_27287-14 : OK  control JDBC, waiting off: the round went wrong at the client after the server logged the send queue give-up with the CAS held
+cbrd_27287-15 : OK  held past the default wait: the held client lost the connection after the server logged the send queue give-up
+cbrd_27287-16 : OK  JDBC held past the default wait: the round went wrong at the client after the server logged the send queue give-up with the CAS held
+01:14:57----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27287/cases--- time=44
+============================= CONSOLE OUTPUT =============================

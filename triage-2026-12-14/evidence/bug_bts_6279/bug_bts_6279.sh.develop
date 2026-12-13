@@ -1,0 +1,72 @@
+#!/bin/bash
+. $init_path/init.sh
+init test
+
+run_expect() {
+  # $1 = output file; retry until expect connects and finishes
+  local out="$1"
+  local tries=30
+  while (( tries-- > 0 )); do
+    if expect select_exec.exp "dba" "$db_name" >"$out" 2>&1; then
+      return 0
+    fi
+    sleep 1
+  done
+  return 1
+}
+
+db_name=6279
+cubrid server stop $db_name >/dev/null 2>&1
+cubrid deletedb $db_name >/dev/null 2>&1
+
+# Revised for CBRD-24741. 
+# Prevent the server from reviving once it is killed.
+change_db_parameter "auto_restart_server=n"
+
+rm -rf $db_name
+mkdir $db_name
+cd $db_name
+cubrid_createdb $db_name
+cubrid server start $db_name
+cd ..
+
+csql -udba $db_name -i createTable.sql
+
+run_expect 1.txt
+
+echo "before kill $db_name"
+ps ux|grep $db_name|grep -v grep|grep -v *.sh
+DBNumber=`ps ux|grep $db_name|grep -v grep|grep -v *.sh |awk '{print $2}'`
+[ -n "$DBNumber" ] && xkill_pid $DBNumber
+
+first=`cat 1.txt|awk 'NR==13 {print $1}'`
+echo "after kill $db_name"
+
+ps ux|grep $db_name|grep -v grep|grep -v *.sh
+
+cubrid server restart $db_name
+echo "restart $db_name"
+
+ps ux|grep $db_name|grep -v grep|grep -v *.sh
+
+
+
+
+run_expect 2.txt
+second=`cat 2.txt|awk 'NR==13 {print $1}'`
+echo "first=$first"
+echo "second=$second"
+
+if [ "$first" = "$second" ]
+then
+   write_ok
+else
+   write_nok
+fi
+
+cubrid server stop $db_name
+cubrid deletedb $db_name
+rm -rf $db_name
+rm -rf *.txt
+finish
+

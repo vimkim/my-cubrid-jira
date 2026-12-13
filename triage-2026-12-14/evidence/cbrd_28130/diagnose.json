@@ -1,0 +1,129 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "sql/_36_guava/cbrd_28130/cases/cbrd_28130.sql",
+  "commit": null,
+  "id": "sql:sql/_36_guava/cbrd_28130/cases/cbrd_28130.sql",
+  "repository": "CUBRID/cubrid-testcases",
+  "suite": "sql",
+  "path": "sql/_36_guava/cbrd_28130/cases/cbrd_28130.sql",
+  "short_name": "cbrd_28130",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_28130/cases/cbrd_28130.sql",
+  "tc_history": null,
+  "classification": "flaky",
+  "recommended_action": "RERUN",
+  "is_flaky": true,
+  "flaky_type": "strict",
+  "pr_unrelated": true,
+  "force_merge_eligible": true,
+  "force_merge_reason": "flaky",
+  "other_pr_runs": [
+    "https://github.com/CUBRID/cubrid/actions/runs/49078700179",
+    "https://github.com/CUBRID/cubrid/actions/runs/47000275177",
+    "https://github.com/CUBRID/cubrid/actions/runs/46607382749"
+  ],
+  "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Strict Flaky TC입니다 (최근 14일 혼재 1건, 실패 3회 / 통과 12회, 실패율 20.0%, 3개 PR).",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": [],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 3,
+    "passes": 12,
+    "fail_rate": 0.2,
+    "recent_fails": 1,
+    "recent_passes": 4,
+    "recent_fail_rate": 0.2,
+    "runs": 3,
+    "pr_count": 3,
+    "prs": [
+      {
+        "number": 8767,
+        "author": "hyunikn",
+        "head_ref": "cbrd-28130-new-keywords",
+        "url": "https://github.com/CUBRID/cubrid/pull/8767"
+      },
+      {
+        "number": 8648,
+        "author": "hyunikn",
+        "head_ref": "cbrd-27526-pkg-routine-call-in-sql",
+        "url": "https://github.com/CUBRID/cubrid/pull/8648"
+      },
+      {
+        "number": 7566,
+        "author": "hyunikn",
+        "head_ref": "feature/package",
+        "url": "https://github.com/CUBRID/cubrid/pull/7566"
+      }
+    ],
+    "flaky_groups": 1,
+    "pass_runs_on_fail_sha": 1,
+    "first_seen": "2026-12-01T10:52:17Z",
+    "last_seen": "2026-12-13T07:19:15Z",
+    "sample_runs": [
+      {
+        "run_id": 49078700179,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-13T07:19:15Z",
+        "engine_sha": "2572111e33",
+        "pr_number": 7566,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49078700179"
+      },
+      {
+        "run_id": 47000275177,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-03T00:31:14Z",
+        "engine_sha": "020cf4051a",
+        "pr_number": 8648,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47000275177"
+      },
+      {
+        "run_id": 46607382749,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-01T10:52:17Z",
+        "engine_sha": "e0593d2cb2",
+        "pr_number": 8767,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46607382749"
+      }
+    ],
+    "direct_shas": []
+  },
+  "meta": {
+    "generated_at": "2026-12-13T22:35:03Z",
+    "duration_ms": 60415,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-13T21:57:18Z",
+    "tcc_mtime": "2026-12-13T22:03:26Z",
+    "tcr_mtime": "2026-12-12T08:37:49Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-13T08:30:53Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 75,
+    "tc_history_total": 851,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 851
+  }
+}

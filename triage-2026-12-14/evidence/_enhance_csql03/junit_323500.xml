@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="77" failures="1" errors="0" skipped="0" time="2328.755">
+  <testsuite name="shell" tests="77" failures="1" errors="0" skipped="0" time="2328.755" timestamp="2026-12-10T04:46:02" hostname="cubrid-arc-586zc-runner-kt4nr-workflow">
+    <properties>
+      <property name="ctp_version" value="0.9.2.003"/>
+      <property name="category" value="shell"/>
+      <property name="os" value="linux"/>
+      <property name="cubrid_build" value="11.5.0.3355-a629c7f"/>
+      <property name="bits" value="64bits"/>
+      <property name="testcase_branch" value="develop"/>
+    </properties>
+    <testcase classname="shell/_01_utility/_03_start_server/itrack_10005/cases" name="shell/_01_utility/_03_start_server/itrack_10005/cases/itrack_10005.sh" file="cubrid-testcases-private-ex/shell/_01_utility/_03_start_server/itrack_10005/cases/itrack_10005.sh" time="7.587"></testcase>
+    <testcase classname="shell/_01_utility/_11_killtran/itrack_10002/cases" name="shell/_01_utility/_11_killtran/itrack_10002/cases/itrack_10002.sh" file="cubrid-testcases-private-ex/shell/_01_utility/_11_killtran/itrack_10002/cases/itrack_10002.sh" time="17.001"></testcase>
+    <testcase classname="shell/_01_utility/_18_unloaddb/itrack_10003/cases" name="shell/_01_utility/_18_unloaddb/itrack_10003/cases/itrack_10003.sh" file="cubrid-testcases-private-ex/shell/_01_utility/_18_unloaddb/itrack_10003/cases/itrack_10003.sh" time="190.609"></testcase>
+    <testcase classname="shell/_01_utility/_18_unloaddb/itrack_10004/cases" name="shell/_01_utility/_18_unloaddb/itrack_10004/cases/itrack_10004.sh" file="cubrid-testcases-private-ex/shell/_01_utility/_18_unloaddb/itrack_10004/cases/itrack_10004.sh" time="1.438"></testcase>
+    <testcase classname="shell/_01_utility/_38_csql/_enhance_csql03/cases" name="shell/_01_utility/_38_csql/_enhance_csql03/cases/_enhance_csql03.sh" file="cubrid-testcases-private-ex/shell/_01_utility/_38_csql/_enhance_csql03/cases/_enhance_csql03.sh" time="30.718">
+      <failure message="Test failed" type="TestFailure"><![CDATA[
+EnvIdentify: EnvId=local[parallel-39]
+Hostname: cubrid-arc-586zc-runner-kt4nr-workflow
+_enhance_csql03-1 : OK
+_enhance_csql03-2 : OK
+_enhance_csql03-3 : OK
+_enhance_csql03-4 : NOK
+_enhance_csql03-5 : OK
+_enhance_csql03-6 : OK
+_enhance_csql03-7 : OK
+13:50:12----/home/cubrid-testcases-private-ex/shell/_01_utility/_38_csql/_enhance_csql03/cases--- time=30
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ set -x
++ init test
+++ date
++ echo '[INFO] TEST START (Thu Dec 10 13:49:42 KST 2026)'
+[INFO] TEST START (Thu Dec 10 13:49:42 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_01_utility/_38_csql/_enhance_csql03/cases
++ cd /home/cubrid-testcases-private-ex/shell/_01_utility/_38_csql/_enhance_csql03/cases
++ case_no=1
++ full_name=_enhance_csql03.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1796878182
+++ echo 1796878182
++ begin_time=1796878182
+++ date +%Y-%m-%d
++ date_str=2026-12-10
+++ date +%H:%M:%S
++ time_str=13:49:42
++ echo 13:49:42----/home/cubrid-testcases-private-ex/shell/_01_utility/_38_csql/_enhance_csql03/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_01_utility/_38_csql/_enhance_csql03/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/manager
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo _enhance_csql03
++ case_name=_enhance_csql03
++ result_file=_enhance_csql03.result
++ '[' -f _enhance_csql03.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f _enhance_csql03.result ']'
++ rm _enhance_csql03.result
++ touch _enhance_csql03.result
++ export OS
++ tar -zxvf csql03.tar.gz
+nosysadm1.answer
+nosysadm.answer
+sch.answer
+sk.answer
+a.sh
++ db=csql03
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_01_utility/_38_csql/_enhance_csql03/cases
++ cubrid server stop csql03
+@ cubrid server stop: csql03
+++ cubrid server 'csql03' is not running.
+Could not connect to master server on localhost
++ cubrid deletedb csql03
+Database "csql03" is unknown, or the file "databases.txt" cannot be accessed.
++ mkdir csql03
++ cd csql03
++ cubrid_createdb --db-volume-size=20M csql03
++ parse_build_version
+++ cubrid_rel
+++ grep CUBRID
+++ awk -F '(' '{print $2}'
+++ sed 's/)//g'
++ build_ver='11.5.0.3355-a629c7f '
++ cubrid_major=11
+++ echo 11.5.0.3355-a629c7f
+++ awk -F . '{print $2}'
++ cubrid_minor=5
+++ cubrid_rel
+++ grep debug
+++ wc -l
++ isDebug=1
++ '[' 1 -eq 1 ']'
++ IGNORE_TEST_PERFORMANCE=TRUE
++ '[' 11 -ge 9 -a 5 -gt 1 ']'
++ cubrid createdb --db-volume-size=20M csql03 en_US
+Creating database with 128.0M size using locale en_US. The total amount of disk space needed is 1.1G.
+
+CUBRID 11.5.0 (11.5.0.3355) (64 optdebug build)
+
++ cd /home/cubrid-testcases-private-ex/shell/_01_utility/_38_csql/_enhance_csql03/cases
++ cubrid server start csql03
+@ cubrid master start
+++ cubrid master start: success
+@ cubrid server start: csql03
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3355) (64 optdebug build)
+
+++ cubrid server start: success
++ csql -udba csql03
++ format_csql_output output.log
++ '[' -n output.log ']'
++ sed -i '/SQL statement execution time/d' output.log
++ sed -i '/(.* sec)/d' output.log
++ sed -i /Committed./d output.log
++ compare_result_between_files output.log nosysadm.answer
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file output.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=output.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'output.log*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'output.log*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f output.log ']'
+++ newfilename=output.log
+++ echo output.log
+++ return 1
++ left=output.log
+++ get_best_compat_file nosysadm.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=nosysadm.answer
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'nosysadm.answer*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'nosysadm.answer*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f nosysadm.answer ']'
+++ newfilename=nosysadm.answer
+++ echo nosysadm.answer
+++ return 1
++ right=nosysadm.answer
++ '[' output.log == '' ']'
++ '[' nosysadm.answer == '' ']'
++ dos2unix output.log
+dos2unix: converting file output.log to Unix format...
++ dos2unix nosysadm.answer
+dos2unix: converting file nosysadm.answer to Unix format...
++ echo 'start to compare files: diff output.log nosysadm.answer'
+start to compare files: diff output.log nosysadm.answer
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ diff_ignore_lineno output.log nosysadm.answer -b
++ local f1=output.log
++ local f2=nosysadm.answer
++ local op=-b
++ local tmp1=output.log_temp_diff
++ local tmp2=nosysadm.answer_temp_diff
++ cp -f output.log output.log_temp_diff
++ cp -f nosysadm.answer nosysadm.answer_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' output.log_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' nosysadm.answer_temp_diff
++ diff output.log_temp_diff nosysadm.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 1 : OK'
+----------------- 1 : OK
++ echo '_enhance_csql03-1 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ csql -udba csql03
++ format_csql_output output.log
++ '[' -n output.log ']'
++ sed -i '/SQL statement execution time/d' output.log
++ sed -i '/(.* sec)/d' output.log
++ sed -i /Committed./d output.log
++ compare_result_between_files output.log nosysadm1.answer
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file output.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=output.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'output.log*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'output.log*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f output.log ']'
+++ newfilename=output.log
+++ echo output.log
+++ return 1
++ left=output.log
+++ get_best_compat_file nosysadm1.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=nosysadm1.answer
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'nosysadm1.answer*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'nosysadm1.answer*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f nosysadm1.answer ']'
+++ newfilename=nosysadm1.answer
+++ echo nosysadm1.answer
+++ return 1
++ right=nosysadm1.answer
++ '[' output.log == '' ']'
++ '[' nosysadm1.answer == '' ']'
++ dos2unix output.log
+dos2unix: converting file output.log to Unix format...
++ dos2unix nosysadm1.answer
+dos2unix: converting file nosysadm1.answer to Unix format...
++ echo 'start to compare files: diff output.log nosysadm1.answer'
+start to compare files: diff output.log nosysadm1.answer
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ diff_ignore_lineno output.log nosysadm1.answer -b
++ local f1=output.log
++ local f2=nosysadm1.answer
++ local op=-b
++ local tmp1=output.log_temp_diff
++ local tmp2=nosysadm1.answer_temp_diff
++ cp -f output.log output.log_temp_diff
++ cp -f nosysadm1.answer nosysadm1.answer_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' output.log_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' nosysadm1.answer_temp_diff
++ diff output.log_temp_diff nosysadm1.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 2 : OK'
+----------------- 2 : OK
++ echo '_enhance_csql03-2 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ csql -udba csql03 --sysadm
+++ grep ERROR output.log
+++ wc -l
++ '[' 1 -eq 1 ']'
+++ grep result output.log
+++ wc -l
++ '[' 2 -eq 2 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 3 : OK'
+----------------- 3 : OK
++ echo '_enhance_csql03-3 : OK'
++ let 'case_no = case_no + 1'
++ csql -udba csql03 --sysadm
++ sh a.sh
+++ grep '2(.*)' output4.log
+++ wc -l
++ '[' 3 -le 2 ']'
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 4 : NOK'
+----------------- 4 : NOK
++ echo '_enhance_csql03-4 : NOK'
+++ grep 'Internal Error' /home/CUBRID/log/server/csql03_20261210_1349.err /home/CUBRID/log/server/csql03_latest.err
+++ wc -l
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ '[' Linux == Windows_NT ']'
+++ ps ux
+++ grep 'csql -udba csql03'
+++ awk '{print $2}'
++ pid='6080
+6090'
++ kill 6080 6090
+_enhance_csql03.sh: line 71: kill: (6090) - No such process
++ pkill sleep
+a.sh: line 9:  6080 Terminated              csql -udba csql03 > outputa.log 2>&1  <<csqlcmd0
+;ch
+;sy
+;shell_c sleep 6000
+;shell
+csqlcmd0
+
++ csql -udba csql03 --sysadm
+++ grep '1(.*)' output.log
+++ wc -l
++ '[' 4 -eq 4 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 5 : OK'
+----------------- 5 : OK
++ echo '_enhance_csql03-5 : OK'
++ let 'case_no = case_no + 1'
++ cubrid server stop csql03
+@ cubrid server stop: csql03
+
+Server csql03 notified of shutdown.
+This may take several minutes. Please wait.
+++ cubrid server stop: success
++ csql -udba csql03 -S
++ format_csql_output output.log
++ '[' -n output.log ']'
++ sed -i '/SQL statement execution time/d' output.log
++ sed -i '/(.* sec)/d' output.log
++ sed -i /Committed./d output.log
++ compare_result_between_files output.log sch.answer
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file output.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=output.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'output.log*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'output.log*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f output.log ']'
+++ newfilename=output.log
+++ echo output.log
+++ return 1
++ left=output.log
+++ get_best_compat_file sch.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=sch.answer
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'sch.answer*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'sch.answer*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f sch.answer ']'
+++ newfilename=sch.answer
+++ echo sch.answer
+++ return 1
++ right=sch.answer
++ '[' output.log == '' ']'
++ '[' sch.answer == '' ']'
++ dos2unix output.log
+dos2unix: converting file output.log to Unix format...
++ dos2unix sch.answer
+dos2unix: converting file sch.answer to Unix format...
++ echo 'start to compare files: diff output.log sch.answer'
+start to compare files: diff output.log sch.answer
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ diff_ignore_lineno output.log sch.answer -b
++ local f1=output.log
++ local f2=sch.answer
++ local op=-b
++ local tmp1=output.log_temp_diff
++ local tmp2=sch.answer_temp_diff
++ cp -f output.log output.log_temp_diff
++ cp -f sch.answer sch.answer_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' output.log_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' sch.answer_temp_diff
++ diff output.log_temp_diff sch.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 6 : OK'
+----------------- 6 : OK
++ echo '_enhance_csql03-6 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ cubrid server stop csql03
+@ cubrid server stop: csql03
+++ cubrid server 'csql03' is not running.
++ csql -udba csql03 -S
++ format_csql_output output.log
++ '[' -n output.log ']'
++ sed -i '/SQL statement execution time/d' output.log
++ sed -i '/(.* sec)/d' output.log
++ sed -i /Committed./d output.log
++ compare_result_between_files output.log sk.answer
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file output.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=output.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'output.log*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'output.log*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f output.log ']'
+++ newfilename=output.log
+++ echo output.log
+++ return 1
++ left=output.log
+++ get_best_compat_file sk.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=sk.answer
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'sk.answer*_D*'
+++ awk -F _D '{print $NF}'
+++ grep -E '_D[0-9\.]+'
+ls: cannot access 'sk.answer*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f sk.answer ']'
+++ newfilename=sk.answer
+++ echo sk.answer
+++ return 1
++ right=sk.answer
++ '[' output.log == '' ']'
++ '[' sk.answer == '' ']'
++ dos2unix output.log
+dos2unix: converting file output.log to Unix format...
++ dos2unix sk.answer
+dos2unix: converting file sk.answer to Unix format...
++ echo 'start to compare files: diff output.log sk.answer'
+start to compare files: diff output.log sk.answer
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ diff_ignore_lineno output.log sk.answer -b
++ local f1=output.log
++ local f2=sk.answer
++ local op=-b
++ local tmp1=output.log_temp_diff
++ local tmp2=sk.answer_temp_diff
++ cp -f output.log output.log_temp_diff
++ cp -f sk.answer sk.answer_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' output.log_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' sk.answer_temp_diff
++ diff output.log_temp_diff sk.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 7 : OK'
+----------------- 7 : OK
++ echo '_enhance_csql03-7 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ rm a.sh
++ rm nosysadm1.answer nosysadm.answer sch.answer sk.answer
++ rm -rf test
++ cubrid server stop csql03
+@ cubrid server stop: csql03
+++ cubrid server 'csql03' is not running.
++ cubrid deletedb csql03
++ rm -rf csql03
++ rm out
+rm: cannot remove 'out': No such file or directory
++ finish
++ rm -f 'userver.err.*'
++ rm -f 'uclient.err.*'
++ rm -f 'client.err.*'
++ rm -rf ./lob
++ cubrid service stop
+@ cubrid broker stop
+++ cubrid broker is not running.
+@ cubrid manager server stop
+++ cubrid manager server is not running.
+@ cubrid master stop
+++ cubrid master stop: success
++ pkill cub
++ '[' 1 -eq 1 ']'
++ count_time
+++ get_curr_second
++++ date +%s
+++ str=1796878212
+++ echo 1796878212
++ end_time=1796878212
++ duration=30
+++ date +%Y-%m-%d
++ date_str=2026-12-10
+++ date +%H:%M:%S
++ time_str=13:50:12
++ echo 13:50:12----/home/cubrid-testcases-private-ex/shell/_01_utility/_38_csql/_enhance_csql03/cases--- time=30
++ '[' 30 -gt 7200 ']'
++ '[' 30 -gt 3600 ']'
++ '[' 30 -gt 1800 ']'
++ '[' 30 -gt 600 ']'
++ release_broker_sharedmemory
++ '[' Linux == Linux -o Linux == AIX ']'
+++ ipcs
+++ grep root
+++ awk '{print $2}'
++ broker_sid=
++ '[' -n '' ']'
++ delete_ini
++ '[' Linux = Windows_NT ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
+cp: cannot stat '/home/CUBRID/conf/cubrid.conf.org': No such file or directory
++ restore_all_conf
++ restore_db_conf
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ restore_broker_conf
++ '[' -f /home/CUBRID/conf/cubrid_broker.conf.org ']'
++ restore_gateway_conf
++ '[' -f /home/CUBRID/conf/cubrid_gateway.conf.org ']'
++ restore_ha_conf
++ '[' -f /home/CUBRID/conf/cubrid_ha.conf.org ']'
+++ date
++ echo '[INFO] TEST STOP (Thu Dec 10 13:50:12 KST 2026)'
+[INFO] TEST STOP (Thu Dec 10 13:50:12 KST 2026)
+]]></failure>
+    </testcase>
+    <testcase classname="shell/_02_sqlx_init/_18_communication_histogram/itrack_10001/cases" name="shell/_02_sqlx_init/_18_communication_histogram/itrack_10001/cases/itrack_10001.sh" file="cubrid-testcases-private-ex/shell/_02_sqlx_init/_18_communication_histogram/itrack_10001/cases/itrack_10001.sh" time="26.814"></testcase>
+    <testcase classname="shell/_04_misc/_05_query_cache/itrack_10003/cases" name="shell/_04_misc/_05_query_cache/itrack_10003/cases/itrack_10003.sh" file="cubrid-testcases-private-ex/shell/_04_misc/_05_query_cache/itrack_10003/cases/itrack_10003.sh" time="43.443"></testcase>
+    <testcase classname="shell/_04_misc/_05_query_cache/itrack_10008/cases" name="shell/_04_misc/_05_query_cache/itrack_10008/cases/itrack_10008.sh" file="cubrid-testcases-private-ex/shell/_04_misc/_05_query_cache/itrack_10008/cases/itrack_10008.sh" time="35.301"></testcase>
+    <testcase classname="shell/_05_addition/query_10001/cases" name="shell/_05_addition/query_10001/cases/query_10001.sh" file="cubrid-testcases-private-ex/shell/_05_addition/query_10001/cases/query_10001.sh" time="10.590"></testcase>
+    <testcase classname="shell/_06_issues/_10_1h/bug_343/cases" name="shell/_06_issues/_10_1h/bug_343/cases/bug_343.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_10_1h/bug_343/cases/bug_343.sh" time="53.177"></testcase>
+    <testcase classname="shell/_06_issues/_10_1h/bug_3547/cases" name="shell/_06_issues/_10_1h/bug_3547/cases/bug_3547.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_10_1h/bug_3547/cases/bug_3547.sh" time="11.189"></testcase>
+    <testcase classname="shell/_06_issues/_11_1h/bug_bts_2166/cases" name="shell/_06_issues/_11_1h/bug_bts_2166/cases/bug_bts_2166.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_2166/cases/bug_bts_2166.sh" time="13.341"></testcase>
+    <testcase classname="shell/_06_issues/_11_1h/bug_bts_4174/cases" name="shell/_06_issues/_11_1h/bug_bts_4174/cases/bug_bts_4174.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_4174/cases/bug_bts_4174.sh" time="37.208"></testcase>
+    <testcase classname="shell/_06_issues/_11_1h/bug_bts_4747/cases" name="shell/_06_issues/_11_1h/bug_bts_4747/cases/bug_bts_4747.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_4747/cases/bug_bts_4747.sh" time="14.909"></testcase>
+    <testcase classname="shell/_06_issues/_11_1h/bug_bts_5048/cases" name="shell/_06_issues/_11_1h/bug_bts_5048/cases/bug_bts_5048.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_5048/cases/bug_bts_5048.sh" time="14.983"></testcase>
+    <testcase classname="shell/_06_issues/_11_1h/bug_bts_5057/cases" name="shell/_06_issues/_11_1h/bug_bts_5057/cases/bug_bts_5057.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_5057/cases/bug_bts_5057.sh" time="10.598"></testcase>
+    <testcase classname="shell/_06_issues/_11_1h/bug_bts_5071/cases" name="shell/_06_issues/_11_1h/bug_bts_5071/cases/bug_bts_5071.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_5071/cases/bug_bts_5071.sh" time="7.135"></testcase>
+    <testcase classname="shell/_06_issues/_11_1h/bug_bts_5463/cases" name="shell/_06_issues/_11_1h/bug_bts_5463/cases/bug_bts_5463.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_5463/cases/bug_bts_5463.sh" time="2.960"></testcase>
+    <testcase classname="shell/_06_issues/_12_1h/bug_bts_6346/cases" name="shell/_06_issues/_12_1h/bug_bts_6346/cases/bug_bts_6346.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_1h/bug_bts_6346/cases/bug_bts_6346.sh" time="21.097"></testcase>
+    <testcase classname="shell/_06_issues/_12_1h/bug_bts_7043/cases" name="shell/_06_issues/_12_1h/bug_bts_7043/cases/bug_bts_7043.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_1h/bug_bts_7043/cases/bug_bts_7043.sh" time="19.081"></testcase>
+    <testcase classname="shell/_06_issues/_12_1h/bug_bts_7757/cases" name="shell/_06_issues/_12_1h/bug_bts_7757/cases/bug_bts_7757.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_1h/bug_bts_7757/cases/bug_bts_7757.sh" time="10.981"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_10203/cases" name="shell/_06_issues/_12_2h/bug_bts_10203/cases/bug_bts_10203.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_10203/cases/bug_bts_10203.sh" time="5.185"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_10224/cases" name="shell/_06_issues/_12_2h/bug_bts_10224/cases/bug_bts_10224.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_10224/cases/bug_bts_10224.sh" time="5.256"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_5786/cases" name="shell/_06_issues/_12_2h/bug_bts_5786/cases/bug_bts_5786.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_5786/cases/bug_bts_5786.sh" time="24.004"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_7618/cases" name="shell/_06_issues/_12_2h/bug_bts_7618/cases/bug_bts_7618.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_7618/cases/bug_bts_7618.sh" time="10.580"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_7731/cases" name="shell/_06_issues/_12_2h/bug_bts_7731/cases/bug_bts_7731.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_7731/cases/bug_bts_7731.sh" time="34.371"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_8033/cases" name="shell/_06_issues/_12_2h/bug_bts_8033/cases/bug_bts_8033.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_8033/cases/bug_bts_8033.sh" time="35.976"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_8270/cases" name="shell/_06_issues/_12_2h/bug_bts_8270/cases/bug_bts_8270.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_8270/cases/bug_bts_8270.sh" time="103.148"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_8360/cases" name="shell/_06_issues/_12_2h/bug_bts_8360/cases/bug_bts_8360.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_8360/cases/bug_bts_8360.sh" time="4.885"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_8528/cases" name="shell/_06_issues/_12_2h/bug_bts_8528/cases/bug_bts_8528.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_8528/cases/bug_bts_8528.sh" time="15.711"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_8905/cases" name="shell/_06_issues/_12_2h/bug_bts_8905/cases/bug_bts_8905.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_8905/cases/bug_bts_8905.sh" time="9.042"></testcase>
+    <testcase classname="shell/_06_issues/_12_2h/bug_bts_9897/cases" name="shell/_06_issues/_12_2h/bug_bts_9897/cases/bug_bts_9897.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_9897/cases/bug_bts_9897.sh" time="6.594"></testcase>
+    <testcase classname="shell/_06_issues/_13_1h/bug_bts_10073/cases" name="shell/_06_issues/_13_1h/bug_bts_10073/cases/bug_bts_10073.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_13_1h/bug_bts_10073/cases/bug_bts_10073.sh" time="37.242"></testcase>
+    <testcase classname="shell/_06_issues/_13_1h/bug_bts_10236/cases" name="shell/_06_issues/_13_1h/bug_bts_10236/cases/bug_bts_10236.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_13_1h/bug_bts_10236/cases/bug_bts_10236.sh" time="11.355"></testcase>
+    <testcase classname="shell/_06_issues/_13_1h/bug_bts_10394/cases" name="shell/_06_issues/_13_1h/bug_bts_10394/cases/bug_bts_10394.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_13_1h/bug_bts_10394/cases/bug_bts_10394.sh" time="7.015"></testcase>
+    <testcase classname="shell/_06_issues/_13_1h/bug_bts_10722/cases" name="shell/_06_issues/_13_1h/bug_bts_10722/cases/bug_bts_10722.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_13_1h/bug_bts_10722/cases/bug_bts_10722.sh" time="30.212"></testcase>
+    <testcase classname="shell/_06_issues/_13_1h/bug_bts_11574/cases" name="shell/_06_issues/_13_1h/bug_bts_11574/cases/bug_bts_11574.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_13_1h/bug_bts_11574/cases/bug_bts_11574.sh" time="2.731"></testcase>
+    <testcase classname="shell/_06_issues/_13_2h/bug_bts_10682/cases" name="shell/_06_issues/_13_2h/bug_bts_10682/cases/bug_bts_10682.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_13_2h/bug_bts_10682/cases/bug_bts_10682.sh" time="5.074"></testcase>
+    <testcase classname="shell/_06_issues/_14_2h/bug_bts_11079/cases" name="shell/_06_issues/_14_2h/bug_bts_11079/cases/bug_bts_11079.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_14_2h/bug_bts_11079/cases/bug_bts_11079.sh" time="8.327"></testcase>
+    <testcase classname="shell/_06_issues/_14_2h/bug_bts_11919/cases" name="shell/_06_issues/_14_2h/bug_bts_11919/cases/bug_bts_11919.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_14_2h/bug_bts_11919/cases/bug_bts_11919.sh" time="6.940"></testcase>
+    <testcase classname="shell/_06_issues/_14_2h/bug_bts_14649/cases" name="shell/_06_issues/_14_2h/bug_bts_14649/cases/bug_bts_14649.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_14_2h/bug_bts_14649/cases/bug_bts_14649.sh" time="11.453"></testcase>
+    <testcase classname="shell/_06_issues/_15_1h/bug_bts_14779_2/cases" name="shell/_06_issues/_15_1h/bug_bts_14779_2/cases/bug_bts_14779_2.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_15_1h/bug_bts_14779_2/cases/bug_bts_14779_2.sh" time="9.907"></testcase>
+    <testcase classname="shell/_06_issues/_15_2h/bug_bts_17519/cases" name="shell/_06_issues/_15_2h/bug_bts_17519/cases/bug_bts_17519.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_15_2h/bug_bts_17519/cases/bug_bts_17519.sh" time="69.711"></testcase>
+    <testcase classname="shell/_06_issues/_23_1h/cbrd_24689/cases" name="shell/_06_issues/_23_1h/cbrd_24689/cases/cbrd_24689.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_23_1h/cbrd_24689/cases/cbrd_24689.sh" time="6.862"></testcase>
+    <testcase classname="shell/_06_issues/_26_2h/cbrd_27544_4/cases" name="shell/_06_issues/_26_2h/cbrd_27544_4/cases/cbrd_27544_4.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27544_4/cases/cbrd_27544_4.sh" time="5.931"></testcase>
+    <testcase classname="shell/_06_issues/_26_2h/cbrd_27682/cases" name="shell/_06_issues/_26_2h/cbrd_27682/cases/cbrd_27682.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27682/cases/cbrd_27682.sh" time="22.148"></testcase>
+    <testcase classname="shell/_06_issues/_26_2h/cbrd_27833/cases" name="shell/_06_issues/_26_2h/cbrd_27833/cases/cbrd_27833.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27833/cases/cbrd_27833.sh" time="87.180"></testcase>
+    <testcase classname="shell/_06_issues/_26_2h/cbrd_27863/cases" name="shell/_06_issues/_26_2h/cbrd_27863/cases/cbrd_27863.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27863/cases/cbrd_27863.sh" time="14.320"></testcase>
+    <testcase classname="shell/_06_issues/_26_2h/cbrd_28063/cases" name="shell/_06_issues/_26_2h/cbrd_28063/cases/cbrd_28063.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28063/cases/cbrd_28063.sh" time="48.123"></testcase>
+    <testcase classname="shell/_06_issues/_26_2h/cbrd_28200/cases" name="shell/_06_issues/_26_2h/cbrd_28200/cases/cbrd_28200.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28200/cases/cbrd_28200.sh" time="123.903"></testcase>
+    <testcase classname="shell/_06_issues/_26_2h/cbrd_28213/cases" name="shell/_06_issues/_26_2h/cbrd_28213/cases/cbrd_28213.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28213/cases/cbrd_28213.sh" time="20.117"></testcase>
+    <testcase classname="shell/_10_plcsql/cbrd_25557/cases" name="shell/_10_plcsql/cbrd_25557/cases/cbrd_25557.sh" file="cubrid-testcases-private-ex/shell/_10_plcsql/cbrd_25557/cases/cbrd_25557.sh" time="7.782"></testcase>
+    <testcase classname="shell/_26_apricot_qa/_02_sql_extension3/_03_error_enhancement/_02_exact_location_04/cases" name="shell/_26_apricot_qa/_02_sql_extension3/_03_error_enhancement/_02_exact_location_04/cases/_02_exact_location_04.sh" file="cubrid-testcases-private-ex/shell/_26_apricot_qa/_02_sql_extension3/_03_error_enhancement/_02_exact_location_04/cases/_02_exact_location_04.sh" time="7.217"></testcase>
+    <testcase classname="shell/_27_aprium_qa/_01_i18n/issue_9404_showcollation/_05_charset_default_iso_01/cases" name="shell/_27_aprium_qa/_01_i18n/issue_9404_showcollation/_05_charset_default_iso_01/cases/_05_charset_default_iso_01.sh" file="cubrid-testcases-private-ex/shell/_27_aprium_qa/_01_i18n/issue_9404_showcollation/_05_charset_default_iso_01/cases/_05_charset_default_iso_01.sh" time="7.168"></testcase>
+    <testcase classname="shell/_28_features_844/issue_10709_statistic/issue_10709_statistic_1/cases" name="shell/_28_features_844/issue_10709_statistic/issue_10709_statistic_1/cases/issue_10709_statistic_1.sh" file="cubrid-testcases-private-ex/shell/_28_features_844/issue_10709_statistic/issue_10709_statistic_1/cases/issue_10709_statistic_1.sh" time="10.610"></testcase>
+    <testcase classname="shell/_32_features_930/issue_12507_show_index_header/_04_tree_height/cases" name="shell/_32_features_930/issue_12507_show_index_header/_04_tree_height/cases/_04_tree_height.sh" file="cubrid-testcases-private-ex/shell/_32_features_930/issue_12507_show_index_header/_04_tree_height/cases/_04_tree_height.sh" time="10.905"></testcase>
+    <testcase classname="shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_05/cases" name="shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_05/cases/cbrd_21506_dml_05.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21506_online_index/cbrd_21506_dml_05/cases/cbrd_21506_dml_05.sh" time="323.116"></testcase>
+    <testcase classname="shell/_35_cherry/issue_21522_json/cbrd_21755/cases" name="shell/_35_cherry/issue_21522_json/cbrd_21755/cases/cbrd_21755.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21522_json/cbrd_21755/cases/cbrd_21755.sh" time="10.917"></testcase>
+    <testcase classname="shell/_35_cherry/issue_21654_server_side_loaddb/basic/cases" name="shell/_35_cherry/issue_21654_server_side_loaddb/basic/cases/basic.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/basic/cases/basic.sh" time="7.965"></testcase>
+    <testcase classname="shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_06_issues/_13_2h/bug_bts_11466/cases" name="shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_06_issues/_13_2h/bug_bts_11466/cases/bug_bts_11466.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_06_issues/_13_2h/bug_bts_11466/cases/bug_bts_11466.sh" time="7.206"></testcase>
+    <testcase classname="shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_34_banana_pie/issue_20399_default_ext/20399_loaddb/cases" name="shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_34_banana_pie/issue_20399_default_ext/20399_loaddb/cases/20399_loaddb.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/loaddb_CS/_34_banana_pie/issue_20399_default_ext/20399_loaddb/cases/20399_loaddb.sh" time="12.371"></testcase>
+    <testcase classname="shell/_35_cherry/issue_22015_QEWC/cci_ds/cases" name="shell/_35_cherry/issue_22015_QEWC/cci_ds/cases/cci_ds.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_22015_QEWC/cci_ds/cases/cci_ds.sh" time="23.369"></testcase>
+    <testcase classname="shell/_35_cherry/issue_22044/cases" name="shell/_35_cherry/issue_22044/cases/issue_22044.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_22044/cases/issue_22044.sh" time="13.448"></testcase>
+    <testcase classname="shell/_36_damson/cbrd_23608_tde/tbl_enc_01/cases" name="shell/_36_damson/cbrd_23608_tde/tbl_enc_01/cases/tbl_enc_01.sh" file="cubrid-testcases-private-ex/shell/_36_damson/cbrd_23608_tde/tbl_enc_01/cases/tbl_enc_01.sh" time="6.631"></testcase>
+    <testcase classname="shell/_36_damson/cbrd_23629_javasp/cbrd_23629_utility_3/cases" name="shell/_36_damson/cbrd_23629_javasp/cbrd_23629_utility_3/cases/cbrd_23629_utility_3.sh" file="cubrid-testcases-private-ex/shell/_36_damson/cbrd_23629_javasp/cbrd_23629_utility_3/cases/cbrd_23629_utility_3.sh" time="9.264"></testcase>
+    <testcase classname="shell/_37_elderberry/cbrd_23841_flashback/cbrd_24133/cbrd_24133_02/cases" name="shell/_37_elderberry/cbrd_23841_flashback/cbrd_24133/cbrd_24133_02/cases/cbrd_24133_02.sh" file="cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23841_flashback/cbrd_24133/cbrd_24133_02/cases/cbrd_24133_02.sh" time="9.925"></testcase>
+    <testcase classname="shell/_37_elderberry/cbrd_23842_cdc/api/api14/cases" name="shell/_37_elderberry/cbrd_23842_cdc/api/api14/cases/api14.sh" file="cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23842_cdc/api/api14/cases/api14.sh" time="13.029"></testcase>
+    <testcase classname="shell/_37_elderberry/cbrd_23842_cdc/dml/insert/insert04/cases" name="shell/_37_elderberry/cbrd_23842_cdc/dml/insert/insert04/cases/insert04.sh" file="cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23842_cdc/dml/insert/insert04/cases/insert04.sh" time="19.766"></testcase>
+    <testcase classname="shell/_37_elderberry/cbrd_23889_partition_loaddb/cases" name="shell/_37_elderberry/cbrd_23889_partition_loaddb/cases/cbrd_23889_partition_loaddb.sh" file="cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23889_partition_loaddb/cases/cbrd_23889_partition_loaddb.sh" time="19.525"></testcase>
+    <testcase classname="shell/_38_fig/cbrd_24563/cbrd_24563/cases" name="shell/_38_fig/cbrd_24563/cbrd_24563/cases/cbrd_24563.sh" file="cubrid-testcases-private-ex/shell/_38_fig/cbrd_24563/cbrd_24563/cases/cbrd_24563.sh" time="12.051"></testcase>
+    <testcase classname="shell/_40_guava/cbrd_26659/cbrd_26659_cs/cases" name="shell/_40_guava/cbrd_26659/cbrd_26659_cs/cases/cbrd_26659_cs.sh" file="cubrid-testcases-private-ex/shell/_40_guava/cbrd_26659/cbrd_26659_cs/cases/cbrd_26659_cs.sh" time="17.133"></testcase>
+    <testcase classname="shell/_40_guava/cbrd_27060/cases" name="shell/_40_guava/cbrd_27060/cases/cbrd_27060.sh" file="cubrid-testcases-private-ex/shell/_40_guava/cbrd_27060/cases/cbrd_27060.sh" time="17.269"></testcase>
+    <testcase classname="shell/_40_guava/cbrd_27071/cbrd_27071_shapes/cases" name="shell/_40_guava/cbrd_27071/cbrd_27071_shapes/cases/cbrd_27071_shapes.sh" file="cubrid-testcases-private-ex/shell/_40_guava/cbrd_27071/cbrd_27071_shapes/cases/cbrd_27071_shapes.sh" time="71.405"></testcase>
+    <testcase classname="shell/_40_guava/cbrd_27245/cases" name="shell/_40_guava/cbrd_27245/cases/cbrd_27245.sh" file="cubrid-testcases-private-ex/shell/_40_guava/cbrd_27245/cases/cbrd_27245.sh" time="13.656"></testcase>
+    <testcase classname="shell/_40_guava/cbrd_27781/cases" name="shell/_40_guava/cbrd_27781/cases/cbrd_27781.sh" file="cubrid-testcases-private-ex/shell/_40_guava/cbrd_27781/cases/cbrd_27781.sh" time="8.242"></testcase>
+    <testcase classname="shell/_40_guava/cbrd_28181/cases" name="shell/_40_guava/cbrd_28181/cases/cbrd_28181.sh" file="cubrid-testcases-private-ex/shell/_40_guava/cbrd_28181/cases/cbrd_28181.sh" time="25.372"></testcase>
+    <testcase classname="shell/_40_guava/cbrd_28270/cases" name="shell/_40_guava/cbrd_28270/cases/cbrd_28270.sh" file="cubrid-testcases-private-ex/shell/_40_guava/cbrd_28270/cases/cbrd_28270.sh" time="253.593"></testcase>
+  </testsuite>
+</testsuites>

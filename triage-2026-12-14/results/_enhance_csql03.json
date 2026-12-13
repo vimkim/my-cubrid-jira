@@ -1,0 +1,59 @@
+{
+ "id": "_enhance_csql03",
+ "suite": "shell",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "path": "shell/_01_utility/_38_csql/_enhance_csql03/cases/_enhance_csql03.sh",
+ "verdict": "draft_subtask",
+ "origin_issue": null,
+ "summary": "[TC][flaky] _enhance_csql03.sh: csql ;k 트랜잭션 종료 검사(4번)가 간헐적으로 NOK가 된다",
+ "draft_file": "issues/flaky-2026-12-_enhance_csql03.md",
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "Step 4 NOK only: after 'sh a.sh &' + csql --sysadm ';k / ;k 2 / ;k', grep '2(.*)' output4.log counts 3 (> 2); normal 30-31s duration",
+ "relates_with": [],
+ "dup_candidates": [
+  "CBRD-28778",
+  "CBRD-28598",
+  "CBRD-28829",
+  "CBRD-28646",
+  "CBRD-28592"
+ ],
+ "proposed_commands": [
+  "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary \"[TC][flaky] _enhance_csql03.sh: csql ;k 트랜잭션 종료 검사(4번)가 간헐적으로 NOK가 된다\" --description-file /home/vimkim/gh/my-cubrid-jira-triage-2026-12/issues/flaky-2026-12-_enhance_csql03.md --yes --output json",
+  "cubrid-tcr link shell/_01_utility/_38_csql/_enhance_csql03/cases/_enhance_csql03.sh --suite shell --issue <NEW_KEY> --relation tracks"
+ ],
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/_enhance_csql03.sh.develop",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/a.sh.from_csql03.tar.gz.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/diagnose.err",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/diagnose.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/dup_candidates.err",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/dup_candidates.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/explain_48702706542.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/f_47530317006.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/f_47966329215.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/f_48435251227.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/f_48702706542.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/hist14d_summary.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/junit_256112.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/junit_279155.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/junit_323500.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/junit_347428.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/pr_meta.tsv"
+ ],
+ "notes": "Fails 47530317006 (PR 8672, s04), 47966329215 (PR 8886, s20), 48435251227 (PR 9108, s39), 48702706542 (PR 9071, s43); all develop-base, each the only failure in its shard. Retained since 2026-10-14: 5 FAIL (also 39772813997 PR 7837) / ~2815 PASS. No Internal Error in server err. Pass median 31.7s. Candidates are different TCs (bug_bts_7456_1 csql lingering, tran_info.sh), none covers this TC. Gate: 4 retained failing runs.",
+ "tcr": {
+  "case": "shell/_01_utility/_38_csql/_enhance_csql03/cases/_enhance_csql03.sh",
+  "suite": "shell",
+  "reason": null,
+  "ref": "run:48702706542",
+  "body": "CBRD-28582 triage 2026-12-14: Strict flaky. 14일 실패 4회/통과 1,660회, develop 대상 PR 4개(#8672, #8886, #9108, #9071). 4회 모두 4번 검사(sh a.sh & 직후 ;k / ;k 2 / ;k 출력에서 grep '2(.*)' 줄 수 3 > 2)만 NOK이고 각 shard의 유일한 실패, 소요 시간 정상(30~31초). 백그라운드 csql 연결과 ;k 2 종료를 기다리지 않는 TC 타이밍 문제로 보이며 output4.log는 남지 않았다. JIRA 초안: /home/vimkim/gh/my-cubrid-jira-triage-2026-12/issues/flaky-2026-12-_enhance_csql03.md"
+ },
+ "gate": {
+  "dup_clear": true,
+  "checks_clean": true,
+  "dry_run_ok": null,
+  "evidence_runs": 4
+ }
+}

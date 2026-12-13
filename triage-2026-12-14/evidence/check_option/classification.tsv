@@ -1,0 +1,6 @@
+# check_option.sh 14d failures (hist 2026-11-30..2026-12-13) classified by NOK case set and CBRD-28240 pairing
+# tc00169116b = private-ex TC has 00169116b ([CBRD-28240] TC update); eng6b00f460e6 = engine has 6b00f460e6 ([CBRD-28240] #8677)
+signature	runs	pairing	verdict
+case62_only (rc mtime order check)	48332961529 48336706054(develop) 48399720678 48471020839 48724787017 48743472408 48811206614 49127598463(develop)	TC Y / engine Y or unknown (8 FAIL vs 421 PASS)	TC race -> Sub-task
+mass NOK (1,17-27,38-63)	48191063373 48199630375 48251409736 48252291666 48275739437 48287340072 48505294976 48528393106 49043486881	one side of CBRD-28240 missing (TC N/eng Y: 3, TC Y/eng N: 6)	stale engine/TC pair, collateral
+case29_only (enhanced-estimates diff)	47139803232(develop, 2026-12-03)	pre-CBRD-28240	single occurrence, not tracked

@@ -1,0 +1,51 @@
+{
+  "id": "cbrd_27287",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_26_2h/cbrd_27287/cases/cbrd_27287.sh",
+  "verdict": "existing",
+  "origin_issue": "CBRD-27287",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": "CBRD-28782",
+  "failure_signature": "One fix-check round (verdicts 3-12, csql or JDBC, held or unheld) NOKs at random: the client loses the connection ('Server no longer responding' / TRACE NULL) and the server logs 'send queue full ...: only the callback channel may wait' -- a non-callback send meets a queue the rights callbacks filled and closes the connection (CBRD-28782)",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-28782",
+    "CBRD-28558",
+    "CBRD-27287"
+  ],
+  "proposed_commands": [
+    "cubrid-jira link CBRD-28582 --type Relates --to CBRD-28782 --yes",
+    "cubrid-tcr link shell/_06_issues/_26_2h/cbrd_27287/cases/cbrd_27287.sh --suite shell --issue CBRD-28782 --relation tracks --signature cbrd27287-jdbc-round3-nok",
+    "cubrid-tcr link shell/_06_issues/_26_2h/cbrd_27287/cases/cbrd_27287.sh --suite shell --issue CBRD-27287 --relation origin",
+    "cubrid-tcr note shell/_06_issues/_26_2h/cbrd_27287/cases/cbrd_27287.sh --suite shell --ref https://jira.cubrid.org/browse/CBRD-28782 --body 'CBRD-28582 triage 2026-12-14: strict flaky(14일 74 FAIL / 432 PASS, 56 PR, 동일 엔진·TC 커밋 혼재 3묶음, develop dispatch에서도 실패). 최근 실패 16건 표본 모두 fix 확인 라운드(검증 3~12) 중 하나만 NOK이고 서버 로그에 \"only the callback channel may wait\"가 남는다. 콜백이 아닌 송신이 콜백으로 찬 송신 대기열을 만나 연결을 닫는 엔진 한계로, CBRD-28782(Develop, 수정 PR CUBRID/cubrid#9175 진행 중)가 다룬다. TC 안정화(2c4033d2b, 2026-12-09) 뒤에도 실패율 약 14%로 같다. 새 Sub-task는 만들지 않는다.'"
+  ],
+  "tcr": {
+    "case": "shell/_06_issues/_26_2h/cbrd_27287/cases/cbrd_27287.sh",
+    "suite": "shell",
+    "reason": null,
+    "ref": "https://jira.cubrid.org/browse/CBRD-28782",
+    "body": "CBRD-28582 triage 2026-12-14: strict flaky(14일 74 FAIL / 432 PASS, 56 PR, 동일 엔진·TC 커밋 혼재 3묶음, develop dispatch에서도 실패). 최근 실패 16건 표본 모두 fix 확인 라운드(검증 3~12) 중 하나만 NOK이고 서버 로그에 \"only the callback channel may wait\"가 남는다. 콜백이 아닌 송신이 콜백으로 찬 송신 대기열을 만나 연결을 닫는 엔진 한계로, CBRD-28782(Develop, 수정 PR CUBRID/cubrid#9175 진행 중)가 다룬다. TC 안정화(2c4033d2b, 2026-12-09) 뒤에도 실패율 약 14%로 같다. 새 Sub-task는 만들지 않는다."
+  },
+  "gate": {
+    "dup_clear": null,
+    "checks_clean": null,
+    "dry_run_ok": null,
+    "evidence_runs": 16,
+    "note": "no draft: verdict needs only TCR/link actions"
+  },
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27287/diagnose.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27287/status.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27287/engine-tc-matrix.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27287/failure-sample.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27287/nok-368764.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27287/nok-360459.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27287/nok-346025.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27287/explain-49127603631.txt"
+  ],
+  "notes": "TC added 35487cfcd (#5339, 2026-12-08 05:11Z), stabilized 2c4033d2b (#5614, 2026-12-09 05:30Z: hold the client by SIGSTOP instead of load). Failures from the first day (2026-12-08 09:44Z); daily 13/16/16/23/8/7 F. With 2c4033d2b: 57F/342P (14.3%); without: 25F/121P. Same engine+TC mixed groups: (2e52834481,1974a78d0c), (6decc241b4,9fccef2021) runs 48701612955 F / 48748571288 P, (c6ede23b06,755c5a865c). develop workflow_dispatch FAILs: 48093221779, 48093294886, 48336717818, 48336742194, 48580339520, 48580344472, 48813905643, 48813926629, 48813955839, 48813961695, 49127603631 (HEAD 9749737099, 2026-12-13). 16/16 sampled post-stabilization failures: exactly one fix-check NOK (verdicts 3,4,5,6,7,8,11,12 vary) with 'only the callback channel may wait'; the TC header itself documents this as a 'Known engine limit'. CBRD-28782 (Develop, assignee Hyung-Gyu Ryoo, created 2026-12-09) describes exactly this path and was split from CBRD-28558 while stabilizing this TC; fix PR CUBRID/cubrid#9175 (OPEN, '[CBRD-28782] Carry a routine's rights on its callbacks...'). CBRD-28558 (Confirmed) is the related client-falls-behind issue. CBRD-28782 is open and not yet linked to the EPIC -> propose Relates. No draft written, so candidate-find not run; existing issue found via JQL text search for 'callback channel' / 'send queue'."
+}

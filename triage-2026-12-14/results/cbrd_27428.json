@@ -1,0 +1,44 @@
+{
+ "id": "cbrd_27428",
+ "suite": "sql",
+ "bucket": "flaky",
+ "triage_stage": "noted",
+ "path": "sql/_36_guava/cbrd_27428/cases/cbrd_27428.sql",
+ "verdict": "pr_caused",
+ "origin_issue": "CBRD-27428",
+ "summary": "",
+ "draft_file": null,
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "Single failure in PR 7566 (feature/package) run 49078700179 with 33 package/PL NOKs in sql/09; same engine passed on rerun",
+ "relates_with": [
+  "cbrd_28130",
+  "cbrd_27299_plcsql"
+ ],
+ "dup_candidates": [],
+ "proposed_commands": [
+  "cubrid-tcr note sql/_36_guava/cbrd_27428/cases/cbrd_27428.sql --suite sql --reason other-branch --ref run:49078700179 --body \"CBRD-28582 triage 2026-12-14: 신규 JIRA 이슈 없음. 2026-12-03 노트 이후 새 실패 1회(run 49078700179)도 PR #7566(head feature/package) 실행이다. 같은 sql/09에서 패키지·PL TC 33개가 함께 실패했고, 같은 엔진 2572111e33의 재실행 49118833231에서는 통과했다. 이 TC는 feature/package 계열 실행에서만 돌며(14일 18회) develop 대상 실패는 없다.\""
+ ],
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27428/cofailures_run49078700179.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27428/diagnose.err",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27428/diagnose.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27428/hist14d_summary.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27428/pr_meta.tsv",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27428/summary_info_365958_run49078700179.txt"
+ ],
+ "notes": "Prior notes 57/69 (feature/package-only, other-branch). All 18 observations in 14d are PR 7566/8648/8767 (feature/package).",
+ "tcr": {
+  "case": "sql/_36_guava/cbrd_27428/cases/cbrd_27428.sql",
+  "suite": "sql",
+  "reason": "other-branch",
+  "ref": "run:49078700179",
+  "body": "CBRD-28582 triage 2026-12-14: 신규 JIRA 이슈 없음. 2026-12-03 노트 이후 새 실패 1회(run 49078700179)도 PR #7566(head feature/package) 실행이다. 같은 sql/09에서 패키지·PL TC 33개가 함께 실패했고, 같은 엔진 2572111e33의 재실행 49118833231에서는 통과했다. 이 TC는 feature/package 계열 실행에서만 돌며(14일 18회) develop 대상 실패는 없다."
+ },
+ "gate": {
+  "dup_clear": true,
+  "checks_clean": true,
+  "dry_run_ok": null,
+  "evidence_runs": 1
+ }
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "repository": "CUBRID/cubrid",
+  "filters": {
+    "pr": null,
+    "run_id": 48811206614,
+    "case": null,
+    "suite": null,
+    "since": null,
+    "until": null,
+    "days": null,
+    "latest_run": false,
+    "limit": null
+  },
+  "latest_runs": {},
+  "count": 1,
+  "items": [
+    {
+      "repository": "CUBRID/cubrid",
+      "run_id": 48811206614,
+      "attempt": null,
+      "suite": "shell",
+      "shard": "01",
+      "ordinal": 1,
+      "outcome": "FAIL",
+      "evidence": "test-results/linux_shell_64bit_optdebug.xml",
+      "completed_at": "2026-12-11T23:36:04Z",
+      "engine_sha": "cfe3f15c21df41f7383dca1ea4d8ae242203f32d",
+      "engine_branch": null,
+      "testcase_sha": "8253e997cb717d325506ba218f95bab5cd2c4319",
+      "testcase_branch": "tc/pr-9196",
+      "build_mode": "debug",
+      "execution_id": 359033,
+      "testcase": {
+        "repository": "CUBRID/cubrid-testcases-private-ex",
+        "suite": "shell",
+        "path": "shell/_39_fig_cake/cbrd_25282/check_option/cases/check_option.sh",
+        "variant": ""
+      },
+      "pull_request": {
+        "association": "run_title",
+        "author": "jongmin-won",
+        "author_url": "https://github.com/jongmin-won",
+        "base_ref": "develop",
+        "checked_at": "2026-12-12T13:01:09Z",
+        "head_ref": "CBRD-28813",
+        "metadata_digest": "c2ab046c6b052b01b4c294910d1393d0b5a4b21f7f0aa24920b4a6a29291315b",
+        "number": 9196,
+        "title": "[CBRD-28813] Compare a NUMERIC column with a constant beyond its precision as not equal for =, as for <>, <, > and IN",
+        "url": "https://github.com/CUBRID/cubrid/pull/9196"
+      },
+      "is_latest_pr_suite_run": true
+    }
+  ]
+}

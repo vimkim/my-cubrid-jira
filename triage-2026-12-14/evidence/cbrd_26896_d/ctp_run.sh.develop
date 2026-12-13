@@ -1,0 +1,59 @@
+# shared body of the cbrd_26896_* CTP entry scripts.  sourced after `init test`, so the CTP helpers
+# (write_ok / write_nok, get_broker_port_from_shell_config) are in scope.
+#
+#   qr_ctp_run "<categories>" <yes|no: needs the secondary DB>
+#
+# CTP runs the entry script with sh, while the harness under bin/ is bash; it is started as a
+# separate bash process and reports through a result file, one verdict per line.
+
+qr_ctp_run()
+{
+  qr_cats="$1"
+  qr_need_db2="$2"
+  qr_common=`cd ../../common && pwd`
+
+  # resource band: 100 disjoint 200-wide bands in 40000-59999, picked by the worker's broker port.
+  # CTP workers' ports may differ by as little as 1 (30095/30096), so a plain offset would let two
+  # workers' bands overlap; multiplying by 7 (coprime with 100) keeps ports within 100 of each
+  # other in different bands.
+  qr_broker_port=`get_broker_port_from_shell_config`
+  [ -z "$qr_broker_port" ] && qr_broker_port=0
+  QR_PORT_BASE=`expr 40000 + \( $qr_broker_port \* 7 % 100 \) \* 200`
+
+  QR_WORK=$cur_path/work
+  rm -rf "$QR_WORK"
+  mkdir -p "$QR_WORK/out"
+  QR_RESULT_FILE=$QR_WORK/out/results.txt
+  : > "$QR_RESULT_FILE"
+  QR_NEED_DB2=$qr_need_db2
+  QR_TERSE=1
+  export QR_WORK QR_PORT_BASE QR_NEED_DB2 QR_RESULT_FILE QR_TERSE
+
+  echo "[INFO] cbrd_26896 categories: $qr_cats (QR_PORT_BASE=$QR_PORT_BASE)"
+  bash "$qr_common/bin/run_group.sh" $qr_cats
+
+  qr_nok=0
+  qr_tab=`printf '\t'`
+  if [ ! -s "$QR_RESULT_FILE" ]; then
+    write_nok "no verdict was recorded; see $QR_WORK/out"
+    qr_nok=1
+  else
+    while IFS="$qr_tab" read -r qr_v qr_id qr_why
+    do
+      if [ "$qr_v" = "OK" ]; then
+        write_ok "$qr_id"
+      else
+        write_nok "$qr_id $qr_why"
+        qr_nok=1
+      fi
+    done < "$QR_RESULT_FILE"
+  fi
+
+  # the DB volumes and classes go either way; the logs stay behind only when something failed.
+  if [ $qr_nok -eq 0 ]; then
+    rm -rf "$QR_WORK"
+  else
+    rm -rf "$QR_WORK/db" "$QR_WORK/qrtester"
+  fi
+  rm -f csql.err csql.access
+}

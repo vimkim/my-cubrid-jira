@@ -1,0 +1,120 @@
+#!/bin/bash
+# Test k,res
+. $init_path/init.sh
+set -x
+init test
+tar -zxvf csql03.tar.gz
+db=csql03
+cur_path=`pwd`
+cubrid server stop $db
+cubrid deletedb $db
+mkdir $db
+cd $db
+cubrid_createdb --db-volume-size=20M $db
+cd $cur_path
+
+
+#1. Test run ;ch when login without sysadm
+cubrid server start $db
+csql -udba $db  >output.log 2>&1 <<csqlcmd0
+;ch
+csqlcmd0
+format_csql_output output.log
+compare_result_between_files output.log nosysadm.answer
+
+#2. Test run ;k when login without sysadm
+csql -udba $db  >output.log 2>&1 <<csqlcmd1
+;k
+csqlcmd1
+format_csql_output output.log
+compare_result_between_files output.log nosysadm1.answer
+
+#3. Test kill itself and restart.
+csql -udba $db --sysadm >output.log 2>&1 <<csqlcmd2
+;k
+;k 1
+;k
+;res
+select 'result'||count(*) from db_class;
+csqlcmd2
+
+
+if [ `grep 'ERROR' output.log|wc -l` -eq 1 ] && [ `grep 'result' output.log|wc -l` -eq 2 ]
+then
+ write_ok
+else
+ write_nok
+fi
+
+
+#4. Test run ;k when login with sysadm
+sh a.sh &
+csql -udba $db --sysadm >output4.log 2>&1 <<csqlcmd3
+;k
+;k 2
+;k
+csqlcmd3
+
+if [ `grep '2(.*)' output4.log|wc -l` -le 2 ] && [ `grep '1(.*)' output4.log|wc -l` -le 2 ]
+then
+ write_ok
+else
+ write_nok
+fi
+
+if [ $OS == Windows_NT ]
+then
+  pid=`ps -W | grep csql | awk '{print $1}'`
+  /bin/kill -9 -f $pid
+else
+  pid=`ps ux |grep 'csql -udba csql03'|awk '{print $2}'`
+  kill $pid
+fi
+pkill sleep
+
+#5. Test run ;k when login with sysadm
+csql -udba $db --sysadm >output.log 2>&1 <<csqlcmd3
+;k
+;k -1
+;k NULL
+;k 5
+;k
+csqlcmd3
+
+if [ `grep '1(.*)' output.log|wc -l` -eq 4 ]
+then
+ write_ok
+else
+ write_nok
+fi
+
+#6. Test run ;ch when login with sysadm in standlone
+cubrid server stop $db
+
+csql -udba $db -S  >output.log 2>&1 <<csqlcmd4
+;ch
+csqlcmd4
+format_csql_output output.log
+compare_result_between_files output.log sch.answer 
+
+#7. Test run ;k when login with sysadm in standlone    
+cubrid server stop $db
+
+csql -udba $db -S  >output.log 2>&1 <<csqlcmd4
+;k
+csqlcmd4
+format_csql_output output.log
+compare_result_between_files output.log sk.answer 
+
+
+
+
+
+rm a.sh
+rm *.answer
+rm -rf test
+cubrid server stop $db
+cubrid deletedb $db
+rm -rf $db
+rm out
+finish

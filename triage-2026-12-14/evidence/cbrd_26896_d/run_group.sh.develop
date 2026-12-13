@@ -1,0 +1,102 @@
+#!/bin/bash
+# runs one CTP sub-case's categories: compile qrtester, build the DBs, run each category in turn.
+#
+#   run_group.sh <CATEGORY>...
+#
+# the environment comes from the entry script (common/ctp_run.sh):
+#   QR_WORK         the sub-case's work directory (DBs, logs, runtime config)
+#   QR_PORT_BASE    the resource band (bin/lib/common.sh)
+#   QR_NEED_DB2     yes when a category needs the secondary DB (B2)
+#   QR_RESULT_FILE  where every verdict is appended
+#
+# every verdict -- including a failure to get as far as running a category -- lands in
+# QR_RESULT_FILE, so the entry script never has to read a log to decide OK or NOK.
+
+set -u
+HERE="$(cd "$(dirname "$0")" && pwd)"
+. "$HERE/lib/common.sh"
+
+mkdir -p "$OUT_DIR"
+
+# the broker log directory (bin/lib/common.sh) must fit CONF_LOG_FILE_LEN: a truncated path sends
+# the CAS's sql.log elsewhere and every sql.log check fails for a reason that is not the product's.
+# 19 = length of "/qr_small/error_log", the longest of the per-broker directories.
+if [ $(( ${#LOG_DIR} + 19 )) -gt 127 ]; then
+  _record NOK "log-path" "broker log path too long for CONF_LOG_FILE_LEN (127): $LOG_DIR/qr_small/error_log"
+  exit 1
+fi
+rm -rf "${LOG_DIR:?}"
+mkdir -p "$LOG_DIR"
+
+_dbs() {
+  echo "$TEST_DB"
+  [ "${QR_NEED_DB2:-yes}" = "yes" ] && echo "$TEST_DB2"
+  return 0
+}
+
+# the EXIT trap is also run by bash when a subshell spawned from here exits -- the pipelines and
+# command substitutions in the category loop.  without this guard the first failing category
+# stopped and deleted the DB under every category that followed.
+QR_MAIN_PID=$$
+cleanup() {
+  local db
+  [ "${BASHPID:-$$}" = "$QR_MAIN_PID" ] || return 0
+  cubrid broker stop >/dev/null 2>&1
+  for db in $(_dbs); do
+    cubrid server stop "$db" >/dev/null 2>&1
+    cubrid deletedb "$db" >/dev/null 2>&1
+  done
+  # the broker logs sit under $CUBRID; keep a copy next to the other outputs only when it is needed.
+  if grep -q '^NOK' "$QR_RESULT_FILE" 2>/dev/null; then
+    mkdir -p "$OUT_DIR/log"
+    cp -r "$LOG_DIR/." "$OUT_DIR/log/" 2>/dev/null
+  fi
+  rm -rf "${LOG_DIR:?}"
+}
+trap cleanup EXIT
+
+# --- the band must be free: a listener already on one of its ports is another product's ---
+# A4 starts brokers of its own on B+99 (a4) and B+101/B+102 (a4c_a/a4c_b, QR-A4-13): checked here
+# too, so that a taken port is reported as such and not as a broker that would not start.
+for p in $(for b in $ALL_BROKERS; do echo "$(port_of "$b"):$b"; done) \
+         "$A4_PORT:a4" "$((QR_PORT_BASE + 101)):a4c_a" "$((QR_PORT_BASE + 102)):a4c_b"; do
+  if (exec 3<>"/dev/tcp/127.0.0.1/${p%%:*}") 2>/dev/null; then
+    _record NOK "port-band" "port ${p%%:*} (${p#*:}) is already in use (QR_PORT_BASE=$QR_PORT_BASE)"
+    exit 1
+  fi
+done
+
+# --- qrtester, compiled with the JDK and the JDBC driver of the build under test ---
+log "compiling qrtester"
+rm -rf "$QRT_CP"
+mkdir -p "$QRT_CP"
+if ! javac -nowarn -encoding UTF-8 -cp "$JDBC_JAR" -d "$QRT_CP" \
+       $(find "$ASSET_ROOT/qrtester/src" -name '*.java') > "$OUT_DIR/javac.log" 2>&1; then
+  _record NOK "qrtester-build" "javac failed: $(tail -3 "$OUT_DIR/javac.log")"
+  exit 1
+fi
+
+# --- databases (started here; the categories only restart brokers) ---
+log "creating databases: $(_dbs | tr '\n' ' ')"
+if ! bash "$HERE/setup_db.sh" > "$OUT_DIR/setup_db.log" 2>&1; then
+  _record NOK "setup-db" "$(tail -3 "$OUT_DIR/setup_db.log")"
+  exit 1
+fi
+
+# --- the categories ---
+for c in "$@"; do
+  # grep -c prints 0 itself on no match; "|| echo 0" would make it "0<newline>0"
+  before="$(grep -c . "$QR_RESULT_FILE" 2>/dev/null || true)"; before="${before:-0}"
+  bash "$HERE/run_case.sh" "$c" > "$OUT_DIR/$c.run" 2>&1
+  rc=$?
+  cat "$OUT_DIR/$c.run"
+  after="$(grep -c . "$QR_RESULT_FILE" 2>/dev/null || true)"; after="${after:-0}"
+  # a category that died before its first check (brokers did not start, a script error) leaves
+  # no verdict of its own; without this line it would vanish from the result silently.
+  if [ "$rc" -ne 0 ] && ! tail -n +"$((before + 1))" "$QR_RESULT_FILE" | grep -q '^NOK'; then
+    _record NOK "$c" "category runner exited $rc without a failing check; see $c.run"
+  elif [ "$after" -eq "$before" ]; then
+    _record NOK "$c" "category produced no verdict; see $c.run"
+  fi
+done
+exit 0

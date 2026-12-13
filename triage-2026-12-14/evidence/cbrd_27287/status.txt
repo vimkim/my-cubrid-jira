@@ -1,0 +1,20 @@
+UNKNOWN | flaky: UNKNOWN | data: FRESH
+Testcase: shell/_06_issues/_26_2h/cbrd_27287/cases/cbrd_27287.sh; variant unknown
+Latest observed completion: 2026-12-13T21:53:13Z
+Window: 2026-11-29T22:40:53Z through 2026-12-13T22:40:53Z UTC
+Scope: repository=CUBRID/cubrid, suite=shell
+552 observations in 502 runs; PASS=469, FAIL=83, ERROR=0, SKIP=0, NOT_RUN=0
+  PASS run 49164208294 / snapshot 369359 / engine 0194f53e7683
+  PR #8544; author @hornetmj; title: [CBRD-26249] Add delvoldb to delete an empty last permanent volume in stand-alone mode; base: develop; head: CBRD-26249-delvoldb-last; https://github.com/CUBRID/cubrid/pull/8544
+  Evidence: cubrid-tcc evidence --execution 369359
+Latest known failure: 2026-12-13T16:28:10Z / run 49127603631 / snapshot 368764; 75 runs with failures
+Flakiness: 0 comparable recorded contexts; 0 with independent PASS and FAIL/ERROR evidence.
+Flakiness limits: comparison_context_unknown, insufficient_comparable_executions, mixed_outcomes_do_not_establish_flakiness
+Status limits: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, invocation_unresolved, no_observations, not_indexed, ordering_unknown, parse_unsupported, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress, size_limit_exceeded, source_unreachable, verdict_conflict
+Window: 2026-11-29T22:40:53Z through 2026-12-13T22:40:53Z UTC
+Coverage: partial; 4487 enumerated runs; 67838 complete / 108100 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, invocation_unresolved, no_observations, not_indexed, ordering_unknown, parse_unsupported, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress, size_limit_exceeded, source_unreachable, verdict_conflict
+Last synchronized: 2026-12-13T22:03:26Z; generation 4717297
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+Refresh evidence with cubrid-tcc sync-data, or select an explicit --since/--until window.

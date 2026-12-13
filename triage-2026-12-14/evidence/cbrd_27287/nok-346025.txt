@@ -1,0 +1,34 @@
+tc_sha=9fccef20213198a5da903db6153fe428f2041d19
+tc_branch=tc/pr-9036
+cbrd_27287-1 : OK  max_connection_worker=1
+cbrd_27287-2 : OK  fixture: functions work, 2000 rows
+cbrd_27287-3 : OK  fix round 1 (client held 0.3s): count, session variable and marker row intact, marker row committed, no send queue give-up
+cbrd_27287-4 : OK  fix round 2: count, session variable and marker row intact, marker row committed, no send queue give-up
+cbrd_27287-5 : NOK
+Execute OK. (0.000136 sec) 
+1 row affected. (0.000836 sec) 
+In the command from line 3,
+ERROR: Server no longer responding.... Resource temporarily unavailable
+In the command from line 4,
+ERROR: A database has not been restarted.
+In the command from line 5,
+ERROR: A database has not been restarted.
+In the command from line 6,
+ERROR: A database has not been restarted.
+held client: none; marker rows seen from another session: 0; send queue give-up lines in the server .err: before=0 after=0
+send queue full reasons before the round:
+send queue full reasons after the round:
+      2 only the callback channel may wait
+cbrd_27287-6 : OK  fix round 4: count, session variable and marker row intact, marker row committed, no send queue give-up
+cbrd_27287-7 : OK  fix round 5: count, session variable and marker row intact, marker row committed, no send queue give-up
+cbrd_27287-8 : OK  fix JDBC round 1 (CAS held 0.3s): count and trace intact, no send queue give-up
+cbrd_27287-9 : OK  fix JDBC round 2: count and trace intact, no send queue give-up
+cbrd_27287-10 : OK  fix JDBC round 3: count and trace intact, no send queue give-up
+cbrd_27287-11 : OK  fix JDBC round 4: count and trace intact, no send queue give-up
+cbrd_27287-12 : OK  fix JDBC round 5: count and trace intact, no send queue give-up
+cbrd_27287-13 : OK  control, waiting off: the held client lost the connection after the server logged the send queue give-up
+cbrd_27287-14 : OK  control JDBC, waiting off: the round went wrong at the client after the server logged the send queue give-up with the CAS held
+cbrd_27287-15 : OK  held past the default wait: the held client lost the connection after the server logged the send queue give-up
+cbrd_27287-16 : OK  JDBC held past the default wait: the round went wrong at the client after the server logged the send queue give-up with the CAS held
+17:32:17----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_27287/cases--- time=46
+============================= CONSOLE OUTPUT =============================

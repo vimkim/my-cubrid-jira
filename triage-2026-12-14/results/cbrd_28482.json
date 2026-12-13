@@ -1,0 +1,48 @@
+{
+  "id": "cbrd_28482",
+  "suite": "shell",
+  "bucket": "untriaged_repeated",
+  "triage_stage": "analyze",
+  "path": "shell/_40_guava/cbrd_28482/cases/cbrd_28482.sh",
+  "verdict": "stale_base",
+  "origin_issue": "CBRD-28482",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": "CBRD-28604",
+  "failure_signature": "check 71 NOK: CAS RSS growth with MAX_CACHED_STMT_COUNT=1024 is 20.7-21.7 MB, below the old kept_kb=24576 KB bound; engine CBRD-28604 (6d83da97f7, #9018, 2026-12-10 04:48Z) shrank a kept compilation from ~35 KB to ~20 KB, TC bound lowered to 14336 KB by cubrid-testcases-private-ex 38d87a740 (#5760, 2026-12-11 09:05Z)",
+  "relates_with": [],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr blocker add CBRD-28604 --title 'cbrd_28482.sh check 71 (CAS RSS growth >= 24576 KB) fails on engines with CBRD-28604 (#9018, 6d83da97f7) paired with a TC commit before cubrid-testcases-private-ex 38d87a740 (#5760, kept_kb 14336); PRs based on develop 6d83da97f7..48c8085da8 get a stale tc/pr-N pin and must rebase onto develop >= 9d502d5ab1' --culprit engine#9018 --culprit-confidence confirmed --fix-issue CBRD-28604 --pr-optional https://github.com/CUBRID/cubrid-testcases-private-ex/pull/5760 --target-branch develop --signature cbrd28482-71-rss-growth-below-threshold",
+    "cubrid-tcr link shell/_40_guava/cbrd_28482/cases/cbrd_28482.sh --suite shell --issue CBRD-28604 --relation fixed_by --signature cbrd28482-71-rss-growth-below-threshold",
+    "cubrid-tcr link shell/_40_guava/cbrd_28482/cases/cbrd_28482.sh --suite shell --issue CBRD-28482 --relation origin",
+    "cubrid-tcr note shell/_40_guava/cbrd_28482/cases/cbrd_28482.sh --suite shell --reason resolved --ref https://github.com/CUBRID/cubrid-testcases-private-ex/pull/5760 --body 'CBRD-28582 triage 2026-12-14: 검증 71 실패는 flaky가 아니다. CBRD-28604(#9018, 6d83da97f7, 2026-12-10)가 보관 컴파일을 약 35KB에서 20KB로 줄여 증가량이 20.7~21.7MB가 되었고, 하한 24576KB(bd48072f6)를 못 넘었다. TC 수정 38d87a740(#5760, 2026-12-11 09:05Z)이 하한을 14336KB로 낮춘 뒤, 이 수정을 포함한 TC로 돈 실행은 101 PASS / 0 FAIL이다. 엔진에 CBRD-28604가 있고 TC가 38d87a740 이전이면 80 FAIL / 0 PASS. 이후 실패는 develop 6d83da97f7..48c8085da8 기반 PR의 tc/pr-N 고정 TC와 같은 구간 develop 재실행(2026-12-12 dispatch 17건)뿐이며, develop 9d502d5ab1 이후로 rebase하면 해결된다. 2026-12-10 노트의 unstable 사유는 이 노트로 대체한다.'"
+  ],
+  "tcr": {
+    "case": "shell/_40_guava/cbrd_28482/cases/cbrd_28482.sh",
+    "suite": "shell",
+    "reason": "resolved",
+    "ref": "https://github.com/CUBRID/cubrid-testcases-private-ex/pull/5760",
+    "body": "CBRD-28582 triage 2026-12-14: 검증 71 실패는 flaky가 아니다. CBRD-28604(#9018, 6d83da97f7, 2026-12-10)가 보관 컴파일을 약 35KB에서 20KB로 줄여 증가량이 20.7~21.7MB가 되었고, 하한 24576KB(bd48072f6)를 못 넘었다. TC 수정 38d87a740(#5760, 2026-12-11 09:05Z)이 하한을 14336KB로 낮춘 뒤, 이 수정을 포함한 TC로 돈 실행은 101 PASS / 0 FAIL이다. 엔진에 CBRD-28604가 있고 TC가 38d87a740 이전이면 80 FAIL / 0 PASS. 이후 실패는 develop 6d83da97f7..48c8085da8 기반 PR의 tc/pr-N 고정 TC와 같은 구간 develop 재실행(2026-12-12 dispatch 17건)뿐이며, develop 9d502d5ab1 이후로 rebase하면 해결된다. 2026-12-10 노트의 unstable 사유는 이 노트로 대체한다."
+  },
+  "gate": {
+    "dup_clear": null,
+    "checks_clean": null,
+    "dry_run_ok": null,
+    "evidence_runs": 3,
+    "note": "no draft: verdict needs only TCR/link actions"
+  },
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28482/diagnose.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28482/status.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28482/engine-tc-matrix.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28482/nok-365946.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28482/nok-358756.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28482/nok-338413.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28482/explain-49071568933.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28482/explain-48813921653.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28482/explain-48580309172.txt"
+  ],
+  "notes": "Daily 14d: 12-05..12-09 13F/416P (old TC versions; e.g. run 47601115546 fails checks 11-58 with 'invalid keyword max_cached_stmt_count' = PR engines without the CBRD-28482 feature), 12-10 46F/78P, 12-11 98F/49P, 12-12 22F/25P, 12-13 2F/50P. Matrix (engine has 6d83da97f7 x TC has bd48072f6 / 38d87a740): eng+28604 & TC 24576 -> 80F/0P; eng unknown (PR merge sha) & TC 24576 -> 85F/2P; any engine & TC with 38d87a740 -> 101P/0F; eng without 28604 -> 506P/8F (old pre-bd48072f6 failures). CI pins tc/pr-N to testcases develop at the engine PR base time ('Merge develop X (code PR #N base Y)'), so PRs whose base is develop 6d83da97f7 (2026-12-10 04:48Z) .. 48c8085da8 (2026-12-11 06:50Z) keep a TC without 38d87a740 and fail deterministically; first develop commit whose pinned TC passes is 9d502d5ab1 (dispatch 48813911229 PASS) / d0cfb4d37e / 6ec6ac955c. The 17 failing develop workflow_dispatch runs on 2026-12-12 (engines 8a4a85407e..2f8869ff21) are replays of that window, not a new engine regression; develop dispatch at HEAD 8ce528865c/e858375ffc/9749737099/b4f3293605 on 2026-12-13 all PASS. Last failure 2026-12-13T06:10Z run 49071568933 (PR #9160, tc/pr-9160 a80c0780e0 based on f71c562ca). No new JIRA: CBRD-28604 and CBRD-28482 are Resolved, so no Relates link to the EPIC. Measured CAS growth (grew_kb): 20716, 21664, 20728 vs bound 24576 (new 14336). Prior TCR note 158 reason 'unstable' was a mislabel (TC not moved to an unstable folder). Blocker has no required --pr (the fix is a TC commit and a rebase); --pr-optional uses the full URL because 'tc#N' may resolve to cubrid-testcases."
+}

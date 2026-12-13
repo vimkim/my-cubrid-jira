@@ -1,0 +1,136 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "shell/_06_issues/_11_2h/bug_bts_6279/cases/bug_bts_6279.sh",
+  "commit": null,
+  "id": "shell:shell/_06_issues/_11_2h/bug_bts_6279/cases/bug_bts_6279.sh",
+  "repository": "CUBRID/cubrid-testcases-private-ex",
+  "suite": "shell",
+  "path": "shell/_06_issues/_11_2h/bug_bts_6279/cases/bug_bts_6279.sh",
+  "short_name": "bug_bts_6279",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_06_issues/_11_2h/bug_bts_6279/cases/bug_bts_6279.sh",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases-private-ex",
+    "path": "shell/_06_issues/_11_2h/bug_bts_6279/cases/bug_bts_6279.sh",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_06_issues/_11_2h/bug_bts_6279/cases/bug_bts_6279.sh",
+    "source": "github_graphql",
+    "commit_sha": "5fa0c976877ce013c4a72d8fc8ffc1b503810c49",
+    "commit_short_sha": "5fa0c97687",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/commit/5fa0c976877ce013c4a72d8fc8ffc1b503810c49",
+    "commit_title": "[CUBRIDQA-1136] Stabilized a test case that was affected by auto_rest…",
+    "date": "2025-09-11T13:31:28Z",
+    "author_login": "junsklee",
+    "author_name": "junsklee",
+    "author_url": "https://github.com/junsklee",
+    "via_bot": null,
+    "pr": {
+      "number": 2781,
+      "title": "[CUBRIDQA-1136] Stabilized a test case that was affected by auto_restart_server changes",
+      "url": "https://github.com/CUBRID/cubrid-testcases-private-ex/pull/2781",
+      "state": "merged",
+      "merged_at": "2025-09-11T13:31:28Z",
+      "head_ref": "stabilize-bug_bts_6279"
+    },
+    "engine_pr": null
+  },
+  "classification": "flaky",
+  "recommended_action": "RERUN",
+  "is_flaky": true,
+  "flaky_type": "strict",
+  "pr_unrelated": true,
+  "force_merge_eligible": true,
+  "force_merge_reason": "flaky",
+  "other_pr_runs": [
+    "https://github.com/CUBRID/cubrid/actions/runs/49049911386",
+    "https://github.com/CUBRID/cubrid/actions/runs/46607382749"
+  ],
+  "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Strict Flaky TC입니다 (최근 14일 혼재 1건, 실패 2회 / 통과 1663회, 실패율 0.1%, 2개 PR).",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": [],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 2,
+    "passes": 1663,
+    "fail_rate": 0.0012,
+    "recent_fails": 1,
+    "recent_passes": 226,
+    "recent_fail_rate": 0.0044,
+    "runs": 2,
+    "pr_count": 2,
+    "prs": [
+      {
+        "number": 8974,
+        "author": "hornetmj",
+        "head_ref": "CBRD-28600",
+        "url": "https://github.com/CUBRID/cubrid/pull/8974"
+      },
+      {
+        "number": 8767,
+        "author": "hyunikn",
+        "head_ref": "cbrd-28130-new-keywords",
+        "url": "https://github.com/CUBRID/cubrid/pull/8767"
+      }
+    ],
+    "flaky_groups": 1,
+    "pass_runs_on_fail_sha": 1,
+    "first_seen": "2026-12-01T12:38:51Z",
+    "last_seen": "2026-12-13T02:05:37Z",
+    "sample_runs": [
+      {
+        "run_id": 49049911386,
+        "suite": "shell",
+        "shard": "09",
+        "completed_at": "2026-12-13T02:05:37Z",
+        "engine_sha": "2db5e5ddb9",
+        "pr_number": 8974,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49049911386"
+      },
+      {
+        "run_id": 46607382749,
+        "suite": "shell",
+        "shard": "21",
+        "completed_at": "2026-12-01T12:38:51Z",
+        "engine_sha": "e0593d2cb2",
+        "pr_number": 8767,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46607382749"
+      }
+    ],
+    "direct_shas": []
+  },
+  "meta": {
+    "generated_at": "2026-12-13T22:35:03Z",
+    "duration_ms": 60415,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-13T21:57:18Z",
+    "tcc_mtime": "2026-12-13T22:03:26Z",
+    "tcr_mtime": "2026-12-12T08:37:49Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-13T08:30:53Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 75,
+    "tc_history_total": 851,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 851
+  }
+}

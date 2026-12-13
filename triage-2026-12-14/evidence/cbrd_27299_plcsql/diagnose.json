@@ -1,0 +1,140 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "sql/_36_guava/cbrd_27299/cases/cbrd_27299_plcsql.sql",
+  "commit": null,
+  "id": "sql:sql/_36_guava/cbrd_27299/cases/cbrd_27299_plcsql.sql",
+  "repository": "CUBRID/cubrid-testcases",
+  "suite": "sql",
+  "path": "sql/_36_guava/cbrd_27299/cases/cbrd_27299_plcsql.sql",
+  "short_name": "cbrd_27299_plcsql",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_27299/cases/cbrd_27299_plcsql.sql",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases",
+    "path": "sql/_36_guava/cbrd_27299/cases/cbrd_27299_plcsql.sql",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_27299/cases/cbrd_27299_plcsql.sql",
+    "source": "github_graphql",
+    "commit_sha": "db73ab7919ba0d86fe334c040ed34b7e267da248",
+    "commit_short_sha": "db73ab7919",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases/commit/db73ab7919ba0d86fe334c040ed34b7e267da248",
+    "commit_title": "[CBRD-27579] Reject COMMIT/ROLLBACK and DDL of a stored procedure ins…",
+    "date": "2026-11-24T07:31:20Z",
+    "author_login": "jongmin-won",
+    "author_name": "jongmin-won",
+    "author_url": "https://github.com/jongmin-won",
+    "via_bot": "cubrid-tc-sync-bot[bot]",
+    "pr": {
+      "number": 3781,
+      "title": "[CBRD-27579] Reject COMMIT/ROLLBACK and DDL of a stored procedure inside a SQL statement or a trigger, and its writes that conflict with the running statement",
+      "url": "https://github.com/CUBRID/cubrid-testcases/pull/3781",
+      "state": "merged",
+      "merged_at": "2026-11-24T07:31:20Z",
+      "head_ref": "tc/pr-8182"
+    },
+    "engine_pr": {
+      "number": 8182,
+      "repository": "CUBRID/cubrid",
+      "url": "https://github.com/CUBRID/cubrid/pull/8182"
+    }
+  },
+  "classification": "flaky",
+  "recommended_action": "RERUN",
+  "is_flaky": true,
+  "flaky_type": "strict",
+  "pr_unrelated": true,
+  "force_merge_eligible": true,
+  "force_merge_reason": "flaky",
+  "other_pr_runs": [
+    "https://github.com/CUBRID/cubrid/actions/runs/49078700179",
+    "https://github.com/CUBRID/cubrid/actions/runs/48498253128"
+  ],
+  "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Strict Flaky TC입니다 (최근 14일 혼재 1건, 실패 2회 / 통과 1662회, 실패율 0.1%, 2개 PR).",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": [],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 2,
+    "passes": 1662,
+    "fail_rate": 0.0012,
+    "recent_fails": 1,
+    "recent_passes": 230,
+    "recent_fail_rate": 0.0043,
+    "runs": 2,
+    "pr_count": 2,
+    "prs": [
+      {
+        "number": 8528,
+        "author": "mhoh3963",
+        "head_ref": "cbrd-27549",
+        "url": "https://github.com/CUBRID/cubrid/pull/8528"
+      },
+      {
+        "number": 7566,
+        "author": "hyunikn",
+        "head_ref": "feature/package",
+        "url": "https://github.com/CUBRID/cubrid/pull/7566"
+      }
+    ],
+    "flaky_groups": 1,
+    "pass_runs_on_fail_sha": 1,
+    "first_seen": "2026-12-10T13:33:41Z",
+    "last_seen": "2026-12-13T07:19:15Z",
+    "sample_runs": [
+      {
+        "run_id": 49078700179,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-13T07:19:15Z",
+        "engine_sha": "2572111e33",
+        "pr_number": 7566,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49078700179"
+      },
+      {
+        "run_id": 48498253128,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-10T13:33:41Z",
+        "engine_sha": "1a3ce3d23e",
+        "pr_number": 8528,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/48498253128"
+      }
+    ],
+    "direct_shas": []
+  },
+  "meta": {
+    "generated_at": "2026-12-13T22:35:03Z",
+    "duration_ms": 60415,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-13T21:57:18Z",
+    "tcc_mtime": "2026-12-13T22:03:26Z",
+    "tcr_mtime": "2026-12-12T08:37:49Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-13T08:30:53Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 75,
+    "tc_history_total": 851,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 851
+  }
+}

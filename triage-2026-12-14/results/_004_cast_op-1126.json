@@ -1,0 +1,40 @@
+{
+ "id": "_004_cast_op-1126",
+ "suite": "sql",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "path": "sql/_04_operator_function/_01_all_types/_004_cast_op/cases/1126.sql",
+ "verdict": "pr_caused",
+ "origin_issue": null,
+ "summary": "",
+ "draft_file": null,
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "Fails only on tc/pr-N branches lacking cubrid-testcases bfe6a0dcd (CTP answer consolidation) or in PR-only mass-failure runs (#7566 feature/package, #9206)",
+ "relates_with": [
+  "ctp_answer_cluster"
+ ],
+ "dup_candidates": [],
+ "proposed_commands": [
+  "cubrid-tcr note sql/_04_operator_function/_01_all_types/_004_cast_op/cases/1126.sql --suite sql --reason collateral --ref run:49102020111 --body \"CBRD-28582 triage 2026-12-14: 신규 JIRA 이슈 없음. flaky가 아니다. 2026-12-11 노트와 같은 원인(CTP 답지 통합: CUBRID/cubrid-testtools#820과 cubrid-testcases bfe6a0dcd [CUBRIDQA-1704], 2026-12-10 머지)이다. 그 노트 이후 실패 21회 중 20회는 bfe6a0dcd가 없는 TC 브랜치(PR #9055, #9062, #9070, #9112, #9115, develop dispatch run 48580370930(TC 765a89ca6, bfe6a0dcd 없음))에서 났다. 나머지 1회는 develop과 무관한 PR 고유 실패다(PR #7566(feature/package, develop에 없는 엔진) run 48583768219: 같은 run에서 165건 실패). bfe6a0dcd를 포함한 TC 브랜치에서는 위 PR 고유 run을 빼면 실패 0회, 통과 197회다. 조치: 실패한 PR의 tc/pr-N 브랜치를 최신 cubrid-testcases develop 위로 rebase(또는 develop merge)한다.\""
+ ],
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/ctp_answer_cluster/README.md",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/ctp_answer_cluster/cluster-table.tsv",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/ctp_answer_cluster/classify.json"
+ ],
+ "notes": "Since 2026-12-11 note: 21 FAIL (20 stale TC branch, 1 PR-only runs [48583768219]); 197 PASS on TC with bfe6a0dcd. Reappeared because the TCR reason lapses on any later failure.",
+ "tcr": {
+  "case": "sql/_04_operator_function/_01_all_types/_004_cast_op/cases/1126.sql",
+  "suite": "sql",
+  "reason": "collateral",
+  "ref": "run:49102020111",
+  "body": "CBRD-28582 triage 2026-12-14: 신규 JIRA 이슈 없음. flaky가 아니다. 2026-12-11 노트와 같은 원인(CTP 답지 통합: CUBRID/cubrid-testtools#820과 cubrid-testcases bfe6a0dcd [CUBRIDQA-1704], 2026-12-10 머지)이다. 그 노트 이후 실패 21회 중 20회는 bfe6a0dcd가 없는 TC 브랜치(PR #9055, #9062, #9070, #9112, #9115, develop dispatch run 48580370930(TC 765a89ca6, bfe6a0dcd 없음))에서 났다. 나머지 1회는 develop과 무관한 PR 고유 실패다(PR #7566(feature/package, develop에 없는 엔진) run 48583768219: 같은 run에서 165건 실패). bfe6a0dcd를 포함한 TC 브랜치에서는 위 PR 고유 run을 빼면 실패 0회, 통과 197회다. 조치: 실패한 PR의 tc/pr-N 브랜치를 최신 cubrid-testcases develop 위로 rebase(또는 develop merge)한다."
+ },
+ "gate": {
+  "dup_clear": true,
+  "checks_clean": true,
+  "dry_run_ok": null,
+  "evidence_runs": 20
+ }
+}

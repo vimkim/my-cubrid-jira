@@ -1,0 +1,1023 @@
+:<< END
+This scenario verified CBRD-25282 issue.
+Validates the added options to improve the speed of unloaddb.
+END
+
+# !/bin/bash
+. $init_path/init.sh
+init test
+
+# Windows excluded (irregular failures there).
+WINDOWS_NOT_SUPPORTED
+
+set -x
+
+db=db25282
+db2=${db}_1
+currPath=`pwd`
+
+rm -rf $db $db2
+mkdir $db $db2
+
+cd $db
+cubrid_createdb -r $db --db-volume-size=20M --log-volume-size=20M
+cd ..
+
+# 1
+# Check whether public options are printed in usage.
+cubrid unloaddb > usage.log 2>&1
+grep -E 'thread-count|enhanced-estimates|read-ahead-sectors|fetcher-count' usage.log > public_option.log
+compare_result_between_files public_option.answer public_option.log
+
+# 2
+# Check that private options are not printed in usage.
+private_cnt=`grep -E 'use-string-buffer|use-request-pages|sampling-test' usage.log | wc -l`
+if [ "$private_cnt" = "0" ];then
+	write_ok
+else
+	write_nok
+fi
+
+# 3
+# Create a table, insert initial data, and check the results.
+csql -udba -S $db > init.log <<EOF
+Create table tbl_a(id int, i_a int, c_a char(5), s_a varchar(32), s_b varchar(512), d_a datetime);
+Create table tbl_b(id int, col1 smallint, col2 int, col3 bigint, col4 numeric(38,10), col5 float, col6 double,
+		d1 date, d2 time, d3 timestamp, d4 datetime, d5 timestampltz, d6 timestamptz, d7 datetimeltz, d8 datetimetz,
+		b1 bit, b2 bit varying(20), c1 char(5), c2 varchar(512), c3 string, e enum('red','yellow','blue','green'), 
+		lob1 clob, lob2 blob, se1 set(char(1)), se2 multiset(char(1)), se3 list(char(1)), j json);
+
+Insert into tbl_a select rownum, mod(rownum,10), mod(rownum,100000), sys_guid(), repeat(sys_guid()||'_',8), sysdatetime from db_class a,db_class b,db_class c limit 10000;
+
+Insert into tbl_b select rownum, mod(rownum,10), mod(rownum,100), mod(rownum,1000), mod(rownum,1000),  mod(rownum,0.1), mod(rownum,0.001),
+			sysdate, systime, systimestamp, sysdatetime, timestamptz'2015-02-24 12:30', timestampltz'2015-02-24 12:30', datetimetz'2015-02-24 12:30', datetimeltz'2015-02-24 12:30',
+			B'1', B'1011', mod(rownum,100000), repeat(sys_guid()||'_',8), sys_guid(), mod(rownum, 5), 
+			CHAR_TO_CLOB(rownum), BIT_TO_BLOB(X'000001'), {'c','c','c','b','b','a'},{'c','c','c','b','b', 'a'},{'c','c','c','b','b', 'a'}, '{"id":"1234"}' from db_class a, db_class b, db_class c, db_class d limit 20000;
+
+select decode(count(*),10000,'PASS','FAIL') cn from tbl_a
+union all
+select decode(count(*),20000,'PASS','FAIL') from tbl_b;
+EOF
+if [ `grep PASS init.log | wc -l` -eq 2 ];then
+	write_ok
+else
+	write_nok
+fi
+
+rm -rf unloaddb
+mkdir unloaddb
+
+# Record-count check queries after loaddb (data order varies with threads, so the subsets compare counts only).
+# check_sql index -> option:
+#  [0] all records                         [1] --sampling-test=9000 -i tb_list.txt (tbl_b only)
+#  [2] --sampling-test=9000                 [3] object type (-t 2)
+#  [4] --sampling-test=9000 --datafile-per-class
+#
+# [0] and [3] extract every record, so their expected counts are fixed and the rows
+# themselves are compared - that is where round-trip fidelity is verified.
+#
+# The other indexes extract a subset. --sampling-test stops the heap fetch loop once the requested number
+# of records has been read, so the extracted set is a prefix in heap scan order, not the first N rows by id.
+# Its size depends on the physical record layout and its id values need not be contiguous,
+# therefore only the record counts are compared and @TA@/@TB@ are replaced at run time
+# with the counts actually restored into the target DB.
+check_sql_s=(
+	"select * from tbl_a order by id; select * from tbl_b order by id;
+	select decode(count(*),10000,'PASS','FAIL') cn, count(*) from tbl_a
+        union all
+        select decode(count(*),20000,'PASS','FAIL'), count(*) from tbl_b;"
+	"select 'PASS' cn, 0
+	union all
+	select decode(count(*),@TB@,'PASS','FAIL') cn, count(*) from (select * from tbl_b order by id limit @TB@);"
+	"select decode(count(*),@TA@,'PASS','FAIL') cn, count(*) from (select * from tbl_a order by id limit @TA@)
+	union all
+	select decode(count(*),@TB@,'PASS','FAIL') cn, count(*) from (select * from tbl_b order by id limit @TB@);"
+	"select * from tbl_a order by id; select * from tbl_b order by id; select * from tbl_c order by id;
+	select decode(count(*),10000,'PASS','FAIL') cn, count(*) from tbl_a
+        union all
+        select decode(count(*),20000,'PASS','FAIL'), count(*) from tbl_b
+	union all
+	select decode(count(*),10,'PASS','FAIL'), count(*) from tbl_c;"
+	"select decode(count(*),@TA@,'PASS','FAIL') cn, count(*) from (select * from tbl_a order by id limit @TA@)
+	union all
+	select decode(count(*),@TB@,'PASS','FAIL') cn, count(*) from (select * from tbl_b order by id limit @TB@);"
+	)
+
+check_sql_t=(
+	"select * from tbl_a order by id; select * from tbl_b order by id;
+	select decode(count(*),10000,'PASS','FAIL') cn, count(*) from tbl_a
+        union all
+        select decode(count(*),20000,'PASS','FAIL'), count(*) from tbl_b;"
+	"select 'PASS' cn, 0
+	union all
+	select decode(count(*),@TB@,'PASS','FAIL'), count(*) from tbl_b;"
+	"select decode(count(*),@TA@,'PASS','FAIL') cn, count(*) from tbl_a
+        union all
+        select decode(count(*),@TB@,'PASS','FAIL'), count(*) from tbl_b;"
+	"select * from tbl_a order by id; select * from tbl_b order by id; select * from tbl_c order by id;
+	select decode(count(*),10000,'PASS','FAIL') cn, count(*) from tbl_a
+        union all
+        select decode(count(*),20000,'PASS','FAIL'), count(*) from tbl_b
+	union all
+	select decode(count(*),10,'PASS','FAIL'), count(*) from tbl_c;"
+	"select decode(count(*),@TA@,'PASS','FAIL') cn, count(*) from tbl_a
+	union all
+	select decode(count(*),@TB@,'PASS','FAIL') cn, count(*) from tbl_b;"
+	)
+
+function get_restored_count()
+{
+	# Print how many records of one table were restored into the target DB.
+	local target_db=$1
+	local table=$2
+	csql -udba -S -c "select count(*) from ${table}" ${target_db} 2>/dev/null \
+		| grep -oE '^[[:space:]]*[0-9]+[[:space:]]*$' | tr -d '[:space:]' | head -1
+}
+
+function check_load()
+{
+	# Perform loaddb to verify the validity of the unloaddb results.
+	local option=$1
+	local mode=$2
+	local sql_index=$3
+	cd $currPath
+	rm -rf ${db2}/*
+	
+	cd $db2
+	cubrid_createdb -r $db2 --db-volume-size=20M --log-volume-size=20M
+
+	cd ../unloaddb
+	if [ -d d1 ];then
+		# When using the -O option.
+		cd d1
+	fi
+	if [ `echo "$option" | grep "datafile-per-class" | wc -l` -eq 1 ];then
+		# When the --datafile-per-class option is used, a data file is created for each table name.
+		if [ `echo "$option" | grep "tb_list.txt" | wc -l` -eq 1 ];then
+			# When the -i option is used, only the tables specified in the file are extracted.
+			cubrid loaddb -udba -s ${db}_schema -d ${db}_dba.tbl_b_objects $db2
+		else
+			cubrid loaddb -udba -s ${db}_schema -d ${db}_dba.tbl_a_objects $db2
+			cubrid loaddb -udba -d ${db}_dba.tbl_b_objects $db2
+		fi
+	else
+		# When using normal
+		cubrid loaddb -udba -s ${db}_schema -d ${db}_objects $db2
+	fi
+	cd ${currPath}/unloaddb
+	
+	if [ "$sql_index" = "" ];then
+		# When using normal
+		sql_index=0
+	fi
+	sql_s="${check_sql_s[${sql_index}]}"
+	sql_t="${check_sql_t[${sql_index}]}"
+
+	# Take the expected subset sizes from the restored DB (see the check_sql comment).
+	local ta=`get_restored_count $db2 tbl_a`
+	local tb=`get_restored_count $db2 tbl_b`
+	# Every extraction must restore some records.
+	if [ -z "$ta" -o -z "$tb" ] || [ $ta -lt 0 -o $ta -gt 10000 ] || [ $tb -lt 0 -o $tb -gt 20000 ] || [ $((ta+tb)) -lt 1 ];then
+		echo "restored record count out of range: tbl_a=$ta tbl_b=$tb"
+		cd $currPath
+		cubrid deletedb $db2
+		rm -rf ${db2}/*
+		return 1
+	fi
+	sql_s=`echo "$sql_s" | sed -e "s/@TA@/$ta/g" -e "s/@TB@/$tb/g"`
+	sql_t=`echo "$sql_t" | sed -e "s/@TA@/$ta/g" -e "s/@TB@/$tb/g"`
+
+	csql -udba $mode -c "$sql_s" $db > check_load_db_s.log
+	csql -udba -S -c "$sql_t" $db2 > check_load_db_t.log
+	format_csql_output check_load_db_s.log
+	format_csql_output check_load_db_t.log
+
+	cd $currPath
+	cubrid deletedb $db2
+	rm -rf ${db2}/*
+
+	# Check the results of performing loaddb with unloaddb results according to each option.
+	# Check if there is a PASS in the query result from the source DB
+	# The results of each table select must match. 
+	if [ `grep PASS unloaddb/check_load_db_s.log|wc -l` -ge 2 -a `grep FAIL unloaddb/check_load_db_s.log|wc -l` -eq 0 ];then
+		diff unloaddb/check_load_db_s.log unloaddb/check_load_db_t.log
+		if [ "$?" = "0" ];then
+			return 0
+		else
+			return 1
+		fi
+	else
+		return 1
+	fi
+}
+
+function check_option_value()
+{
+	# Verify that normal operation occurs when a valid value is used for each option, and that an error occurs when an invalid value is used.
+	local mode=$1
+	local option=$2
+	local invalid_values=("${!3}")
+	local valid_values=("${!4}")
+	local error_msg=("${!5}")
+	local fail_values=() # This is used as a variable to store the corresponding value in case of failure and to output it together when write_nok is performed.
+
+	if [ "$mode" = "-C" ];then
+		cubrid server start $db
+	fi
+
+	# Check whether an error occurs when an incorrect value is used and whether the error message matches.
+	for value in "${invalid_values[@]}"; do
+		cd ${currPath}/unloaddb
+		rm -rf *
+		cubrid unloaddb $mode $db $option $value 2> error.log 1>/dev/null
+		local exit_val="$?"
+		local check_err=`grep -oE "${error_msg[0]}|${error_msg[1]}" error.log | wc -l`
+		if [ "$exit_val" != "0" -a "$check_err" = "1" ];then
+			continue
+		else
+			fail_values+=($value)
+		fi
+	done
+	if [ ${#fail_values[@]} -eq 0 ];then
+		write_ok
+	else
+		write_nok "${option}, invalid value : `echo "${fail_values[@]}"`"
+	fi
+	
+	# Verify that unloaddb is performed without error when using valid values, and that loaddb is performed normally with the unloaddb result file.
+	unset fail_values
+	for value in "${valid_values[@]}"; do
+		cd ${currPath}/unloaddb
+		local sql=""
+		if [ "$option" = "--sampling-test" -a "$value" = "9000" ];then
+			# Use a query to check partial data extraction
+			sql=2
+		fi
+
+		rm -rf *
+
+		cubrid unloaddb $mode $db $option $value 2> error.log 1> out.log
+		local exit_val="$?"
+
+		if [ "$exit_val" = "0" -a -e error.log -a ! -s error.log ];then
+			check_load "$option" "$mode" "$sql"
+			local check_val="$?"
+			cd ${currPath}/unloaddb
+			if [ "$check_val" = "0" ];then
+				# If unloaddb is performed without error and loaddb is also performed normally
+				if [ "$option" = "--sampling-test" -a "$OS" != "Windows_NT" ];then
+					# The Windows version does not support outputting the results of the --sampling-test option.
+					if [ "$value" = "-1" ];then
+						# If the --sampling-test option is -1, sampling results should not be printed.
+						if [ ! -s out.log ];then
+							continue
+						fi
+					else
+						local sampl_record="nok"
+						if [ "$value" = "9000" ];then
+							# --sampling-test stops after the fetch that reaches the requested number,
+							# so each class holds at least "$value" records. The overshoot is layout
+							# dependent, but a table larger than the request (tbl_b, 20000) must still be
+							# capped below its full size - that is what proves sampling actually limited
+							# the extraction. tbl_a (10000) may legitimately overshoot to the whole table.
+							# The class name and its record count share one line, and this runs before
+							# the counts are normalized to '?' below, so the raw numbers are available.
+							local ta_rec=`grep "dba.tbl_a" out.log | grep -oE "Records: [0-9]+" | grep -oE "[0-9]+" | head -1`
+							local tb_rec=`grep "dba.tbl_b" out.log | grep -oE "Records: [0-9]+" | grep -oE "[0-9]+" | head -1`
+							if [ -n "$ta_rec" ] && [ -n "$tb_rec" ] \
+								&& [ "$ta_rec" -ge "$value" ] && [ "$tb_rec" -ge "$value" ] && [ "$tb_rec" -lt 20000 ];then
+								sampl_record="ok"
+							fi
+						else
+							if [ `grep -E "Records: 10000|Records: 20000" out.log | wc -l` -eq 2 ];then
+								sampl_record="ok"
+							fi
+						fi
+
+						local diff_result="0"
+						sed -i -e 's/Records: [0-9]*/Records: ?/g' -e 's/[0-9]\.[0-9]\{6\}/?.??????/g' -e 's/count= [0-9].*/count= ?/g' out.log
+						# The order in which unloaddb processes the classes is not guaranteed and
+						# has changed between builds, so compare the lines as a set.
+						sort $currPath/sampling-test.answer > sampling-test.answer_sorted
+						sort out.log > out.log_sorted
+						diff sampling-test.answer_sorted out.log_sorted
+						diff_result="$?"
+						rm -f sampling-test.answer_sorted out.log_sorted
+						if [ "$diff_result" = "0" -a "$sampl_record" = "ok" ];then
+							continue
+						fi
+					fi
+				else
+					continue
+				fi
+			fi
+		fi
+		fail_values+=($value)
+	done
+
+	if [ ${#fail_values[@]} -eq 0 ];then
+		write_ok
+	else
+		write_nok "${option}, valid value : `echo "${fail_values[@]}"`"
+	fi
+	
+	cd $currPath
+	if [ "$mode" = "-C" ];then
+		cubrid server stop $db
+	fi
+}
+
+# Verify that normal operation occurs when a valid value is used for each option, and that an error occurs when an invalid value is used.
+# 4 - 7
+option=--thread-count
+invalid_values=(-1 128 127a)
+valid_values=(0 127)
+error_msg=("The number of '${option}' option ranges from 0 to 127" "invalid '${option}' option value:")
+check_option_value -S $option invalid_values[@] valid_values[@] error_msg[@]
+check_option_value -C $option invalid_values[@] valid_values[@] error_msg[@]
+
+
+# 8 - 11
+option=--use-string-buffer
+invalid_values=(-1 1073741824 123a)
+valid_values=(0 1073741823)
+error_msg=("The number of '${option}' option ranges from 0 to 1073741823" "invalid '${option}' option value:")
+check_option_value -S $option invalid_values[@] valid_values[@] error_msg[@]
+check_option_value -C $option invalid_values[@] valid_values[@] error_msg[@]
+
+# 12 - 15
+option=--use-request-pages
+invalid_values=(-1 1025 123a)
+valid_values=(0 1024)
+error_msg=("The number of '${option}' option ranges from 0 to 1024" "invalid '${option}' option value:")
+check_option_value -S $option invalid_values[@] valid_values[@] error_msg[@]
+check_option_value -C $option invalid_values[@] valid_values[@] error_msg[@]
+
+# 16 - 19
+option=--sampling-test
+invalid_values=(-2 2147483648 123a)
+valid_values=(-1 0 9000 2147483647)
+error_msg=("The number of '${option}' option ranges from 0 to 2147483647" "invalid '${option}' option value:")
+check_option_value -S $option invalid_values[@] valid_values[@] error_msg[@]
+check_option_value -C $option invalid_values[@] valid_values[@] error_msg[@]
+
+# 20 - 23
+# --fetcher-count bounds the fetchers of -t. Fetchers need -C, so a value of 2 or more warns with -S: 0 and 1 only there.
+option=--fetcher-count
+invalid_values=(-1 9 3a)
+valid_values=(0 1)
+error_msg=("The number of '${option}' option ranges from 0 to 8" "invalid '${option}' option value:")
+check_option_value -S $option invalid_values[@] valid_values[@] error_msg[@]
+valid_values=(0 8)
+check_option_value -C $option invalid_values[@] valid_values[@] error_msg[@]
+
+# The fetchers of -t split a class by heap sector: the rows they unload are those one fetcher unloads.
+# 24 - 26 (-S), 27 - 28 (-C)
+function check_fetcher_split()
+{
+	local mode=$1
+	local split_ok=1
+
+	if [ "$mode" = "-C" ];then
+		cubrid server start $db
+	fi
+
+	# tbl_s has sectors enough for several fetchers; tbl_a and tbl_b are smaller and take one
+	csql -udba $mode -c "create table tbl_s(id int, v varchar(200)); insert into tbl_s select rownum, repeat(sys_guid(), 5) from db_class a, db_class b, db_class c limit 100000;" $db > /dev/null
+
+	cd ${currPath}/unloaddb
+	rm -rf *
+	mkdir f1 fn
+	cubrid unloaddb $mode $db -t 32 --fetcher-count=1 --sampling-test=0 -O ./f1 > f1.out 2> split_error.log
+	cubrid unloaddb $mode $db -t 32 --sampling-test=0 -O ./fn > fn.out 2>> split_error.log
+
+	# the same rows, in another order, and the same schema
+	sort f1/${db}_objects > f1_sorted
+	sort fn/${db}_objects > fn_sorted
+	cmp -s f1_sorted fn_sorted || split_ok=0
+	cmp -s f1/${db}_schema fn/${db}_schema || split_ok=0
+	if [ `grep -E "dba\.tbl_s +\| +100000 " fn/${db}_unloaddb.log | wc -l` -ne 1 ];then
+		split_ok=0
+	fi
+	if [ "$split_ok" = "1" -a ! -s split_error.log ];then
+		write_ok
+	else
+		write_nok "fetcher split ($mode): rows or schema differ, or an error"
+	fi
+
+	# with -C tbl_s takes several fetchers (Threads: line of --sampling-test); with -S it cannot
+	local nsplit=`grep -c "fetchers= [2-8]" fn.out`
+	if [ "$mode" = "-C" -a $nsplit -ge 1 ] || [ "$mode" = "-S" -a $nsplit -eq 0 ];then
+		write_ok
+	else
+		write_nok "fetcher split ($mode): $nsplit classes with several fetchers"
+	fi
+
+	if [ "$mode" = "-S" ];then
+		# fetchers asked for with -S: a warning, and the main client fetches
+		mkdir fw
+		cubrid unloaddb -S $db -t 32 --fetcher-count=4 -O ./fw > /dev/null 2> warn.log
+		local exit_val="$?"
+		sort fw/${db}_objects > fw_sorted
+		if [ "$exit_val" = "0" ] && cmp -s f1_sorted fw_sorted \
+			&& [ `grep -c "'--fetcher-count' is valid only with '--CS-mode'; one fetcher is used." warn.log` -eq 1 ];then
+			write_ok
+		else
+			write_nok "-S --fetcher-count=4: no warning, or other rows"
+		fi
+	fi
+
+	rm -rf *
+	cd $currPath
+	csql -udba $mode -c "drop table tbl_s" $db > /dev/null
+	if [ "$mode" = "-C" ];then
+		cubrid server stop $db
+	fi
+}
+check_fetcher_split -S
+check_fetcher_split -C
+
+function check_fetcher_with_options()
+{
+	# Check -t together with the -O and --datafile-per-class options. With -C, -t 32 takes two fetchers for tbl_b
+	# (text: one fetcher for 16 threads, at most one for 4 sectors of the class), which --sampling-test=0 prints on the
+	# "Threads:" line; with -S there are no fetchers.
+	local mode=$1
+	local option="-t 32"
+	local nsplit=1
+	if [ "$mode" = "-C" ];then
+		nsplit=2
+		cubrid server start $db
+	fi
+
+	cd $currPath/unloaddb
+	rm -rf *
+	mkdir d1
+
+	cubrid unloaddb $mode $db $option --sampling-test=0 -O ./d1 2> error.log 1> threads.log
+	local exit_val1="$?"
+
+	if [ "$exit_val1" = "0" -a -e error.log -a ! -s error.log -a -s ./d1/${db}_schema -a -s ./d1/${db}_objects ] \
+		&& grep -q "fetchers= $nsplit\$" threads.log;then
+		# When using the -O option, the files must be in the d1 directory, and normal loaddb must be performed.
+		check_load "$option" "$mode"
+		local check_val1="$?"
+
+		if [ "$check_val1" = "0" ];then
+			write_ok
+		else
+			write_nok
+		fi
+	else
+		write_nok
+	fi
+
+	cd $currPath/unloaddb
+	rm -rf *
+	mkdir d1
+
+	cubrid unloaddb $mode $db $option --sampling-test=0 --datafile-per-class -O ./d1 2> error.log 1> threads.log
+	local exit_val2="$?"
+
+	if [ "$exit_val2" = "0" -a -e error.log -a ! -s error.log ] && grep -q "fetchers= $nsplit\$" threads.log;then
+		# When used with the --datafile-per-class option, it should run without errors, and loaddb should run normally.
+		check_load "${option} --datafile-per-class" "$mode"
+		local check_val2="$?"
+
+		if [ "$check_val2" = "0" ];then
+			write_ok
+		else
+			write_nok
+		fi
+	else
+		write_nok
+	fi
+
+	cd $currPath
+	if [ "$mode" = "-C" ];then
+		cubrid server stop $db
+	fi
+}
+
+# -t -O, -t -O --datafile-per-class
+# 29 - 32
+check_fetcher_with_options -S
+check_fetcher_with_options -C
+
+function check_enhanced_estimates()
+{
+	# Check the behavior when using the --enhanced-estimates option together with the -v option.
+	local mode=$1
+	local option=--enhanced-estimates
+	if [ "$mode" = "-C" ];then
+		cubrid server start $db
+	fi
+
+	rm -rf $currPath/unloaddb/*
+	cd $currPath/unloaddb
+	cubrid unloaddb $mode $db --enhanced-estimates -v > result.log
+	local exit_val="$?"
+	if [ "$exit_val" = "0" -a -s result.log ];then
+		check_load "$option" "$mode"
+		local check_val="$?"
+
+		cd $currPath
+		if [ "$check_val" = "0" ];then
+			sed -i 's/^.*\r//g' unloaddb/result.log
+			# The second percentage is cumulative, so its value depends on the class
+			# processing order. Mask it and compare the lines as a set.
+			sed -i -E 's#\(([0-9]+)% / +[0-9]+%\)#(\1% / ?%)#g' unloaddb/result.log
+			compare_result_between_files enhanced-estimates.answer unloaddb/result.log sort
+		else
+			write_nok
+		fi
+	else
+		write_nok
+	fi
+
+	rm -rf $currPath/unloaddb/*
+	cd $currPath/unloaddb
+	cubrid unloaddb $mode $db --enhanced-estimates > result.log
+	exit_val="$?"
+	if [ "$exit_val" = "0" -a -e result.log -a ! -s result.log ];then
+		# When used without the -v option, the --enhanced-estimates option is ignored.
+		check_load "$option" "$mode"
+		check_val="$?"
+
+		if [ "$check_val" = "0" ];then
+			# When used without the -v option, the --enhanced-estimates option is ignored.
+			write_ok
+		else
+			write_nok
+		fi
+	else
+		write_nok
+	fi
+	cd $currPath
+
+	if [ "$mode" = "-C" ];then
+		cubrid server stop $db
+	fi
+}
+
+# --enhanced-estimates -v, --enhanced-estimates
+# 33 - 36
+check_enhanced_estimates -S
+check_enhanced_estimates -C
+
+function check_multi_option()
+{
+	# Verify multi-option behavior
+	local mode=$1
+	local option=$2
+	local sql=$3
+	if [ "$mode" = "-C" ];then
+		cubrid server start $db
+	fi
+
+	rm -rf $currPath/unloaddb/*
+	cd $currPath/unloaddb
+	cubrid unloaddb $mode $db $option > result.log
+	local exit_val="$?"
+	if [ "$exit_val" = "0" ];then
+		check_load "$option" "$mode" "$sql"
+		local check_val="$?"
+
+		if [ "$check_val" = "0" ];then
+			if [ `echo "$option" | grep "enhanced-estimates" | wc -l` -eq 1 ];then
+				if [ -s unloaddb/result.log ];then
+					if [ `echo "$option" | grep "sampling-test=9000" | wc -l` -eq 1 ];then
+						if [ "$OS" != "Windows_NT" ];then
+							# The Windows version does not support outputting the results of the --sampling-test option.
+							sed -i 's/[0-9]\+/?/g' unloaddb/result.log
+							if [ `echo "$option" | grep "tb_list.txt" | wc -l` -eq 1 ];then
+								compare_result_between_files sampling-test-multi-i.answer unloaddb/result.log sort
+							else
+								compare_result_between_files sampling-test-multi.answer unloaddb/result.log sort
+							fi
+						else
+							write_ok
+						fi
+					else
+						sed -i -E 's#\(([0-9]+)% / +[0-9]+%\)#(\1% / ?%)#g' unloaddb/result.log
+						compare_result_between_files enhanced-estimates.answer unloaddb/result.log sort
+					fi
+				else
+					write_nok
+				fi
+			else
+				if [ -e unloaddb/result.log -a ! -s unloaddb/result.log ];then
+					write_ok
+				else
+					write_nok
+				fi
+			fi
+		else
+			write_nok
+		fi
+	else
+		write_nok
+	fi
+
+	if [ "$mode" = "-C" ];then
+		cubrid server stop $db
+	fi
+}
+
+# Verify multi-option behavior
+# 37 - 38
+option="-t 2 --enhanced-estimates -v"
+check_multi_option -S "$option"
+check_multi_option -C "$option"
+
+# 39 - 40
+option="-t 2 --enhanced-estimates -v --use-string-buffer=1024"
+check_multi_option -S "$option"
+check_multi_option -C "$option"
+
+# 41 - 42
+option="-t 2 --enhanced-estimates -v --use-string-buffer=1024 --use-request-pages=100"
+check_multi_option -S "$option"
+check_multi_option -C "$option"
+
+# 43 - 44
+option="-t 2 --enhanced-estimates -v --use-string-buffer=1024 --use-request-pages=100 --sampling-test=9000"
+check_multi_option -S "$option" 2
+check_multi_option -C "$option" 2
+
+# 45 - 46
+option="-t 2 --enhanced-estimates -v --use-string-buffer=1024 --use-request-pages=100 --sampling-test=9000 --fetcher-count=1 --datafile-per-class"
+check_multi_option -S "$option" 4
+check_multi_option -C "$option" 4
+
+cat << EOF > tb_list.txt
+tbl_b
+EOF
+
+# 47 - 48
+option="-t 2 --enhanced-estimates -v --use-string-buffer=1024 --use-request-pages=100 --sampling-test=9000 --fetcher-count=1 --datafile-per-class -i ../tb_list.txt"
+check_multi_option -S "$option" 1
+check_multi_option -C "$option" 1
+
+# Check with max_clients
+# 49
+change_db_parameter "max_clients=10"
+
+cubrid server start $db
+
+rm -rf $currPath/unloaddb/*
+cd $currPath/unloaddb
+
+# unloaddb is an admin client: max_clients normal slots plus 1 reserved admin slot.
+# The csql below holds a schema lock on tbl_a, so no unloaddb frees its slot before the last tries:
+# 9 + 1 slots for 11 unloaddb processes = 1 failure. 3>&- keeps the fifo out of unloaddb so csql still sees EOF if one hangs.
+# -t 2 takes no fetcher, so each unloaddb holds one connection.
+mkfifo hold.fifo
+csql -udba --no-auto-commit $db < hold.fifo > hold.log 2>&1 &
+hold_pid=$!
+exec 3> hold.fifo
+echo "alter table tbl_a add column hold_col int;" >&3
+wait_until 60 eval 'cubrid lockdb -o lock.log $db >/dev/null 2>&1; grep -q SCH_M_LOCK lock.log'
+
+process_cnt=11
+for i in `seq 1 ${process_cnt}`;do
+	mkdir d${i}
+	cubrid unloaddb -C $db -t 2 -O ./d${i} 2>> result.log 3>&- &
+done
+
+wait_until 120 grep -q "unloaddb: Failed to connect to database" result.log
+echo "rollback;" >&3
+exec 3>&-
+wait $hold_pid
+
+set +x
+if [ "$OS" = "Windows_NT" ];then
+	for j in `seq 1 10`;do
+		cnt=`ps -W|grep cub_admin|grep -v grep|wc -l`
+		if [ $cnt -eq 0 ];then
+			break
+		fi
+		sleep 1
+	done
+else
+	wait_until 120 eval 'cnt=`ps uxf|grep unloaddb|grep -v grep|wc -l`; [ $cnt -eq 0 ]'
+fi
+set -x
+
+if [ $cnt -ne 0 ];then
+	if [ "$OS" = "Windows_NT" ];then
+		xkill cub_admin
+	else
+		xkill unloaddb
+	fi
+fi
+
+# the others unload every record
+done_cnt=`grep -l "^30000 objects dumped" d*/${db}_unloaddb.log 2>/dev/null | wc -l`
+err_cnt=`grep "unloaddb: Failed to connect to database" result.log|wc -l`
+if [ $done_cnt -eq $((process_cnt - 1)) -a $err_cnt -eq 1 ];then
+	write_ok
+else
+	write_nok
+fi
+
+cubrid server stop $db
+cd $currPath
+
+# If the schema contains an Object type, the -t option is ignored and unloaddb is performed.
+# 50 - 52
+csql -udba -S $db > add_object_table.log <<EOF
+create table tbl_c(id int, c_a set(char(1)));
+insert into tbl_c select rownum, {'c','c','c','b','b','a'} from db_class limit 10;
+
+select decode(count(*),10,'PASS','FAIL') cn from tbl_c;
+EOF
+if [ `grep PASS add_object_table.log | wc -l` -eq 1 ];then
+	write_ok
+else
+	write_nok
+fi
+
+option="-t 2"
+check_multi_option -S "$option" 3
+check_multi_option -C "$option" 3
+
+# --read-ahead-sectors bounds the distance the server reads ahead in a class it reads in file order (-S too).
+# 53 - 56
+option=--read-ahead-sectors
+invalid_values=(-1 33 3a)
+valid_values=(0 32)
+error_msg=("The number of '${option}' option ranges from 0 to 32" "invalid '${option}' option value:")
+check_option_value -S $option invalid_values[@] valid_values[@] error_msg[@]
+check_option_value -C $option invalid_values[@] valid_values[@] error_msg[@]
+
+# The paths a class split among fetchers takes: the rows are those -t 0 unloads, where the main thread converts
+# them on its own connection.
+#  - tbl_f has OOS values (big: over a quarter of a page) and time zone types in the session time zone, which the
+#    extractor threads, that have no connection, must print as the main thread does (not in UTC)
+#  - the binary format takes more fetchers; it is loaded back and compared with the source
+#  - --latest-image reads the page links, not the file order: each fetcher keeps the pages of its share
+#  - --read-ahead-sectors 0 turns the read-ahead off, 1 keeps it to one sector
+# 57 - 60
+function check_fetcher_paths()
+{
+	local opts="-i $currPath/f_list.txt --input-class-only --sampling-test=0"
+	local q="select * from tbl_f order by id;"
+	local ok
+
+	change_db_parameter "timezone=Asia/Seoul"
+	cubrid server start $db
+
+	csql -udba -C -c "create table tbl_f(id int, v varchar(200), big varchar(20000), ts timestampltz, dt datetimeltz, tz timestamptz);
+		insert into tbl_f select rownum, repeat(sys_guid(), 5), case when mod(rownum, 50) = 0 then repeat(sys_guid(), 200) end,
+			timestampltz'2026-01-01 00:00:00 UTC' + rownum, datetimeltz'2026-01-01 00:00:00.000 UTC' + rownum,
+			timestamptz'2026-01-01 00:00:00 Asia/Seoul' + rownum
+		from db_class a, db_class b, db_class c limit 100000;" $db > /dev/null
+	echo tbl_f > $currPath/f_list.txt
+
+	cd ${currPath}/unloaddb
+	rm -rf *
+	mkdir t0 tn
+	cubrid unloaddb -C $db -t 0 $opts -O ./t0 > t0.out 2> paths_error.log
+	sort t0/${db}_objects > t0_sorted
+
+	# 57: text, split among fetchers
+	ok=1
+	cubrid unloaddb -C $db -t 32 $opts -O ./tn > tn.out 2>> paths_error.log
+	sort tn/${db}_objects > tn_sorted
+	cmp -s t0_sorted tn_sorted || ok=0
+	[ `grep -c "fetchers= [2-8]" tn.out` -eq 1 ] || ok=0
+	[ `grep -c "timestampltz '09:00:01 AM 01/01/2026 Asia/Seoul KST'" tn/${db}_objects` -eq 1 ] || ok=0
+	[ `grep -c "datetimeltz '09:00:00.001 AM 01/01/2026 Asia/Seoul KST'" tn/${db}_objects` -eq 1 ] || ok=0
+	if [ "$ok" = "1" -a ! -s paths_error.log ];then
+		write_ok
+	else
+		write_nok "text with fetchers: other rows than -t 0, no split, or the time zone types not in the session time zone"
+	fi
+
+	# 58: binary, split among fetchers, loaded back
+	ok=1
+	mkdir bn
+	cubrid unloaddb -C $db -t 32 --data-format=2 $opts -O ./bn > bn.out 2>> paths_error.log
+	# binary: one fetcher for 8 threads, so 4 at -t 32 where text (57) takes 2
+	[ `grep -c "fetchers= 4$" bn.out` -eq 1 ] || ok=0
+	cd $currPath
+	rm -rf ${db2}/*
+	cd $db2
+	cubrid_createdb -r $db2 --db-volume-size=20M --log-volume-size=20M
+	cd ${currPath}/unloaddb/bn
+	cubrid loaddb -udba -s ${db}_schema -d ${db}_objects $db2 > ../bn_load.log 2>&1 || ok=0
+	cd ${currPath}/unloaddb
+	csql -udba -C -c "$q" $db > bn_s.log
+	csql -udba -S -c "$q" $db2 > bn_t.log
+	[ `grep -c "^100000 rows selected" bn_s.log` -eq 1 ] || ok=0
+	format_csql_output bn_s.log
+	format_csql_output bn_t.log
+	cmp -s bn_s.log bn_t.log || ok=0
+	cd $currPath
+	cubrid deletedb $db2
+	rm -rf ${db2}/*
+	cd ${currPath}/unloaddb
+	if [ "$ok" = "1" -a ! -s paths_error.log ];then
+		write_ok
+	else
+		write_nok "binary with fetchers: no split, or other rows when loaded back"
+	fi
+
+	# 59: --latest-image
+	mkdir li
+	cubrid unloaddb -C $db -t 32 --latest-image $opts -O ./li > li.out 2>> paths_error.log
+	sort li/${db}_objects > li_sorted
+	if cmp -s t0_sorted li_sorted && [ `grep -c "fetchers= [2-8]" li.out` -eq 1 ] && [ ! -s paths_error.log ];then
+		write_ok
+	else
+		write_nok "--latest-image with fetchers: other rows than -t 0"
+	fi
+
+	# 60: --read-ahead-sectors 0 and 1
+	ok=1
+	for ra in 0 1; do
+		mkdir ra${ra}
+		cubrid unloaddb -C $db -t 32 --read-ahead-sectors=${ra} $opts -O ./ra${ra} > ra${ra}.out 2>> paths_error.log
+		sort ra${ra}/${db}_objects > ra${ra}_sorted
+		cmp -s t0_sorted ra${ra}_sorted || ok=0
+		[ `grep -c "fetchers= [2-8]" ra${ra}.out` -eq 1 ] || ok=0
+	done
+	if [ "$ok" = "1" -a ! -s paths_error.log ];then
+		write_ok
+	else
+		write_nok "--read-ahead-sectors 0 or 1 with fetchers: other rows than -t 0"
+	fi
+
+	rm -rf *
+	cd $currPath
+	csql -udba -C -c "drop table tbl_f" $db > /dev/null
+	rm -f f_list.txt
+	cubrid server stop $db
+}
+check_fetcher_paths
+
+# The fetchers of a class read on the snapshot of the main connection, so an unload is one point in time while
+# transfers run: each statement moves 1 between a row in the first half of the ids and one in the second half,
+# which are in other sectors, so in the shares of other fetchers. Every unload must keep the total.
+# 61
+function check_fetcher_snapshot()
+{
+	local nrows=100000
+	local total=$((nrows * 100))
+	local ok=1
+	local i loader moved0 moved1
+
+	cubrid server start $db
+	csql -udba -C -c "create table tbl_acct(id int, bal int, pad char(200));
+		insert into tbl_acct select rownum, 100, 'p' from db_class a, db_class b, db_class c limit ${nrows};
+		create unique index i_acct_id on tbl_acct(id);" $db > /dev/null
+	echo tbl_acct > $currPath/acct_list.txt
+
+	cd ${currPath}/unloaddb
+	rm -rf *
+	awk -v n=$nrows 'BEGIN { srand(28240); h = n / 2;
+		for (i = 0; i < 2000; i++) { a = int(rand() * h) + 1; b = a + h;
+			print "update tbl_acct set bal = bal + (case when id = " a " then 1 else -1 end) where id in (" a ", " b ");" } }' > transfer.sql
+	rm -f transfer.stop
+	( while [ ! -f transfer.stop ]; do csql -udba -C -i transfer.sql $db > /dev/null 2>&1; done ) &
+	loader=$!
+	# the transfers run: some balance moved. Without them every total would hold and nothing would be checked.
+	if ! wait_until 60 eval '[ "`csql -udba -C -c "select count(*) from tbl_acct where bal <> 100" $db | grep -cE "^ +[1-9][0-9]* *$"`" = "1" ]'; then
+		echo "no transfer committed in 60 s"
+		ok=0
+	fi
+	# transfer.sql repeats the same transfers, so the count of moved rows stops growing, but the distance moved grows
+	moved0=`csql -udba -C -c "select sum(abs(bal - 100)) from tbl_acct" $db | grep -E "^ +[0-9]+ *$" | tr -d ' '`
+
+	for i in `seq 1 10`; do
+		mkdir s$i
+		cubrid unloaddb -C $db -t 64 -i $currPath/acct_list.txt --input-class-only --sampling-test=0 -O ./s$i > s$i.out 2>> snapshot_error.log
+		local sum=`awk '$1 ~ /^[0-9]+$/ { n++; s += $2 } END { print n " " s }' s$i/${db}_objects`
+		if [ "$sum" != "${nrows} ${total}" ] || [ `grep -c "fetchers= 4$" s$i.out` -ne 1 ];then
+			echo "unload $i: rows and total $sum"
+			ok=0
+		fi
+	done
+
+	moved1=`csql -udba -C -c "select sum(abs(bal - 100)) from tbl_acct" $db | grep -E "^ +[0-9]+ *$" | tr -d ' '`
+	if [ -z "$moved0" ] || [ -z "$moved1" ] || [ "$moved1" -le "$moved0" ];then
+		echo "the transfers did not run through the unloads: moved $moved0 before, $moved1 after"
+		ok=0
+	fi
+	touch transfer.stop
+	wait $loader
+	if [ "$ok" = "1" -a ! -s snapshot_error.log ];then
+		write_ok
+	else
+		write_nok "fetchers under transfers: an unload lost the total, so its fetchers read at other points in time"
+	fi
+
+	rm -rf *
+	cd $currPath
+	csql -udba -C -c "drop table tbl_acct" $db > /dev/null
+	rm -f acct_list.txt
+	cubrid server stop $db
+}
+check_fetcher_snapshot
+
+# DDL on a class not unloaded yet, while fetchers unload: the main client holds SCH_S on every class to the end, so
+# the SCH_M of the DDL waits. A fetcher is another transaction that asks for IS on the class; queued behind that SCH_M
+# it would wait while the main client waits for the fetcher outside the server, so both would hang. The server grants
+# it as it would the main client (one job): against the granted modes of the holders.
+# Both must end: the unload with every row, then the DDL.
+# 62: ALTER TABLE ... ADD COLUMN, a new requester of SCH_M
+# 63: CREATE INDEX, a holder of SCH_S that converts to SCH_M
+function run_fetcher_ddl()
+{
+	local kind=$1
+	local nrows=$2
+	local ok=1
+	local t sql
+
+	cd ${currPath}/unloaddb
+	rm -rf *
+	mkdir dd
+	# small requests keep the unload going while the DDL comes
+	( cubrid unloaddb -C $db -t 32 --use-request-pages=1 --sampling-test=0 -i $currPath/ddl_list.txt --input-class-only \
+		-O ./dd > dd.out 2> dd.err; echo $? > dd.rc ) &
+	# the DDL once the first class is being unloaded: the main client holds both classes by then
+	wait_until -i 0.05 60 eval '[ -s dd/${db}_objects -o -f dd.rc ]'
+	if [ -f dd.rc ];then
+		# the DDL would not meet the unload, so nothing would be checked
+		echo "the unload ended before the DDL ($kind) came"
+		ok=0
+	fi
+	for t in tbl_d1 tbl_d2; do
+		if [ "$kind" = "index" ];then
+			sql="create index i_ddl_$t on $t(id)"
+		else
+			sql="alter table $t add column c_ddl int"
+		fi
+		( csql -udba -C -c "$sql" $db > ddl_$t.log 2>&1; echo $? > ddl_$t.rc ) &
+	done
+	# the DDL waits for SCH_M while the unload runs: ALTER as a new requester (waiters), CREATE INDEX as a holder of
+	# SCH_S that converts (blocked holder). Seen before the unload ends, it met the unload.
+	wait_until -i 0.05 60 eval 'cubrid lockdb -o lock_$kind.log $db > /dev/null 2>&1;
+		grep -qE "Total mode of waiters = +SCH_M_LOCK|Blocked_mode = +SCH_M_LOCK" lock_$kind.log || [ -f dd.rc ]'
+	if ! grep -qE "Total mode of waiters = +SCH_M_LOCK|Blocked_mode = +SCH_M_LOCK" lock_$kind.log;then
+		echo "the DDL ($kind) did not wait for the unload: it came after the unload ended"
+		ok=0
+	fi
+
+	# a bound for a hang only: a run that ends does not wait for it (300 s for debug builds and slow machines)
+	if ! wait_until 300 eval '[ -f dd.rc -a -f ddl_tbl_d1.rc -a -f ddl_tbl_d2.rc ]'; then
+		cubrid lockdb -o lock_hang_$kind.log $db > /dev/null 2>&1
+		echo "unloaddb and the DDL ($kind) still run after 300 s"
+		ok=0
+		pkill -f "unloaddb -C $db -t 32 --use-request-pages=1"
+		pkill -f "add column c_ddl|create index i_ddl_tbl_d"
+		wait_until 30 eval '[ -f dd.rc -a -f ddl_tbl_d1.rc -a -f ddl_tbl_d2.rc ]'
+	fi
+	wait
+
+	if [ "$ok" = "1" ];then
+		[ "`cat dd.rc`" = "0" -a ! -s dd.err ] || ok=0
+		[ "`cat ddl_tbl_d1.rc`" = "0" -a "`cat ddl_tbl_d2.rc`" = "0" ] || ok=0
+		[ `grep -cE "dba\.tbl_d[12] +\| +${nrows} " dd/${db}_unloaddb.log` -eq 2 ] || ok=0
+		[ `grep -c "fetchers= [2-8]" dd.out` -eq 2 ] || ok=0
+		# the DDL came while the unload ran, so it waited for the main client to end
+		[ ddl_tbl_d1.rc -nt dd.rc -o ddl_tbl_d2.rc -nt dd.rc ] || ok=0
+	fi
+	if [ "$ok" = "1" ];then
+		write_ok
+	else
+		write_nok "fetchers and DDL ($kind) on a class not unloaded yet: a hang, an error, or rows missing"
+	fi
+
+	rm -rf *
+	cd $currPath
+}
+
+function check_fetcher_ddl()
+{
+	local nrows=1000000
+
+	cubrid server start $db
+	csql -udba -C -c "create table tbl_d1(id int, v varchar(100)); create table tbl_d2(id int, v varchar(100));
+		insert into tbl_d1 select rownum, repeat(sys_guid(), 2) from db_class a, db_class b, db_class c, db_class d limit ${nrows};
+		insert into tbl_d2 select rownum, repeat(sys_guid(), 2) from db_class a, db_class b, db_class c, db_class d limit ${nrows};" $db > /dev/null
+	printf "tbl_d1\ntbl_d2\n" > $currPath/ddl_list.txt
+
+	run_fetcher_ddl alter $nrows
+	run_fetcher_ddl index $nrows
+
+	csql -udba -C -c "drop table tbl_d1; drop table tbl_d2;" $db > /dev/null
+	rm -f ddl_list.txt
+	cubrid server stop $db
+}
+check_fetcher_ddl
+
+cubrid deletedb $db
+
+cd ${currPath}
+rm -rf $db $db2 unloaddb
+
+rm -f csql* listdrv tb_list.txt *temp* *.log
+
+finish

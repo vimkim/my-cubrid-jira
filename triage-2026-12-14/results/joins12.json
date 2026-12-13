@@ -1,0 +1,47 @@
+{
+ "id": "joins12",
+ "suite": "medium",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "path": "medium/_02_xtests/cases/joins12.sql",
+ "verdict": "draft_subtask",
+ "origin_issue": null,
+ "summary": "[TC][flaky] joins10.sql, joins12.sql: ORDER BY 없는 조인 결과의 두 행 순서가 CI 케이스 단위 재실행에서 뒤바뀌어 NOK가 된다",
+ "draft_file": "issues/flaky-2026-12-joins10.md",
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "2-row join result without ORDER BY comes out in reverse order (marcel proust before marcel marceau); fails 10/10 in case-unit rerun plans of medium shard 00 (_02_xtests 441-444 cases, reverse-ish name order), passes 493/493 in directory-unit runs",
+ "relates_with": [
+  "joins10"
+ ],
+ "dup_candidates": [
+  "CBRD-28828",
+  "CBRD-28607",
+  "CBRD-28730"
+ ],
+ "proposed_commands": [
+  "cubrid-tcr link medium/_02_xtests/cases/joins12.sql --suite medium --issue <NEW_KEY> --relation tracks"
+ ],
+ "tcr": null,
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/joins10/splitmeta-joins10.tsv",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/joins10/junit-48751348370.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/joins10/junit-48600396698.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/joins10/junit-48722628242.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/joins10/junit-48748571288.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/joins10/explain-48751348370.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/joins10/failures-48731117242.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/joins10/failures-48753768608.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/joins10/dup.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/joins12/diagnose.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/joins12/status.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/joins12/history.txt"
+ ],
+ "notes": "Shares one Sub-task with joins10 (identical query and answer, always fail together); create once from the joins10 result, then link both TCs. Not the CTP/stale-branch effect: joins answers untouched since 2022 (7f2bc71d5); failing TC shas include bfe6a0dcd (8/10, 2 unknown) and several cherry-picked the e3a2c3547 answers; fails do not split on bfe6a0dcd/e3a2c3547 ancestry or engine sha. Decisive split is the CI plan mode in plan/split.meta: unit=case (rerun of _02_xtests after rerun_failed=3, the CBRD-28828 TCs) 10 FAIL / 0 PASS vs unit=dir 0 FAIL / 493 PASS since 2026-12-09. PR9133 same engine a79ddee9dc + TC e37ad6cab8: case-unit FAIL 48600396698, dir-unit PASS 48603409660. Diff identical in all retained junits (row order swap). No failures after 2026-12-11 09:30Z because no case-unit medium shard-00 runs since; cause remains. CBRD-28828 does not cover it (different TCs and cause). Failing runs: 48600396698 PR9133, 48722628242 PR9062, 48731117242 PR9099, 48746388814 PR9093, 48746656518 PR9123, 48748571288 PR9036, 48750471635 PR9034, 48751348370 PR9099, 48752456606 PR9071, 48753768608 PR8941. Gate: 10 retained failing runs + clear TC cause (no ORDER BY; precedent cubrid-testcases 64a6e7a32 CBRD-27761).",
+ "gate": {
+  "dup_clear": true,
+  "checks_clean": true,
+  "dry_run_ok": null,
+  "evidence_runs": 10
+ }
+}

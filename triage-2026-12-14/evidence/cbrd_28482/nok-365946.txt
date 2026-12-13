@@ -1,0 +1,6 @@
+tc_sha=a80c0780e0285083dcdae43a456e940ec5681df2
+tc_branch=tc/pr-9160
+cbrd_28482-70 : OK  64 x 1048576 bytes: CAS grew by 2692 KB, under 32768 KB
+cbrd_28482-71 : NOK 1024 x 1024 bytes: expected growth at least 24576 KB above MAX_CACHED_STMT_COUNT=0: cache_0 k=1024 bytes=1024 broker: MIN_NUM_APPL_SERVER=1 MAX_NUM_APPL_SERVER=1 APPL_SERVER_MAX_SIZE=0 SQL_LOG=NONE STATEMENT_POOLING=ON MAX_CACHED_STMT_COUNT=0 cache_0 k=1024 bytes=1024 right=1024 rss_before_kb=22100 rss_after_kb=22100 grew_kb=0 cache_1024 k=1024 bytes=1024 broker: MIN_NUM_APPL_SERVER=1 MAX_NUM_APPL_SERVER=1 APPL_SERVER_MAX_SIZE=0 SQL_LOG=NONE STATEMENT_POOLING=ON MAX_CACHED_STMT_COUNT=1024 cache_1024 k=1024 bytes=1024 right=1024 rss_before_kb=22236 rss_after_kb=42952 grew_kb=20716
+cbrd_28482-72 : OK  1024 x 65536 bytes: CAS grew by 2896 KB, under 16384 KB
+cbrd_28482-73 : OK  MAX_CACHED_STMT_COUNT=1024: CAS grew by 22156 KB with 64 KB strings, 1440 KB more than with 1 KB

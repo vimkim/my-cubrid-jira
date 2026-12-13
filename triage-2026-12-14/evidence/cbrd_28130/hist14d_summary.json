@@ -1,0 +1,60 @@
+{
+ "identity": {
+  "id": 22986,
+  "repository": "CUBRID/cubrid-testcases",
+  "suite": "sql",
+  "path": "sql/_36_guava/cbrd_28130/cases/cbrd_28130.sql",
+  "variant": null
+ },
+ "source": "cubrid-tcc history (14d) /tmp/triage-1214/hist/150.json",
+ "counts": {
+  "FAIL|feature/package": 2,
+  "PASS|feature/package": 4,
+  "PASS|develop": 8,
+  "FAIL|develop": 1
+ },
+ "failures": [
+  {
+   "run_id": 46607382749,
+   "shard": "09",
+   "completed_at": "2026-12-01T10:52:17Z",
+   "engine_sha": "e0593d2cb2d10cba84aa4ee0114d3c597e6c6b95",
+   "testcase_sha": "cd8d954bf6ba8683477b046a26b98f5e0dd8ad95",
+   "testcase_branch": "tc/pr-8767",
+   "pr": 8767,
+   "base_ref": "feature/package",
+   "head_ref": "cbrd-28130-new-keywords",
+   "raw_verdict": "nok",
+   "duration_ms": 751.0,
+   "execution_id": 179303
+  },
+  {
+   "run_id": 47000275177,
+   "shard": "09",
+   "completed_at": "2026-12-03T00:31:14Z",
+   "engine_sha": "020cf4051a78fb3c6a596b4c2e58d5bb0e19ce19",
+   "testcase_sha": "6f1805b2702da20b4b49d527bc11f70c4f2694a7",
+   "testcase_branch": "tc/pr-8648",
+   "pr": 8648,
+   "base_ref": "feature/package",
+   "head_ref": "cbrd-27526-pkg-routine-call-in-sql",
+   "raw_verdict": "nok",
+   "duration_ms": 700.0,
+   "execution_id": 212845
+  },
+  {
+   "run_id": 49078700179,
+   "shard": "09",
+   "completed_at": "2026-12-13T07:19:15Z",
+   "engine_sha": "2572111e336d16d6d2c0eed1636b9dd4f45a8800",
+   "testcase_sha": "2e87e1e23041ed40a6429ffdd738cff009707d32",
+   "testcase_branch": "tc/pr-7566",
+   "pr": 7566,
+   "base_ref": "develop",
+   "head_ref": "feature/package",
+   "raw_verdict": "nok",
+   "duration_ms": 416.0,
+   "execution_id": 365958
+  }
+ ]
+}

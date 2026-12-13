@@ -1,0 +1,252 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "shell/_39_fig_cake/cbrd_25282/check_option/cases/check_option.sh",
+  "commit": null,
+  "id": "shell:shell/_39_fig_cake/cbrd_25282/check_option/cases/check_option.sh",
+  "repository": "CUBRID/cubrid-testcases-private-ex",
+  "suite": "shell",
+  "path": "shell/_39_fig_cake/cbrd_25282/check_option/cases/check_option.sh",
+  "short_name": "check_option",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_39_fig_cake/cbrd_25282/check_option/cases/check_option.sh",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases-private-ex",
+    "path": "shell/_39_fig_cake/cbrd_25282/check_option/cases/check_option.sh",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_39_fig_cake/cbrd_25282/check_option/cases/check_option.sh",
+    "source": "github_graphql",
+    "commit_sha": "00169116bd03c6573db38635abd725ed0b0f4e37",
+    "commit_short_sha": "00169116bd",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/commit/00169116bd03c6573db38635abd725ed0b0f4e37",
+    "commit_title": "[CBRD-28240] Update the unloaddb option cases for the fetchers and dr…",
+    "date": "2026-12-08T22:55:14Z",
+    "author_login": "ctshim",
+    "author_name": "chuntaek.shim",
+    "author_url": "https://github.com/ctshim",
+    "via_bot": "cubrid-tc-sync-bot[bot]",
+    "pr": {
+      "number": 5073,
+      "title": "[CBRD-28240] Draft: TC changes for PR CUBRID/cubrid#8677",
+      "url": "https://github.com/CUBRID/cubrid-testcases-private-ex/pull/5073",
+      "state": "merged",
+      "merged_at": "2026-12-08T22:55:14Z",
+      "head_ref": "tc/pr-8677"
+    },
+    "engine_pr": {
+      "number": 8677,
+      "repository": "CUBRID/cubrid",
+      "url": "https://github.com/CUBRID/cubrid/pull/8677"
+    }
+  },
+  "classification": "flaky",
+  "recommended_action": "RERUN",
+  "is_flaky": true,
+  "flaky_type": "strict",
+  "pr_unrelated": true,
+  "force_merge_eligible": true,
+  "force_merge_reason": "flaky",
+  "other_pr_runs": [
+    "https://github.com/CUBRID/cubrid/actions/runs/48332961529",
+    "https://github.com/CUBRID/cubrid/actions/runs/48287340072",
+    "https://github.com/CUBRID/cubrid/actions/runs/48275739437"
+  ],
+  "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Strict Flaky TC입니다 (최근 14일 혼재 2건, 실패 18회 / 통과 1634회, 실패율 1.1%, 14개 PR).",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": [],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 18,
+    "passes": 1634,
+    "fail_rate": 0.0109,
+    "recent_fails": 5,
+    "recent_passes": 220,
+    "recent_fail_rate": 0.0222,
+    "runs": 18,
+    "pr_count": 14,
+    "prs": [
+      {
+        "number": 9196,
+        "author": "jongmin-won",
+        "head_ref": "CBRD-28813",
+        "url": "https://github.com/CUBRID/cubrid/pull/9196"
+      },
+      {
+        "number": 9163,
+        "author": "jongmin-won",
+        "head_ref": "CBRD-28759",
+        "url": "https://github.com/CUBRID/cubrid/pull/9163"
+      },
+      {
+        "number": 9097,
+        "author": "hornetmj",
+        "head_ref": "CBRD-28301-replica-handshake-assert",
+        "url": "https://github.com/CUBRID/cubrid/pull/9097"
+      },
+      {
+        "number": 9090,
+        "author": "hyunikn",
+        "head_ref": "survey-no-snapshot-invalidation-on-callbacks",
+        "url": "https://github.com/CUBRID/cubrid/pull/9090"
+      },
+      {
+        "number": 9077,
+        "author": "youngjinj",
+        "head_ref": "CBRD-28739",
+        "url": "https://github.com/CUBRID/cubrid/pull/9077"
+      },
+      {
+        "number": 9064,
+        "author": "youngjinj",
+        "head_ref": "CBRD-28702",
+        "url": "https://github.com/CUBRID/cubrid/pull/9064"
+      },
+      {
+        "number": 9060,
+        "author": "Hamkua",
+        "head_ref": "CBRD-28737",
+        "url": "https://github.com/CUBRID/cubrid/pull/9060"
+      },
+      {
+        "number": 9058,
+        "author": "jongmin-won",
+        "head_ref": "CBRD-27790",
+        "url": "https://github.com/CUBRID/cubrid/pull/9058"
+      },
+      {
+        "number": 9037,
+        "author": "ctshim",
+        "head_ref": "CBRD-28676_DDL-exec-by-JavaSP-logged-OK-DDL-audit-log-even-if-fail-execute",
+        "url": "https://github.com/CUBRID/cubrid/pull/9037"
+      },
+      {
+        "number": 9009,
+        "author": "beyondykk9",
+        "head_ref": "CBRD-28686",
+        "url": "https://github.com/CUBRID/cubrid/pull/9009"
+      },
+      {
+        "number": 8914,
+        "author": "hornetmj",
+        "head_ref": "CBRD-27892-lob-column-dir",
+        "url": "https://github.com/CUBRID/cubrid/pull/8914"
+      },
+      {
+        "number": 8913,
+        "author": "H2SU",
+        "head_ref": "CBRD-26939",
+        "url": "https://github.com/CUBRID/cubrid/pull/8913"
+      },
+      {
+        "number": 8901,
+        "author": "hornetmj",
+        "head_ref": "CBRD-28107-redistribute-delid",
+        "url": "https://github.com/CUBRID/cubrid/pull/8901"
+      },
+      {
+        "number": 8886,
+        "author": "beyondykk9",
+        "head_ref": "CBRD-27240",
+        "url": "https://github.com/CUBRID/cubrid/pull/8886"
+      }
+    ],
+    "flaky_groups": 2,
+    "pass_runs_on_fail_sha": 1,
+    "first_seen": "2026-12-03T20:55:17Z",
+    "last_seen": "2026-12-13T16:09:54Z",
+    "sample_runs": [
+      {
+        "run_id": 48332961529,
+        "suite": "shell",
+        "shard": "02",
+        "completed_at": "2026-12-09T22:11:18Z",
+        "engine_sha": "65b2f76e9e",
+        "pr_number": 9097,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/48332961529"
+      },
+      {
+        "run_id": 48287340072,
+        "suite": "shell",
+        "shard": "01",
+        "completed_at": "2026-12-09T18:25:10Z",
+        "engine_sha": "310387ab85",
+        "pr_number": 9090,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/48287340072"
+      },
+      {
+        "run_id": 48275739437,
+        "suite": "shell",
+        "shard": "01",
+        "completed_at": "2026-12-09T16:40:22Z",
+        "engine_sha": "1cee6f173c",
+        "pr_number": 9077,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/48275739437"
+      },
+      {
+        "run_id": 48252291666,
+        "suite": "shell",
+        "shard": "01",
+        "completed_at": "2026-12-09T14:23:36Z",
+        "engine_sha": "b89f039094",
+        "pr_number": 8901,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/48252291666"
+      },
+      {
+        "run_id": 48251409736,
+        "suite": "shell",
+        "shard": "01",
+        "completed_at": "2026-12-09T13:57:14Z",
+        "engine_sha": "7a09be39f9",
+        "pr_number": 9060,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/48251409736"
+      },
+      {
+        "run_id": 48199630375,
+        "suite": "shell",
+        "shard": "04",
+        "completed_at": "2026-12-09T05:33:49Z",
+        "engine_sha": "819f67c3ec",
+        "pr_number": 9009,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/48199630375"
+      }
+    ],
+    "direct_shas": [
+      "7cba3fe9e4513ad6c695dbe8c3ca7e950ad31e22",
+      "8ce528865c0ce39548089baeba220cf0f9457eb1"
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-12-13T22:41:04Z",
+    "duration_ms": 65547,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-13T21:57:18Z",
+    "tcc_mtime": "2026-12-13T22:03:26Z",
+    "tcr_mtime": "2026-12-12T08:37:49Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-13T08:30:53Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 75,
+    "tc_history_total": 851,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 851
+  }
+}

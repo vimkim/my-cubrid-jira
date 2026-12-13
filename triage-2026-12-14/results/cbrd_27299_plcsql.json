@@ -1,0 +1,46 @@
+{
+ "id": "cbrd_27299_plcsql",
+ "suite": "sql",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "path": "sql/_36_guava/cbrd_27299/cases/cbrd_27299_plcsql.sql",
+ "verdict": "pr_caused",
+ "origin_issue": "CBRD-27299",
+ "summary": "",
+ "draft_file": null,
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "Fails only in mass-failure runs: PR 8528 (397 failures, 129 in sql/09) and PR 7566 feature/package (33 package/PL NOKs in sql/09)",
+ "relates_with": [
+  "cbrd_28130",
+  "cbrd_27428"
+ ],
+ "dup_candidates": [],
+ "proposed_commands": [
+  "cubrid-tcr note sql/_36_guava/cbrd_27299/cases/cbrd_27299_plcsql.sql --suite sql --reason collateral --ref run:49078700179 --body \"CBRD-28582 triage 2026-12-14: 신규 JIRA 이슈 없음. 14일 실패 2회 모두 같은 shard가 대량으로 실패한 실행이다. run 48498253128(PR #8528 CBRD-27549)은 TC 397개가 실패했고 sql/09에서만 129개가 실패했다. run 49078700179(PR #7566, head feature/package)는 sql/09에서 패키지·PL TC 33개가 함께 실패했고, 같은 엔진 2572111e33의 재실행 49118833231에서는 통과했다. 다른 develop 대상 실행에서는 통과한다(14일 통과 1,662회).\""
+ ],
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27299_plcsql/cofailures_run48498253128.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27299_plcsql/cofailures_run49078700179.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27299_plcsql/diagnose.err",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27299_plcsql/diagnose.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27299_plcsql/hist14d_summary.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27299_plcsql/pr_meta.tsv",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27299_plcsql/summary_info_330356_run48498253128.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_27299_plcsql/summary_info_365958_run49078700179.txt"
+ ],
+ "notes": "PR 8528 (merged, base develop) run 48498253128: 382 sql failures across shards; sql/09 129 nok / 420 ok. PR 7566 is feature/package -> develop (open). Reason chosen: collateral (covers both runs); the 7566 run is also other-branch.",
+ "tcr": {
+  "case": "sql/_36_guava/cbrd_27299/cases/cbrd_27299_plcsql.sql",
+  "suite": "sql",
+  "reason": "collateral",
+  "ref": "run:49078700179",
+  "body": "CBRD-28582 triage 2026-12-14: 신규 JIRA 이슈 없음. 14일 실패 2회 모두 같은 shard가 대량으로 실패한 실행이다. run 48498253128(PR #8528 CBRD-27549)은 TC 397개가 실패했고 sql/09에서만 129개가 실패했다. run 49078700179(PR #7566, head feature/package)는 sql/09에서 패키지·PL TC 33개가 함께 실패했고, 같은 엔진 2572111e33의 재실행 49118833231에서는 통과했다. 다른 develop 대상 실행에서는 통과한다(14일 통과 1,662회)."
+ },
+ "gate": {
+  "dup_clear": true,
+  "checks_clean": true,
+  "dry_run_ok": null,
+  "evidence_runs": 2
+ }
+}

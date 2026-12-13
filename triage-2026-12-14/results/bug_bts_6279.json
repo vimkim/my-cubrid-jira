@@ -1,0 +1,53 @@
+{
+ "id": "bug_bts_6279",
+ "suite": "shell",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "path": "shell/_06_issues/_11_2h/bug_bts_6279/cases/bug_bts_6279.sh",
+ "verdict": "draft_subtask",
+ "origin_issue": null,
+ "summary": "[TC][flaky] bug_bts_6279.sh: DB 이름으로 프로세스를 찾아 kill -9 할 때 CI 실행 스크립트까지 종료해 결과가 비어 실패한다",
+ "draft_file": "issues/flaky-2026-12-bug_bts_6279.md",
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "NOK blank result: 'ps ux|grep 6279' matches runner wrapper /tmp/.localexec<random containing 6279>.sh, which kill -9 terminates",
+ "relates_with": [],
+ "dup_candidates": [
+  "CBRD-28589",
+  "CBRD-28733",
+  "CBRD-28588",
+  "CBRD-28778"
+ ],
+ "proposed_commands": [
+  "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary \"[TC][flaky] bug_bts_6279.sh: DB 이름으로 프로세스를 찾아 kill -9 할 때 CI 실행 스크립트까지 종료해 결과가 비어 실패한다\" --description-file /home/vimkim/gh/my-cubrid-jira-triage-2026-12/issues/flaky-2026-12-bug_bts_6279.md --yes --output json",
+  "cubrid-tcr link shell/_06_issues/_11_2h/bug_bts_6279/cases/bug_bts_6279.sh --suite shell --issue <NEW_KEY> --relation tracks"
+ ],
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/bug_bts_6279/bug_bts_6279.sh.develop",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/bug_bts_6279/diagnose.err",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/bug_bts_6279/diagnose.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/bug_bts_6279/dup_candidates.err",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/bug_bts_6279/dup_candidates.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/bug_bts_6279/explain_49049911386.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/bug_bts_6279/f_46607382749.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/bug_bts_6279/f_49049911386.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/bug_bts_6279/hist14d_summary.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/bug_bts_6279/junit_180391.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/bug_bts_6279/junit_365007.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/bug_bts_6279/pr_meta.tsv"
+ ],
+ "notes": "Both 14d failures are the only failure in their shard (49049911386 s09, 46607382749 s21). 46607382749 is PR 8767 (base feature/package) but the cause is branch-independent. Retained since 2026-10-14: 3 FAIL / 2809 PASS; all 3 show a killed /tmp/.localexec*6279*.sh (308491866946279579, 786279736666776927, 6646279293542559800). Expected rate ~0.15% matches observed 0.1%. CBRD-28589 (cbrd_23768 PID substring grep) is the same defect class on a different TC; not a duplicate. Gate: 2 retained failing runs in 14d (3 total) plus clear TC cause.",
+ "tcr": {
+  "case": "shell/_06_issues/_11_2h/bug_bts_6279/cases/bug_bts_6279.sh",
+  "suite": "shell",
+  "reason": null,
+  "ref": "run:49049911386",
+  "body": "CBRD-28582 triage 2026-12-14: TC 결함. 'ps ux|grep 6279|grep -v grep|grep -v *.sh' 결과를 모두 kill -9 하는데, CI 러너 실행 스크립트 /tmp/.localexec<난수>.sh의 난수에 6279가 들어 있으면 그 스크립트도 종료되어 NOK blank result가 된다. 확인한 실패 3회(run 49049911386 PR #8974, 46607382749 PR #8767, 43284032595 PR #8434) 모두 같은 원인이다. JIRA 초안: /home/vimkim/gh/my-cubrid-jira-triage-2026-12/issues/flaky-2026-12-bug_bts_6279.md"
+ },
+ "gate": {
+  "dup_clear": true,
+  "checks_clean": true,
+  "dry_run_ok": null,
+  "evidence_runs": 3
+ }
+}

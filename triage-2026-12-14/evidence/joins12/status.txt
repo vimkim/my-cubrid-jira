@@ -1,0 +1,20 @@
+UNKNOWN | flaky: UNKNOWN | data: FRESH
+Testcase: medium/_02_xtests/cases/joins12.sql; variant unknown
+Latest observed completion: 2026-12-13T21:20:25Z
+Window: 2026-11-29T22:40:27Z through 2026-12-13T22:40:27Z UTC
+Scope: repository=CUBRID/cubrid, suite=medium
+1452 observations in 1433 runs; PASS=1442, FAIL=10, ERROR=0, SKIP=0, NOT_RUN=0
+  PASS run 49164208294 / snapshot 369312 / engine 0194f53e7683
+  PR #8544; author @hornetmj; title: [CBRD-26249] Add delvoldb to delete an empty last permanent volume in stand-alone mode; base: develop; head: CBRD-26249-delvoldb-last; https://github.com/CUBRID/cubrid/pull/8544
+  Evidence: cubrid-tcc evidence --execution 369312
+Latest known failure: 2026-12-11T09:30:35Z / run 48753768608 / snapshot 348160; 10 runs with failures
+Flakiness: 0 comparable recorded contexts; 0 with independent PASS and FAIL/ERROR evidence.
+Flakiness limits: comparison_context_unknown, insufficient_comparable_executions, mixed_outcomes_do_not_establish_flakiness
+Status limits: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, incomplete_shard, no_observations, not_indexed, ordering_unknown, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress
+Window: 2026-11-29T22:40:27Z through 2026-12-13T22:40:27Z UTC
+Coverage: partial; 4487 enumerated runs; 1286 complete / 235 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, incomplete_shard, no_observations, not_indexed, ordering_unknown, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress
+Last synchronized: 2026-12-13T22:03:26Z; generation 4717297
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+Refresh evidence with cubrid-tcc sync-data, or select an explicit --since/--until window.

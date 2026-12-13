@@ -1,0 +1,44 @@
+{
+ "id": "cbrd_28255",
+ "suite": "sql",
+ "bucket": "flaky",
+ "triage_stage": "noted",
+ "path": "sql/_13_issues/_26_2h/cases/cbrd_28255.sql",
+ "verdict": "pr_caused",
+ "origin_issue": "CBRD-28255",
+ "summary": "",
+ "draft_file": null,
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "Collateral in sql/03 of run 48736608393: preceding cbrd_28247_derived_table nok on engine lacking CBRD-28247 crash fix 8a4a85407e",
+ "relates_with": [],
+ "dup_candidates": [],
+ "proposed_commands": [
+  "cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28255.sql --suite sql --reason collateral --ref run:48736608393 --body \"CBRD-28582 triage 2026-12-14: 신규 JIRA 이슈 없음. 2026-12-08 노트 이후 새 실패 1회(run 48736608393, PR #9178 CBRD-28814, sql/03)는 collateral이다. 같은 shard에서 바로 앞에 실행된 cbrd_28247_derived_table(nok, 3.9초)과 cbrd_28791도 함께 실패했고, PR head d86fef67d2에는 CBRD-28247 수정(8a4a85407e, cub_server 비정상 종료 수정)과 CBRD-28791 수정(3cee9a656a)이 없다. 두 TC는 2026-12-11에 develop에 추가됐다. 이 TC는 다른 develop 대상 실행에서 통과한다(14일 통과 1,416회). 조치: PR을 develop에 rebase.\""
+ ],
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28255/cofailures_run48736608393.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28255/diagnose.err",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28255/diagnose.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28255/engine_fix_ancestry.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28255/explain_48736608393.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28255/failed_list_354890.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28255/hist14d_summary.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28255/pr_meta.tsv",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28255/summary_info_354890.txt"
+ ],
+ "notes": "Prior note 127 (2026-12-08, collateral) covers 47269076442/47500858425/47601115546. New failure: sql/03 failed.list = cbrd_28247_derived_table, cbrd_28255, cbrd_28791 (3 of 3037; plus sql/09 cbrd_28164). Order in summary_info: cbrd_28247 ok -> cbrd_28247_derived_table nok 3895ms -> cbrd_28255 nok 593ms (normal ~400ms). TC branch tc/pr-9178 (57bed1cfe4) only adds cbrd_28814. Engine fixes 8a4a85407e (CBRD-28247) and 3cee9a656a (CBRD-28791) are not ancestors of PR head d86fef67d2. No retained diff/core files (summary_info only).",
+ "tcr": {
+  "case": "sql/_13_issues/_26_2h/cases/cbrd_28255.sql",
+  "suite": "sql",
+  "reason": "collateral",
+  "ref": "run:48736608393",
+  "body": "CBRD-28582 triage 2026-12-14: 신규 JIRA 이슈 없음. 2026-12-08 노트 이후 새 실패 1회(run 48736608393, PR #9178 CBRD-28814, sql/03)는 collateral이다. 같은 shard에서 바로 앞에 실행된 cbrd_28247_derived_table(nok, 3.9초)과 cbrd_28791도 함께 실패했고, PR head d86fef67d2에는 CBRD-28247 수정(8a4a85407e, cub_server 비정상 종료 수정)과 CBRD-28791 수정(3cee9a656a)이 없다. 두 TC는 2026-12-11에 develop에 추가됐다. 이 TC는 다른 develop 대상 실행에서 통과한다(14일 통과 1,416회). 조치: PR을 develop에 rebase."
+ },
+ "gate": {
+  "dup_clear": true,
+  "checks_clean": true,
+  "dry_run_ok": null,
+  "evidence_runs": 1
+ }
+}

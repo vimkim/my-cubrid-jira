@@ -1,0 +1,50 @@
+{
+ "id": "check_option",
+ "suite": "shell",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "path": "shell/_39_fig_cake/cbrd_25282/check_option/cases/check_option.sh",
+ "verdict": "draft_subtask",
+ "origin_issue": "CBRD-28240",
+ "summary": "[TC][flaky] check_option.sh: unloaddb fetcher와 ALTER를 함께 돌리는 케이스 62가 rc 파일 수정 시각 비교에서 간헐적으로 NOK가 된다",
+ "draft_file": "issues/flaky-2026-12-check_option.md",
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "check_option-62 NOK (fetchers + ALTER ADD COLUMN): unload rc/rows/fetchers/DDL rc and SCH_M wait all OK; only final mtime order check `[ ddl_tbl_d1.rc -nt dd.rc -o ddl_tbl_d2.rc -nt dd.rc ]` fails",
+ "relates_with": [],
+ "dup_candidates": [
+  "CBRD-28778",
+  "CBRD-28777",
+  "CBRD-28829"
+ ],
+ "proposed_commands": [
+  "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary \"[TC][flaky] check_option.sh: unloaddb fetcher와 ALTER를 함께 돌리는 케이스 62가 rc 파일 수정 시각 비교에서 간헐적으로 NOK가 된다\" --description-file /home/vimkim/gh/my-cubrid-jira-triage-2026-12/issues/flaky-2026-12-check_option.md --yes --output json",
+  "cubrid-tcr link shell/_39_fig_cake/cbrd_25282/check_option/cases/check_option.sh --suite shell --issue <NEW_KEY> --relation tracks",
+  "cubrid-jira link <NEW_KEY> --type Relates --to CBRD-28240 --yes"
+ ],
+ "tcr": null,
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/check_option/classification.tsv",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/check_option/failures-pairing.tsv",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/check_option/nok-summary.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/check_option/junit-49127598463-s03.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/check_option/junit-exec317475.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/check_option/junit-exec359033.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/check_option/junit-exec351132.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/check_option/diagnose.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/check_option/status.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/check_option/history.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/check_option/explain-49127598463.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/check_option/failures-48811206614.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/check_option/failures-49127598463.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/check_option/dup.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/check_option/check_option.sh.develop-8bfab98d1"
+ ],
+ "notes": "14d 18F split into 3 signatures. (1) case-62-only NOK: 8 runs (48332961529 s02 PR9097, 48336706054 s03 develop dispatch, 48399720678 s01 PR9037, 48471020839 s01 PR8913, 48724787017 s03 PR9058 [same engine/TC passed in 48804667383], 48743472408 s01 PR9163, 48811206614 s01 PR9196, 49127598463 s03 develop dispatch 2026-12-13) vs 421 PASS on runs whose TC has private-ex 00169116b and engine has 6b00f460e6 (CBRD-28240). In all 8, checks 1-4 pass and only the rc-file mtime order check fails; no same-shard co-failures; durations 14.7-15.0 min (normal). Likely TC race: unloaddb releases locks at txn end before process exit, so DDL rc can be written before/at same tick as dd.rc. Case 63 (CREATE INDEX) never failed. (2) mass NOK (cases 1,17-27,38-63): 9 runs where only one of the CBRD-28240 TC/engine changes was present (TC N/eng Y 3, TC Y/eng N 6) -> stale pair, rebase; not tracked. (3) case 29 only once on 2026-12-03 develop (pre-CBRD-28240). Not collateral: no co-failures in the same shard. Gate: 8 retained failing runs + clear TC-side cause.",
+ "gate": {
+  "dup_clear": true,
+  "checks_clean": true,
+  "dry_run_ok": null,
+  "evidence_runs": 8
+ }
+}

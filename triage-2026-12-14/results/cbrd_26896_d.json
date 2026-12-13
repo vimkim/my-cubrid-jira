@@ -1,0 +1,54 @@
+{
+ "id": "cbrd_26896_d",
+ "suite": "shell",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "path": "shell/_40_guava/cbrd_26896/cbrd_26896_d/cases/cbrd_26896_d.sh",
+ "verdict": "existing",
+ "origin_issue": "CBRD-26896",
+ "summary": "",
+ "draft_file": null,
+ "comment_file": null,
+ "existing_issue": "CBRD-28592",
+ "failure_signature": "cbrd_26896_d-1 : NOK port-band port 47402 (qr_dml) is already in use (QR_PORT_BASE=47400) before any DB is created (1.6s)",
+ "relates_with": [],
+ "dup_candidates": [
+  "CBRD-28592"
+ ],
+ "proposed_commands": [
+  "cubrid-tcr link shell/_40_guava/cbrd_26896/cbrd_26896_d/cases/cbrd_26896_d.sh --suite shell --issue CBRD-28592 --relation tracks",
+  "cubrid-tcr note shell/_40_guava/cbrd_26896/cbrd_26896_d/cases/cbrd_26896_d.sh --suite shell --ref run:48726150583 --body \"CBRD-28582 triage 2026-12-14: 기존 이슈 CBRD-28592로 추적. run 48726150583(PR #9100, shell/34)에서 이 TC만 실패했고 결과는 'port-band port 47402 (qr_dml) is already in use (QR_PORT_BASE=47400)'로, DB 생성 전에 1.6초 만에 끝났다. CBRD-28592(cbrd_26896_b)가 같은 공통 스크립트의 고정 포트 대역(47400~) 충돌을 다룬다(b도 2026-11-25에 port 47404로 같은 실패). 다른 실패 run 47744038774(PR #8992)는 TC 1,178개가 함께 실패한 collateral이다.\""
+ ],
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_26896_d/ctp_run.sh.develop",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_26896_d/diagnose.err",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_26896_d/diagnose.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_26896_d/dup_candidates.err",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_26896_d/dup_candidates.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_26896_d/explain_351103.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_26896_d/f_47744038774.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_26896_d/f_48726150583.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_26896_d/hist14d_summary.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_26896_d/junit_264740.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_26896_d/junit_351103.xml",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_26896_d/pr_meta.tsv",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_26896_d/run_group.sh.develop",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_26896_d/shard34.list",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_26896_d/sibling_b_58817_shard18.list",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_26896_d/sibling_b_junit_58817.xml"
+ ],
+ "notes": "Draft issues/flaky-2026-12-cbrd_26896_d.md was written, then removed after candidate-find returned CBRD-28592 (Open Sub-task of CBRD-28582) which covers the shared port band of common/ctp_run.sh + run_group.sh and already asks whether sibling a/c/d leave brokers on the band. In shard 34 cbrd_26896_a (same band) ran just before d and passed (131s). a and d shared a shard in 33 runs over 14d; only this one failed. 47744038774 (PR 8992): 1178 failures across all shards -> collateral. Optional for a human (not pre-approved): comment on CBRD-28592 that cbrd_26896_d hit the same port-band NOK on run 48726150583.",
+ "tcr": {
+  "case": "shell/_40_guava/cbrd_26896/cbrd_26896_d/cases/cbrd_26896_d.sh",
+  "suite": "shell",
+  "reason": null,
+  "ref": "run:48726150583",
+  "body": "CBRD-28582 triage 2026-12-14: 기존 이슈 CBRD-28592로 추적. run 48726150583(PR #9100, shell/34)에서 이 TC만 실패했고 결과는 'port-band port 47402 (qr_dml) is already in use (QR_PORT_BASE=47400)'로, DB 생성 전에 1.6초 만에 끝났다. CBRD-28592(cbrd_26896_b)가 같은 공통 스크립트의 고정 포트 대역(47400~) 충돌을 다룬다(b도 2026-11-25에 port 47404로 같은 실패). 다른 실패 run 47744038774(PR #8992)는 TC 1,178개가 함께 실패한 collateral이다."
+ },
+ "gate": {
+  "dup_clear": false,
+  "checks_clean": true,
+  "dry_run_ok": null,
+  "evidence_runs": 1
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "id": "cbrd_28130",
+ "suite": "sql",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "path": "sql/_36_guava/cbrd_28130/cases/cbrd_28130.sql",
+ "verdict": "pr_caused",
+ "origin_issue": "CBRD-28130",
+ "summary": "",
+ "draft_file": null,
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "Fails only on feature/package engines (PRs 8767, 8648 based on feature/package; PR 7566 head feature/package); latest run had 33 package/PL NOKs in sql/09",
+ "relates_with": [
+  "cbrd_27428",
+  "cbrd_27299_plcsql"
+ ],
+ "dup_candidates": [],
+ "proposed_commands": [
+  "cubrid-tcr note sql/_36_guava/cbrd_28130/cases/cbrd_28130.sql --suite sql --reason other-branch --ref run:49078700179 --body \"CBRD-28582 triage 2026-12-14: 신규 JIRA 이슈 없음. 실패 3회가 모두 feature/package 엔진에서 났다: PR #8767(run 46607382749)과 #8648(run 47000275177)은 base가 feature/package이고, PR #7566(run 49078700179)은 head가 feature/package다. 이 TC는 feature/package 계열 실행에서만 돌았다(14일 15회). run 49078700179의 sql/09에서는 패키지·PL TC 33개가 함께 실패했고, 같은 엔진 2572111e33의 재실행 49118833231에서는 통과했다. develop 대상 실패 없음.\""
+ ],
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28130/cofailures_run49078700179.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28130/diagnose.err",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28130/diagnose.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28130/f_46607382749.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28130/f_47000275177.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28130/hist14d_summary.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28130/pr_meta.tsv",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/cbrd_28130/summary_info_365958_run49078700179.txt"
+ ],
+ "notes": "46607382749 (PR 8767) and 47000275177 (PR 8648): this TC was the only sql failure in each run; both PRs merged into feature/package, and later runs of the same PRs passed (46887057900, 47014999083). TC appears only in feature/package TC branches (15 observations, all PR 7566/8648/8767).",
+ "tcr": {
+  "case": "sql/_36_guava/cbrd_28130/cases/cbrd_28130.sql",
+  "suite": "sql",
+  "reason": "other-branch",
+  "ref": "run:49078700179",
+  "body": "CBRD-28582 triage 2026-12-14: 신규 JIRA 이슈 없음. 실패 3회가 모두 feature/package 엔진에서 났다: PR #8767(run 46607382749)과 #8648(run 47000275177)은 base가 feature/package이고, PR #7566(run 49078700179)은 head가 feature/package다. 이 TC는 feature/package 계열 실행에서만 돌았다(14일 15회). run 49078700179의 sql/09에서는 패키지·PL TC 33개가 함께 실패했고, 같은 엔진 2572111e33의 재실행 49118833231에서는 통과했다. develop 대상 실패 없음."
+ },
+ "gate": {
+  "dup_clear": true,
+  "checks_clean": true,
+  "dry_run_ok": null,
+  "evidence_runs": 3
+ }
+}

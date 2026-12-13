@@ -7,7 +7,7 @@
  "verdict": "draft_subtask",
  "origin_issue": null,
  "summary": "[TC][flaky] _enhance_csql03.sh: csql ;k 트랜잭션 종료 검사(4번)가 간헐적으로 NOK가 된다",
- "draft_file": "issues/flaky-2026-12-_enhance_csql03.md",
+ "draft_file": "issues/CBRD-28869-flaky-enhance_csql03.md",
  "comment_file": null,
  "existing_issue": null,
  "failure_signature": "Step 4 NOK only: after 'sh a.sh &' + csql --sysadm ';k / ;k 2 / ;k', grep '2(.*)' output4.log counts 3 (> 2); normal 30-31s duration",
@@ -21,7 +21,7 @@
  ],
  "proposed_commands": [
   "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary \"[TC][flaky] _enhance_csql03.sh: csql ;k 트랜잭션 종료 검사(4번)가 간헐적으로 NOK가 된다\" --description-file /home/vimkim/gh/my-cubrid-jira-triage-2026-12/issues/flaky-2026-12-_enhance_csql03.md --yes --output json",
-  "cubrid-tcr link shell/_01_utility/_38_csql/_enhance_csql03/cases/_enhance_csql03.sh --suite shell --issue <NEW_KEY> --relation tracks"
+  "cubrid-tcr link shell/_01_utility/_38_csql/_enhance_csql03/cases/_enhance_csql03.sh --suite shell --issue CBRD-28869 --relation tracks"
  ],
  "evidence": [
   "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-14/evidence/_enhance_csql03/_enhance_csql03.sh.develop",
@@ -53,7 +53,8 @@
  "gate": {
   "dup_clear": true,
   "checks_clean": true,
-  "dry_run_ok": null,
+  "dry_run_ok": true,
   "evidence_runs": 4
- }
+ },
+ "created_key": "CBRD-28869"
 }

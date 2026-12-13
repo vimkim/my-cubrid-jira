@@ -34,9 +34,9 @@
 - 매월 새 추적 이슈를 만들고 이전 달 이슈와 `relates`로 연결한다. 이미 열린 Sub-task가 있는 TC는 새로 만들지 않고 기존 Sub-task를 참조한다.
 - 담당자는 이 이슈의 담당자가 Sub-task별로 배분한다.
 
-## 하위 이슈 (Sub-task 31건)
+## 하위 이슈 (Sub-task 35건)
 
-트리아지 참고용 초기 분류: **엔진 의심**(6건, core/assert/Internal error·출력 오염 의심), **경계**(10건, 엔진·TC 원인 미확정), **TC 수정**(13건, TC 스크립트·정답 결함 유력), **CI 환경 의심**(2건, CI 러너에서만 재현되는 실행 환경 문제 유력).
+트리아지 참고용 초기 분류: **엔진 의심**(6건, core/assert/Internal error·출력 오염 의심), **경계**(10건, 엔진·TC 원인 미확정), **TC 수정**(17건, TC 스크립트·정답 결함 유력), **CI 환경 의심**(2건, CI 러너에서만 재현되는 실행 환경 문제 유력).
 
 | 이슈 | 유형 | 구분 | TC | 증상 |
 |---|---|---|---|---|
@@ -71,10 +71,14 @@
 | CBRD-28827 | seems-broken | TC 수정 | `cbrd_28680.sql` | CBRD-27980(#8992)의 NATURAL JOIN 공통 컬럼 병합 뒤 Case 10의 `SELECT * ... ORDER BY 1, 4`가 3열 결과에 대해 -494로 실패한다. 같은 날 갱신된 NATURAL JOIN TC 묶음(cubrid-testcases #4817)에서 빠졌다 |
 | CBRD-28828 | flaky | TC 수정 | `6670.sql`, `num_minmax.sql`, `test_to_number_QA.sql` (medium `_02_xtests`) | CTP 출력 형식 변경(cubrid-testtools #820, 2026-12-10) 뒤 FLOAT·NUMERIC 표기가 medium 답지의 지수 표기와 달라 새 CTP에서는 매번 NOK가 된다. sql 답지만 갱신(cubrid-testcases #4938)되었다 |
 | CBRD-28829 | flaky | 경계 | `cbrd_22721.sql` | BENCHMARK 실행 시간을 0이나 다른 BENCHMARK 결과와 비교하는 판정이 드물게 NOK가 된다 |
+| CBRD-28869 | flaky | TC 수정 | `_enhance_csql03.sh` | csql `;k`로 트랜잭션을 끝낸 뒤 검사 4에서 `2(...)` 행이 기준(2개)보다 하나 더 세어져 간헐적으로 NOK가 된다. 백그라운드 csql 종료를 기다리지 않는 TC 경쟁 상태로 추정 |
+| CBRD-28870 | flaky | TC 수정 | `bug_bts_6279.sh` | `ps \| grep 6279`로 찾은 프로세스를 `kill -9`할 때, 이름에 6279가 들어간 CI 러너의 임시 실행 스크립트까지 종료해 결과가 비어 실패한다. CBRD-28589와 같은 PID grep 결함 유형 |
+| CBRD-28871 | flaky | TC 수정 | `check_option.sh` | CBRD-28240 이후 unloaddb fetcher와 ALTER를 함께 돌리는 케이스 62가 rc 파일 수정 시각 비교(`-nt`)에서 간헐적으로 NOK가 된다. unloaddb가 잠금을 푼 뒤 종료하기 전에 DDL 쪽 파일이 먼저 쓰이는 경쟁 상태로 추정 |
+| CBRD-28872 | flaky | TC 수정 | `joins10.sql`, `joins12.sql` (medium `_02_xtests`) | ORDER BY 없는 조인 결과의 두 행 순서가 CI의 케이스 단위 재실행에서만 뒤바뀌어 NOK가 된다(케이스 단위 10회 모두 실패, 디렉터리 단위 493회 모두 통과) |
 
-## 기존 이슈로 대응 중인 TC (30건)
+## 기존 이슈로 대응 중인 TC (33건)
 
-Sub-task를 만들지 않고 TC 레지스트리에 기존 이슈를 연결했다. CBRD-28380, CBRD-27773, CBRD-28578, CBRD-27240은 이 이슈와 `relates`로 연결했다. CBRD-28579는 처음에 기존 이슈로 연결했으나 2026-12-04에 이 이슈의 Sub-task로 옮겼다.
+Sub-task를 만들지 않고 TC 레지스트리에 기존 이슈를 연결했다. CBRD-28380, CBRD-27773, CBRD-28578, CBRD-27240, CBRD-28782는 이 이슈와 `relates`로 연결했다. CBRD-28579는 처음에 기존 이슈로 연결했으나 2026-12-04에 이 이슈의 Sub-task로 옮겼다.
 
 | 대응 이슈 | 유형 | TC | 비고 |
 |---|---|---|---|
@@ -89,8 +93,11 @@ Sub-task를 만들지 않고 TC 레지스트리에 기존 이슈를 연결했다
 | CBRD-28520 | flaky | `bug_bts_12516.sh` | TC 수정(cubrid-testcases-private-ex #5513, 2026-12-07 머지)으로 `DB_CLASS` 3-way 조인 조회를 경량화해 해결됨. 수정 커밋 이후 실패 0회 |
 | CBRD-28643 | seems-broken | `cbrd_28643.sql` | CBRD-28642 엔진 변경(#8947, 2026-12-09 머지)이 타입 검사에서 잘린 outer join의 ON 조건을 `ON 1 <> 0`으로 출력하게 바꿔, Case 5 실행 계획의 질의문 줄이 정답(cubrid-testcases #4722)과 달라졌다. 이 변경을 포함한 엔진에서는 51회 모두 실패해 develop 기반 PR마다 `test_sql`이 실패한다. 정답 갱신 PR cubrid-testcases #4912로 대응 중(2026-12-10 기준 미머지) |
 | CBRD-27966 | seems-broken | `cbrd_27966.sh`, `cbrd_27966_1.sh` | TC를 엔진 수정 #8534와 함께 다시 넣었다(cubrid-testcases-private-ex #5490, 2026-12-09). 이후 실패는 수정 전 develop에 기반한 PR 엔진 1건뿐이고, 수정을 포함한 엔진에서는 14회 모두 통과했다. 해당 PR을 develop에 rebase하면 해소된다 |
+| CBRD-28782 | flaky | `cbrd_27287.sh` | fix 확인 라운드(검증 3~12) 중 하나가 "only the callback channel may wait"로 NOK가 되는 엔진 한계를 CBRD-28782가 다룬다(수정 PR #9175 진행 중, 2026-12-14 확인). 14일 74회 실패 / 432회 통과, develop 전체 실행에서도 실패 |
+| CBRD-28592 | flaky | `cbrd_26896_d.sh` | 공통 스크립트의 고정 포트 대역(47400~) 충돌(`port 47402 (qr_dml) is already in use`)로 DB 생성 전에 실패했다. `cbrd_26896_b.sh`와 같은 원인 |
+| CBRD-28604 | seems-broken | `cbrd_28482.sh` | CBRD-28604(#9018)가 보관 컴파일 크기를 줄여 검증 71의 RSS 증가량이 하한 24576KB 아래로 내려갔다. TC 수정(cubrid-testcases-private-ex #5760, 2026-12-11)으로 하한을 낮춘 뒤 101회 모두 통과했다. 그 전 develop에 기반한 PR별 TC 브랜치와 같은 구간 develop 재실행에서만 실패하며, develop에 rebase하면 해소된다 |
 
-## 추적 대상에서 뺀 TC (158건)
+## 추적 대상에서 뺀 TC (174건)
 
 `_016_insert.sql`, `_017_md5.sql`, `_018_space.sql`, `_019_elt.sql`: PR 기준 커밋이 오래되어, 새로 추가된 회귀 TC(`sql/_13_issues/_26_2h`)가 그 엔진 수정이 없는 PR 빌드에서 cub_server를 중단시켰고, 같은 shard의 이 TC들이 함께 실패했다. 해당 PR을 develop에 rebase하면 해소된다. 2026-12-03의 `_016_insert.sql` 실패(PR #8886)도 같은 방식으로, CBRD-28500 수정(#8872)이 없는 엔진에서 `cbrd_28500.sql`이 cub_server를 중단시킨 뒤 함께 실패했다.
 
@@ -101,3 +108,9 @@ Sub-task를 만들지 않고 TC 레지스트리에 기존 이슈를 연결했다
 `cbrd_28271.sh`: TC 수정(cubrid-testcases-private-ex #5343, 2026-12-02) 전의 TC 커밋으로 실행한 CI에서만 `NOK page : free 1152`로 실패했다. 2026-12-02 밤의 실패는 수정 전 develop 커밋을 다시 검증한 실행이다. 수정 후 TC 커밋으로는 77개 엔진 커밋에서 86회 모두 통과했다. 원래 이슈 CBRD-28271은 해결됨.
 
 **CTP 답지 통합 이후 오래된 PR별 TC 브랜치 (sql TC 130개, 2026-12-11 확인)**: CUBRID/cubrid-testtools #820과 cubrid-testcases #4938(`bfe6a0dcd`, CUBRIDQA-1704, sql `.answer_cci` 삭제와 답지 수정)이 2026-12-10 07:56Z에 함께 머지됐다. 그 뒤 `bfe6a0dcd` 이전 develop에 기반한 PR별 TC 브랜치(`tc/pr-N`)로 실행한 sql CI가 옛 답지와 비교되어 실패했다. 러너마다 새 CTP를 받은 시점이 달라 같은 커밋에서 통과와 실패가 섞였고, 그래서 flaky로 분류됐다. 130개 TC의 머지 이후 실패 1,762회는 모두 `bfe6a0dcd`가 없는 TC 브랜치에서 났고, `bfe6a0dcd`를 포함한 TC 브랜치에서는 실패 0회, 통과 3,609회다. 대상은 `sql/_04_operator_function`(형 변환·산술·집계 함수 1xxx 계열), `sql/_27_banana_qa/issue_5765_timezone_support`, `sql/_17_sql_extension2`(alter change type, 날짜 함수), `sql/_22_news_service_mysql_compatibility`(zero date, hex, ascii), `sql/_13_issues`의 `bug_3203.sql`, `bug_4220.sql`, `bug_bts_4679.sql`, `bug_bts_6247.sql`, `bug_bts_7435.sql`, `bug_bts_12960.sql`, `bug_bts_13090.sql`, `cbrd_26518.sql`, `cbrd_27337.sql`, `cbrd_28321.sql`, 그리고 `cbrd_28289.sql`, `cbrd_27819.sql`, `413-2.sql` 등이다. 엔진·TC 결함이 아니며, 실패한 PR의 `tc/pr-N` 브랜치를 최신 cubrid-testcases develop 위로 rebase하면 해소된다. `cbrd_28325.sql`의 2026-12-10 실패 1회는 develop이나 PR에 없는 실험용 엔진을 수동으로 전체 실행한 run(같은 shard 87개 실패)이다.
+
+**CTP 답지 통합 cluster 재확인 (sql TC 143개, 2026-12-14)**: 위 130개는 노트 이후에도 오래된 `tc/pr-N` 브랜치에서 계속 실패해 다시 대기열에 올랐고, 같은 원인으로 뒤늦게 flaky가 된 13개(`sql/_14_mysql_compatibility_2`의 `int_to_floating_numbers.sql`, `float_to_char_nchar.sql`, `float_to_discrete_numbers.sql`(각각 일반·strict), `_002_var_pop`·`_004_var_samp`의 `1003.sql` 등 6개, `sql/_12_mysql_compatibility`의 `queryPlan_r30.sql`)가 더해졌다. 2026-12-11 이후 실패 3,422회 중 3,265회는 `bfe6a0dcd`가 없는 TC 브랜치에서 났고, 나머지 157회는 develop과 무관한 PR 고유 대량 실패 run(PR #7566 feature/package 165건, PR #9206 312건, TC 브랜치가 삭제된 PR #9122 shard 1개)에서만 났다. `bfe6a0dcd`를 포함한 TC 브랜치에서는 이 run들을 빼면 실패가 없다. 열린 PR의 `tc/pr-N` 브랜치를 rebase할 때까지 같은 실패가 계속 보고된다.
+
+`cbrd_28130.sql`, `cbrd_27428.sql`: feature/package 엔진(PR #7566과 그 브랜치 기반 PR #8767, #8648)에서만 실패했다. develop 대상 실패는 없다.
+
+`cbrd_27299_plcsql.sql`: 실패 2회가 모두 같은 shard가 대량으로 실패한 run(PR #8528 397건, PR #7566 sql/09 33건)이다. `cbrd_28255.sql`의 2026-12-11 실패(PR #9178)도 같은 shard에서 바로 앞의 `cbrd_28247_derived_table.sql`이 실패한 동반 실패이며, 이 PR에는 CBRD-28247 수정이 없었다.

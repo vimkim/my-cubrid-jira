@@ -7,7 +7,7 @@
  "verdict": "draft_subtask",
  "origin_issue": "CBRD-28240",
  "summary": "[TC][flaky] check_option.sh: unloaddb fetcher와 ALTER를 함께 돌리는 케이스 62가 rc 파일 수정 시각 비교에서 간헐적으로 NOK가 된다",
- "draft_file": "issues/flaky-2026-12-check_option.md",
+ "draft_file": "issues/CBRD-28871-flaky-check_option.md",
  "comment_file": null,
  "existing_issue": null,
  "failure_signature": "check_option-62 NOK (fetchers + ALTER ADD COLUMN): unload rc/rows/fetchers/DDL rc and SCH_M wait all OK; only final mtime order check `[ ddl_tbl_d1.rc -nt dd.rc -o ddl_tbl_d2.rc -nt dd.rc ]` fails",
@@ -19,8 +19,8 @@
  ],
  "proposed_commands": [
   "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary \"[TC][flaky] check_option.sh: unloaddb fetcher와 ALTER를 함께 돌리는 케이스 62가 rc 파일 수정 시각 비교에서 간헐적으로 NOK가 된다\" --description-file /home/vimkim/gh/my-cubrid-jira-triage-2026-12/issues/flaky-2026-12-check_option.md --yes --output json",
-  "cubrid-tcr link shell/_39_fig_cake/cbrd_25282/check_option/cases/check_option.sh --suite shell --issue <NEW_KEY> --relation tracks",
-  "cubrid-jira link <NEW_KEY> --type Relates --to CBRD-28240 --yes"
+  "cubrid-tcr link shell/_39_fig_cake/cbrd_25282/check_option/cases/check_option.sh --suite shell --issue CBRD-28871 --relation tracks",
+  "cubrid-jira link CBRD-28871 --type Relates --to CBRD-28240 --yes"
  ],
  "tcr": null,
  "evidence": [
@@ -44,7 +44,8 @@
  "gate": {
   "dup_clear": true,
   "checks_clean": true,
-  "dry_run_ok": null,
+  "dry_run_ok": true,
   "evidence_runs": 8
- }
+ },
+ "created_key": "CBRD-28871"
 }

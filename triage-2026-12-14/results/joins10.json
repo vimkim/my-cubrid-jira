@@ -7,7 +7,7 @@
  "verdict": "draft_subtask",
  "origin_issue": null,
  "summary": "[TC][flaky] joins10.sql, joins12.sql: ORDER BY 없는 조인 결과의 두 행 순서가 CI 케이스 단위 재실행에서 뒤바뀌어 NOK가 된다",
- "draft_file": "issues/flaky-2026-12-joins10.md",
+ "draft_file": "issues/CBRD-28872-flaky-joins10-joins12.md",
  "comment_file": null,
  "existing_issue": null,
  "failure_signature": "2-row join result without ORDER BY comes out in reverse order (marcel proust before marcel marceau); fails 10/10 in case-unit rerun plans of medium shard 00 (_02_xtests 441-444 cases, reverse-ish name order), passes 493/493 in directory-unit runs",
@@ -21,7 +21,7 @@
  ],
  "proposed_commands": [
   "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary \"[TC][flaky] joins10.sql, joins12.sql: ORDER BY 없는 조인 결과의 두 행 순서가 CI 케이스 단위 재실행에서 뒤바뀌어 NOK가 된다\" --description-file /home/vimkim/gh/my-cubrid-jira-triage-2026-12/issues/flaky-2026-12-joins10.md --yes --output json",
-  "cubrid-tcr link medium/_02_xtests/cases/joins10.sql --suite medium --issue <NEW_KEY> --relation tracks"
+  "cubrid-tcr link medium/_02_xtests/cases/joins10.sql --suite medium --issue CBRD-28872 --relation tracks"
  ],
  "tcr": null,
  "evidence": [
@@ -42,7 +42,8 @@
  "gate": {
   "dup_clear": true,
   "checks_clean": true,
-  "dry_run_ok": null,
+  "dry_run_ok": true,
   "evidence_runs": 10
- }
+ },
+ "created_key": "CBRD-28872"
 }

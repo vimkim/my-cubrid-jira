@@ -83,15 +83,15 @@
   - `flaky/shell` 2건: `cbrd_23990_qcache_overflow.sh` (14일 7 FAIL / 1,646 PASS, 6 PR), `bug_bts_14288.sh` (14일 7 FAIL / 1,650 PASS, 5 PR + develop 2회, 2026-12-10 이후 집중 발생). 각각 `[TC][flaky]` Sub-task 등록.
   - `noted_unlinked` 25건 중 24건은 유효한 사유(`collateral`/`other-branch`) 유지. `shell/_06_issues/_12_2h/bug_bts_6428/cases/bug_bts_6428.sh` 1건만 `--reason`이 비어 있어 `--reason no-issue` 노트 보완.
 
-## 자동 승인됨 (오후 Step 5~8 실행 예정)
+## 자동 승인됨 (오후 Step 5~7 실행 완료)
 
 - 신규 JIRA Sub-task 3건 (4대 검증 전부 통과, `QA Scenario = Not Required`):
-  - `issues/seems-broken-2026-12-cbrd_26006_float_numeric.md` (연계 `Relates` -> `CBRD-26006`)
-  - `issues/flaky-2026-12-cbrd_23990_qcache_overflow.md`
-  - `issues/flaky-2026-12-bug_bts_14288.md`
+  - **CBRD-28882** `issues/CBRD-28882-seems-broken-cbrd_26006_float_numeric.md` (`Relates` -> `CBRD-26006`)
+  - **CBRD-28883** `issues/CBRD-28883-flaky-cbrd_23990_qcache_overflow.md`
+  - **CBRD-28884** `issues/CBRD-28884-flaky-bug_bts_14288.md`
 - `CBRD-28582` 본문 갱신 (Sub-task 35건 -> 38건, 추적 제외 174건 -> 175건)
-- `cubrid-tcr` 쓰기: `cbrd_26006_float_numeric` 4개 `tracks` + `origin CBRD-26006` (8건), `cbrd_23990_qcache_overflow` `tracks` (1건), `bug_bts_14288` `tracks` (1건), `ctp_answer_cluster` 143건 `--reason collateral` 노트 (143건), `bug_bts_6428` `--reason no-issue` 노트 (1건)
-- `cubrid-tc-health refresh --wait` 및 `cubrid-tc-health comment-update --issue CBRD-28582 --yes --json`
+- `cubrid-tcr` 쓰기 154건 (`triage-2026-12-14/tcr-apply-afternoon.log`): `link` 10건 (`tracks` 6건, `origin` 4건), `note` 144건 (`collateral` 143건, `no-issue` 1건)
+- `triage/2026-12`를 `git-tier1-land`로 `main`에 반영
 
 ## 보류
 

@@ -1,0 +1,21 @@
+{
+  "id": "bug_bts_6428",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "noted",
+  "path": "shell/_06_issues/_12_2h/bug_bts_6428/cases/bug_bts_6428.sh",
+  "verdict": "pr_caused",
+  "origin_issue": null,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "bug-bts-6428-ctp-monitor-spurious-timeout",
+  "relates_with": [],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note shell/_06_issues/_12_2h/bug_bts_6428/cases/bug_bts_6428.sh --suite shell --body 'CTP TestMonitor의 startTime=-1 판정 오류로 28초 만에 종료된 TC에 1200초 timeout이 잘못 붙은 1회성 러너 문제(PR #8837 run 46894622520, 재실행 48235403524 통과). 이후 재발 없음.' --ref 'run:46894622520' --reason no-issue"
+  ],
+  "evidence": [],
+  "notes": "noted_unlinked item with reason=None; adding --reason no-issue aligns TCR note with existing analysis."
+}

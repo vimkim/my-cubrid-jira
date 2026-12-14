@@ -114,6 +114,8 @@ Sub-task를 만들지 않고 TC 레지스트리에 기존 이슈를 연결했다
 
 **CTP 답지 통합 cluster 재확인 (sql TC 143개, 2026-12-14)**: 위 130개는 노트 이후에도 오래된 `tc/pr-N` 브랜치에서 계속 실패해 다시 대기열에 올랐고, 같은 원인으로 뒤늦게 flaky가 된 13개(`sql/_14_mysql_compatibility_2`의 `int_to_floating_numbers.sql`, `float_to_char_nchar.sql`, `float_to_discrete_numbers.sql`(각각 일반·strict), `_002_var_pop`·`_004_var_samp`의 `1003.sql` 등 6개, `sql/_12_mysql_compatibility`의 `queryPlan_r30.sql`)가 더해졌다. 2026-12-11 이후 실패 3,422회 중 3,265회는 `bfe6a0dcd`가 없는 TC 브랜치에서 났고, 나머지 157회는 develop과 무관한 PR 고유 대량 실패 run(PR #7566 feature/package 165건, PR #9206 312건, TC 브랜치가 삭제된 PR #9122 shard 1개)에서만 났다. `bfe6a0dcd`를 포함한 TC 브랜치에서는 이 run들을 빼면 실패가 없다. 열린 PR의 `tc/pr-N` 브랜치를 rebase할 때까지 같은 실패가 계속 보고된다. 같은 날 오후에도 `bfe6a0dcd`가 없는 `tc/pr-9112` 브랜치(PR #9112, run 49189045078)에서 동일 143개가 재실행되며 다시 대기열에 올라와 재확인했다.
 
+**PR 고유 재실패 재확인 (sql TC 99개, 2026-12-15)**: 위 CTP cluster와 `_26_2h`·문자열 함수 동반 실패 TC 99개가 2026-12-14 이후 다시 실패해 대기열에 올랐다. 새 실패는 모두 develop과 무관한 PR 고유 run 5개에서 났다. PR #8926(run 49206629703)과 PR #9017(run 49237950110)은 `bfe6a0dcd`가 없는 TC 브랜치로 돌았다. PR #9161(run 49225823403), PR #9179(run 49216505535 sql/03, `cbrd_28247_derived_table.sql`부터 `cbrd_28393.sql`까지 15개 연속 실패), PR #9134(run 49241771025 sql/03, 11개 실패)는 develop에 없는 PR 엔진 커밋에서만 실패했다. PR #9179는 같은 TC 커밋으로 이전 PR 엔진을 돌린 run 48734396557에서 통과했다. 같은 기간 develop TC 브랜치 실행에서는 99개 모두 실패가 없다. 판정은 그대로 추적 제외다.
+
 `cbrd_28130.sql`, `cbrd_27428.sql`: feature/package 엔진(PR #7566과 그 브랜치 기반 PR #8767, #8648)에서만 실패했다. develop 대상 실패는 없다.
 
 `cbrd_27299_plcsql.sql`: 실패 2회가 모두 같은 shard가 대량으로 실패한 run(PR #8528 397건, PR #7566 sql/09 33건)이다. `cbrd_28255.sql`의 2026-12-11 실패(PR #9178)도 같은 shard에서 바로 앞의 `cbrd_28247_derived_table.sql`이 실패한 동반 실패이며, 이 PR에는 CBRD-28247 수정이 없었다.

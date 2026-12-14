@@ -1,0 +1,39 @@
+{
+  "id": "alter_change_type_varnchar_to_monetary",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_17_sql_extension2/_02_full_test/_03_alter_table/_01_alter_change/cases/alter_change_type_varnchar_to_monetary.sql",
+  "verdict": "pr_caused",
+  "origin_issue": null,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "Re-failed only in PR-only runs after the last collateral note: stale tc/pr-N branches lacking bfe6a0dcd (#8926, #9017) or unmerged PR engines (#9161, #9179, #9134)",
+  "relates_with": [
+    "pr_only_cluster"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note sql/_17_sql_extension2/_02_full_test/_03_alter_table/_01_alter_change/cases/alter_change_type_varnchar_to_monetary.sql --suite sql --reason collateral --ref run:49237950110 --body \"CBRD-28582 triage 2026-12-15: 신규 JIRA 이슈 없음. flaky가 아니다. 2026-12-14 노트 이후 실패 3회는 모두 develop과 무관한 PR 고유 실패다: PR #8926 run 49206629703 (TC 86c07eedb8, bfe6a0dcd 없음); PR #9017 run 49237950110 (TC fd0bfc9533, bfe6a0dcd 없음). 같은 기간 develop 브랜치 실행은 통과 25회, 실패 0회다(전체 통과 112회). 조치: bfe6a0dcd가 없는 PR은 tc/pr-N 브랜치를 최신 cubrid-testcases develop 위로 rebase(또는 develop merge)한다.\""
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-15/evidence/pr_only_cluster/README.md",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-15/evidence/pr_only_cluster/cluster-table.tsv"
+  ],
+  "notes": "Since 2026-12-14T04:01:47Z: 3 FAIL in runs [49206629703, 49237950110], 112 PASS (25 on develop TC branch, 0 develop FAIL).",
+  "tcr": {
+    "case": "sql/_17_sql_extension2/_02_full_test/_03_alter_table/_01_alter_change/cases/alter_change_type_varnchar_to_monetary.sql",
+    "suite": "sql",
+    "reason": "collateral",
+    "ref": "run:49237950110",
+    "body": "CBRD-28582 triage 2026-12-15: 신규 JIRA 이슈 없음. flaky가 아니다. 2026-12-14 노트 이후 실패 3회는 모두 develop과 무관한 PR 고유 실패다: PR #8926 run 49206629703 (TC 86c07eedb8, bfe6a0dcd 없음); PR #9017 run 49237950110 (TC fd0bfc9533, bfe6a0dcd 없음). 같은 기간 develop 브랜치 실행은 통과 25회, 실패 0회다(전체 통과 112회). 조치: bfe6a0dcd가 없는 PR은 tc/pr-N 브랜치를 최신 cubrid-testcases develop 위로 rebase(또는 develop merge)한다."
+  },
+  "gate": {
+    "dup_clear": true,
+    "checks_clean": true,
+    "dry_run_ok": null,
+    "evidence_runs": 2
+  }
+}

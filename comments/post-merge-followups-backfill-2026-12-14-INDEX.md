@@ -130,5 +130,5 @@ cubrid-jira create --project CUBRIDMAN --type Task --priority Minor \
 ## 5. 범위 밖
 
 - H1(#8952 재승인)은 미머지 PR의 머지 전 사항이라 이 초안 묶음에 넣지 않았습니다.
-- G1(#8369, CBRD-27884)은 후속 항목이 아닙니다. 12/14 10:43Z에 머지되었고 head `321b877b44` 가 이미 `es_make_lob_dir_name()` 을 씁니다(develop `heap_file.c:15743`).
+- G1(#8369, CBRD-27884)은 후속 항목이 아닙니다. 12/14 10:43Z에 머지되었고 head `321b877b44` 가 이미 `es_make_lob_dir_name()` 을 씁니다(develop `heap_file.c:15743`). 머지 전 필수 사항으로 남은 것이 없습니다. 근거: `/home/vimkim/temp/herdr-commander/mhoh-followup-stage2/pr8369-check.log`.
 - CBRD-28017, CBRD-28187은 오늘 머지되어 아직 Develop 상태입니다. 새 gate로 cleanup할 때 이 마커 댓글을 함께 게시하면 됩니다.

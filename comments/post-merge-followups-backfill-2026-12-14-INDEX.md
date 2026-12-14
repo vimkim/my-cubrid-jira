@@ -38,6 +38,7 @@
 - **F7은 신규 이슈 대신 CBRD-28818 댓글로 전환했습니다.** CBRD-28818(Open, Refactoring)이 "OOS 단위 테스트 경고 때문에 Release(`-Werror`) 빌드가 실패한다"는 같은 종류의 문제를 다루고, 수정도 두 줄입니다. 중복 검사에서도 CBRD-28818이 1순위로 나왔습니다. 로컬 GCC 11.5와 14.2로는 이 경고가 재현되지 않아, 리뷰어 환경의 컴파일러에서만 나는 것으로 보입니다(댓글에 명시).
 - **F1은 CBRD-27213에 흡수하지 않고 신규 이슈로 두었습니다.** 7개 세부 항목 가운데 4~7번(낡은 주석, 0 공간 공개, 소멸자의 `er_set` 덮어쓰기)은 PR #8754가 새로 넣은 publisher에 대한 작은 수정이라 bestspace 재설계와 무관합니다. CBRD-27213은 CBRD-28508(다음 릴리스) 하위이고 본문에 "이 이슈가 끝나기 전까지 legacy 경로는 고치지 않는다"고 정해 두었습니다. 1~3번(best[] 중복, Phase B 바쁜 후보, best[] 재공개)은 이 방침과 부딪치므로 초안에 결정 사항으로 남겼습니다.
 - **F13은 TOOLS, F14는 CUBRIDMAN 초안입니다.** `cubrid-jira-issue-write` 의 게시 절차는 `CBRD-XXXXX` 를 대상으로 하지만, 이 저장소에는 이미 `CUBRIDQA-*`, `RND-*` 초안이 있고 업로더는 `XXXXX` 파일명을 거부합니다. 다른 프로젝트 이슈는 `cubrid-jira create` 로 새로 만들어야 하므로 파일명에 프로젝트 키를 붙여 구분했습니다. 매뉴얼 이슈는 최근 예(CUBRIDMAN-365)처럼 CUBRIDMAN에 두었습니다.
+- **F9는 develop 재발이 없어 기록만 합니다.** develop dispatch run 48513700992(engine `749cf28b9d`, sql shard 09 job 149041189772)의 작업 로그에 `LOG FATAL`, `log_archive_active_log` 가 0건입니다. `cbrd_27929` 는 596/664번째 케이스 하나만 NOK였고 뒤 케이스는 통과했습니다(NOK diff 미보존). 다른 develop dispatch 120회와 12/14 실행은 모두 PASS, debug 기준 PASS 841 / FAIL 6입니다. 근거: `/home/vimkim/temp/herdr-commander/mhoh-followup-stage2/cbrd27929-run48513700992.log`. work-tracker 검증 항목은 필요 없습니다.
 - **F8은 해소된 것으로 보고 기록만 합니다.** 같은 assert를 CBRD-28578(PR #8903)이 고쳤고, gha-ci 기록상 마지막 FAIL은 PR #8903 머지 전인 12/07입니다(cubrid-tcc, 12/14 14:02Z 동기화).
 - **F10, F11은 간접 증거만 있습니다.** PR #9040 브랜치(develop `dd84074ab8` 위)에서 OOS ctest 22/22 통과(work-tracker #1236 12/10 노트). 순수 develop 확인은 아래 work-tracker 항목 A로 묶었습니다.
 
@@ -108,16 +109,15 @@ cubrid-jira create --project CUBRIDMAN --type Task --priority Minor \
 
 ## 3. 제안하는 work-tracker `후속:` 항목 (만들지 않음)
 
-검증 항목 F4 F9 F12 F15 F17 F18 F20 F21을 다음 6개로 묶습니다. 제목에 `후속` 이 있어 `pr-final-merge-handoff cleanup` 이 닫지 않습니다. 결과는 해당 JIRA에 댓글로 남깁니다.
+검증 항목 F4 F12 F15 F17 F18 F20 F21을 다음 5개로 묶습니다. F9는 develop 재발이 없음을 확인해 항목에서 뺐습니다(1절 판단 기록). 제목에 `후속` 이 있어 `pr-final-merge-handoff cleanup` 이 닫지 않습니다. 결과는 해당 JIRA에 댓글로 남깁니다.
 
 | ID | 제목(안) | 설명(안) | 항목 | 우선순위 |
 |---|---|---|---|---|
 | A | 후속: develop OOS ctest 전체 실행 (CBRD-28017 외 3건) | develop 최신에서 `-DUNIT_TEST_OOS=ON` debug 빌드로 OOS ctest 전체를 실행. `test_oos_growth_sweep` 헤더 fix 실패 주입 5건 포함 확인. 결과를 CBRD-28017, CBRD-28273, CBRD-28614, CBRD-28022에 댓글로 기록 | F4 (F10 F11 F16 순수 develop 확인 겸) | 중간 |
-| B | 후속: cbrd_27929 develop 재발 원인 확인 (CBRD-28578) | develop run 48513700992(12/10, `749cf28b9d`)의 `cbrd_27929.sql` FAIL이 `LOG FATAL ERROR: log_archive_active_log` 인지 확인. 맞으면 CI TC health EPIC 아래 이슈화하고 CBRD-28578에 기록 | F9 | 높음 |
-| C | 후속: CBRD-28036 growth lock timedwait 경합 부하 확인 | 경합이 심한 OOS INSERT 부하에서 100ms 주기 timedwait의 처리량과 질의 취소, 서버 종료 응답 시간을 확인 | F12 | 낮음 |
-| D | 후속: CBRD-28022 vacuum/OOS TC와 debug assert 확인 | 머지 뒤 develop 정기 실행에서 vacuum/OOS 관련 TC 결과와 `vacuum.c:1916`, `:1933` debug assert 발생 여부 확인 | F15 | 중간 |
-| E | 후속: CBRD-28187 debug 정기 테스트 수치와 재시작·복구·checkdb 결과 확인 | trace fetch 수를 담은 `*.answer_debug` TC(cbrd_25619 등)의 debug 정기 결과, restart/restoredb/checkdb 관련 정기 테스트 결과 확인 | F17 F18 | 중간 |
-| F | 후속: CBRD-28312 스크래치 상주 메모리와 스택 여유 확인 | 워커 스레드가 많은 설정에서 서버 RSS 추이(스레드당 16KB + 최대 64KB), FK cascade·트리거 중첩 경로에서 `oos_insert_record_in_fixed_page()` 의 16KB 스택 사용 여유 확인 | F20 F21 | 낮음 |
+| B | 후속: CBRD-28036 growth lock timedwait 경합 부하 확인 | 경합이 심한 OOS INSERT 부하에서 100ms 주기 timedwait의 처리량과 질의 취소, 서버 종료 응답 시간을 확인 | F12 | 낮음 |
+| C | 후속: CBRD-28022 vacuum/OOS TC와 debug assert 확인 | 머지 뒤 develop 정기 실행에서 vacuum/OOS 관련 TC 결과와 `vacuum.c:1916`, `:1933` debug assert 발생 여부 확인 | F15 | 중간 |
+| D | 후속: CBRD-28187 debug 정기 테스트 수치와 재시작·복구·checkdb 결과 확인 | trace fetch 수를 담은 `*.answer_debug` TC(cbrd_25619 등)의 debug 정기 결과, restart/restoredb/checkdb 관련 정기 테스트 결과 확인 | F17 F18 | 중간 |
+| E | 후속: CBRD-28312 스크래치 상주 메모리와 스택 여유 확인 | 워커 스레드가 많은 설정에서 서버 RSS 추이(스레드당 16KB + 최대 64KB), FK cascade·트리거 중첩 경로에서 `oos_insert_record_in_fixed_page()` 의 16KB 스택 사용 여유 확인 | F20 F21 | 낮음 |
 
 ## 4. 남은 결정 사항
 
@@ -129,5 +129,6 @@ cubrid-jira create --project CUBRIDMAN --type Task --priority Minor \
 
 ## 5. 범위 밖
 
-- H1(#8952 재승인), G1(#8369 helper 수정)은 미머지 PR의 머지 전 사항이라 이 초안 묶음에 넣지 않았습니다.
+- H1(#8952 재승인)은 미머지 PR의 머지 전 사항이라 이 초안 묶음에 넣지 않았습니다.
+- G1(#8369, CBRD-27884)은 후속 항목이 아닙니다. 12/14 10:43Z에 머지되었고 head `321b877b44` 가 이미 `es_make_lob_dir_name()` 을 씁니다(develop `heap_file.c:15743`).
 - CBRD-28017, CBRD-28187은 오늘 머지되어 아직 Develop 상태입니다. 새 gate로 cleanup할 때 이 마커 댓글을 함께 게시하면 됩니다.

@@ -22,7 +22,7 @@ QA 분석 결과의 분류와 필요한 것을 그대로 옮기고, 이슈별 �
 
 | 이슈 | QA 분류 | QA가 적은 필요한 것 | 계획·근거 | 상태 |
 |---|---|---|---|---|
-| CBRD-28254 | 1. 새 TC 작성 필요 | OOS 복합 인덱스 + 다른 가변 컬럼 DROP + 기존 행 DELETE/UPDATE | CTP SQL TC `sql/_36_guava/cbrd_28254`. TC PR [cubrid-testcases#4944](https://github.com/CUBRID/cubrid-testcases/pull/4944)(리뷰 요청), CI용 엔진 PR [cubrid#9126](https://github.com/CUBRID/cubrid/pull/9126). `/run sql`에서 이 TC 통과. `test_sql`의 다른 실패 2건은 다른 PR에서도 나는 실패로 이 TC와 무관 | TC PR |
+| CBRD-28254 | 1. 새 TC 작성 필요 | OOS 복합 인덱스 + 다른 가변 컬럼 DROP + 기존 행 DELETE/UPDATE | CTP SQL TC `sql/_36_guava/cbrd_28254`. TC PR [cubrid-testcases#4944](https://github.com/CUBRID/cubrid-testcases/pull/4944) 머지(2026-12-14, `b6dbd87844`). `/run sql`에서 이 TC 통과. `test_sql`의 다른 실패 2건은 다른 PR에서도 나는 실패로 이 TC와 무관. CI용 엔진 PR [cubrid#9126](https://github.com/CUBRID/cubrid/pull/9126)는 머지하지 않고 닫음 | 머지됨 |
 | CBRD-26815 | 5. TC PR 머지 대기 | 열린 TC PR 머지 | draft TC PR 4개(cubrid-testcases #2779, #2785, cubrid-testcases-private-ex #3329, #3335)는 TC 변경이 없는 자동 생성 PR이라 머지하지 않고 닫았다(엔진 PR cubrid#7193도 닫음). 결함은 이를 발견한 기존 shell TC `shell/_35_cherry/issue_21654_server_side_loaddb/bigPageSize`가 검증하고, develop에서 통과한다. 사유 [댓글](https://jira.cubrid.org/browse/CBRD-26815?focusedCommentId=4781022#comment-4781022) | 사유 남김 |
 | CBRD-27424 | 2. 기존 TC 보완 | `csql -S` + `insert_execution_mode=0` | `shell/_40_guava/cbrd_26659/cbrd_26659_utility`에 CSQL workspace 쓰기 판정 41–48 추가(CS·SA). TC PR [cubrid-testcases-private-ex#5704](https://github.com/CUBRID/cubrid-testcases-private-ex/pull/5704) 머지(2026-12-11, `85b418ba56`). `/run shell`에서 이 TC 통과. CI용 엔진 PR [cubrid#9139](https://github.com/CUBRID/cubrid/pull/9139)는 머지하지 않고 닫음 | 머지됨 |
 | CBRD-27933 | 3. 특수 환경 필요 | debug FI 700000 TC 가능 | FI 번호는 develop에서 800000이다. 이 FI는 다른 스레드가 heap header를 잡고 있을 때만 결함 경로에 들어가 shell TC로 안정적으로 재현할 수 없다. 결함 경로는 단위 테스트 4개가 검증한다. 사유 [댓글](https://jira.cubrid.org/browse/CBRD-27933?focusedCommentId=4780951#comment-4780951) | 사유 남김 |
@@ -32,7 +32,7 @@ QA 분석 결과의 분류와 필요한 것을 그대로 옮기고, 이슈별 �
 | CBRD-27860 | 3. 특수 환경 필요 | 타이밍 주입 필요 | 래치 순서를 고정할 FI가 없어 재현이 확률적이다. 결정적 단위 테스트로 검증했다. 사유 [댓글](https://jira.cubrid.org/browse/CBRD-27860?focusedCommentId=4780953#comment-4780953) | 사유 남김 |
 | CBRD-26954 | 6. TC 권장 | 공간 증가 측정 | INSERT만으로 결정적으로 드러나는 OOS 페이지 수 비교 shell TC `shell/_40_guava/cbrd_26954`. TC PR [cubrid-testcases-private-ex#5701](https://github.com/CUBRID/cubrid-testcases-private-ex/pull/5701) 머지(2026-12-11, `cbfc7be760`). `/run shell`에서 이 TC 통과. CI용 엔진 PR [cubrid#9136](https://github.com/CUBRID/cubrid/pull/9136)는 머지하지 않고 닫음 | 머지됨 |
 
-마지막 갱신: 2026-12-11. 머지됨 3건, TC PR 1건(CBRD-28254, 리뷰 대기), 사유 남김 5건.
+마지막 갱신: 2026-12-14. 머지됨 4건, 사유 남김 5건. 9건 모두 최종 상태다.
 
 ### 범위
 

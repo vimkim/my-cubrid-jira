@@ -1,0 +1,39 @@
+{
+  "id": "cbrd_26006_float_numeric",
+  "suite": "sql",
+  "bucket": "untriaged_repeated",
+  "triage_stage": "analyze",
+  "path": "sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/13_sum_avg.sql",
+  "related_paths": [
+    "sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/1_cast.sql",
+    "sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/4_mod.sql",
+    "sql/_36_guava/cbrd_26006_float_numeric/_09_pl_csql/cases/3_select_into_param_insert.sql"
+  ],
+  "verdict": "real_defect",
+  "origin_issue": "CBRD-26006",
+  "summary": "[TC][seems-broken] 13_sum_avg.sql, 1_cast.sql, 4_mod.sql, 3_select_into_param_insert.sql: CUBRID/cubrid-testcases#3208 머지 이후 DOUBLE·NUMERIC 출력이 답지와 달라 매번 실패한다",
+  "draft_file": "issues/seems-broken-2026-12-cbrd_26006_float_numeric.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "DOUBLE/NUMERIC rounding and string representation mismatch after cubrid-testcases#3208 merge (both test_sql and test_sql_by_cci)",
+  "relates_with": ["CBRD-26006"],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary '[TC][seems-broken] 13_sum_avg.sql, 1_cast.sql, 4_mod.sql, 3_select_into_param_insert.sql: CUBRID/cubrid-testcases#3208 머지 이후 DOUBLE·NUMERIC 출력이 답지와 달라 매번 실패한다' --description-file issues/seems-broken-2026-12-cbrd_26006_float_numeric.md --yes --output json",
+    "cubrid-jira link <NEW_KEY> --type Relates --to CBRD-26006 --yes",
+    "cubrid-tcr link sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/13_sum_avg.sql --suite sql --issue <NEW_KEY> --relation tracks",
+    "cubrid-tcr link sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/13_sum_avg.sql --suite sql --issue CBRD-26006 --relation origin",
+    "cubrid-tcr link sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/1_cast.sql --suite sql --issue <NEW_KEY> --relation tracks",
+    "cubrid-tcr link sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/1_cast.sql --suite sql --issue CBRD-26006 --relation origin",
+    "cubrid-tcr link sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/4_mod.sql --suite sql --issue <NEW_KEY> --relation tracks",
+    "cubrid-tcr link sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/4_mod.sql --suite sql --issue CBRD-26006 --relation origin",
+    "cubrid-tcr link sql/_36_guava/cbrd_26006_float_numeric/_09_pl_csql/cases/3_select_into_param_insert.sql --suite sql --issue <NEW_KEY> --relation tracks",
+    "cubrid-tcr link sql/_36_guava/cbrd_26006_float_numeric/_09_pl_csql/cases/3_select_into_param_insert.sql --suite sql --issue CBRD-26006 --relation origin"
+  ],
+  "evidence": [
+    "triage-2026-12-14/evidence/cbrd_26006_float_numeric/diagnose.json",
+    "triage-2026-12-14/evidence/cbrd_26006_float_numeric/run-49197581449-sql-09.diff",
+    "triage-2026-12-14/evidence/cbrd_26006_float_numeric/pr-3208-context.txt"
+  ],
+  "notes": "All 4 TCs were added by CUBRID/cubrid-testcases#3208 (merged 2026-12-14T01:10:56Z, 7d3d3fea23) and failed 3/3 runs (PR #9153, #9198, #9111; 0 PASS) in both test_sql and test_sql_by_cci."
+}

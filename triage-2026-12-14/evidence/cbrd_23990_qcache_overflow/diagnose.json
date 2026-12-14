@@ -1,0 +1,197 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "shell/_37_elderberry/cbrd_23990_qcache_overflow/cases/cbrd_23990_qcache_overflow.sh",
+  "commit": null,
+  "id": "shell:shell/_37_elderberry/cbrd_23990_qcache_overflow/cases/cbrd_23990_qcache_overflow.sh",
+  "repository": "CUBRID/cubrid-testcases-private-ex",
+  "suite": "shell",
+  "path": "shell/_37_elderberry/cbrd_23990_qcache_overflow/cases/cbrd_23990_qcache_overflow.sh",
+  "short_name": "cbrd_23990_qcache_overflow",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_37_elderberry/cbrd_23990_qcache_overflow/cases/cbrd_23990_qcache_overflow.sh",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases-private-ex",
+    "path": "shell/_37_elderberry/cbrd_23990_qcache_overflow/cases/cbrd_23990_qcache_overflow.sh",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_37_elderberry/cbrd_23990_qcache_overflow/cases/cbrd_23990_qcache_overflow.sh",
+    "source": "github_graphql",
+    "commit_sha": "9ef0faf06c9ec57c3277c4f05068ccbd5b7333f6",
+    "commit_short_sha": "9ef0faf06c",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/commit/9ef0faf06c9ec57c3277c4f05068ccbd5b7333f6",
+    "commit_title": "[CBRD-24308] Revised test case for CBRD-24308 (11.2)",
+    "date": "2022-05-03T09:53:54Z",
+    "author_login": "swi0110",
+    "author_name": "Song won-ryong",
+    "author_url": "https://github.com/swi0110",
+    "via_bot": null,
+    "pr": {
+      "number": 1550,
+      "title": "[CBRD-24308] Revised test case for CBRD-24308 (11.2)",
+      "url": "https://github.com/CUBRID/cubrid-testcases-private-ex/pull/1550",
+      "state": "merged",
+      "merged_at": "2022-05-03T09:53:55Z",
+      "head_ref": "revised_CBRD-24308_11.2"
+    },
+    "engine_pr": null
+  },
+  "classification": "flaky",
+  "recommended_action": "RERUN",
+  "is_flaky": true,
+  "flaky_type": "strict",
+  "pr_unrelated": true,
+  "force_merge_eligible": true,
+  "force_merge_reason": "flaky",
+  "other_pr_runs": [
+    "https://github.com/CUBRID/cubrid/actions/runs/49089175841",
+    "https://github.com/CUBRID/cubrid/actions/runs/48531277750",
+    "https://github.com/CUBRID/cubrid/actions/runs/48021810905"
+  ],
+  "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Strict Flaky TC입니다 (최근 14일 혼재 1건, 실패 7회 / 통과 1646회, 실패율 0.4%, 6개 PR).",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": [],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 7,
+    "passes": 1646,
+    "fail_rate": 0.0042,
+    "recent_fails": 1,
+    "recent_passes": 217,
+    "recent_fail_rate": 0.0046,
+    "runs": 7,
+    "pr_count": 6,
+    "prs": [
+      {
+        "number": 9135,
+        "author": "youngjinj",
+        "head_ref": "CBRD-28612",
+        "url": "https://github.com/CUBRID/cubrid/pull/9135"
+      },
+      {
+        "number": 9061,
+        "author": "ctshim",
+        "head_ref": "CBRD-25824_issue-include-rownum-SP-PL-function",
+        "url": "https://github.com/CUBRID/cubrid/pull/9061"
+      },
+      {
+        "number": 9044,
+        "author": "HyunukLee",
+        "head_ref": "CBRD-28435",
+        "url": "https://github.com/CUBRID/cubrid/pull/9044"
+      },
+      {
+        "number": 8858,
+        "author": "HyunukLee",
+        "head_ref": "CBRD-28448",
+        "url": "https://github.com/CUBRID/cubrid/pull/8858"
+      },
+      {
+        "number": 8855,
+        "author": "HyunukLee",
+        "head_ref": "CBRD-28449",
+        "url": "https://github.com/CUBRID/cubrid/pull/8855"
+      },
+      {
+        "number": 8404,
+        "author": "Hamkua",
+        "head_ref": "CBRD-27929",
+        "url": "https://github.com/CUBRID/cubrid/pull/8404"
+      }
+    ],
+    "flaky_groups": 1,
+    "pass_runs_on_fail_sha": 1,
+    "first_seen": "2026-12-01T06:35:36Z",
+    "last_seen": "2026-12-13T09:33:52Z",
+    "sample_runs": [
+      {
+        "run_id": 49089175841,
+        "suite": "shell",
+        "shard": "09",
+        "completed_at": "2026-12-13T09:33:52Z",
+        "engine_sha": "47bae9e4c9",
+        "pr_number": 9061,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49089175841"
+      },
+      {
+        "run_id": 48531277750,
+        "suite": "shell",
+        "shard": "34",
+        "completed_at": "2026-12-10T18:29:08Z",
+        "engine_sha": "69c543e69f",
+        "pr_number": 9135,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/48531277750"
+      },
+      {
+        "run_id": 48021810905,
+        "suite": "shell",
+        "shard": "16",
+        "completed_at": "2026-12-08T16:02:33Z",
+        "engine_sha": "63c882ad6e",
+        "pr_number": 9044,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/48021810905"
+      },
+      {
+        "run_id": 47853791006,
+        "suite": "shell",
+        "shard": "22",
+        "completed_at": "2026-12-07T19:43:31Z",
+        "engine_sha": "bd3fa261c6",
+        "pr_number": null,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47853791006"
+      },
+      {
+        "run_id": 47735179755,
+        "suite": "shell",
+        "shard": "09",
+        "completed_at": "2026-12-07T04:20:26Z",
+        "engine_sha": "1508a43ba2",
+        "pr_number": 8855,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/47735179755"
+      },
+      {
+        "run_id": 46608757003,
+        "suite": "shell",
+        "shard": "29",
+        "completed_at": "2026-12-01T13:15:30Z",
+        "engine_sha": "002fa405d9",
+        "pr_number": 8404,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/46608757003"
+      }
+    ],
+    "direct_shas": []
+  },
+  "meta": {
+    "generated_at": "2026-12-14T03:57:19Z",
+    "duration_ms": 79231,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-14T02:58:52Z",
+    "tcc_mtime": "2026-12-14T03:02:30Z",
+    "tcr_mtime": "2026-12-13T22:49:00Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-13T22:46:42Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 82,
+    "tc_history_total": 850,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 850
+  }
+}

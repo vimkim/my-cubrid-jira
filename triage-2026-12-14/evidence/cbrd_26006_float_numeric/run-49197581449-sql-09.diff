@@ -1,0 +1,220 @@
+=== PR #9111 (run 49197581449, sql shard 09, debug) ===
+--- sql/_36_guava/cbrd_26006_float_numeric/_09_pl_csql/cases/3_select_into_param_insert.sql ---
+** Testcase : sql/_36_guava/cbrd_26006_float_numeric/_09_pl_csql/cases/3_select_into_param_insert.sql - https://github.com/CUBRID/cubrid-testcases/blob/1819e27b9e87095ae2beaa4dcb9fba68ab16db1f/sql/_36_guava/cbrd_26006_float_numeric/_09_pl_csql/cases/3_select_into_param_insert.sql
+** Expected : sql/_36_guava/cbrd_26006_float_numeric/_09_pl_csql/answers/3_select_into_param_insert.answer - https://github.com/CUBRID/cubrid-testcases/blob/1819e27b9e87095ae2beaa4dcb9fba68ab16db1f/sql/_36_guava/cbrd_26006_float_numeric/_09_pl_csql/answers/3_select_into_param_insert.answer
+
+[Query]
+CALL plpc_print_param_1(CAST(123456789.9999999999999999 AS DOUBLE));
+
+[Diff]
+--- answer
++++ actual
+@@ -2,4 +2,4 @@
+ null     
+ 
+ 
+-123456789.9999999
++123456790
+
+--- statement boundary ---
+[Query]
+SELECT CAST(123456789.9999999999999999 AS DOUBLE) AS server_double;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,4 +1,4 @@
+ server_double    
+-1.2345678999999999E8     
++1.2345679E8     
+ 
+ 
+
+--- statement boundary ---
+[Query]
+SELECT CAST(CAST(123456789.9999999999999999 AS DOUBLE) AS NUMERIC) AS server_to_numeric;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,4 +1,4 @@
+ server_to_numeric    
+-123456789.9999999     
++123456790     
+ 
+ 
+
+--- statement boundary ---
+[Query]
+CALL plpc_inout_show_1(CAST(0.0000000000000000000000001 AS DOUBLE));
+
+[Diff]
+--- answer
++++ actual
+@@ -2,5 +2,5 @@
+ null     
+ 
+ 
+-out : 0.00000000000000000000000009999999999999999
++out : 0.00000000000000000000000010
+ in  : 0.0000000000000000000000001
+
+--- statement boundary ---
+[Query]
+SELECT CAST(0.0000000000000000000000001 AS DOUBLE) AS server_double_small;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,4 +1,4 @@
+ server_double_small    
+-9.999999999999999E-26     
++1.0E-25     
+ 
+ 
+
+--- statement boundary ---
+[Query]
+SELECT CAST(CAST(0.0000000000000000000000001 AS DOUBLE) AS NUMERIC) AS server_double_to_numeric_small;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,4 +1,4 @@
+ server_double_to_numeric_small    
+-0.00000000000000000000000009999999999999999     
++0.0000000000000000000000001     
+ 
+ 
+
+--- statement boundary ---
+[Query]
+SELECT plfn_echo_1(CAST(0.0000000000000000000000001 AS DOUBLE)) AS v,
+typeof(plfn_echo_1(CAST(0.0000000000000000000000001 AS DOUBLE))) AS t;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,8 +1,8 @@
+ v    t    
+-0.00000000000000000000000009999999999999999     numeric     
++0.00000000000000000000000010     numeric     
+ 
+ 
+-out : 0.00000000000000000000000009999999999999999
++out : 0.00000000000000000000000010
+ in  : 0.0000000000000000000000001
+-out : 0.00000000000000000000000009999999999999999
++out : 0.00000000000000000000000010
+ in  : 0.0000000000000000000000001
+
+--- statement boundary ---
+[Query]
+CALL plfn_select_into_int_1(CAST(0.0000000000000000000000001 AS DOUBLE));
+
+[Diff]
+--- answer
++++ actual
+@@ -2,6 +2,6 @@
+ 0.0000000000000000000000001     
+ 
+ 
+-out : 0.00000000000000000000000009999999999999999
++out : 0.00000000000000000000000010
+ in_n : 0.0000000000000000000000001
+ in_i : 0
+
+--- statement boundary ---
+[Query]
+SELECT col1, typeof(col1) FROM t_pl_io ORDER BY col1 IS NULL, col1;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,6 +1,6 @@
+ col1    typeof(col1)    
+-0.00000000000000000000000009999999999999999     numeric     
+ 0.0000000000000000000000001     numeric     
++0.00000000000000000000000010     numeric     
+ 99999999999999999999999999999999999999     numeric     
+ null     *NULL*
+--- sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/13_sum_avg.sql ---
+** Testcase : sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/13_sum_avg.sql - https://github.com/CUBRID/cubrid-testcases/blob/1819e27b9e87095ae2beaa4dcb9fba68ab16db1f/sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/13_sum_avg.sql
+** Expected : sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/answers/13_sum_avg.answer - https://github.com/CUBRID/cubrid-testcases/blob/1819e27b9e87095ae2beaa4dcb9fba68ab16db1f/sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/answers/13_sum_avg.answer
+
+[Query]
+SELECT SUM(v) AS s, COUNT(v) AS c, AVG(v) AS a FROM agg_fn;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ s    c    a    
+-6.140000000000000000000000000000000000000     5     1.2280000000000002     
++6.140000000000000000000000000000000000000     5     1.228
+--- sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/1_cast.sql ---
+** Testcase : sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/1_cast.sql - https://github.com/CUBRID/cubrid-testcases/blob/1819e27b9e87095ae2beaa4dcb9fba68ab16db1f/sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/1_cast.sql
+** Expected : sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/answers/1_cast.answer - https://github.com/CUBRID/cubrid-testcases/blob/1819e27b9e87095ae2beaa4dcb9fba68ab16db1f/sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/answers/1_cast.answer
+
+[Query]
+SELECT CAST(CAST(0.0000000000000000000000001 AS DOUBLE) AS NUMERIC);
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ cast( cast(0.0000000000000000000000001 as double) as numeric)    
+-0.00000000000000000000000009999999999999999     
++0.0000000000000000000000001     
+ 
+
+--- statement boundary ---
+[Query]
+SELECT CAST(CAST(0.9999999999999999 AS DOUBLE) AS NUMERIC); -- may become 1 due to DOUBLE rounding
+SELECT CAST(CAST(0.090000000000000000000000000000000000000009 AS DOUBLE) AS NUMERIC);
+
+[Diff]
+--- answer
++++ actual
+@@ -1,5 +1,5 @@
+ cast( cast(0.9999999999999999 as double) as numeric)    
+-1     
++0.9999999999999999     
+ 
+ cast( cast(0.090000000000000000000000000000000000000009 as double) as numeric)    
+ 0.09
+--- sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/4_mod.sql ---
+** Testcase : sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/4_mod.sql - https://github.com/CUBRID/cubrid-testcases/blob/1819e27b9e87095ae2beaa4dcb9fba68ab16db1f/sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/4_mod.sql
+** Expected : sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/answers/4_mod.answer - https://github.com/CUBRID/cubrid-testcases/blob/1819e27b9e87095ae2beaa4dcb9fba68ab16db1f/sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/answers/4_mod.answer
+
+[Query]
+SELECT MOD(
+99999999999999999999999999999999999999990000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+1e-252
+);
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ mod(99999999999999999999999999999999999999990000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1e-252)    
+-3.9870133455586E-253     
++2.4214903114490293E-253     
+ 
+
+--- statement boundary ---
+[Query]
+SELECT MOD(
+-99999999999999999999999999999999999999990000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+1e-252
+);
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ mod(-99999999999999999999999999999999999999990000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1e-252)    
+--3.9870133455586E-253     
++-2.4214903114490293E-253
+=== PR #9111 (run 49197581449, sql_by_cci shard 09, release) ===
+Error fetching http://192.168.1.48:30080/runs/49197581449/sql_by_cci/shard/09/test-results/linux_sql_by_cci_64bit_optrelease.xml: HTTP Error 404: Not Found

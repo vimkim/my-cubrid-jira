@@ -69,3 +69,30 @@
 
   - CBRD-28592에 `cbrd_26896_d.sh`도 같은 포트 대역 충돌로 실패했다는 댓글을 남길지 정한다(다른 이슈 댓글은 무인 승인 범위 밖). 근거: run 48726150583 (PR #9100, shell/34).
   - CBRD-28782 담당자에게 `cbrd_27287.sh`가 develop 전체 실행에서도 약 14% 실패한다는 사실을 알릴지 정한다.
+
+
+---
+
+# 2026-12-14 오후 재스윕 결과 (`triage-snapshot-afternoon.json`)
+
+- 실행: `2026-12-14 12:56 KST` 기준 (`cubrid-tc-health triage --no-fallback --json`, tcc 최신 `2026-12-14T02:58:52Z`)
+- 대상 EPIC: **CBRD-28582** `[관리용] [EPIC] 2026년 12월 develop CI TC health 추적 (flaky·seems-broken)`
+- 대기열 174건(`needs_analysis` 149 + `noted_unlinked` 25):
+  - `flaky/sql` 143건: 07:49 KST 스윕과 완전히 동일한 CTP 답지 통합 cluster 143건이 PR #9112 (`run 49189045078`, `tc_branch=tc/pr-9112`, `tc_sha=a5760d8978a6`, `bfe6a0dcd` 미포함)에서 재실패해 다시 대기열에 올랐다.
+  - `untriaged_repeated/sql` 4건(`cbrd_26006_float_numeric`): `CUBRID/cubrid-testcases#3208`(`7d3d3fea23`, `2026-12-14T01:10:56Z` 머지) 이후 PR #9153, #9198, #9111 3건 모두에서 `test_sql` 및 `test_sql_by_cci`가 동일한 DOUBLE·NUMERIC 출력 차이로 3/3 실패. 1건의 `[TC][seems-broken]` Sub-task로 묶어 등록.
+  - `flaky/shell` 2건: `cbrd_23990_qcache_overflow.sh` (14일 7 FAIL / 1,646 PASS, 6 PR), `bug_bts_14288.sh` (14일 7 FAIL / 1,650 PASS, 5 PR + develop 2회, 2026-12-10 이후 집중 발생). 각각 `[TC][flaky]` Sub-task 등록.
+  - `noted_unlinked` 25건 중 24건은 유효한 사유(`collateral`/`other-branch`) 유지. `shell/_06_issues/_12_2h/bug_bts_6428/cases/bug_bts_6428.sh` 1건만 `--reason`이 비어 있어 `--reason no-issue` 노트 보완.
+
+## 자동 승인됨 (오후 Step 5~8 실행 예정)
+
+- 신규 JIRA Sub-task 3건 (4대 검증 전부 통과, `QA Scenario = Not Required`):
+  - `issues/seems-broken-2026-12-cbrd_26006_float_numeric.md` (연계 `Relates` -> `CBRD-26006`)
+  - `issues/flaky-2026-12-cbrd_23990_qcache_overflow.md`
+  - `issues/flaky-2026-12-bug_bts_14288.md`
+- `CBRD-28582` 본문 갱신 (Sub-task 35건 -> 38건, 추적 제외 174건 -> 175건)
+- `cubrid-tcr` 쓰기: `cbrd_26006_float_numeric` 4개 `tracks` + `origin CBRD-26006` (8건), `cbrd_23990_qcache_overflow` `tracks` (1건), `bug_bts_14288` `tracks` (1건), `ctp_answer_cluster` 143건 `--reason collateral` 노트 (143건), `bug_bts_6428` `--reason no-issue` 노트 (1건)
+- `cubrid-tc-health refresh --wait` 및 `cubrid-tc-health comment-update --issue CBRD-28582 --yes --json`
+
+## 보류
+
+- JIRA 초안 보류: 없음

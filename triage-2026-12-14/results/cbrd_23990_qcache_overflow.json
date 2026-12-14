@@ -1,0 +1,26 @@
+{
+  "id": "cbrd_23990_qcache_overflow",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_37_elderberry/cbrd_23990_qcache_overflow/cases/cbrd_23990_qcache_overflow.sh",
+  "verdict": "draft_subtask",
+  "origin_issue": "CBRD-23990",
+  "summary": "[TC][flaky] cbrd_23990_qcache_overflow.sh: 동시 질의 후 ;info qcache와 cubrid plandump의 캐시 목록이 달라 간헐적으로 NOK가 된다",
+  "draft_file": "issues/flaky-2026-12-cbrd_23990_qcache_overflow.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "diff qcache_result.log plandump_result.log failed",
+  "relates_with": [],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary '[TC][flaky] cbrd_23990_qcache_overflow.sh: 동시 질의 후 ;info qcache와 cubrid plandump의 캐시 목록이 달라 간헐적으로 NOK가 된다' --description-file issues/flaky-2026-12-cbrd_23990_qcache_overflow.md --yes --output json",
+    "cubrid-tcr link shell/_37_elderberry/cbrd_23990_qcache_overflow/cases/cbrd_23990_qcache_overflow.sh --suite shell --issue <NEW_KEY> --relation tracks"
+  ],
+  "evidence": [
+    "triage-2026-12-14/evidence/cbrd_23990_qcache_overflow/diagnose.json",
+    "triage-2026-12-14/evidence/cbrd_23990_qcache_overflow/tcc-history.txt",
+    "triage-2026-12-14/evidence/cbrd_23990_qcache_overflow/failure-logs.txt"
+  ],
+  "notes": "Strict flaky (14d: 7 FAIL / 1646 PASS, 6 PRs, 1 mixed group). qcache_result.log and plandump_result.log differ after 4 concurrent execute_sql.sh workers under max_query_cache_entries=3 / max_plan_cache_entries=3."
+}

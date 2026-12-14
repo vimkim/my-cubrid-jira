@@ -1,0 +1,260 @@
+=== run 49089175841 shard 09 ===
+EnvIdentify: EnvId=local[parallel-09]
+Hostname: cubrid-arc-586zc-runner-rhzcc-workflow
+cbrd_23990_qcache_overflow-1 : NOK
+diff qcache_result.log plandump_result.log failed
+ select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a], [dba. |	 select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a], [dba.
+ select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a] where  |	 select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a], [dba.
+ select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a] where  |	 select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a] where 
+18:33:21----/home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23990_qcache_overflow/cases--- time=16
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Sun Dec 13 18:33:05 KST 2026)'
+[INFO] TEST START (Sun Dec 13 18:33:05 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23990_qcache_overflow/cases
++ cd /home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23990_qcache_overflow/cases
++ case_no=1
++ full_name=cbrd_23990_qcache_overflow.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1797154385
+++ echo 1797154385
++ begin_time=1797154385
+++ date +%Y-%m-%d
++ date_str=2026-12-13
+++ date +%H:%M:%S
++ time_str=18:33:05
++ echo 18:33:05----/home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23990_qcache_overflow/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23990_qcache_overflow/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_
+=== run 48531277750 shard 34 ===
+EnvIdentify: EnvId=local[parallel-34]
+Hostname: cubrid-arc-586zc-runner-p9bfb-workflow
+cbrd_23990_qcache_overflow-1 : NOK
+diff qcache_result.log plandump_result.log failed
+ select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a], [dba. |	 select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a], [dba.
+ select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a] where  |	 select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a], [dba.
+ select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a] where  |	 select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a] where 
+03:28:50----/home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23990_qcache_overflow/cases--- time=16
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Fri Dec 11 03:28:34 KST 2026)'
+[INFO] TEST START (Fri Dec 11 03:28:34 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23990_qcache_overflow/cases
++ cd /home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23990_qcache_overflow/cases
++ case_no=1
++ full_name=cbrd_23990_qcache_overflow.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1796927314
+++ echo 1796927314
++ begin_time=1796927314
+++ date +%Y-%m-%d
++ date_str=2026-12-11
+++ date +%H:%M:%S
++ time_str=03:28:34
++ echo 03:28:34----/home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23990_qcache_overflow/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23990_qcache_overflow/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/broker /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /
+=== run 47735179755 shard 09 ===
+EnvIdentify: EnvId=local[parallel-09]
+Hostname: cubrid-arc-586zc-runner-rp9nc-workflow
+cbrd_23990_qcache_overflow-1 : NOK
+diff qcache_result.log plandump_result.log failed
+ select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a], [dba. |	 select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a], [dba.
+ select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a] where  |	 select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a], [dba.
+ select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a] where  |	 select /*+ QUERY_CACHE */ count(*) from [dba.tmp] [a] where 
+13:17:43----/home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23990_qcache_overflow/cases--- time=15
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Mon Dec  7 13:17:28 KST 2026)'
+[INFO] TEST START (Mon Dec  7 13:17:28 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23990_qcache_overflow/cases
++ cd /home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23990_qcache_overflow/cases
++ case_no=1
++ full_name=cbrd_23990_qcache_overflow.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1796617048
+++ echo 1796617048
++ begin_time=1796617048
+++ date +%Y-%m-%d
++ date_str=2026-12-07
+++ date +%H:%M:%S
++ time_str=13:17:28
++ echo 13:17:28----/home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23990_qcache_overflow/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23990_qcache_overflow/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</por

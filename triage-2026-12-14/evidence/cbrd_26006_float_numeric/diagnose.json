@@ -1,0 +1,613 @@
+[
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/13_sum_avg.sql",
+  "commit": null,
+  "id": "sql:sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/13_sum_avg.sql",
+  "repository": "CUBRID/cubrid-testcases",
+  "suite": "sql",
+  "path": "sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/13_sum_avg.sql",
+  "short_name": "13_sum_avg",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/13_sum_avg.sql",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases",
+    "path": "sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/13_sum_avg.sql",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/13_sum_avg.sql",
+    "source": "github_graphql",
+    "commit_sha": "7d3d3fea23461748352f7392427806afe7be2ce5",
+    "commit_short_sha": "7d3d3fea23",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases/commit/7d3d3fea23461748352f7392427806afe7be2ce5",
+    "commit_title": "[CBRD-26006] Float NUMERIC TC (2/2): built-in functions & integration…",
+    "date": "2026-12-14T01:10:56Z",
+    "author_login": "zionyun",
+    "author_name": "zionyun",
+    "author_url": "https://github.com/zionyun",
+    "via_bot": null,
+    "pr": {
+      "number": 3208,
+      "title": "[CBRD-26006] Float NUMERIC TC (2/2): built-in functions & integration (_07-_11)",
+      "url": "https://github.com/CUBRID/cubrid-testcases/pull/3208",
+      "state": "merged",
+      "merged_at": "2026-12-14T01:10:56Z",
+      "head_ref": "cbrd-26006-tc-part2"
+    },
+    "engine_pr": null
+  },
+  "classification": "untriaged_repeated",
+  "recommended_action": "TRIAGE_AND_REGISTER",
+  "is_flaky": false,
+  "flaky_type": null,
+  "pr_unrelated": true,
+  "force_merge_eligible": true,
+  "force_merge_reason": "다른 PR에서도 같은 실패",
+  "other_pr_runs": [
+    "https://github.com/CUBRID/cubrid/actions/runs/49197581449",
+    "https://github.com/CUBRID/cubrid/actions/runs/49197680392",
+    "https://github.com/CUBRID/cubrid/actions/runs/49195923686"
+  ],
+  "summary": "TCR 미등록 상시·고빈도 실패입니다. 최근 14일간 서로 다른 3개 PR에서 3회 실패 / 0회 통과(실패율 100.0%)로 공용 장애 가능성이 높아 원인 확인과 TCR 등록을 검토해야 합니다.",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": [],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "INVESTIGATE",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 3,
+    "passes": 0,
+    "fail_rate": 1.0,
+    "recent_fails": 3,
+    "recent_passes": 0,
+    "recent_fail_rate": 1.0,
+    "runs": 3,
+    "pr_count": 3,
+    "prs": [
+      {
+        "number": 9198,
+        "author": "jongmin-won",
+        "head_ref": "CBRD-28480",
+        "url": "https://github.com/CUBRID/cubrid/pull/9198"
+      },
+      {
+        "number": 9153,
+        "author": "kwangsoochae",
+        "head_ref": "CBRD-28720_dblink-sink-url-dblink-source-not-refused",
+        "url": "https://github.com/CUBRID/cubrid/pull/9153"
+      },
+      {
+        "number": 9111,
+        "author": "beyondykk9",
+        "head_ref": "CBRD-28267",
+        "url": "https://github.com/CUBRID/cubrid/pull/9111"
+      }
+    ],
+    "flaky_groups": 0,
+    "pass_runs_on_fail_sha": 0,
+    "first_seen": "2026-12-14T02:38:30Z",
+    "last_seen": "2026-12-14T02:58:39Z",
+    "sample_runs": [
+      {
+        "run_id": 49197581449,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-14T02:58:39Z",
+        "engine_sha": "ce9a9fc0b6",
+        "pr_number": 9111,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49197581449"
+      },
+      {
+        "run_id": 49197680392,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-14T02:51:28Z",
+        "engine_sha": "bcbf4f2530",
+        "pr_number": 9198,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49197680392"
+      },
+      {
+        "run_id": 49195923686,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-14T02:38:30Z",
+        "engine_sha": "87f9c0dd56",
+        "pr_number": 9153,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49195923686"
+      }
+    ],
+    "direct_shas": []
+  },
+  "meta": {
+    "generated_at": "2026-12-14T03:57:19Z",
+    "duration_ms": 79231,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-14T02:58:52Z",
+    "tcc_mtime": "2026-12-14T03:02:30Z",
+    "tcr_mtime": "2026-12-13T22:49:00Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-13T22:46:42Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 82,
+    "tc_history_total": 850,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 850
+  }
+}
+,
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/1_cast.sql",
+  "commit": null,
+  "id": "sql:sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/1_cast.sql",
+  "repository": "CUBRID/cubrid-testcases",
+  "suite": "sql",
+  "path": "sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/1_cast.sql",
+  "short_name": "1_cast",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/1_cast.sql",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases",
+    "path": "sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/1_cast.sql",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/1_cast.sql",
+    "source": "github_graphql",
+    "commit_sha": "7d3d3fea23461748352f7392427806afe7be2ce5",
+    "commit_short_sha": "7d3d3fea23",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases/commit/7d3d3fea23461748352f7392427806afe7be2ce5",
+    "commit_title": "[CBRD-26006] Float NUMERIC TC (2/2): built-in functions & integration…",
+    "date": "2026-12-14T01:10:56Z",
+    "author_login": "zionyun",
+    "author_name": "zionyun",
+    "author_url": "https://github.com/zionyun",
+    "via_bot": null,
+    "pr": {
+      "number": 3208,
+      "title": "[CBRD-26006] Float NUMERIC TC (2/2): built-in functions & integration (_07-_11)",
+      "url": "https://github.com/CUBRID/cubrid-testcases/pull/3208",
+      "state": "merged",
+      "merged_at": "2026-12-14T01:10:56Z",
+      "head_ref": "cbrd-26006-tc-part2"
+    },
+    "engine_pr": null
+  },
+  "classification": "untriaged_repeated",
+  "recommended_action": "TRIAGE_AND_REGISTER",
+  "is_flaky": false,
+  "flaky_type": null,
+  "pr_unrelated": true,
+  "force_merge_eligible": true,
+  "force_merge_reason": "다른 PR에서도 같은 실패",
+  "other_pr_runs": [
+    "https://github.com/CUBRID/cubrid/actions/runs/49197581449",
+    "https://github.com/CUBRID/cubrid/actions/runs/49197680392",
+    "https://github.com/CUBRID/cubrid/actions/runs/49195923686"
+  ],
+  "summary": "TCR 미등록 상시·고빈도 실패입니다. 최근 14일간 서로 다른 3개 PR에서 3회 실패 / 0회 통과(실패율 100.0%)로 공용 장애 가능성이 높아 원인 확인과 TCR 등록을 검토해야 합니다.",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": [],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "INVESTIGATE",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 3,
+    "passes": 0,
+    "fail_rate": 1.0,
+    "recent_fails": 3,
+    "recent_passes": 0,
+    "recent_fail_rate": 1.0,
+    "runs": 3,
+    "pr_count": 3,
+    "prs": [
+      {
+        "number": 9198,
+        "author": "jongmin-won",
+        "head_ref": "CBRD-28480",
+        "url": "https://github.com/CUBRID/cubrid/pull/9198"
+      },
+      {
+        "number": 9153,
+        "author": "kwangsoochae",
+        "head_ref": "CBRD-28720_dblink-sink-url-dblink-source-not-refused",
+        "url": "https://github.com/CUBRID/cubrid/pull/9153"
+      },
+      {
+        "number": 9111,
+        "author": "beyondykk9",
+        "head_ref": "CBRD-28267",
+        "url": "https://github.com/CUBRID/cubrid/pull/9111"
+      }
+    ],
+    "flaky_groups": 0,
+    "pass_runs_on_fail_sha": 0,
+    "first_seen": "2026-12-14T02:38:30Z",
+    "last_seen": "2026-12-14T02:58:39Z",
+    "sample_runs": [
+      {
+        "run_id": 49197581449,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-14T02:58:39Z",
+        "engine_sha": "ce9a9fc0b6",
+        "pr_number": 9111,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49197581449"
+      },
+      {
+        "run_id": 49197680392,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-14T02:51:28Z",
+        "engine_sha": "bcbf4f2530",
+        "pr_number": 9198,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49197680392"
+      },
+      {
+        "run_id": 49195923686,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-14T02:38:30Z",
+        "engine_sha": "87f9c0dd56",
+        "pr_number": 9153,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49195923686"
+      }
+    ],
+    "direct_shas": []
+  },
+  "meta": {
+    "generated_at": "2026-12-14T03:57:19Z",
+    "duration_ms": 79231,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-14T02:58:52Z",
+    "tcc_mtime": "2026-12-14T03:02:30Z",
+    "tcr_mtime": "2026-12-13T22:49:00Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-13T22:46:42Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 82,
+    "tc_history_total": 850,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 850
+  }
+}
+,
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/4_mod.sql",
+  "commit": null,
+  "id": "sql:sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/4_mod.sql",
+  "repository": "CUBRID/cubrid-testcases",
+  "suite": "sql",
+  "path": "sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/4_mod.sql",
+  "short_name": "4_mod",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/4_mod.sql",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases",
+    "path": "sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/4_mod.sql",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_26006_float_numeric/_07_built_in_functions/cases/4_mod.sql",
+    "source": "github_graphql",
+    "commit_sha": "7d3d3fea23461748352f7392427806afe7be2ce5",
+    "commit_short_sha": "7d3d3fea23",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases/commit/7d3d3fea23461748352f7392427806afe7be2ce5",
+    "commit_title": "[CBRD-26006] Float NUMERIC TC (2/2): built-in functions & integration…",
+    "date": "2026-12-14T01:10:56Z",
+    "author_login": "zionyun",
+    "author_name": "zionyun",
+    "author_url": "https://github.com/zionyun",
+    "via_bot": null,
+    "pr": {
+      "number": 3208,
+      "title": "[CBRD-26006] Float NUMERIC TC (2/2): built-in functions & integration (_07-_11)",
+      "url": "https://github.com/CUBRID/cubrid-testcases/pull/3208",
+      "state": "merged",
+      "merged_at": "2026-12-14T01:10:56Z",
+      "head_ref": "cbrd-26006-tc-part2"
+    },
+    "engine_pr": null
+  },
+  "classification": "untriaged_repeated",
+  "recommended_action": "TRIAGE_AND_REGISTER",
+  "is_flaky": false,
+  "flaky_type": null,
+  "pr_unrelated": true,
+  "force_merge_eligible": true,
+  "force_merge_reason": "다른 PR에서도 같은 실패",
+  "other_pr_runs": [
+    "https://github.com/CUBRID/cubrid/actions/runs/49197581449",
+    "https://github.com/CUBRID/cubrid/actions/runs/49197680392",
+    "https://github.com/CUBRID/cubrid/actions/runs/49195923686"
+  ],
+  "summary": "TCR 미등록 상시·고빈도 실패입니다. 최근 14일간 서로 다른 3개 PR에서 3회 실패 / 0회 통과(실패율 100.0%)로 공용 장애 가능성이 높아 원인 확인과 TCR 등록을 검토해야 합니다.",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": [],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "INVESTIGATE",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 3,
+    "passes": 0,
+    "fail_rate": 1.0,
+    "recent_fails": 3,
+    "recent_passes": 0,
+    "recent_fail_rate": 1.0,
+    "runs": 3,
+    "pr_count": 3,
+    "prs": [
+      {
+        "number": 9198,
+        "author": "jongmin-won",
+        "head_ref": "CBRD-28480",
+        "url": "https://github.com/CUBRID/cubrid/pull/9198"
+      },
+      {
+        "number": 9153,
+        "author": "kwangsoochae",
+        "head_ref": "CBRD-28720_dblink-sink-url-dblink-source-not-refused",
+        "url": "https://github.com/CUBRID/cubrid/pull/9153"
+      },
+      {
+        "number": 9111,
+        "author": "beyondykk9",
+        "head_ref": "CBRD-28267",
+        "url": "https://github.com/CUBRID/cubrid/pull/9111"
+      }
+    ],
+    "flaky_groups": 0,
+    "pass_runs_on_fail_sha": 0,
+    "first_seen": "2026-12-14T02:38:30Z",
+    "last_seen": "2026-12-14T02:58:39Z",
+    "sample_runs": [
+      {
+        "run_id": 49197581449,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-14T02:58:39Z",
+        "engine_sha": "ce9a9fc0b6",
+        "pr_number": 9111,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49197581449"
+      },
+      {
+        "run_id": 49197680392,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-14T02:51:28Z",
+        "engine_sha": "bcbf4f2530",
+        "pr_number": 9198,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49197680392"
+      },
+      {
+        "run_id": 49195923686,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-14T02:38:30Z",
+        "engine_sha": "87f9c0dd56",
+        "pr_number": 9153,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49195923686"
+      }
+    ],
+    "direct_shas": []
+  },
+  "meta": {
+    "generated_at": "2026-12-14T03:57:19Z",
+    "duration_ms": 79231,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-14T02:58:52Z",
+    "tcc_mtime": "2026-12-14T03:02:30Z",
+    "tcr_mtime": "2026-12-13T22:49:00Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-13T22:46:42Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 82,
+    "tc_history_total": 850,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 850
+  }
+}
+,
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "sql/_36_guava/cbrd_26006_float_numeric/_09_pl_csql/cases/3_select_into_param_insert.sql",
+  "commit": null,
+  "id": "sql:sql/_36_guava/cbrd_26006_float_numeric/_09_pl_csql/cases/3_select_into_param_insert.sql",
+  "repository": "CUBRID/cubrid-testcases",
+  "suite": "sql",
+  "path": "sql/_36_guava/cbrd_26006_float_numeric/_09_pl_csql/cases/3_select_into_param_insert.sql",
+  "short_name": "3_select_into_param_insert",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_26006_float_numeric/_09_pl_csql/cases/3_select_into_param_insert.sql",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases",
+    "path": "sql/_36_guava/cbrd_26006_float_numeric/_09_pl_csql/cases/3_select_into_param_insert.sql",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_26006_float_numeric/_09_pl_csql/cases/3_select_into_param_insert.sql",
+    "source": "github_graphql",
+    "commit_sha": "7d3d3fea23461748352f7392427806afe7be2ce5",
+    "commit_short_sha": "7d3d3fea23",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases/commit/7d3d3fea23461748352f7392427806afe7be2ce5",
+    "commit_title": "[CBRD-26006] Float NUMERIC TC (2/2): built-in functions & integration…",
+    "date": "2026-12-14T01:10:56Z",
+    "author_login": "zionyun",
+    "author_name": "zionyun",
+    "author_url": "https://github.com/zionyun",
+    "via_bot": null,
+    "pr": {
+      "number": 3208,
+      "title": "[CBRD-26006] Float NUMERIC TC (2/2): built-in functions & integration (_07-_11)",
+      "url": "https://github.com/CUBRID/cubrid-testcases/pull/3208",
+      "state": "merged",
+      "merged_at": "2026-12-14T01:10:56Z",
+      "head_ref": "cbrd-26006-tc-part2"
+    },
+    "engine_pr": null
+  },
+  "classification": "untriaged_repeated",
+  "recommended_action": "TRIAGE_AND_REGISTER",
+  "is_flaky": false,
+  "flaky_type": null,
+  "pr_unrelated": true,
+  "force_merge_eligible": true,
+  "force_merge_reason": "다른 PR에서도 같은 실패",
+  "other_pr_runs": [
+    "https://github.com/CUBRID/cubrid/actions/runs/49197581449",
+    "https://github.com/CUBRID/cubrid/actions/runs/49197680392",
+    "https://github.com/CUBRID/cubrid/actions/runs/49195923686"
+  ],
+  "summary": "TCR 미등록 상시·고빈도 실패입니다. 최근 14일간 서로 다른 3개 PR에서 3회 실패 / 0회 통과(실패율 100.0%)로 공용 장애 가능성이 높아 원인 확인과 TCR 등록을 검토해야 합니다.",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": [],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "INVESTIGATE",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 3,
+    "passes": 0,
+    "fail_rate": 1.0,
+    "recent_fails": 3,
+    "recent_passes": 0,
+    "recent_fail_rate": 1.0,
+    "runs": 3,
+    "pr_count": 3,
+    "prs": [
+      {
+        "number": 9198,
+        "author": "jongmin-won",
+        "head_ref": "CBRD-28480",
+        "url": "https://github.com/CUBRID/cubrid/pull/9198"
+      },
+      {
+        "number": 9153,
+        "author": "kwangsoochae",
+        "head_ref": "CBRD-28720_dblink-sink-url-dblink-source-not-refused",
+        "url": "https://github.com/CUBRID/cubrid/pull/9153"
+      },
+      {
+        "number": 9111,
+        "author": "beyondykk9",
+        "head_ref": "CBRD-28267",
+        "url": "https://github.com/CUBRID/cubrid/pull/9111"
+      }
+    ],
+    "flaky_groups": 0,
+    "pass_runs_on_fail_sha": 0,
+    "first_seen": "2026-12-14T02:38:30Z",
+    "last_seen": "2026-12-14T02:58:39Z",
+    "sample_runs": [
+      {
+        "run_id": 49197581449,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-14T02:58:39Z",
+        "engine_sha": "ce9a9fc0b6",
+        "pr_number": 9111,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49197581449"
+      },
+      {
+        "run_id": 49197680392,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-14T02:51:28Z",
+        "engine_sha": "bcbf4f2530",
+        "pr_number": 9198,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49197680392"
+      },
+      {
+        "run_id": 49195923686,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-14T02:38:30Z",
+        "engine_sha": "87f9c0dd56",
+        "pr_number": 9153,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49195923686"
+      }
+    ],
+    "direct_shas": []
+  },
+  "meta": {
+    "generated_at": "2026-12-14T03:57:19Z",
+    "duration_ms": 79231,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-14T02:58:52Z",
+    "tcc_mtime": "2026-12-14T03:02:30Z",
+    "tcr_mtime": "2026-12-13T22:49:00Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-13T22:46:42Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 82,
+    "tc_history_total": 850,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 850
+  }
+}
+]

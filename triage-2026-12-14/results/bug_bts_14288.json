@@ -1,0 +1,26 @@
+{
+  "id": "bug_bts_14288",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_14_2h/bug_bts_14288/cases/bug_bts_14288.sh",
+  "verdict": "draft_subtask",
+  "origin_issue": null,
+  "summary": "[TC][flaky] bug_bts_14288.sh: kill 1,2 직후 tranlist에 1번 트랜잭션이 ACTIVE로 남아 간헐적으로 NOK가 된다",
+  "draft_file": "issues/flaky-2026-12-bug_bts_14288.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "diff bug_bts_14288.output bug_bts_14288.answer failed (tran 1 stays ACTIVE after kill 1,2)",
+  "relates_with": [],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary '[TC][flaky] bug_bts_14288.sh: kill 1,2 직후 tranlist에 1번 트랜잭션이 ACTIVE로 남아 간헐적으로 NOK가 된다' --description-file issues/flaky-2026-12-bug_bts_14288.md --yes --output json",
+    "cubrid-tcr link shell/_06_issues/_14_2h/bug_bts_14288/cases/bug_bts_14288.sh --suite shell --issue <NEW_KEY> --relation tracks"
+  ],
+  "evidence": [
+    "triage-2026-12-14/evidence/bug_bts_14288/diagnose.json",
+    "triage-2026-12-14/evidence/bug_bts_14288/tcc-history.txt",
+    "triage-2026-12-14/evidence/bug_bts_14288/failure-logs.txt"
+  ],
+  "notes": "Strict flaky (14d: 7 FAIL / 1650 PASS, 5 PRs + 2 develop direct runs, all 7 since 2026-12-10). Tran 1 running 10M-row insert remains ACTIVE in subsequent ;kill checks after kill 1,2;."
+}

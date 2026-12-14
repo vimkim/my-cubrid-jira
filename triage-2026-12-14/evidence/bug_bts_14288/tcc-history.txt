@@ -1,0 +1,36 @@
+SEEN_BEFORE: 7 earlier failure snapshots; 8 distinct failed engine commits in this result
+Testcase: CUBRID/cubrid-testcases-private-ex / shell/_06_issues/_14_2h/bug_bts_14288/cases/bug_bts_14288.sh; variant unknown
+Target: run 49190443020 / snapshot 371226 / latest_indexed_failure
+  PR #9002; author @HyunukLee; title: [CBRD-27617] Compare printed expressions with letter case kept inside string literals; base: develop; head: CBRD-27617; https://github.com/CUBRID/cubrid/pull/9002
+Scope: all indexed branches; prior verified executions: 7
+Window: 2026-10-14T00:00:00Z through 2026-12-14T03:00:04Z UTC
+Coverage: partial; 12214 enumerated runs; 126874 complete / 168176 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, invocation_unresolved, no_observations, not_indexed, ordering_unknown, parse_unsupported, plan_unavailable, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress, size_limit_exceeded, source_unreachable, verdict_conflict
+Last synchronized: 2026-12-14T03:03:01Z; generation 4727114
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+Completed UTC         Engine        TC revision   Outcome  Run / snapshot
+2026-12-14T02:21:12Z  fb52253e7607  b6e7e1da2ca4  FAIL     49190443020 / 371226
+  PR #9002; author @HyunukLee; title: [CBRD-27617] Compare printed expressions with letter case kept inside string literals; base: develop; head: CBRD-27617; https://github.com/CUBRID/cubrid/pull/9002
+  http://192.168.1.48:30080/runs/49190443020/shell/shard/42/test-results/linux_shell_64bit_optdebug.xml
+2026-12-13T09:32:00Z  47bae9e4c9dd  6cb553fd0ac7  FAIL     49089175841 / 366512
+  PR #9061; author @ctshim; title: [CBRD-25824] Number ROWNUM, INST_NUM() and ORDERBY_NUM() in the arguments of a stored function or procedure call; base: develop; head: CBRD-25824_issue-include-rownum-SP-PL-function; https://github.com/CUBRID/cubrid/pull/9061
+  http://192.168.1.48:30080/runs/49089175841/shell/shard/14/test-results/linux_shell_64bit_optdebug.xml
+2026-12-12T02:50:19Z  70247386d54f  4a7204ac86da  FAIL     48813987078 / 361124
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48813987078/shell/shard/35/test-results/linux_shell_64bit_optdebug.xml
+2026-12-11T01:43:27Z  84b3d7c49779  ff95c088506b  FAIL     48580350764 / 339106
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48580350764/shell/shard/05/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T16:30:22Z  01722a217c5c  3043eff08402  FAIL     48518628277 / 333469
+  PR #9103; author @hornetmj; title: [CBRD-28304] Create volumes added after the backup in the restored directory on restoredb -u; base: develop; head: CBRD-28304-restore-u-newvol; https://github.com/CUBRID/cubrid/pull/9103
+  http://192.168.1.48:30080/runs/48518628277/shell/shard/45/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T12:44:36Z  86cd64b46c85  7637c93395e1  FAIL     48483309687 / 329798
+  PR #8845; author @vimkim; title: [CBRD-27924] Apply OOS placement to rows that compactdb -S rewrites; base: develop; head: CBRD-27924; https://github.com/CUBRID/cubrid/pull/8845
+  http://192.168.1.48:30080/runs/48483309687/shell/shard/29/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T07:47:29Z  b7fb68d7addb  f7f248442ff4  FAIL     48455383097 / 325058
+  PR #8323; author @kwangsoochae; title: [CBRD-26923] Support a remote MERGE whose source is a local table; base: develop; head: CBRD-26923_dblink_merge_local_source; https://github.com/CUBRID/cubrid/pull/8323
+  http://192.168.1.48:30080/runs/48455383097/shell/shard/22/test-results/linux_shell_64bit_optdebug.xml
+2026-10-22T13:07:24Z  c5cda0993a21  3a9598eb7772  FAIL     39772813997 / 13216
+  PR #7837; author @xmilex-git; title: [CBRD-27430] [PoC] CAS·SQL 컴파일러 서버 통합 및 추가 최적화의 성능 개선 검증; base: develop; head: cas-merge; https://github.com/CUBRID/cubrid/pull/7837
+  http://192.168.1.48:30080/runs/39772813997/shell/shard/02/test-results/test-shell.xml

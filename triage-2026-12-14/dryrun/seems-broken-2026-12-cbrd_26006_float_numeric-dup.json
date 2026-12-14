@@ -1,0 +1,529 @@
+{
+ "schema": "cubrid-jira-dup/candidates/1",
+ "query": {
+  "source": "draft",
+  "key": null,
+  "title": "[TC][seems-broken] 13_sum_avg.sql, 1_cast.sql, 4_mod.sql, 3_select_into_param_insert.sql: CUBRID/cubrid-testcases#3208 머지 이후 DOUBLE·NUMERIC 출력이 답지와 달라 매번 실패한다",
+  "time": "2026-12-14T12:59:44.641394+09:00",
+  "time_reference": "now"
+ },
+ "k": 20,
+ "started_at": "2026-12-14T12:59:44.641394+09:00",
+ "finished_at": "2026-12-14T12:59:57.930715+09:00",
+ "complete": true,
+ "errors": [],
+ "index": {
+  "path": "/home/vimkim/.cache/cubrid-jira-dup",
+  "issues": 8862,
+  "synced_at": "2026-12-14T03:59:44.867849+00:00",
+  "last_sync_attempt": "2026-12-14T03:59:44.867849+00:00",
+  "complete": true
+ },
+ "method": {
+  "name": "hybrid",
+  "config": {
+   "name": "hybrid",
+   "weights": {
+    "L": 2,
+    "D": 1,
+    "T": 1,
+    "TD": 1,
+    "S": 4
+   },
+   "recency": 2.0,
+   "rrf_k": 10,
+   "depth": 200,
+   "recency_days": 7.0,
+   "stack_frames": 2,
+   "model": "intfloat/multilingual-e5-small",
+   "lexical": "lucene bm25 as in bm25s, k1 1.5, b 0.75, text.tokenize tokens, repeated query tokens count",
+   "fusion": "sum(w / (rrf_k + rank)) + recency / (1 + age_days / recency_days) / (rrf_k + 1)"
+  }
+ },
+ "timings_ms": {
+  "sync": 10902.3,
+  "load": 238.4,
+  "model_load": 1684.1,
+  "embed": 332.3,
+  "search": 132.2,
+  "total": 13289.3
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "key": "CBRD-28828",
+   "url": "https://jira.cubrid.org/browse/CBRD-28828",
+   "summary": "[TC][flaky] _02_xtests/6670.sql: CTP 출력 형식 변경 뒤 FLOAT·NUMERIC 값 표기가 medium 답지와 달라 매번 NOK가 된다",
+   "issuetype": "Sub-task",
+   "status": "Open",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-11T07:54:45+09:00",
+   "signals": {
+    "lexical_rank": 1,
+    "semantic_rank": 4,
+    "title_rank": 1,
+    "title_semantic_rank": 9,
+    "stack_rank": null,
+    "created_days_before": 3.2,
+    "shared_identifiers": [
+     "answer_cci"
+    ],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 2,
+   "key": "CBRD-28827",
+   "url": "https://jira.cubrid.org/browse/CBRD-28827",
+   "summary": "[TC][seems-broken] cbrd_28680.sql: NATURAL JOIN 공통 컬럼 병합(CBRD-27980) 뒤 Case 10의 SELECT * ... ORDER BY 1, 4가 -494로 실패한다",
+   "issuetype": "Sub-task",
+   "status": "Open",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-11T07:54:44+09:00",
+   "signals": {
+    "lexical_rank": 3,
+    "semantic_rank": 16,
+    "title_rank": 2,
+    "title_semantic_rank": 5,
+    "stack_rank": null,
+    "created_days_before": 3.2,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 3,
+   "key": "CBRD-28872",
+   "url": "https://jira.cubrid.org/browse/CBRD-28872",
+   "summary": "[TC][flaky] joins10.sql, joins12.sql: ORDER BY 없는 조인 결과의 두 행 순서가 CI 케이스 단위 재실행에서 뒤바뀌어 NOK가 된다",
+   "issuetype": "Sub-task",
+   "status": "Open",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-14T07:47:27+09:00",
+   "signals": {
+    "lexical_rank": 4,
+    "semantic_rank": null,
+    "title_rank": 79,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 0.2,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 4,
+   "key": "CBRD-28607",
+   "url": "https://jira.cubrid.org/browse/CBRD-28607",
+   "summary": "[TC][flaky] 01_fetch_gate_probes.sql: 재실행 CI에서 앞선 TC들이 남긴 세션 변수가 20개 한도를 채워 set @p가 -1071로 실패한다",
+   "issuetype": "Sub-task",
+   "status": "Open",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-03T15:52:07+09:00",
+   "signals": {
+    "lexical_rank": 2,
+    "semantic_rank": 53,
+    "title_rank": 19,
+    "title_semantic_rank": 41,
+    "stack_rank": null,
+    "created_days_before": 10.9,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 5,
+   "key": "CBRD-28730",
+   "url": "https://jira.cubrid.org/browse/CBRD-28730",
+   "summary": "[TC][flaky] 02_hash_join_mode.sql: 재실행 CI의 TC 3-3-1에서 런타임 필터 유지와 Phase 2 역할 반전이 간헐적으로 바뀐다",
+   "issuetype": "Sub-task",
+   "status": "Open",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-08T14:29:43+09:00",
+   "signals": {
+    "lexical_rank": 5,
+    "semantic_rank": null,
+    "title_rank": 8,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 5.9,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 6,
+   "key": "CBRD-28829",
+   "url": "https://jira.cubrid.org/browse/CBRD-28829",
+   "summary": "[TC][flaky] cbrd_22721.sql: BENCHMARK 실행 시간 비교가 드물게 NOK가 되어 정답과 달라진다",
+   "issuetype": "Sub-task",
+   "status": "Open",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-11T07:54:47+09:00",
+   "signals": {
+    "lexical_rank": 7,
+    "semantic_rank": 168,
+    "title_rank": 30,
+    "title_semantic_rank": 120,
+    "stack_rank": null,
+    "created_days_before": 3.2,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 7,
+   "key": "CBRD-28869",
+   "url": "https://jira.cubrid.org/browse/CBRD-28869",
+   "summary": "[TC][flaky] _enhance_csql03.sh: csql ;k 트랜잭션 종료 검사(4번)가 간헐적으로 NOK가 된다",
+   "issuetype": "Sub-task",
+   "status": "Open",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-14T07:47:23+09:00",
+   "signals": {
+    "lexical_rank": 16,
+    "semantic_rank": null,
+    "title_rank": null,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 0.2,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 8,
+   "key": "CBRD-28870",
+   "url": "https://jira.cubrid.org/browse/CBRD-28870",
+   "summary": "[TC][flaky] bug_bts_6279.sh: DB 이름으로 프로세스를 찾아 kill -9 할 때 CI 실행 스크립트까지 종료해 결과가 비어 실패한다",
+   "issuetype": "Sub-task",
+   "status": "Open",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-14T07:47:24+09:00",
+   "signals": {
+    "lexical_rank": 26,
+    "semantic_rank": null,
+    "title_rank": null,
+    "title_semantic_rank": 104,
+    "stack_rank": null,
+    "created_days_before": 0.2,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 9,
+   "key": "CBRD-28871",
+   "url": "https://jira.cubrid.org/browse/CBRD-28871",
+   "summary": "[TC][flaky] check_option.sh: unloaddb fetcher와 ALTER를 함께 돌리는 케이스 62가 rc 파일 수정 시각 비교에서 간헐적으로 NOK가 된다",
+   "issuetype": "Sub-task",
+   "status": "Open",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-14T07:47:26+09:00",
+   "signals": {
+    "lexical_rank": 31,
+    "semantic_rank": null,
+    "title_rank": null,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 0.2,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 10,
+   "key": "CBRD-28826",
+   "url": "https://jira.cubrid.org/browse/CBRD-28826",
+   "summary": "[TC][seems-broken] cbrd_28399.sh: CBRD-28312 이후 서버 DML이 12400바이트 레코드 버퍼를 malloc하지 않아 시나리오 2~6과 8~12가 매번 NOK가 된다",
+   "issuetype": "Sub-task",
+   "status": "Open",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-11T07:54:42+09:00",
+   "signals": {
+    "lexical_rank": 21,
+    "semantic_rank": 121,
+    "title_rank": 61,
+    "title_semantic_rank": 199,
+    "stack_rank": null,
+    "created_days_before": 3.2,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 11,
+   "key": "CBRD-28732",
+   "url": "https://jira.cubrid.org/browse/CBRD-28732",
+   "summary": "[TC][flaky] view03.sh: CDC 클라이언트 view03.c가 5회 추출 루프 안에 19개 이벤트를 모두 받지 못하고 성공 종료한다",
+   "issuetype": "Sub-task",
+   "status": "Develop",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-08T14:29:56+09:00",
+   "signals": {
+    "lexical_rank": 8,
+    "semantic_rank": null,
+    "title_rank": null,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 5.9,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 12,
+   "key": "CBRD-28606",
+   "url": "https://jira.cubrid.org/browse/CBRD-28606",
+   "summary": "[TC][seems-broken] cbrd_27494.sh: CI에서 gdb가 붙잡은 cub_master 스레드에서 함수를 호출하지 못해 판정 8개 중 6개가 매번 NOK가 된다",
+   "issuetype": "Sub-task",
+   "status": "Closed",
+   "resolution": "Fixed",
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-03T15:17:16+09:00",
+   "signals": {
+    "lexical_rank": 33,
+    "semantic_rank": 5,
+    "title_rank": 162,
+    "title_semantic_rank": 42,
+    "stack_rank": null,
+    "created_days_before": 10.9,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 13,
+   "key": "CBRD-28579",
+   "url": "https://jira.cubrid.org/browse/CBRD-28579",
+   "summary": "[TC][seems-broken] cbrd_27139.sh: CI에서 gdb로 qo_plan_cmp를 호출하지 못해 모든 PR의 test_shell을 실패시킨다",
+   "issuetype": "Sub-task",
+   "status": "Open",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-03T03:15:03+09:00",
+   "signals": {
+    "lexical_rank": 63,
+    "semantic_rank": 8,
+    "title_rank": 184,
+    "title_semantic_rank": 10,
+    "stack_rank": null,
+    "created_days_before": 11.4,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 14,
+   "key": "CBRD-28778",
+   "url": "https://jira.cubrid.org/browse/CBRD-28778",
+   "summary": "[TC][flaky] bug_bts_7456_1.sh: 고정 sleep 뒤 csql 잔존 판정이 간헐적으로 Failed가 되어 Locks Check Test 하나가 NOK가 된다",
+   "issuetype": "Sub-task",
+   "status": "Resolved",
+   "resolution": "Done",
+   "fix_versions": [
+    "guava"
+   ],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-09T14:25:23+09:00",
+   "signals": {
+    "lexical_rank": 10,
+    "semantic_rank": null,
+    "title_rank": null,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 4.9,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 15,
+   "key": "CBRD-28582",
+   "url": "https://jira.cubrid.org/browse/CBRD-28582",
+   "summary": "[관리용] [EPIC] 2026년 12월 develop CI TC health 추적 (flaky·seems-broken)",
+   "issuetype": "Task",
+   "status": "Confirmed",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": null,
+   "components": [],
+   "created": "2026-12-03T04:01:20+09:00",
+   "signals": {
+    "lexical_rank": 6,
+    "semantic_rank": null,
+    "title_rank": 83,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 11.4,
+    "shared_identifiers": [
+     "test_sql",
+     "answer_cci"
+    ],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 16,
+   "key": "CBRD-28777",
+   "url": "https://jira.cubrid.org/browse/CBRD-28777",
+   "summary": "[TC][seems-broken] cbrd_27239_roundtrip.sh: unloaddb 경고 로그의 기대 순서가 엔진이 내는 순서와 달라 판정 20~24가 매번 NOK가 된다",
+   "issuetype": "Sub-task",
+   "status": "Resolved",
+   "resolution": "Not a bug",
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-09T14:25:22+09:00",
+   "signals": {
+    "lexical_rank": 20,
+    "semantic_rank": null,
+    "title_rank": 27,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 4.9,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 17,
+   "key": "CBRD-28729",
+   "url": "https://jira.cubrid.org/browse/CBRD-28729",
+   "summary": "[TC][flaky] cbrd_28403.sh: S2에서 holder 롤백 뒤 비상 경로가 3~6회 실행되어 cbrd_28403-23이 간헐적으로 실패한다",
+   "issuetype": "Sub-task",
+   "status": "Resolved",
+   "resolution": "Done",
+   "fix_versions": [
+    "guava"
+   ],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-08T14:29:40+09:00",
+   "signals": {
+    "lexical_rank": 14,
+    "semantic_rank": 194,
+    "title_rank": 183,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 5.9,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 18,
+   "key": "CBRD-28731",
+   "url": "https://jira.cubrid.org/browse/CBRD-28731",
+   "summary": "[TC][flaky] cbrd_22509.sh: 온라인 인덱스 생성 중 서버 종료 시 vacuum_finalize에서 어서션 코어가 간헐 발생한다",
+   "issuetype": "Sub-task",
+   "status": "Develop",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-08T14:29:50+09:00",
+   "signals": {
+    "lexical_rank": 15,
+    "semantic_rank": 138,
+    "title_rank": null,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 5.9,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 19,
+   "key": "CBRD-28584",
+   "url": "https://jira.cubrid.org/browse/CBRD-28584",
+   "summary": "[TC][flaky] 24_error_viewtable_percent_type_parameter.sql: PL/CSQL 프로시저의 둘째 DBMS_OUTPUT 줄에 첫째 줄의 문자열 리터럴이 간헐적으로 찍힌다",
+   "issuetype": "Sub-task",
+   "status": "Confirmed",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-03T04:24:08+09:00",
+   "signals": {
+    "lexical_rank": 11,
+    "semantic_rank": null,
+    "title_rank": null,
+    "title_semantic_rank": 53,
+    "stack_rank": null,
+    "created_days_before": 11.4,
+    "shared_identifiers": [
+     "test_sql"
+    ],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 20,
+   "key": "CBRD-28013",
+   "url": "https://jira.cubrid.org/browse/CBRD-28013",
+   "summary": "[OOS] [TODO] [CI] 신규 도입 test_sql_by_cci의 feature/oos-merge 실패 57건 트래킹",
+   "issuetype": "Sub-task",
+   "status": "Resolved",
+   "resolution": "Done",
+   "fix_versions": [],
+   "parent_key": "CBRD-26978",
+   "components": [],
+   "created": "2026-11-10T17:57:24+09:00",
+   "signals": {
+    "lexical_rank": 9,
+    "semantic_rank": 31,
+    "title_rank": 159,
+    "title_semantic_rank": 148,
+    "stack_rank": null,
+    "created_days_before": 33.8,
+    "shared_identifiers": [
+     "test_sql",
+     "test_sql_by_cci",
+     "answer_cci",
+     "sql_by_cci"
+    ],
+    "shared_error_codes": []
+   }
+  }
+ ]
+}

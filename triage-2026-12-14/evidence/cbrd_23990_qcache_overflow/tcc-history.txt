@@ -1,0 +1,36 @@
+SEEN_BEFORE: 7 earlier failure snapshots; 7 distinct failed engine commits in this result
+Testcase: CUBRID/cubrid-testcases-private-ex / shell/_37_elderberry/cbrd_23990_qcache_overflow/cases/cbrd_23990_qcache_overflow.sh; variant unknown
+Target: run 49089175841 / snapshot 366507 / latest_indexed_failure
+  PR #9061; author @ctshim; title: [CBRD-25824] Number ROWNUM, INST_NUM() and ORDERBY_NUM() in the arguments of a stored function or procedure call; base: develop; head: CBRD-25824_issue-include-rownum-SP-PL-function; https://github.com/CUBRID/cubrid/pull/9061
+Scope: all indexed branches; prior verified executions: 7
+Window: 2026-11-30T00:00:00Z through 2026-12-14T03:00:04Z UTC
+Coverage: partial; 4566 enumerated runs; 68454 complete / 108789 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, execution_inventory_unknown, failure_list_only, incomplete_shard, invocation_unresolved, no_observations, not_indexed, ordering_unknown, parse_unsupported, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress, size_limit_exceeded, source_unreachable, verdict_conflict
+Last synchronized: 2026-12-14T03:03:01Z; generation 4727114
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+Completed UTC         Engine        TC revision   Outcome  Run / snapshot
+2026-12-13T09:33:52Z  47bae9e4c9dd  6cb553fd0ac7  FAIL     49089175841 / 366507
+  PR #9061; author @ctshim; title: [CBRD-25824] Number ROWNUM, INST_NUM() and ORDERBY_NUM() in the arguments of a stored function or procedure call; base: develop; head: CBRD-25824_issue-include-rownum-SP-PL-function; https://github.com/CUBRID/cubrid/pull/9061
+  http://192.168.1.48:30080/runs/49089175841/shell/shard/09/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T18:29:08Z  69c543e69f4f  e7d7f20f4619  FAIL     48531277750 / 334862
+  PR #9135; author @youngjinj; title: [CBRD-28612] Check the split-off DELETEs' classes in pt_has_modified_class () too; base: develop; head: CBRD-28612; https://github.com/CUBRID/cubrid/pull/9135
+  http://192.168.1.48:30080/runs/48531277750/shell/shard/34/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T16:02:33Z  63c882ad6e23  a1f3bf668792  FAIL     48021810905 / 292841
+  PR #9044; author @HyunukLee; title: [CBRD-28435] Run the object fetches of an NL anti join for the surviving outer row; base: develop; head: CBRD-28435; https://github.com/CUBRID/cubrid/pull/9044
+  http://192.168.1.48:30080/runs/48021810905/shell/shard/16/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T16:02:33Z  63c882ad6e23  a1f3bf668792  FAIL     48021810905 / 292005
+  PR #9044; author @HyunukLee; title: [CBRD-28435] Run the object fetches of an NL anti join for the surviving outer row; base: develop; head: CBRD-28435; https://github.com/CUBRID/cubrid/pull/9044
+  http://192.168.1.48:30080/runs/48021810905/shell/shard/16/test-results/linux_shell_64bit_optdebug.xml
+2026-12-07T19:43:31Z  bd3fa261c652  0b75fa1eb639  FAIL     47853791006 / 275862
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/47853791006/shell/shard/22/test-results/linux_shell_64bit_optdebug.xml
+2026-12-07T04:20:26Z  1508a43ba240  0677d5fcfa13  FAIL     47735179755 / 264078
+  PR #8855; author @HyunukLee; title: [CBRD-28449] Keep the comparison type when an equality with a constant fixes a numeric column or expression; base: develop; head: CBRD-28449; https://github.com/CUBRID/cubrid/pull/8855
+  http://192.168.1.48:30080/runs/47735179755/shell/shard/09/test-results/linux_shell_64bit_optdebug.xml
+2026-12-01T13:15:30Z  002fa405d931  da3462d427a1  FAIL     46608757003 / 181641
+  PR #8404; author @Hamkua; title: [CBRD-27929] Decide by cost whether to unnest a [NOT] EXISTS / [NOT] IN subquery over several tables into a SEMI / ANTI JOIN with a derived table; base: develop; head: CBRD-27929; https://github.com/CUBRID/cubrid/pull/8404
+  http://192.168.1.48:30080/runs/46608757003/shell/shard/29/test-results/linux_shell_64bit_optdebug.xml
+2026-12-01T06:35:36Z  99782a0cda08  5f7956d6cd5f  FAIL     46580983770 / 172387
+  PR #8858; author @HyunukLee; title: [CBRD-28448] The DDL statement text kept for tranlist leaks when set again and stays shown after the DDL ends; base: develop; head: CBRD-28448; https://github.com/CUBRID/cubrid/pull/8858
+  http://192.168.1.48:30080/runs/46580983770/shell/shard/09/test-results/linux_shell_64bit_optdebug.xml

@@ -22,10 +22,10 @@
 
 게이트 결과: 세 초안 모두 중복 후보 없음(`cubrid-jira-dup candidate-find` 상위 후보는 다른 TC), 공유 링크·`just`·도구명 검사 0건, `cubrid-jira create` dry-run 성공, 실패 run 2개 이상.
 
-- 신규 Sub-task 3건 (CBRD-28582 하위, Minor, QA Scenario=Not Required)
-  - `issues/seems-broken-2026-12-cbrd_28114.md`
-  - `issues/flaky-2026-12-bug_bts_5342.md`
-  - `issues/flaky-2026-12-cbrd_27701.md`
+- 신규 Sub-task 3건 (CBRD-28582 하위, Minor, QA Scenario=Not Required): 생성 완료 CBRD-29013(cbrd_28114), CBRD-29014(bug_bts_5342), CBRD-29015(cbrd_27701)
+  - `issues/CBRD-29013-seems-broken-cbrd_28114.md`
+  - `issues/CBRD-29014-flaky-bug_bts_5342.md`
+  - `issues/CBRD-29015-flaky-cbrd_27701.md`
 - Relates 링크: cbrd_28114 Sub-task -> CBRD-28114(원 이슈), CBRD-28116(answer와 다른 출력을 만든 변경)
 - CBRD-28582 본문 갱신: 하위 이슈 표에 3건 추가(38 -> 41건), 추적 대상에서 뺀 TC에 2026-12-16 판정 4건 추가
 - TCR 쓰기
@@ -40,5 +40,5 @@
 - 사람 판단 선택 사항(자동 실행 안 함): cbrd_28114는 모든 PR의 SQL 스위트를 실패시키므로 blocker로 등록할지 검토한다. 무인 모드는 `blocker add`를 stale_base·tc_ahead_of_engine에만 허용한다.
 
 ```bash
-cubrid-tcr blocker add <NEW_KEY> --title 'cbrd_28114.sql answer predates CBRD-28116 (bb02efa3e0) MIN/MAX IS NOT NULL change' --culprit tc#4872 --culprit-confidence confirmed --fix-issue <NEW_KEY>
+cubrid-tcr blocker add CBRD-29013 --title 'cbrd_28114.sql answer predates CBRD-28116 (bb02efa3e0) MIN/MAX IS NOT NULL change' --culprit tc#4872 --culprit-confidence confirmed --fix-issue CBRD-29013
 ```

@@ -7,15 +7,21 @@
   "verdict": "draft_subtask",
   "origin_issue": "CBRD-27701",
   "summary": "[TC][flaky] cbrd_27701.sql: 외부 테이블 tb의 i_tb_cd 인덱스 스캔이 간헐적으로 bitmap heap scan으로 계획되어 질의 계획이 정답과 달라진다",
-  "draft_file": "issues/flaky-2026-12-cbrd_27701.md",
+  "draft_file": "issues/CBRD-29015-flaky-cbrd_27701.md",
   "comment_file": null,
   "existing_issue": null,
   "failure_signature": "Cases 1-6 query plan: outer iscan tb on i_tb_cd gains '(bitmap heap scan)' (6 lines only); join order/method, inner index and count 200 unchanged; only failing TC in shard sql/09, no core",
   "relates_with": [],
-  "dup_candidates": ["CBRD-28829", "CBRD-28730", "CBRD-28883", "CBRD-28872", "CBRD-28871"],
+  "dup_candidates": [
+    "CBRD-28829",
+    "CBRD-28730",
+    "CBRD-28883",
+    "CBRD-28872",
+    "CBRD-28871"
+  ],
   "proposed_commands": [
     "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary '[TC][flaky] cbrd_27701.sql: 외부 테이블 tb의 i_tb_cd 인덱스 스캔이 간헐적으로 bitmap heap scan으로 계획되어 질의 계획이 정답과 달라진다' --description-file issues/flaky-2026-12-cbrd_27701.md",
-    "cubrid-tcr link sql/_36_guava/cbrd_27701/cases/cbrd_27701.sql --suite sql --issue <NEW_KEY> --relation tracks"
+    "cubrid-tcr link sql/_36_guava/cbrd_27701/cases/cbrd_27701.sql --suite sql --issue CBRD-29015 --relation tracks"
   ],
   "evidence": [
     "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/cbrd_27701/runs-diff.txt",
@@ -23,5 +29,6 @@
     "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/cbrd_27701/same-engine-17a6a8e7c0.txt",
     "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/cbrd_27701/fails-history.txt"
   ],
-  "notes": "Not collateral: in all 3 runs (49190443020 PR #9002 engine fb52253e76 TC a5a3eb373c; 49576401410 develop push ns=develop engine 8b09d719a7; 49583777958 PR #9165 engine 17a6a8e7c0) shard 09 had fail:1 (this TC only), no core; 1_nl_join ran and passed, cbrd_28114 not in those shard lists. Same engine 17a6a8e7c0 PASS 49517880336 / FAIL 49583777958 / PASS 49636172178 -> real intermittent. Onset: 0/1203 fails 2026-12-01..12-13, 3/274 since 12-14; all failing engines contain CBRD-28060 b4f3293605 (2026-12-13 17:57 KST, hashing used by B-tree statistics) (all also contain CBRD-28032 bitmap heap scan 8a9da4defa); CBRD-28805 eaa0264588 is not the trigger (fb52253e76 lacks it and failed). Causality with CBRD-28060 unverified (hypothesis only). Older Oct/Nov failures were on stale/feature engines, not inspected. TC unchanged since a63d5688c (2026-10-29)."
+  "notes": "Not collateral: in all 3 runs (49190443020 PR #9002 engine fb52253e76 TC a5a3eb373c; 49576401410 develop push ns=develop engine 8b09d719a7; 49583777958 PR #9165 engine 17a6a8e7c0) shard 09 had fail:1 (this TC only), no core; 1_nl_join ran and passed, cbrd_28114 not in those shard lists. Same engine 17a6a8e7c0 PASS 49517880336 / FAIL 49583777958 / PASS 49636172178 -> real intermittent. Onset: 0/1203 fails 2026-12-01..12-13, 3/274 since 12-14; all failing engines contain CBRD-28060 b4f3293605 (2026-12-13 17:57 KST, hashing used by B-tree statistics) (all also contain CBRD-28032 bitmap heap scan 8a9da4defa); CBRD-28805 eaa0264588 is not the trigger (fb52253e76 lacks it and failed). Causality with CBRD-28060 unverified (hypothesis only). Older Oct/Nov failures were on stale/feature engines, not inspected. TC unchanged since a63d5688c (2026-10-29).",
+  "created_issue": "CBRD-29015"
 }

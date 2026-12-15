@@ -7,15 +7,21 @@
   "verdict": "draft_subtask",
   "origin_issue": null,
   "summary": "[TC][flaky] bug_bts_5342.sh: 자정(KST)을 넘겨 실행되면 아카이브 로그 삭제 간격 판정이 날짜를 버린 시각으로 계산되어 실패한다",
-  "draft_file": "issues/flaky-2026-12-bug_bts_5342.md",
+  "draft_file": "issues/CBRD-29014-flaky-bug_bts_5342.md",
   "comment_file": null,
   "existing_issue": null,
   "failure_signature": "CASE 2 archive REMOVE interval check NOK (subcase 12/13/14) when the TC crosses 00:00 KST: interval computed from `date --date=<HH:MM:SS>` of _lginf $3 only (date $2 dropped) -> ~-86400 s; 1 separate CASE 1 failure (subcases 6,7, lgar005..008 not removed) on PR #9223 at 10:34 KST",
   "relates_with": [],
-  "dup_candidates": ["CBRD-28870", "CBRD-28778", "CBRD-28871", "CBRD-28646", "CBRD-28585"],
+  "dup_candidates": [
+    "CBRD-28870",
+    "CBRD-28778",
+    "CBRD-28871",
+    "CBRD-28646",
+    "CBRD-28585"
+  ],
   "proposed_commands": [
     "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary '[TC][flaky] bug_bts_5342.sh: 자정(KST)을 넘겨 실행되면 아카이브 로그 삭제 간격 판정이 날짜를 버린 시각으로 계산되어 실패한다' --description-file issues/flaky-2026-12-bug_bts_5342.md",
-    "cubrid-tcr link shell/_06_issues/_11_1h/bug_bts_5342/cases/bug_bts_5342.sh --suite shell --issue <NEW_KEY> --relation tracks"
+    "cubrid-tcr link shell/_06_issues/_11_1h/bug_bts_5342/cases/bug_bts_5342.sh --suite shell --issue CBRD-29014 --relation tracks"
   ],
   "evidence": [
     "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/bug_bts_5342/runs-summary.txt",
@@ -23,5 +29,6 @@
     "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/bug_bts_5342/feedback-49436629099-case1.txt",
     "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/bug_bts_5342/fails-history.txt"
   ],
-  "notes": "All 6 retained 14d runs inspected (feedback.log). 5/6 (+ 2026-11-27 run 45986138398) end 00:00:18-00:02:53 KST with runtime 170-363 s, failing only one CASE 2 interval check; TC develop 5d551074d (CUBRIDQA-1136, PR #4427) parses `awk '{print $3}'` of 'Time: mm/dd/yy HH:MM:SS.mmm - ...' (log_comm.c log_dump_log_info). Clear TC defect, not collateral (each failure is the TC's own check, no core). Separate single CASE 1 failure on PR #9223 engine cf93582fa4 (inserts ~2x faster, lgar005 not removed within 60 s) is unexplained; listed as ANALYSIS item 2. CUBRIDQA-1136 is a generic open umbrella (not a covering issue). Dup candidates are other TCs' flaky Sub-tasks, none covers this TC."
+  "notes": "All 6 retained 14d runs inspected (feedback.log). 5/6 (+ 2026-11-27 run 45986138398) end 00:00:18-00:02:53 KST with runtime 170-363 s, failing only one CASE 2 interval check; TC develop 5d551074d (CUBRIDQA-1136, PR #4427) parses `awk '{print $3}'` of 'Time: mm/dd/yy HH:MM:SS.mmm - ...' (log_comm.c log_dump_log_info). Clear TC defect, not collateral (each failure is the TC's own check, no core). Separate single CASE 1 failure on PR #9223 engine cf93582fa4 (inserts ~2x faster, lgar005 not removed within 60 s) is unexplained; listed as ANALYSIS item 2. CUBRIDQA-1136 is a generic open umbrella (not a covering issue). Dup candidates are other TCs' flaky Sub-tasks, none covers this TC.",
+  "created_issue": "CBRD-29014"
 }

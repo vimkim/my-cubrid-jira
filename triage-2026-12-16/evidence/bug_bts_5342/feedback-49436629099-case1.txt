@@ -1,0 +1,331 @@
+[NOK]: TRY-> = 0 cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_5342/cases/bug_bts_5342.sh 429660 EnvId=local[parallel-27]
+bug_bts_5342-1 : OK
+bug_bts_5342-2 : OK
+bug_bts_5342-3 : OK
+bug_bts_5342-4 : OK
+bug_bts_5342-5 : OK
+bug_bts_5342-6 : NOK
+bug_bts_5342-7 : NOK
+bug_bts_5342-8 : OK
+bug_bts_5342-9 : OK
+bug_bts_5342-10 : OK
+bug_bts_5342-11 : OK
+bug_bts_5342-12 : OK
+bug_bts_5342-13 : OK
+bug_bts_5342-14 : OK
+10:34:31----/home/cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_5342/cases--- time=428
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Tue Dec 15 10:27:23 KST 2026)'
+[INFO] TEST START (Tue Dec 15 10:27:23 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_5342/cases
++ cd /home/cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_5342/cases
++ case_no=1
++ full_name=bug_bts_5342.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1797298043
+++ echo 1797298043
++ begin_time=1797298043
+++ date +%Y-%m-%d
++ date_str=2026-12-15
+++ date +%H:%M:%S
++ time_str=10:27:23
++ echo 10:27:23----/home/cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_5342/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_5342/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ wc -l
+++ grep 32bit
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ grep -iw ON
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo bug_bts_5342
++ case_name=bug_bts_5342
++ result_file=bug_bts_5342.result
++ '[' -f bug_bts_5342.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f bug_bts_5342.result ']'
++ rm bug_bts_5342.result
++ touch bug_bts_5342.result
++ export OS
++ change_db_parameter checkpoint_every_size=160K
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ cp /home/CUBRID/conf/cubrid.conf /home/CUBRID/conf/cubrid.conf.org
++ change_parameter /home/CUBRID/conf/cubrid.conf checkpoint_every_size=160K
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=checkpoint_every_size=160K
++ key=checkpoint_every_size
++ value=160K
+++ sed 's/^ *//g'
+++ echo checkpoint_every_size
++ key=checkpoint_every_size
+++ echo checkpoint_every_size
+++ sed 's/ *$//g'
++ key=checkpoint_every_size
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' checkpoint_every_size '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^checkpoint_every_size *='
++ echo checkpoint_every_size=160K
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ change_db_parameter checkpoint_interval=1min
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf checkpoint_interval=1min
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=checkpoint_interval=1min
++ key=checkpoint_interval
++ value=1min
+++ echo checkpoint_interval
+++ sed 's/^ *//g'
++ key=checkpoint_interval
+++ echo checkpoint_interval
+++ sed 's/ *$//g'
++ key=checkpoint_interval
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' checkpoint_interval '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^checkpoint_interval *='
++ echo checkpoint_interval=1min
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ change_db_parameter log_max_archives=3
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf log_max_archives=3
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=log_max_archives=3
++ key=log_max_archives
++ value=3
+++ echo log_max_archives
+++ sed 's/^ *//g'
++ key=log_max_archives
+++ sed 's/ *$//g'
+++ echo log_max_archives
++ key=log_max_archives
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' log_max_archives '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^log_max_archives *='
++ echo log_max_archives=3
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ change_db_parameter force_remove_log_archives=yes
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf force_remove_log_archives=yes
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=force_remove_log_archives=yes
++ key=force_remove_log_archives
++ value=yes
+++ echo force_remove_log_archives
+++ sed 's/^ *//g'
++ key=force_remove_log_archives
+++ echo force_remove_log_archives
+++ sed 's/ *$//g'
++ key=force_remove_log_archives
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' force_remove_log_archives '!=' '' ']'
++ grep -v '^force_remove_log_archives *='
++ cat /home/CUBRID/conf/cubrid.conf
++ echo force_remove_log_archives=yes
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ change_db_parameter log_buffer_size=4m
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf log_buffer_size=4m
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=log_buffer_size=4m
++ key=log_buffer_size
++ value=4m
+++ echo log_buffer_size
+++ sed 's/^ *//g'
++ key=log_buffer_size
+++ echo log_buffer_size
+++ sed 's/ *$//g'
++ key=log_buffer_size
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' log_buffer_size '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^log_buffer_size *='
++ echo log_buffer_size=4m
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ change_db_parameter log_volume_size=64M
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf log_volume_size=64M
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=log_volume_size=64M
++ key=log_volume_size
++ value=64M
+++ echo log_volume_size
+++ sed 's/^ *//g'
++ key=log_volume_size
+++ echo log_volume_size
+++ sed 's/ *$//g'
++ key=log_volume_size
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' log_volume_size '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^log_volume_size *='
++ echo log_volume_size=64M
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ set +x
+Database "5342" is unknown, or the file "databases.txt" cannot be accessed.
+Creating database with 512.0M size using locale en_US. The total amount of disk space needed is 640.0M.
+
+CUBRID 11.5.0 (11.5.0.3432) (64 optdebug build)
+
+@ cubrid master start
+++ cubrid master start: success
+@ cubrid server start: 5342
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3432) (64 optdebug build)
+
+++ cubrid server start: success
+Execute OK. (0.000313 sec) Committed. (0.000209 sec) 
+Execute OK. (0.001603 sec) Committed. (0.000235 sec) 
+592704 rows affected. (1.363640 sec) Committed. (0.000178 sec) 
+592704 rows affected. (1.430039 sec) Committed. (0.000140 sec) 
+592704 rows affected. (1.382239 sec) Committed. (0.000138 sec) 
+592704 rows affected. (1.355046 sec) Committed. (0.000157 sec) 
+----------------- 1 : OK
+592704 rows affected. (1.346904 sec) Committed. (0.000134 sec) 
+----------------- 2 : OK
+592704 rows affected. (1.378740 sec) Committed. (0.000154 sec) 
+----------------- 3 : OK
+592704 rows affected. (1.367060 sec) Committed. (0.000134 sec) 
+592704 rows affected. (1.380546 sec) Committed. (0.000154 sec) 
+----------------- 4 : OK
+592704 rows affected. (1.415455 sec) Committed. (0.000159 sec) 
+----------------- 5 : OK
+592704 rows affected. (1.381750 sec) Committed. (0.000143 sec) 
+Execute OK. (0.000167 sec) 
+total 898M
+-rw-------. 1 root root 512M Dec 15 10:27 5342
+-rw-------. 1 root root 1.0M Dec 15 10:27 5342_dwb
+-rw-------. 1 root root   65 Dec 15 10:27 5342_keys
+-rw-------. 1 root root  64M Dec 15 10:27 5342_lgar005
+-rw-------. 1 root root  64M Dec 15 10:27 5342_lgar006
+-rw-------. 1 root root  64M Dec 15 10:27 5342_lgar007
+-rw-------. 1 root root  64M Dec 15 10:27 5342_lgar008
+-rw-------. 1 root root  64M Dec 15 10:27 5342_lgar_t
+-rw-------. 1 root root  64M Dec 15 10:27 5342_lgat
+-rw-r--r--. 1 root root   60 Dec 15 10:27 5342_lgat__lock
+-rw-------. 1 root root 4.5K Dec 15 10:27 5342_lginf
+-rw-------. 1 root root 128M Dec 15 10:27 5342_t32766
+-rw-------. 1 root root  483 Dec 15 10:27 5342_vinf
+drwx------. 2 root root   40 Dec 15 10:27 lob
+----------------- 6 : NOK
+----------------- 7 : NOK
+@ cubrid broker stop
+++ cubrid broker is not running.
+@ cubrid manager server stop
+++ cubrid manager server is not running.
+@ cubrid master stop
+++ cubrid master stop: success
+Creating database with 512.0M size using locale en_US. The total amount of disk space needed is 640.0M.
+
+CUBRID 11.5.0 (11.5.0.3432) (64 optdebug build)
+
+@ cubrid master start
+++ cubrid master start: success
+@ cubrid server start: 5342
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3432) (64 optdebug build)
+
+++ cubrid server start: success
+Execute OK. (0.000300 sec) Committed. (0.000253 sec) 
+Execute OK. (0.001527 sec) Committed. (0.000243 sec) 
+592704 rows affected. (1.201660 sec) Committed. (0.000134 sec) 
+592704 rows affected. (1.424544 sec) Committed. (0.000190 sec) 
+592704 rows affected. (1.224193 sec) Committed. (0.000122 sec) 
+592704 rows affected. (1.287483 sec) Committed. (0.000160 sec) 
+592704 rows affected. (1.279064 sec) Committed. (0.000137 sec) 
+592704 rows affected. (1.312989 sec) Committed. (0.000138 sec) 
+592704 rows affected. (1.270559 sec) Committed. (0.000137 sec) 
+592704 rows affected. (1.567104 sec) Committed. (0.000236 sec) 
+592704 rows affected. (1.273193 sec) Committed. (0.000136 sec) 
+592704 rows affected. (1.503438 sec) Committed. (0.000184 sec) 
+Execute OK. (0.000582 sec) 
+----------------- 8 : OK
+----------------- 9 : OK
+----------------- 10 : OK
+----------------- 11 : OK
+----------------- 12 : OK
+----------------- 13 : OK
+----------------- 14 : OK
+@ cubrid broker stop
+++ cubrid broker is not running.
+@ cubrid manager server stop
+++ cubrid manager server is not running.
+@ cubrid master stop
+++ cubrid master stop: success
+++ cubrid service is not running.
+[INFO] TEST STOP (Tue Dec 15 10:34:31 KST 2026)
+

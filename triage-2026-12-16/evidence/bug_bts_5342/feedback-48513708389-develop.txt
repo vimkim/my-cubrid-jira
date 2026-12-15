@@ -1,0 +1,99 @@
+[NOK]: TRY-> = 0 cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_5342/cases/bug_bts_5342.sh 356594 EnvId=local[parallel-29]
+bug_bts_5342-1 : OK
+bug_bts_5342-2 : OK
+bug_bts_5342-3 : OK
+bug_bts_5342-4 : OK
+bug_bts_5342-5 : OK
+bug_bts_5342-6 : OK
+bug_bts_5342-7 : OK
+bug_bts_5342-8 : OK
+bug_bts_5342-9 : OK
+bug_bts_5342-10 : OK
+bug_bts_5342-11 : OK
+bug_bts_5342-12 : NOK
+bug_bts_5342-13 : OK
+bug_bts_5342-14 : OK
+00:02:53----/home/cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_5342/cases--- time=355
++ set +x
+Database "5342" is unknown, or the file "databases.txt" cannot be accessed.
+Creating database with 512.0M size using locale en_US. The total amount of disk space needed is 640.0M.
+
+CUBRID 11.5.0 (11.5.0.3369) (64 optdebug build)
+
+@ cubrid master start
+++ cubrid master start: success
+@ cubrid server start: 5342
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3369) (64 optdebug build)
+
+++ cubrid server start: success
+Execute OK. (0.000484 sec) Committed. (0.000113 sec) 
+Execute OK. (0.002807 sec) Committed. (0.000209 sec) 
+592704 rows affected. (2.492253 sec) Committed. (0.000169 sec) 
+592704 rows affected. (2.625348 sec) Committed. (0.000167 sec) 
+592704 rows affected. (2.484779 sec) Committed. (0.000200 sec) 
+592704 rows affected. (2.680200 sec) Committed. (0.000217 sec) 
+----------------- 1 : OK
+592704 rows affected. (2.689276 sec) Committed. (0.000154 sec) 
+----------------- 2 : OK
+592704 rows affected. (2.588157 sec) Committed. (0.000152 sec) 
+----------------- 3 : OK
+592704 rows affected. (2.739789 sec) Committed. (0.000265 sec) 
+----------------- 4 : OK
+592704 rows affected. (2.665815 sec) Committed. (0.000183 sec) 
+----------------- 5 : OK
+592704 rows affected. (2.540429 sec) Committed. (0.000196 sec) 
+----------------- 6 : OK
+592704 rows affected. (2.669301 sec) Committed. (0.000163 sec) 
+Execute OK. (0.000088 sec) 
+----------------- 7 : OK
+@ cubrid broker stop
+++ cubrid broker is not running.
+@ cubrid manager server stop
+++ cubrid manager server is not running.
+@ cubrid master stop
+++ cubrid master stop: success
+Creating database with 512.0M size using locale en_US. The total amount of disk space needed is 640.0M.
+
+CUBRID 11.5.0 (11.5.0.3369) (64 optdebug build)
+
+@ cubrid master start
+++ cubrid master start: success
+@ cubrid server start: 5342
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3369) (64 optdebug build)
+
+++ cubrid server start: success
+Execute OK. (0.000386 sec) Committed. (0.000119 sec) 
+Execute OK. (0.002427 sec) Committed. (0.000158 sec) 
+592704 rows affected. (2.599602 sec) Committed. (0.000264 sec) 
+592704 rows affected. (3.006039 sec) Committed. (0.000240 sec) 
+592704 rows affected. (2.756820 sec) Committed. (0.000344 sec) 
+592704 rows affected. (2.708260 sec) Committed. (0.000305 sec) 
+592704 rows affected. (2.835165 sec) Committed. (0.000267 sec) 
+592704 rows affected. (2.699747 sec) Committed. (0.000192 sec) 
+592704 rows affected. (2.836489 sec) Committed. (0.000308 sec) 
+592704 rows affected. (2.807418 sec) Committed. (0.000193 sec) 
+592704 rows affected. (2.566390 sec) Committed. (0.000226 sec) 
+592704 rows affected. (2.778649 sec) Committed. (0.000194 sec) 
+Execute OK. (0.000256 sec) 
+----------------- 8 : OK
+----------------- 9 : OK
+----------------- 10 : OK
+----------------- 11 : OK
+----------------- 12 : NOK
+----------------- 13 : OK
+----------------- 14 : OK
+@ cubrid broker stop
+++ cubrid broker is not running.
+@ cubrid manager server stop
+++ cubrid manager server is not running.
+@ cubrid master stop
+++ cubrid master stop: success
+++ cubrid service is not running.
+[INFO] TEST STOP (Fri Dec 11 00:02:53 KST 2026)
+

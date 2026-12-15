@@ -1,0 +1,28 @@
+{
+  "id": "1_nl_join",
+  "suite": "sql",
+  "bucket": "untriaged_repeated",
+  "triage_stage": "analyze",
+  "path": "sql/_36_guava/cbrd_26006_float_numeric/_08_query_plan_and_optimization/cases/1_nl_join.sql",
+  "verdict": "resolved",
+  "origin_issue": "CBRD-27187",
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": "CBRD-27187",
+  "failure_signature": "Query plan diff on 2 GROUP BY queries: answer expects temp(group by)+idx-join(outer sscan); actual idx-join(outer iscan) + '/* ---> skip GROUP BY */' (rows identical)",
+  "relates_with": [],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note sql/_36_guava/cbrd_26006_float_numeric/_08_query_plan_and_optimization/cases/1_nl_join.sql --suite sql --body \"CBRD-28582 triage 2026-12-16: 신규 JIRA 이슈 없음. 해결됨으로 판정한다. 엔진 3ba0ee2234([CBRD-27187] GROUP BY over join sort skip, 2026-12-14 develop 머지) 이후 두 GROUP BY 질의의 플랜이 outer iscan + skip GROUP BY로 바뀌어 2026-12-14에 추가된 answer(7d3d3fea2)와 플랜만 달라졌다(결과 행은 동일). TC 08c851316(cubrid-testcases #5081, 2026-12-15)이 answer를 새 플랜으로 갱신했다. 실패 43건 모두 엔진에 3ba0ee2234가 있고 TC에 08c851316이 없는 조합이었다(develop run 49322144433 엔진 3ba0ee2234/TC a25c46d80c 포함). 마지막 실패는 run 49533337599(PR 8921, TC 브랜치 f0cccb94d5에 수정 미포함, 2026-12-15T15:07Z)이며 이후 약 50회 모두 통과했다. 조치: 없음. 이 TC가 실패하는 PR은 TC 브랜치를 develop(08c851316 이후)에 맞춘다.\" --ref \"run:49533337599\" --reason resolved",
+    "cubrid-tcr link sql/_36_guava/cbrd_26006_float_numeric/_08_query_plan_and_optimization/cases/1_nl_join.sql --suite sql --issue CBRD-27187 --relation fixed_by"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/1_nl_join/notes.md",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/1_nl_join/run-matrix.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/1_nl_join/failure-diff-run49322144433.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/1_nl_join/tcc-history.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/1_nl_join/diagnose.json"
+  ],
+  "notes": "Engine/TC cross-version mismatch, not a defect. TC 1_nl_join added 2026-12-14 01:10Z (TC 7d3d3fea2, #3208); engine CBRD-27187 (3ba0ee2234, #7799) merged 10:43Z same day and changed the plan of 2 GROUP BY queries to group-by-skip; TC answer fixed by 08c851316 (#5081, CBRD-27187) 2026-12-15 06:13Z. Deterministic: 43/43 attributable FAILs = engine has 3ba0ee2234 AND answer blob old (098d4820); 30 PASS on engines without 3ba0ee2234 with old answer; 42 PASS with engine 3ba0ee2234 + fixed blob fb79abf5 (incl. 3 PR TC branches cherry-picking it). Develop run 49322144433 fails because it is the CBRD-27187 merge commit tested with TC a25c46d80c (pre-fix); other develop dispatch runs that day are older engines. Failures after 06:13Z on 12-15 are PR TC branches (tc/pr-*) merged from develop before 08c851316. Last fail run 49533337599 (PR 8921) 15:07Z; ~50 PASS afterwards incl. PR 8921 rerun 49588503078. Not shard collateral: 1_nl_join usually the only shard-09 failure; sporadic co-failers cbrd_28841 (7/44), cbrd_28076 (4), cbrd_26707 (4) are separate TCs with separate causes, so relates_with left empty. CBRD-27187 status Develop (Sub-task, assignee YoungKwon Ham). No JIRA comment needed. Alternative reading: 'existing' (CBRD-27187 already owned and fixed it); chose resolved since the fix is merged and no failure followed."
+}

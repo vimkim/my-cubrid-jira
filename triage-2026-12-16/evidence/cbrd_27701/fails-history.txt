@@ -1,0 +1,45 @@
+SEEN_BEFORE: 9 earlier failure snapshots; 10 distinct failed engine commits in this result
+Testcase: CUBRID/cubrid-testcases / sql/_36_guava/cbrd_27701/cases/cbrd_27701.sql; variant unknown
+Target: run 49583777958 / snapshot 403560 / latest_indexed_failure
+  PR #9165; author @hgryoo; title: [CBRD-28802] Log only the changed bytes of a serial row write that does not replicate; base: develop; head: CBRD-28802-on-9140; https://github.com/CUBRID/cubrid/pull/9165
+Scope: all indexed branches; prior verified executions: 9
+Window: 2026-10-14T00:00:00Z through 2026-12-15T22:00:04Z UTC
+Coverage: partial; 12982 enumerated runs; 27265 complete / 27675 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, no_observations, not_indexed, ordering_unknown, parse_unsupported, plan_unavailable, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress
+Last synchronized: 2026-12-15T22:03:47Z; generation 5030489
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+Completed UTC         Engine        TC revision   Outcome  Run / snapshot
+2026-12-15T20:03:52Z  17a6a8e7c054  unknown       FAIL     49583777958 / 403560
+  PR #9165; author @hgryoo; title: [CBRD-28802] Log only the changed bytes of a serial row write that does not replicate; base: develop; head: CBRD-28802-on-9140; https://github.com/CUBRID/cubrid/pull/9165
+  http://192.168.1.48:30080/runs/49583777958/sql/shard/09/summary_info
+2026-12-15T19:41:14Z  8b09d719a71e  unknown       FAIL     49576401410 / 402708
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/49576401410/sql/shard/09/summary_info
+2026-12-14T02:05:07Z  fb52253e7607  a5a3eb373c4f  FAIL     49190443020 / 371183
+  PR #9002; author @HyunukLee; title: [CBRD-27617] Compare printed expressions with letter case kept inside string literals; base: develop; head: CBRD-27617; https://github.com/CUBRID/cubrid/pull/9002
+  http://192.168.1.48:30080/runs/49190443020/sql/shard/09/summary_info
+2026-11-19T04:54:04Z  8a1f93c5e9dc  f3d56298b9bc  FAIL     44460264113 / 132685
+  PR #7374; author @youngjun9072; title: [CBRD-26246] Add HA replication option support; base: develop; head: feature/CBRD-26246-develop; https://github.com/CUBRID/cubrid/pull/7374
+  http://192.168.1.48:30080/runs/44460264113/sql/shard/09/summary_info
+2026-11-12T04:57:21Z  bebadc27cc01  10a63d8ff07c  FAIL     43143976915 / 186457
+  PR #7566; author @hyunikn; title: [CBRD-26072] Feature/package; base: develop; head: feature/package; https://github.com/CUBRID/cubrid/pull/7566
+  http://192.168.1.48:30080/runs/43143976915/sql/shard/09/summary_info
+2026-10-29T16:16:27Z  c0e9654457ec  28d8c1cec75b  FAIL     40899588470 / 95096
+  PR #8273; author @hgryoo; title: [CBRD-27652] [CBRD-27653] Stop locking rows at select where the force phase can re-check; base: develop; head: CBRD-27652_27653; https://github.com/CUBRID/cubrid/pull/8273
+  http://192.168.1.48:30080/runs/40899588470/sql/shard/09/summary_info
+2026-10-29T16:12:54Z  6ce1c05d2f0d  8d39128ece66  FAIL     40899260493 / 95157
+  PR #8198; author @hgryoo; title: [CBRD-27463] Check a foreign key's parent without locking its row; base: develop; head: CBRD-27463; https://github.com/CUBRID/cubrid/pull/8198
+  http://192.168.1.48:30080/runs/40899260493/sql/shard/09/summary_info
+2026-10-29T15:39:45Z  f38b8c08df9a  4dedcb8945c9  FAIL     40898893848 / 95340
+  PR #8277; author @hgryoo; title: [CBRD-27238] Lower a class lock an escalation raised, back at statement end; base: develop; head: CBRD-27238_lock_new; https://github.com/CUBRID/cubrid/pull/8277
+  http://192.168.1.48:30080/runs/40898893848/sql/shard/09/summary_info
+2026-10-29T08:31:07Z  b1189e3e6f95  b43120dc8711  FAIL     40833404920 / 100641
+  PR #8323; author @kwangsoochae; title: [CBRD-26923] Support a remote MERGE whose source is a local table; base: develop; head: CBRD-26923_dblink_merge_local_source; https://github.com/CUBRID/cubrid/pull/8323
+  http://192.168.1.48:30080/runs/40833404920/sql/shard/09/summary_info
+2026-10-29T06:30:12Z  a555e7742c8f  01cd79457575  FAIL     40826263676 / 101929
+  PR #8319; author @kwangsoochae; title: [CBRD-26076] Support a PL/CSQL block as the action of a trigger; base: develop; head: CBRD-26076_trigger_action_plcsql_block; https://github.com/CUBRID/cubrid/pull/8319
+  http://192.168.1.48:30080/runs/40826263676/sql/shard/09/summary_info
+unknown               8a1f93c5e9dc  f3d56298b9bc  FAIL     44476454513 / 131301
+  PR #7374; author @youngjun9072; title: [CBRD-26246] Add HA replication option support; base: develop; head: feature/CBRD-26246-develop; https://github.com/CUBRID/cubrid/pull/7374
+  http://192.168.1.48:30080/runs/44476454513/sql/shard/09/summary_info

@@ -1,0 +1,41 @@
+# run 49531116092 (PR #9218, engine merge 27f46fdf9a), shard 09, junit excerpt
+<testcase classname="sql/_36_guava/cbrd_28114/cases" name="sql/_36_guava/cbrd_28114/cases/cbrd_28114.sql" file="cubrid-testcases/sql/_36_guava/cbrd_28114/cases/cbrd_28114.sql" time="0.263">
+      <failure message="unexpected result" type="UnexpectedResult"><![CDATA[** Testcase : sql/_36_guava/cbrd_28114/cases/cbrd_28114.sql - https://github.com/CUBRID/cubrid-testcases/blob/ea255d08936ddcbfac9dc85ecd527a0931fc04d5/sql/_36_guava/cbrd_28114/cases/cbrd_28114.sql
+** Expected : sql/_36_guava/cbrd_28114/answers/cbrd_28114.answer - https://github.com/CUBRID/cubrid-testcases/blob/ea255d08936ddcbfac9dc85ecd527a0931fc04d5/sql/_36_guava/cbrd_28114/answers/cbrd_28114.answer
+
+[Query]
+select max(v.x) from v_ord v where rownum = 1;
+
+[Diff]
+--- answer
++++ actual
+@@ -13,7 +13,7 @@
+ Query plan:
+ sscan
+     class: v node[?]
+-    sargs: term[?] AND term[?]
++    sargs: term[?]
+     cost:  ? card ?
+ Query stmt:
+-select max(v.x) from (select v.x from t_ord v order by ? for orderby_num()<= ?:? ) v (x) where v.x is not null  and (rownum= ?:? )
++select max(v.x) from (select v.x from t_ord v order by ? for orderby_num()<= ?:? ) v (x) where (rownum= ?:? )
+
+--- statement boundary ---
+[Query]
+select /*+ no_push_pred */ max(v.x) from v_ord v where rownum = 1;
+
+[Diff]
+--- answer
++++ actual
+@@ -13,7 +13,7 @@
+ Query plan:
+ sscan
+     class: v node[?]
+-    sargs: term[?] AND term[?]
++    sargs: term[?]
+     cost:  ? card ?
+ Query stmt:
+-select /*+ NO_PUSH_PRED */ max(v.x) from (select v.x from t_ord v order by ?) v (x) where v.x is not null  and (rownum= ?:? )
++select /*+ NO_PUSH_PRED */ max(v.x) from (select v.x from t_ord v order by ?) v (x) where (rownum= ?:? )
+]]></failure>
+    </testcase>

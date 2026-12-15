@@ -1,0 +1,30 @@
+cbrd_28114 triage 2026-12-16 (read-only, retained evidence)
+
+TC: sql/_36_guava/cbrd_28114/cases/cbrd_28114.sql
+  added by cubrid-testcases 30c8d66496 (PR #4872, head tc/pr-9069, merged 2026-12-15T08:30:21Z), author jihyekim-0
+Engine fix: CUBRID/cubrid PR #9069 -> develop 514b6a775f (merged 2026-12-15T08:30:31Z, 17:30 KST)
+
+History (cubrid-tcc history, all branches): 42 FAIL / 3 PASS
+  PASS: only PR #9069 own runs: 48276616206 (12-09, af80ff1004), 48704919836 (12-11, 696236314b),
+        49465867669 (12-15T05:19Z, 1f1e3b0fea = merge of PR head 440853154a + develop 42aec94673)
+  FAIL: every run since 2026-12-15T12:09Z (first 49501327002, PR #9203), 27 PRs + 13 workflow_dispatch develop runs
+        including develop 514b6a775f itself (run 49576375552) -> fix is present, so NOT tc_ahead_of_engine.
+
+Cause: semantic merge race with CBRD-28116 (#8941, develop bb02efa3e0, merged 2026-12-15T05:30:47Z = 11 minutes
+after PR #9069's last CI run).
+  bb02efa3e0: pt_add_null_filter_for_min_max_opt () now adds IS NOT NULL "not with ROWNUM in WHERE".
+  The cbrd_28114 answer was generated on base 42aec94673 (lacks bb02efa3e0) and expects the old filter.
+  git merge-base: bb02efa3e0 NOT ancestor of 42aec94673; IS ancestor of 514b6a775f, faa26745ce, 2ed095bb64,
+  0e608183ee, b6b1a0b827 (base of 27f46fdf9a/4a49e88b0f), 9a62fc92b1 (base of f82ac8d13b/0e608183ee).
+  No develop commit after 514b6a775f touched this again; open TC PR touching cbrd_28114: none found.
+
+Diff (identical in runs 49576375552 develop and 49531116092 PR #9218; only Case 1's two queries, plan text only):
+  - sargs: term[?] AND term[?]      + sargs: term[?]
+  - ... where v.x is not null  and (rownum= ?:? )   + ... where (rownum= ?:? )
+  Query results (rows) do not differ; only the printed plan/rewritten statement.
+
+Co-fail check: collect failed.list of runs 49576375552, 49650318825, 49644829705, 49531116092, 49523435631,
+  49517830832, 49501327002, 49504871275 lists ONLY cbrd_28114. 1_nl_join (same shard 09) last failed
+  2026-12-15T15:07Z and does not appear in these runs -> independent cause, not collateral.
+
+Fix needed: regenerate/revise cbrd_28114.answer (Case 1, 2 statements) on develop >= bb02efa3e0.

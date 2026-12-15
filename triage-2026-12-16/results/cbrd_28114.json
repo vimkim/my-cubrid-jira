@@ -1,0 +1,30 @@
+{
+  "id": "cbrd_28114",
+  "suite": "sql",
+  "bucket": "untriaged_repeated",
+  "triage_stage": "analyze",
+  "path": "sql/_36_guava/cbrd_28114/cases/cbrd_28114.sql",
+  "verdict": "real_defect",
+  "origin_issue": "CBRD-28114",
+  "summary": "[TC][seems-broken] cbrd_28114.sql: CBRD-28116 머지 후 Case 1 질의 계획의 IS NOT NULL 조건이 answer와 달라 상시 실패한다",
+  "draft_file": "issues/seems-broken-2026-12-cbrd_28114.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "Case 1 (select max(v.x) from v_ord v where rownum = 1, and its NO_PUSH_PRED twin): answer expects sargs 'term AND term' with 'v.x is not null and (rownum=?)'; actual has only '(rownum=?)' (plan text only, rows equal)",
+  "relates_with": [],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-jira create (Sub-task, --parent CBRD-28582, --priority Minor, --field 'QA Scenario={\"value\":\"Not Required\"}') from issues/seems-broken-2026-12-cbrd_28114.md; then Relates <NEW_KEY> -> CBRD-28114 and CBRD-28116",
+    "cubrid-tcr link sql/_36_guava/cbrd_28114/cases/cbrd_28114.sql --suite sql --issue <NEW_KEY> --relation tracks",
+    "optional (it blocks every PR's SQL suite): cubrid-tcr blocker add <NEW_KEY> --title 'cbrd_28114.sql answer predates CBRD-28116 (bb02efa3e0) MIN/MAX IS NOT NULL change' --culprit tc#4872 --culprit-confidence confirmed --culprit-note 'answer generated on develop 42aec94673 before bb02efa3e0 (CBRD-28116, #8941, merged 05:30Z 12-15); every engine with bb02efa3e0 fails Case 1' --fix-issue <NEW_KEY>"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/cbrd_28114/diagnose.json",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/cbrd_28114/history.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/cbrd_28114/analysis.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/cbrd_28114/failure-diff-run49576375552.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/cbrd_28114/failure-diff-run49531116092.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/cbrd_28114/dup-candidates.json"
+  ],
+  "notes": "NOT tc_ahead_of_engine: the CBRD-28114 engine fix (PR #9069, develop 514b6a775f) merged together with TC PR #4872 (30c8d66496) at 2026-12-15T08:30Z, and the develop run on 514b6a775f itself (49576375552) fails. Cause = semantic merge race: PR #9069's last CI (49465867669, 05:19Z, merge 1f1e3b0fea with develop 42aec94673) PASSED; 11 min later CBRD-28116 (#8941, bb02efa3e0) merged, which makes pt_add_null_filter_for_min_max_opt() skip the IS NOT NULL filter when ROWNUM is in WHERE. All failing engines contain bb02efa3e0 (checked 514b6a775f, faa26745ce, 2ed095bb64, 0e608183ee, bases b6b1a0b827 of 27f46fdf9a/4a49e88b0f and 9a62fc92b1 of f82ac8d13b); PR-run base 42aec94673 does not. 42 FAIL/3 PASS all-time; the 3 passes are PR #9069's own pre-merge runs. Diff identical on develop and PR runs; only plan text, not rows. Fix = regenerate the Case 1 part of cbrd_28114.answer on develop. No open TC PR touches it yet. Lighter alternative to a Sub-task: comment on CBRD-28114 (Resolved, assignee jihye_kim) asking for an answer update. Co-fail: failed.list of 8 sampled failing runs lists only cbrd_28114; 1_nl_join (shard 09) last failed 12-15T15:07Z and is independent. Dup check: candidate-find returned only unrelated [TC] Sub-tasks; JQL found CBRD-28895 (related ROWNUM/UNION ALL improvement, not a dup)."
+}

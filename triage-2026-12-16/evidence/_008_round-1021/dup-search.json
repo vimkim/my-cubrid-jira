@@ -1,0 +1,242 @@
+{
+ "schema": "cubrid-jira-dup/candidates/1",
+ "query": {
+  "source": "title",
+  "key": null,
+  "title": "[TC][flaky] _008_round/1021.sql, _010_trunc/1021.sql: NUMERIC 0E-10 표기가 0.0000000000으로 바뀌어 실패한다",
+  "time": "2026-12-16T07:39:47.954986+09:00",
+  "time_reference": "now"
+ },
+ "k": 8,
+ "started_at": "2026-12-16T07:39:47.954986+09:00",
+ "finished_at": "2026-12-16T07:39:50.485865+09:00",
+ "complete": true,
+ "errors": [],
+ "index": {
+  "path": "/home/vimkim/.cache/cubrid-jira-dup",
+  "issues": 8993,
+  "synced_at": "2026-12-15T22:39:47.980060+00:00",
+  "last_sync_attempt": "2026-12-15T22:39:47.980060+00:00",
+  "complete": true
+ },
+ "method": {
+  "name": "hybrid",
+  "config": {
+   "name": "hybrid",
+   "weights": {
+    "L": 2,
+    "D": 1,
+    "T": 1,
+    "TD": 1,
+    "S": 4
+   },
+   "recency": 2.0,
+   "rrf_k": 10,
+   "depth": 200,
+   "recency_days": 7.0,
+   "stack_frames": 2,
+   "model": "intfloat/multilingual-e5-small",
+   "lexical": "lucene bm25 as in bm25s, k1 1.5, b 0.75, text.tokenize tokens, repeated query tokens count",
+   "fusion": "sum(w / (rrf_k + rank)) + recency / (1 + age_days / recency_days) / (rrf_k + 1)"
+  }
+ },
+ "timings_ms": {
+  "sync": 337.9,
+  "load": 212.5,
+  "model_load": 1867.3,
+  "embed": 83.3,
+  "search": 29.9,
+  "total": 2530.8
+ },
+ "candidates": [
+  {
+   "rank": 1,
+   "key": "CBRD-28828",
+   "url": "https://jira.cubrid.org/browse/CBRD-28828",
+   "summary": "[TC][flaky] _02_xtests/6670.sql: CTP 출력 형식 변경 뒤 FLOAT·NUMERIC 값 표기가 medium 답지와 달라 매번 NOK가 된다",
+   "issuetype": "Sub-task",
+   "status": "Resolved",
+   "resolution": "Duplicate",
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-11T07:54:45+09:00",
+   "signals": {
+    "lexical_rank": 1,
+    "semantic_rank": 1,
+    "title_rank": 1,
+    "title_semantic_rank": 2,
+    "stack_rank": null,
+    "created_days_before": 5.0,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 2,
+   "key": "CBRD-28882",
+   "url": "https://jira.cubrid.org/browse/CBRD-28882",
+   "summary": "[TC][seems-broken] 13_sum_avg.sql, 1_cast.sql, 4_mod.sql, 3_select_into_param_insert.sql: CUBRID/cubrid-testcases#3208 머지 이후 DOUBLE·NUMERIC 출력이 답지와 달라 매번 실패한다",
+   "issuetype": "Sub-task",
+   "status": "Resolved",
+   "resolution": "Duplicate",
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-14T13:00:49+09:00",
+   "signals": {
+    "lexical_rank": 2,
+    "semantic_rank": 3,
+    "title_rank": 3,
+    "title_semantic_rank": 8,
+    "stack_rank": null,
+    "created_days_before": 1.8,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 3,
+   "key": "CBRD-28872",
+   "url": "https://jira.cubrid.org/browse/CBRD-28872",
+   "summary": "[TC][flaky] joins10.sql, joins12.sql: ORDER BY 없는 조인 결과의 두 행 순서가 CI 케이스 단위 재실행에서 뒤바뀌어 NOK가 된다",
+   "issuetype": "Sub-task",
+   "status": "Open",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-14T07:47:27+09:00",
+   "signals": {
+    "lexical_rank": 12,
+    "semantic_rank": 92,
+    "title_rank": 2,
+    "title_semantic_rank": 9,
+    "stack_rank": null,
+    "created_days_before": 2.0,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 4,
+   "key": "CBRD-28890",
+   "url": "https://jira.cubrid.org/browse/CBRD-28890",
+   "summary": "TO_NUMBER 형식 문자열의 숫자 자리가 40개를 넘으면 결과 값이 10배씩 커진다",
+   "issuetype": "Correct Error",
+   "status": "Develop",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": null,
+   "components": [],
+   "created": "2026-12-14T14:48:56+09:00",
+   "signals": {
+    "lexical_rank": 5,
+    "semantic_rank": 4,
+    "title_rank": null,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 1.7,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 5,
+   "key": "CBRD-28870",
+   "url": "https://jira.cubrid.org/browse/CBRD-28870",
+   "summary": "[TC][flaky] bug_bts_6279.sh: DB 이름으로 프로세스를 찾아 kill -9 할 때 CI 실행 스크립트까지 종료해 결과가 비어 실패한다",
+   "issuetype": "Sub-task",
+   "status": "Confirmed",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-14T07:47:24+09:00",
+   "signals": {
+    "lexical_rank": 111,
+    "semantic_rank": null,
+    "title_rank": 12,
+    "title_semantic_rank": 5,
+    "stack_rank": null,
+    "created_days_before": 2.0,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 6,
+   "key": "CBRD-28607",
+   "url": "https://jira.cubrid.org/browse/CBRD-28607",
+   "summary": "[TC][flaky] 01_fetch_gate_probes.sql: 재실행 CI에서 앞선 TC들이 남긴 세션 변수가 20개 한도를 채워 set @p가 -1071로 실패한다",
+   "issuetype": "Sub-task",
+   "status": "Open",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": "CBRD-28582",
+   "components": [],
+   "created": "2026-12-03T15:52:07+09:00",
+   "signals": {
+    "lexical_rank": 164,
+    "semantic_rank": 139,
+    "title_rank": 4,
+    "title_semantic_rank": 1,
+    "stack_rank": null,
+    "created_days_before": 12.7,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 7,
+   "key": "CBRD-25690",
+   "url": "https://jira.cubrid.org/browse/CBRD-25690",
+   "summary": "저장 함수의 리턴 값이 NUMERIC 일 때 소수점 이하가 잘림",
+   "issuetype": "Correct Error",
+   "status": "Closed",
+   "resolution": "Won't Fix",
+   "fix_versions": [
+    "fig-cake"
+   ],
+   "parent_key": null,
+   "components": [
+    "CUBRID",
+    "SP"
+   ],
+   "created": "2024-11-21T17:46:23+09:00",
+   "signals": {
+    "lexical_rank": 3,
+    "semantic_rank": 2,
+    "title_rank": null,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 754.6,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  },
+  {
+   "rank": 8,
+   "key": "CBRD-28898",
+   "url": "https://jira.cubrid.org/browse/CBRD-28898",
+   "summary": "FORMAT 에 정수부가 39자리 이상인 NUMERIC 값을 넣으면 오류 없이 # 기호만 출력된다",
+   "issuetype": "Correct Error",
+   "status": "Develop",
+   "resolution": null,
+   "fix_versions": [],
+   "parent_key": null,
+   "components": [],
+   "created": "2026-12-15T08:21:06+09:00",
+   "signals": {
+    "lexical_rank": 32,
+    "semantic_rank": 35,
+    "title_rank": null,
+    "title_semantic_rank": null,
+    "stack_rank": null,
+    "created_days_before": 1.0,
+    "shared_identifiers": [],
+    "shared_error_codes": []
+   }
+  }
+ ]
+}

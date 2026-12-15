@@ -1,0 +1,37 @@
+{
+ "id": "_010_trunc-1021",
+ "suite": "sql",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "path": "sql/_04_operator_function/_05_arighmetic_op/_010_trunc/cases/1021.sql",
+ "verdict": "pr_caused",
+ "origin_issue": null,
+ "summary": "",
+ "draft_file": null,
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "NUMERIC zero printed as 0.0000000000 by CTP after cubrid-testtools#820 vs old answer 0E-10 on tc/pr-N branches lacking cubrid-testcases bfe6a0dcd (CUBRIDQA-1704); not intermittent",
+ "relates_with": [
+  "_008_round-1021",
+  "ctp_answer_cluster"
+ ],
+ "dup_candidates": [
+  "CBRD-28828 (medium _02_xtests answers after CTP change; different TCs, not covering)"
+ ],
+ "proposed_commands": [
+  "cubrid-tcr note sql/_04_operator_function/_05_arighmetic_op/_010_trunc/cases/1021.sql --suite sql --body \"CBRD-28582 triage 2026-12-16: 신규 JIRA 이슈 없음. flaky가 아니다. CTP 출력 형식 변경(CUBRID/cubrid-testtools#820, 2026-12-10 07:56Z 머지)으로 NUMERIC 값이 0E-10 대신 0.0000000000으로 출력되고, cubrid-testcases bfe6a0dcd([CUBRIDQA-1704], #4938)가 이 TC의 1021.answer를 같은 형식으로 갱신했다. 2026-12-10 이후 실패 44 run(_008_round/1021, _010_trunc/1021 동일)은 bfe6a0dcd가 없는 tc/pr-N 브랜치(PR #8544, #8940, #9017, #9055, #9064, #9099, #9103, #9112, #9120 등, 마지막 run 49237950110 엔진 d543391692 TC fd0bfc9533)와 옛 develop 커밋을 다시 돌린 workflow_dispatch run(48580316111 등, TC e2cc911dba 등)에서 났다. 예외 1건(run 48583768219, PR #7566)은 feature/package CTP가 #820을 늦게 받아 생긴 반대 방향 diff다. bfe6a0dcd를 포함한 TC 브랜치에서는 통과 522회, 실패 0회(위 1건 제외)다. 같은 엔진·TC 커밋의 PASS/FAIL 혼재는 CTP 배포 전후 차이다. 조치: 실패한 PR의 tc/pr-N 브랜치를 최신 cubrid-testcases develop 위로 rebase(또는 develop merge)한다.\" --ref \"run:49237950110\" --ref \"run:48528393106\" --ref \"run:48580316111\" --reason collateral"
+ ],
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/_008_round-1021/README.md",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/_008_round-1021/failure-diffs.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/_008_round-1021/ancestry-all.tsv",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/_008_round-1021/fail-table.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/_008_round-1021/flaky-groups.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/_008_round-1021/develop-runs.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/_008_round-1021/dup-search.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/_008_round-1021/tcc-history-round.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/_008_round-1021/tcc-history-trunc.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/_010_trunc-1021/diagnose.json"
+ ],
+ "notes": "Same 44 fail runs for both TCs. Diff: answer 0E-10 vs actual 0.0000000000 (runs 49237950110, 48528393106, 48580316111). bfe6a0dcd changed both 1021.answer files 0E-10 -> 0.0000000000. Since 2026-12-10T08Z: 54 FAIL occurrences on TC shas lacking bfe6a0dcd, 1 on a TC sha containing it (48583768219, PR #7566 head feature/package: CI took CTP from cubrid-testtools feature/package, which merged #820 only at 2026-12-11T04:05Z, so reverse diff old CTP vs new answer); 522 PASS on fixed TC shas. develop: only workflow_dispatch backfill runs of older develop engine commits with pre-bfe6a0dcd TC shas failed (17); no develop-HEAD regression. flaky_groups (PR #8835, #9099): PASS before CTP deploy, FAIL after (CTP sha not recorded). Last fail 2026-12-14 run 49237950110 (PR #9017, TC fd0bfc9533 lacks fix); 153 PASS / 0 FAIL since 2026-12-14T12Z. Same verdict as prior sweeps 2026-12-11/12-14 for the CTP-answer cluster. Older 2 FAILs on PR #7374 (Nov) are outside the window."
+}

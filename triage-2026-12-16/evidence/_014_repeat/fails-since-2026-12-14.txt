@@ -1,0 +1,18 @@
+SEEN_BEFORE: 1 earlier failure snapshots; 2 distinct failed engine commits in this result
+Testcase: CUBRID/cubrid-testcases / sql/_14_mysql_compatibility_2/_01_string_functions/cases/_014_repeat.sql; variant unknown
+Target: run 49515790762 / snapshot 397426 / latest_indexed_failure
+  PR #9242; author @hgryoo; title: [CBRD-28921] Write the last issued value of a serial as START WITH in unloaddb; base: develop; head: CBRD-28921; https://github.com/CUBRID/cubrid/pull/9242
+Scope: all indexed branches; prior verified executions: 1
+Window: 2026-12-14T00:00:00Z through 2026-12-15T22:00:04Z UTC
+Coverage: partial; 847 enumerated runs; 1920 complete / 2963 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, execution_inventory_unknown, incomplete_shard, no_observations, not_indexed, ordering_unknown, parse_unsupported, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress
+Last synchronized: 2026-12-15T22:03:47Z; generation 5030489
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+Completed UTC         Engine        TC revision   Outcome  Run / snapshot
+2026-12-15T13:19:11Z  81c44d007f48  a922ce2493b9  FAIL     49515790762 / 397426
+  PR #9242; author @hgryoo; title: [CBRD-28921] Write the last issued value of a serial as START WITH in unloaddb; base: develop; head: CBRD-28921; https://github.com/CUBRID/cubrid/pull/9242
+  http://192.168.1.48:30080/runs/49515790762/sql/shard/03/summary_info
+2026-12-14T11:10:11Z  a52828ae8f9f  d0119c93f276  FAIL     49241771025 / 380713
+  PR #9134; author @YeunjunLee; title: [CBRD-28703] Start vacuum's search for lost blocks at the vacuum complete record that recovery redid; base: develop; head: CBRD-28703; https://github.com/CUBRID/cubrid/pull/9134
+  http://192.168.1.48:30080/runs/49241771025/sql/shard/03/summary_info

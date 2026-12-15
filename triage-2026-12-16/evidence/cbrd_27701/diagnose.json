@@ -1,0 +1,151 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "sql/_36_guava/cbrd_27701/cases/cbrd_27701.sql",
+  "commit": null,
+  "id": "sql:sql/_36_guava/cbrd_27701/cases/cbrd_27701.sql",
+  "repository": "CUBRID/cubrid-testcases",
+  "suite": "sql",
+  "path": "sql/_36_guava/cbrd_27701/cases/cbrd_27701.sql",
+  "short_name": "cbrd_27701",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_27701/cases/cbrd_27701.sql",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases",
+    "path": "sql/_36_guava/cbrd_27701/cases/cbrd_27701.sql",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases/blob/develop/sql/_36_guava/cbrd_27701/cases/cbrd_27701.sql",
+    "source": "github_graphql",
+    "commit_sha": "a63d5688cb9b1b4eae7376aab08901fc25029f4a",
+    "commit_short_sha": "a63d5688cb",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases/commit/a63d5688cb9b1b4eae7376aab08901fc25029f4a",
+    "commit_title": "[CBRD-27701] Hash the whole key value for the sampled index prefix di…",
+    "date": "2026-10-29T02:20:17Z",
+    "author_login": "swi0110",
+    "author_name": "Song won-ryong",
+    "author_url": "https://github.com/swi0110",
+    "via_bot": "cubrid-tc-sync-bot[bot]",
+    "pr": {
+      "number": 3835,
+      "title": "[CBRD-27701] Hash the whole key value for the sampled index prefix distinct estimate",
+      "url": "https://github.com/CUBRID/cubrid-testcases/pull/3835",
+      "state": "merged",
+      "merged_at": "2026-10-29T02:20:17Z",
+      "head_ref": "tc/pr-8237"
+    },
+    "engine_pr": {
+      "number": 8237,
+      "repository": "CUBRID/cubrid",
+      "url": "https://github.com/CUBRID/cubrid/pull/8237"
+    }
+  },
+  "classification": "flaky",
+  "recommended_action": "RERUN",
+  "is_flaky": true,
+  "flaky_type": "strict",
+  "pr_unrelated": true,
+  "force_merge_eligible": true,
+  "force_merge_reason": "flaky",
+  "other_pr_runs": [
+    "https://github.com/CUBRID/cubrid/actions/runs/49583777958",
+    "https://github.com/CUBRID/cubrid/actions/runs/49190443020"
+  ],
+  "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Strict Flaky TC입니다 (최근 14일 혼재 1건, 실패 3회 / 통과 1448회, 실패율 0.2%, 2개 PR).",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": [],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 3,
+    "passes": 1448,
+    "fail_rate": 0.0021,
+    "recent_fails": 3,
+    "recent_passes": 294,
+    "recent_fail_rate": 0.0101,
+    "runs": 3,
+    "pr_count": 2,
+    "prs": [
+      {
+        "number": 9165,
+        "author": "hgryoo",
+        "head_ref": "CBRD-28802-on-9140",
+        "url": "https://github.com/CUBRID/cubrid/pull/9165"
+      },
+      {
+        "number": 9002,
+        "author": "HyunukLee",
+        "head_ref": "CBRD-27617",
+        "url": "https://github.com/CUBRID/cubrid/pull/9002"
+      }
+    ],
+    "flaky_groups": 1,
+    "pass_runs_on_fail_sha": 1,
+    "first_seen": "2026-12-14T02:05:07Z",
+    "last_seen": "2026-12-15T20:03:52Z",
+    "sample_runs": [
+      {
+        "run_id": 49583777958,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-15T20:03:52Z",
+        "engine_sha": "17a6a8e7c0",
+        "pr_number": 9165,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49583777958"
+      },
+      {
+        "run_id": 49576401410,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-15T19:41:14Z",
+        "engine_sha": "8b09d719a7",
+        "pr_number": null,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49576401410"
+      },
+      {
+        "run_id": 49190443020,
+        "suite": "sql",
+        "shard": "09",
+        "completed_at": "2026-12-14T02:05:07Z",
+        "engine_sha": "fb52253e76",
+        "pr_number": 9002,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49190443020"
+      }
+    ],
+    "direct_shas": [
+      "8b09d719a71e0bb191288e4e1e50ce5243a016fc"
+    ]
+  },
+  "meta": {
+    "generated_at": "2026-12-15T22:25:57Z",
+    "duration_ms": 315547,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-15T21:59:30Z",
+    "tcc_mtime": "2026-12-15T22:03:45Z",
+    "tcr_mtime": "2026-12-15T09:01:45Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-15T11:57:48Z",
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 83,
+    "tc_history_total": 1040,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 1040
+  }
+}

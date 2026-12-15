@@ -1,0 +1,76 @@
+# run 49515790762 (PR #9242, engine 81c44d007f, TC a922ce2493 tc/pr-9242, shard sql/03, completed 2026-12-15T13:19Z)
+## build.read / tc.read
+build:11.5.0.3467-81c44d0
+version:64bit
+os:linux
+category:sql
+elapse_time:500541
+success:3051
+fail:10
+total:3061
+execute_case:3061
+totalTime:500541
+end_time:2026-12-15 22:18:49
+result_path:/home/cubrid-testtools/CTP/sql/result/y2026/m12/schedule_linux_sql_64bit_1522095530_11.5.0.3467-81c44d0
+cubrid_rel:CUBRID 11.5.0 (11.5.0.3467-81c44d0) (64bit optdebug build for Linux) (Dec 15 2026 19:14:10)
+user:root
+machine:10.233.104.10
+
+## execution order (summary.xml, cumulative start offset) of failing cases
+1134     60.7s fail 108 sql/_13_issues/_12_2h/cases/bug_bts_8151_03_sort_directions_with_views.sql
+1947    167.9s fail 179 sql/_13_issues/_22_1h/cases/cbrd_24149.sql
+2025    184.2s fail 53 sql/_13_issues/_24_2h/cases/cbrd_25396.sql
+2369    451.0s fail 5433 sql/_13_issues/_26_2h/cases/cbrd_28775.sql
+2373    458.0s fail 4617 sql/_13_issues/_26_2h/cases/cbrd_28800.sql
+2374    462.6s fail 207 sql/_13_issues/_26_2h/cases/cbrd_28814.sql
+2375    462.8s fail 80 sql/_13_issues/_26_2h/cases/cbrd_28822.sql
+2376    462.9s fail 190 sql/_13_issues/_26_2h/cases/cbrd_28825.sql
+2377    463.1s fail 843 sql/_13_issues/_26_2h/cases/cbrd_28837.sql
+2378    463.9s fail 753 sql/_14_mysql_compatibility_2/_01_string_functions/cases/_014_repeat.sql
+total 3061
+
+## core summaries
+### cbrd_28775.err
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1085 [cub_server] Core dumped in lang_split_key_utf8 at src/base/language_support.c:5166
+### cbrd_28800.err
+SUMMARY:
+CORE_DIR:/home/CUBRID
+core.1856 [cub_server] Core dumped in eval_assert_resolved_sides at src/query/query_evaluator.c:369
+
+## diff answer result _014_repeat (head)
+2c2
+< 0
+---
+> Error:-581
+4c4
+< 1
+---
+> Error:-493
+6c6
+< 1
+---
+> Error:-493
+8c8
+< 1
+---
+> Error:-493
+10c10
+< 1
+---
+> Error:-493
+12c12
+< 0
+---
+> Error:-581
+14c14
+< 1
+---
+> Error:-493
+16c16
+< 1
+
+## develop fixes vs engine 81c44d007f (merge-base 8ebb78f90a 2026-12-15T08:00Z)
+deb3d3aa77 in-engine=NO 2026-12-15T17:31:02+09:00 [CBRD-28775] Weigh a space as zero in the prefix key of an index page split, as the string comparisons do (#9093)
+66cab5ca49 in-engine=NO 2026-12-15T18:00:49+09:00 [CBRD-28800] Give the minus that moves from an attribute onto a constant the constant's type (#9123)

@@ -1,0 +1,39 @@
+# bug_bts_5342 failing runs: TEST STOP time (KST), runtime s, NOK subcases, engine, TC
+s47306477958-30 | 00:01:20 time=360 | NOK: bug_bts_5342-13  | [INFO] TEST STOP (Sat Dec  5 00:01:20 KST 2026) | 7d1079641e tc_sha=2f6fe1beddf04b92bb55af93ed6a71c558e79520 tc_branch=tc/pr-8928 
+s47797929999-30 | 00:00:18 time=354 | NOK: bug_bts_5342-14  | [INFO] TEST STOP (Tue Dec  8 00:00:18 KST 2026) | 921bbad7d2 tc_sha=3d795e26a199fdc7a8767c9324aaaa4c7e515ec5 tc_branch=tc/pr-9008 
+s48013317046-30 | 00:02:17 time=363 | NOK: bug_bts_5342-12  | [INFO] TEST STOP (Wed Dec  9 00:02:17 KST 2026) | 40e9a8e017 tc_sha=26b122fa420edfbaf8f478edec51aa20a120b10d tc_branch=tc/pr-8905 
+s48513708389-29 | 00:02:53 time=355 | NOK: bug_bts_5342-12  | [INFO] TEST STOP (Fri Dec 11 00:02:53 KST 2026) | e6e9ffa1db tc_sha=d7c93697c7d2720749965dfb70c60dbf064b3bb7 tc_branch=develop 
+s48735137305-31 | 00:02:09 time=362 | NOK: bug_bts_5342-13  | [INFO] TEST STOP (Sat Dec 12 00:02:09 KST 2026) | 6f29299387 tc_sha=4a1856fe2e64c981267fe7e5846127b1edb37c65 tc_branch=tc/pr-9173 
+s49436629099-27 | 10:34:31 time=428 | NOK: bug_bts_5342-6 bug_bts_5342-7  | [INFO] TEST STOP (Tue Dec 15 10:34:31 KST 2026) | cf93582fa4 tc_sha=d2f8f86bfcafc6895b6259e85fb4bc04f89fe0dc tc_branch=tc/pr-9223 
+
+# pass/fail by completion hour (UTC) since 2026-12-01 (shard completion, not TC time)
+ PASS 24 FAIL 0
+00 PASS 51 FAIL 0
+01 PASS 60 FAIL 2
+02 PASS 64 FAIL 0
+03 PASS 65 FAIL 0
+04 PASS 67 FAIL 0
+05 PASS 67 FAIL 0
+06 PASS 67 FAIL 0
+07 PASS 63 FAIL 0
+08 PASS 62 FAIL 0
+09 PASS 64 FAIL 0
+10 PASS 67 FAIL 0
+11 PASS 50 FAIL 0
+12 PASS 73 FAIL 0
+13 PASS 71 FAIL 0
+14 PASS 68 FAIL 0
+15 PASS 66 FAIL 5
+16 PASS 76 FAIL 0
+17 PASS 66 FAIL 0
+18 PASS 74 FAIL 0
+19 PASS 55 FAIL 0
+20 PASS 65 FAIL 0
+21 PASS 57 FAIL 0
+22 PASS 52 FAIL 0
+23 PASS 42 FAIL 0
+
+# TC CASE 2 timing parse (develop 5d551074d): uses only awk $3 (HH:MM:SS.mmm) of lginf line 'Time: mm/dd/yy HH:MM:SS.mmm - ARCHIVE:|REMOVE:'
+#   curr_ts=`echo $line | awk '{print $3}'`; curr_ts=`date --date=$curr_ts +%s`  -> date part dropped; a REMOVE after 00:00 KST following an ARCHIVE/REMOVE before 00:00 gives a ~-86400 s interval -> write_nok
+# engine format: src/transaction/log_comm.c log_dump_log_info strftime "%m/%d/%y %H:%M:%S"
+s45986138398-37 (2026-11-27, PR #8796, older TC 57b9c2d322) | 00:01:31 time=170 | NOK: bug_bts_5342-7 (CASE 2 interval check; CASE 1 had subcases 1-4 here) | TEST STOP (Sat Nov 28 00:01:31 KST 2026)

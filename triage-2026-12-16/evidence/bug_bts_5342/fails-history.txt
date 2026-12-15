@@ -1,0 +1,36 @@
+SEEN_BEFORE: 6 earlier failure snapshots; 7 distinct failed engine commits in this result
+Testcase: CUBRID/cubrid-testcases-private-ex / shell/_06_issues/_11_1h/bug_bts_5342/cases/bug_bts_5342.sh; variant unknown
+Target: run 49436629099 / snapshot 387130 / latest_indexed_failure
+  PR #9223; author @xmilex-git; title: [CBRD-28841] OR of equalities on the inner primary key in a LEFT JOIN ON condition is not used as an index key when the values come from two outer tables; base: develop; head: cbrd-28841-buildfix; https://github.com/CUBRID/cubrid/pull/9223
+Scope: all indexed branches; prior verified executions: 6
+Window: 2026-10-14T00:00:00Z through 2026-12-15T22:00:04Z UTC
+Coverage: partial; 12982 enumerated runs; 136360 complete / 186467 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, invocation_unresolved, no_observations, not_indexed, ordering_unknown, parse_unsupported, plan_unavailable, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress, size_limit_exceeded, source_unreachable, verdict_conflict
+Last synchronized: 2026-12-15T22:03:47Z; generation 5030489
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+Completed UTC         Engine        TC revision   Outcome  Run / snapshot
+2026-12-15T01:58:29Z  cf93582fa4bb  d2f8f86bfcaf  FAIL     49436629099 / 387130
+  PR #9223; author @xmilex-git; title: [CBRD-28841] OR of equalities on the inner primary key in a LEFT JOIN ON condition is not used as an index key when the values come from two outer tables; base: develop; head: cbrd-28841-buildfix; https://github.com/CUBRID/cubrid/pull/9223
+  http://192.168.1.48:30080/runs/49436629099/shell/shard/27/test-results/linux_shell_64bit_optdebug.xml
+2026-12-15T01:58:29Z  cf93582fa4bb  d2f8f86bfcaf  FAIL     49436629099 / 386515
+  PR #9223; author @xmilex-git; title: [CBRD-28841] OR of equalities on the inner primary key in a LEFT JOIN ON condition is not used as an index key when the values come from two outer tables; base: develop; head: cbrd-28841-buildfix; https://github.com/CUBRID/cubrid/pull/9223
+  http://192.168.1.48:30080/runs/49436629099/shell/shard/27/test-results/linux_shell_64bit_optdebug.xml
+2026-12-11T15:32:59Z  6f292993870b  4a1856fe2e64  FAIL     48735137305 / 354405
+  PR #9173; author @HyunukLee; title: [CBRD-28736] Fix the ORDER BY skip and the multiple range optimization assert for multiple column IN index scans; base: develop; head: CBRD-28736; https://github.com/CUBRID/cubrid/pull/9173
+  http://192.168.1.48:30080/runs/48735137305/shell/shard/31/test-results/linux_shell_64bit_optdebug.xml
+2026-12-10T15:34:36Z  e6e9ffa1db17  d7c93697c7d2  FAIL     48513708389 / 332876
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/48513708389/shell/shard/29/test-results/linux_shell_64bit_optdebug.xml
+2026-12-08T15:29:43Z  40e9a8e0177b  26b122fa420e  FAIL     48013317046 / 292199
+  PR #8905; author @InChiJun; title: [CBRD-28388] Run every enabled C/C++ unit test under ctest and make the tests report failures; base: develop; head: CBRD-28388; https://github.com/CUBRID/cubrid/pull/8905
+  http://192.168.1.48:30080/runs/48013317046/shell/shard/30/test-results/linux_shell_64bit_optdebug.xml
+2026-12-07T15:26:46Z  921bbad7d2b1  3d795e26a199  FAIL     47797929999 / 273686
+  PR #9008; author @airnet73; title: [CBRD-27951] Handle reuse defect upon CAS reconnection with STATEMENT_POOLING=OFF; base: develop; head: cbrd-27951; https://github.com/CUBRID/cubrid/pull/9008
+  http://192.168.1.48:30080/runs/47797929999/shell/shard/30/test-results/linux_shell_64bit_optdebug.xml
+2026-12-04T15:28:43Z  7d1079641e2e  2f6fe1beddf0  FAIL     47306477958 / 245679
+  PR #8928; author @soheejung-cs; title: [CBRD-28310] Leave a column's NULL ratio unknown when its histogram slot is not found; base: develop; head: CBRD-28310; https://github.com/CUBRID/cubrid/pull/8928
+  http://192.168.1.48:30080/runs/47306477958/shell/shard/30/test-results/linux_shell_64bit_optdebug.xml
+2026-11-27T15:30:21Z  f5052bf15572  57b9c2d3225b  FAIL     45986138398 / 107184
+  PR #8796; author @soheejung-cs; title: [CBRD-28385] Fold a statement's set operation whose operands are all constant-false into an empty operand, with the set operation's column types; base: develop; head: CBRD-28385; https://github.com/CUBRID/cubrid/pull/8796
+  http://192.168.1.48:30080/runs/45986138398/shell/shard/37/test-results/linux_shell_64bit_optdebug.xml

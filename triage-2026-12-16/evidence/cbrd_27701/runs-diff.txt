@@ -1,0 +1,96 @@
+# cbrd_27701 failing runs (shard sql/09): only failing case in each shard, no core
+## run 49583777958 sha=17a6a8e7c054d02dfa77fd36ddae6cd27bb67a1f ns=pr  
+fail:1 total:668 end_time:2026-12-16 05:03:29 
+200     95.6s success 270 sql/_36_guava/cbrd_26006_float_numeric/_08_query_plan_and_optimization/cases/1_nl_join.sql
+510    612.8s fail 18528 sql/_36_guava/cbrd_27701/cases/cbrd_27701.sql
+total 668
+### diff answer result
+59c59
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+81c81
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+103c103
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+125c125
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+147c147
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+169c169
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+
+## run 49576401410 sha=8b09d719a71e0bb191288e4e1e50ce5243a016fc ns=develop  
+fail:1 total:667 end_time:2026-12-16 04:40:51 
+200     93.7s success 296 sql/_36_guava/cbrd_26006_float_numeric/_08_query_plan_and_optimization/cases/1_nl_join.sql
+510    605.7s fail 18446 sql/_36_guava/cbrd_27701/cases/cbrd_27701.sql
+total 667
+### diff answer result
+59c59
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+81c81
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+103c103
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+125c125
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+147c147
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+169c169
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+
+## run 49190443020 sha=fb52253e76079f7e43d757fd7b374c30246e4fc5 ns=pr  tc_sha=a5a3eb373c4fedf75988b1caf90e014fae7eeb2c tc_branch=tc/pr-9002 
+fail:1 total:590 end_time:2026-12-14 11:04:46 
+434    967.1s fail 27753 sql/_36_guava/cbrd_27701/cases/cbrd_27701.sql
+total 590
+### diff answer result
+59c59
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+81c81
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+103c103
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+125c125
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+147c147
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+169c169
+<                index: i_tb_cd term[?]
+---
+>                index: i_tb_cd term[?] (bitmap heap scan)
+
+# same engine 17a6a8e7c0 (PR #9165): PASS 49517880336 (sql/09, TC 49a7a80804), FAIL 49583777958, PASS 49636172178
+# before/after CBRD-28060 b4f3293605 (develop 2026-12-13T17:57+09:00, B-tree statistics hash changed; all 3 failing engines contain it)
+{('before', 'PASS'): 1203, ('after 2026-12-13T09:00Z', 'PASS'): 271, ('after 2026-12-13T09:00Z', 'FAIL'): 3}

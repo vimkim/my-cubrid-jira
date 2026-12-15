@@ -1,0 +1,164 @@
+=== run 49237950110 (https://github.com/CUBRID/cubrid/actions/runs/49237950110) sql shard 01
+sha=d543391692ae28fd69b0305c872e79d14ebe0c4a mode=debug ns=pr run_id=49237950110 run_attempt=1 built_at=1797234676 recipe=cubridci/cubridci:develop|-m optdebug workflow=gha-ci 
+## sql/_04_operator_function/_05_arighmetic_op/_008_round/cases/1021.sql FAIL
+** Testcase : sql/_04_operator_function/_05_arighmetic_op/_008_round/cases/1021.sql - https://github.com/CUBRID/cubrid-testcases/blob/fd0bfc9533fb1e591f4cd21a8d6823ce00580253/sql/_04_operator_function/_05_arighmetic_op/_008_round/cases/1021.sql
+** Expected : sql/_04_operator_function/_05_arighmetic_op/_008_round/answers/1021.answer - https://github.com/CUBRID/cubrid-testcases/blob/fd0bfc9533fb1e591f4cd21a8d6823ce00580253/sql/_04_operator_function/_05_arighmetic_op/_008_round/answers/1021.answer
+
+[Query]
+select round(test_numeric, test_numeric) from test_number order by 1;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,6 +1,6 @@
+ round(test_numeric, test_numeric)    
+ null     
+-0E-10     
++0.0000000000     
+ 1.0000000000     
+ 1.2000000000     
+ 2.2800000000     
+
+## sql/_04_operator_function/_05_arighmetic_op/_010_trunc/cases/1021.sql FAIL
+** Testcase : sql/_04_operator_function/_05_arighmetic_op/_010_trunc/cases/1021.sql - https://github.com/CUBRID/cubrid-testcases/blob/fd0bfc9533fb1e591f4cd21a8d6823ce00580253/sql/_04_operator_function/_05_arighmetic_op/_010_trunc/cases/1021.sql
+** Expected : sql/_04_operator_function/_05_arighmetic_op/_010_trunc/answers/1021.answer - https://github.com/CUBRID/cubrid-testcases/blob/fd0bfc9533fb1e591f4cd21a8d6823ce00580253/sql/_04_operator_function/_05_arighmetic_op/_010_trunc/answers/1021.answer
+
+[Query]
+select trunc(test_numeric, test_real) from test_number order by 1;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,6 +1,6 @@
+ trunc(test_numeric, test_real)    
+ null     
+-0E-10     
++0.0000000000     
+ 1.0000000000     
+ 1.2381928000     
+ 2.2000000000     
+
+
+=== run 48528393106 (https://github.com/CUBRID/cubrid/actions/runs/48528393106) sql shard 01
+sha=f3ae298e0f55ea103b86cedcec663bc3ed75eec0 mode=debug ns=pr run_id=48528393106 run_attempt=1 built_at=1796900146 recipe=cubridci/cubridci:develop|-m optdebug workflow=gha-ci 
+## sql/_04_operator_function/_05_arighmetic_op/_010_trunc/cases/1021.sql FAIL
+** Testcase : sql/_04_operator_function/_05_arighmetic_op/_010_trunc/cases/1021.sql - https://github.com/CUBRID/cubrid-testcases/blob/e445ef58ce5c7df53b2ca3a15c9f68bbc85589e8/sql/_04_operator_function/_05_arighmetic_op/_010_trunc/cases/1021.sql
+** Expected : sql/_04_operator_function/_05_arighmetic_op/_010_trunc/answers/1021.answer - https://github.com/CUBRID/cubrid-testcases/blob/e445ef58ce5c7df53b2ca3a15c9f68bbc85589e8/sql/_04_operator_function/_05_arighmetic_op/_010_trunc/answers/1021.answer
+
+[Query]
+select trunc(test_numeric, test_real) from test_number order by 1;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,6 +1,6 @@
+ trunc(test_numeric, test_real)    
+ null     
+-0E-10     
++0.0000000000     
+ 1.0000000000     
+ 1.2381928000     
+ 2.2000000000     
+
+## sql/_04_operator_function/_05_arighmetic_op/_008_round/cases/1021.sql FAIL
+** Testcase : sql/_04_operator_function/_05_arighmetic_op/_008_round/cases/1021.sql - https://github.com/CUBRID/cubrid-testcases/blob/e445ef58ce5c7df53b2ca3a15c9f68bbc85589e8/sql/_04_operator_function/_05_arighmetic_op/_008_round/cases/1021.sql
+** Expected : sql/_04_operator_function/_05_arighmetic_op/_008_round/answers/1021.answer - https://github.com/CUBRID/cubrid-testcases/blob/e445ef58ce5c7df53b2ca3a15c9f68bbc85589e8/sql/_04_operator_function/_05_arighmetic_op/_008_round/answers/1021.answer
+
+[Query]
+select round(test_numeric, test_numeric) from test_number order by 1;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,6 +1,6 @@
+ round(test_numeric, test_numeric)    
+ null     
+-0E-10     
++0.0000000000     
+ 1.0000000000     
+ 1.2000000000     
+ 2.2800000000     
+
+
+=== run 48580316111 (https://github.com/CUBRID/cubrid/actions/runs/48580316111) sql shard 01
+sha=c5913d058c0f600e7d4951586295c9ca4d562814 mode=debug ns=develop run_id=48473623198 run_attempt=1 built_at=1796877897 recipe=cubridci/cubridci:develop|-m optdebug workflow=gha-ci 
+## sql/_04_operator_function/_05_arighmetic_op/_010_trunc/cases/1021.sql FAIL
+** Testcase : sql/_04_operator_function/_05_arighmetic_op/_010_trunc/cases/1021.sql - https://github.com/CUBRID/cubrid-testcases/blob/e2cc911dba03a45f09bb13607418b2459530bc9e/sql/_04_operator_function/_05_arighmetic_op/_010_trunc/cases/1021.sql
+** Expected : sql/_04_operator_function/_05_arighmetic_op/_010_trunc/answers/1021.answer - https://github.com/CUBRID/cubrid-testcases/blob/e2cc911dba03a45f09bb13607418b2459530bc9e/sql/_04_operator_function/_05_arighmetic_op/_010_trunc/answers/1021.answer
+
+[Query]
+select trunc(test_numeric, test_real) from test_number order by 1;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,6 +1,6 @@
+ trunc(test_numeric, test_real)    
+ null     
+-0E-10     
++0.0000000000     
+ 1.0000000000     
+ 1.2381928000     
+ 2.2000000000     
+
+## sql/_04_operator_function/_05_arighmetic_op/_008_round/cases/1021.sql FAIL
+** Testcase : sql/_04_operator_function/_05_arighmetic_op/_008_round/cases/1021.sql - https://github.com/CUBRID/cubrid-testcases/blob/e2cc911dba03a45f09bb13607418b2459530bc9e/sql/_04_operator_function/_05_arighmetic_op/_008_round/cases/1021.sql
+** Expected : sql/_04_operator_function/_05_arighmetic_op/_008_round/answers/1021.answer - https://github.com/CUBRID/cubrid-testcases/blob/e2cc911dba03a45f09bb13607418b2459530bc9e/sql/_04_operator_function/_05_arighmetic_op/_008_round/answers/1021.answer
+
+[Query]
+select round(test_numeric, test_numeric) from test_number order by 1;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,6 +1,6 @@
+ round(test_numeric, test_numeric)    
+ null     
+-0E-10     
++0.0000000000     
+ 1.0000000000     
+ 1.2000000000     
+ 2.2800000000     
+
+
+=== run 48583768219 (https://github.com/CUBRID/cubrid/actions/runs/48583768219) sql shard 01
+sha=c9fc452e18b6e0a0b5f114ce4de174269a07ebfc mode=debug ns=pr run_id=48583768219 run_attempt=1 built_at=1796917699 recipe=cubridci/cubridci:develop|-m optdebug workflow=gha-ci 
+## sql/_04_operator_function/_05_arighmetic_op/_008_round/cases/1021.sql FAIL
+** Testcase : sql/_04_operator_function/_05_arighmetic_op/_008_round/cases/1021.sql - https://github.com/CUBRID/cubrid-testcases/blob/8e65230379ef4f6363b17d1d8e950eb31dfa11c2/sql/_04_operator_function/_05_arighmetic_op/_008_round/cases/1021.sql
+** Expected : sql/_04_operator_function/_05_arighmetic_op/_008_round/answers/1021.answer - https://github.com/CUBRID/cubrid-testcases/blob/8e65230379ef4f6363b17d1d8e950eb31dfa11c2/sql/_04_operator_function/_05_arighmetic_op/_008_round/answers/1021.answer
+
+[Query]
+select round(test_numeric, test_numeric) from test_number order by 1;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,6 +1,6 @@
+ round(test_numeric, test_numeric)    
+ null     
+-0.0000000000     
++0E-10     
+ 1.0000000000     
+ 1.2000000000     
+ 2.2800000000     
+
+## sql/_04_operator_function/_05_arighmetic_op/_010_trunc/cases/1021.sql FAIL
+** Testcase : sql/_04_operator_function/_05_arighmetic_op/_010_trunc/cases/1021.sql - https://github.com/CUBRID/cubrid-testcases/blob/8e65230379ef4f6363b17d1d8e950eb31dfa11c2/sql/_04_operator_function/_05_arighmetic_op/_010_trunc/cases/1021.sql
+** Expected : sql/_04_operator_function/_05_arighmetic_op/_010_trunc/answers/1021.answer - https://github.com/CUBRID/cubrid-testcases/blob/8e65230379ef4f6363b17d1d8e950eb31dfa11c2/sql/_04_operator_function/_05_arighmetic_op/_010_trunc/answers/1021.answer
+
+[Query]
+select trunc(test_numeric, test_real) from test_number order by 1;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,6 +1,6 @@
+ trunc(test_numeric, test_real)    
+ null     
+-0.0000000000     
++0E-10     
+ 1.0000000000     
+ 1.2381928000     
+ 2.2000000000     
+
+

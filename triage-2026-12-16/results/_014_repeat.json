@@ -1,0 +1,24 @@
+{
+  "id": "_014_repeat",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "noted",
+  "path": "sql/_14_mysql_compatibility_2/_01_string_functions/cases/_014_repeat.sql",
+  "verdict": "pr_caused",
+  "origin_issue": null,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "Error:-581/-493 on every statement (no own wrong answer) right after cbrd_28775 (lang_split_key_utf8) and cbrd_28800 (eval_assert_resolved_sides) cored cub_server in the same shard sql/03, on PR #9242 engine 81c44d007f lacking develop fixes deb3d3aa77 (CBRD-28775) and 66cab5ca49 (CBRD-28800)",
+  "relates_with": ["cbrd_28775", "cbrd_28800", "cbrd_28814", "cbrd_28822", "cbrd_28825", "cbrd_28837"],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note sql/_14_mysql_compatibility_2/_01_string_functions/cases/_014_repeat.sql --suite sql --reason collateral --ref run:49515790762 --body \"CBRD-28582 triage 2026-12-16: 신규 JIRA 이슈 없음. flaky가 아니라 같은 shard sql/03에서 앞서 실행된 회귀 TC가 cub_server를 core로 죽여서 생긴 연쇄 실패(collateral)다. 2026-12-15 노트 이후 실패는 PR #9242 run 49515790762 1건이다(엔진 81c44d007f, merge-base 8ebb78f90a 2026-12-15 17:00 KST, TC a922ce2493 tc/pr-9242). 이 run에서 cbrd_28775(lang_split_key_utf8, CBRD-28775 수정 deb3d3aa77 #9093 없음)와 cbrd_28800(eval_assert_resolved_sides, CBRD-28800 수정 66cab5ca49 #9123 없음)이 차례로 core를 냈고, 이 TC는 cbrd_28800 시작 약 6초 뒤에 실행되어 모든 구문이 -581/-493으로만 정답과 달랐다(자체 오답 없음). 같은 기간 develop push 실행은 통과 23회, 실패 0회다(전체 통과 133회). 조치: PR #9242를 최신 develop으로 rebase한다.\""
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/_014_repeat/run-49515790762.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-16/evidence/_014_repeat/fails-since-2026-12-14.txt"
+  ],
+  "notes": "Since note 2026-12-14T22:43Z: 1 FAIL (run 49515790762, PR #9242), 133 PASS (23 develop push, 110 PR). Execution order from summary.xml: cbrd_28775 core at ~451s, cbrd_28800 core at ~458s, then cbrd_28814/28822/28825/28837 and _014_repeat (~464s) all failed. Same recurring stale-base collateral pattern as notes 77/143/155/633."
+}

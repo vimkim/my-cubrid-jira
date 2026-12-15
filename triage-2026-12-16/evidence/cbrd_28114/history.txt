@@ -1,0 +1,147 @@
+SEEN_BEFORE: 41 earlier failure snapshots; 41 distinct failed engine commits in this result
+Testcase: CUBRID/cubrid-testcases / sql/_36_guava/cbrd_28114/cases/cbrd_28114.sql; variant unknown
+Target: run 49650318825 / snapshot 403722 / latest_indexed_failure
+  PR #9248; author @hgryoo; title: [CBRD-28922] Look up the key domain of a B-tree by its packed bytes; base: develop; head: CBRD-28922; https://github.com/CUBRID/cubrid/pull/9248
+Scope: all indexed branches; prior verified executions: 44
+Window: 2026-10-14T00:00:00Z through 2026-12-15T22:00:04Z UTC
+Coverage: partial; 12982 enumerated runs; 27265 complete / 27675 partial snapshots
+Gaps: access_denied_or_missing, attempt_unresolved, count_mismatch, counts_unavailable, discovery_incomplete, execution_inventory_unknown, failure_list_only, incomplete_shard, no_observations, not_indexed, ordering_unknown, parse_unsupported, plan_unavailable, provenance_conflict, provenance_unresolved, results_unavailable, runner_error, runs_in_progress
+Last synchronized: 2026-12-15T22:03:47Z; generation 5030489
+Excluded: CircleCI, QA portal, unit tests
+Runs deleted before initial collection may be undetectable.
+Completed UTC         Engine        TC revision   Outcome  Run / snapshot
+2026-12-15T21:38:36Z  c70ba9b12305  unknown       FAIL     49650318825 / 403722
+  PR #9248; author @hgryoo; title: [CBRD-28922] Look up the key domain of a B-tree by its packed bytes; base: develop; head: CBRD-28922; https://github.com/CUBRID/cubrid/pull/9248
+  http://192.168.1.48:30080/runs/49650318825/sql/shard/00/summary_info
+2026-12-15T21:22:38Z  96656d55323a  unknown       FAIL     49644829705 / 403732
+  PR #9125; author @hornetmj; title: [CBRD-28460] Exclude changes undone by a statement error or ROLLBACK TO SAVEPOINT from CDC and flashback; base: develop; head: CBRD-28460-cdc-cancel-filter; https://github.com/CUBRID/cubrid/pull/9125
+  http://192.168.1.48:30080/runs/49644829705/sql/shard/09/summary_info
+2026-12-15T21:11:55Z  956fd5d2af95  unknown       FAIL     49642786760 / 403793
+  PR #9197; author @hornetmj; title: [CBRD-28806] Skip the checkpoint daemon's first run unless a checkpoint is due; base: develop; head: CBRD-28806-skip-boot-checkpoint; https://github.com/CUBRID/cubrid/pull/9197
+  http://192.168.1.48:30080/runs/49642786760/sql/shard/09/summary_info
+2026-12-15T20:57:50Z  b4364fa880ff  unknown       FAIL     49624411254 / 403150
+  PR #9105; author @hornetmj; title: [CBRD-28725] Keep the LOB file of a row that a savepoint rollback restores; base: develop; head: CBRD-28725-lob-rollback-deleted; https://github.com/CUBRID/cubrid/pull/9105
+  http://192.168.1.48:30080/runs/49624411254/sql/shard/09/summary_info
+2026-12-15T20:50:39Z  c70ba9b12305  unknown       FAIL     49603556944 / 403210
+  PR #9248; author @hgryoo; title: [CBRD-28922] Look up the key domain of a B-tree by its packed bytes; base: develop; head: CBRD-28922; https://github.com/CUBRID/cubrid/pull/9248
+  http://192.168.1.48:30080/runs/49603556944/sql/shard/09/summary_info
+2026-12-15T20:44:37Z  878fe0f066dd  unknown       FAIL     49599616618 / 403270
+  PR #9253; author @hgryoo; title: [CBRD-29007] Choose a deadlock victim whose abort cuts the cycle; base: develop; head: CBRD-29007; https://github.com/CUBRID/cubrid/pull/9253
+  http://192.168.1.48:30080/runs/49599616618/sql/shard/09/summary_info
+2026-12-15T20:33:07Z  fa255fc07cde  unknown       FAIL     49597643751 / 403330
+  PR #9254; author @hgryoo; title: [CBRD-29008] Fix the filter index an UPDATE skips after a primary key that a foreign key references; base: develop; head: CBRD-29008; https://github.com/CUBRID/cubrid/pull/9254
+  http://192.168.1.48:30080/runs/49597643751/sql/shard/09/summary_info
+2026-12-15T20:11:30Z  a53ba1a5ceba  unknown       FAIL     49590918354 / 403440
+  PR #9241; author @hgryoo; title: [CBRD-28906] Add a request worker at once when lock waits hold them all, and let a finished worker run the next request; base: develop; head: CBRD-28906; https://github.com/CUBRID/cubrid/pull/9241
+  http://192.168.1.48:30080/runs/49590918354/sql/shard/09/summary_info
+2026-12-15T20:04:29Z  0b1989c1ea2b  unknown       FAIL     49588503078 / 403500
+  PR #8921; author @youngjinj; title: [CBRD-28635] Discard the rows below the lower bound of a row number predicate without evaluating it; base: develop; head: CBRD-28635; https://github.com/CUBRID/cubrid/pull/8921
+  http://192.168.1.48:30080/runs/49588503078/sql/shard/09/summary_info
+2026-12-15T18:46:05Z  514b6a775fe3  unknown       FAIL     49576375552 / 401941
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/49576375552/sql/shard/09/summary_info
+2026-12-15T18:34:24Z  6187d391ce25  unknown       FAIL     49576331075 / 402231
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/49576331075/sql/shard/09/summary_info
+2026-12-15T18:22:44Z  9a62fc92b17a  unknown       FAIL     49576361050 / 402061
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/49576361050/sql/shard/09/summary_info
+2026-12-15T18:18:03Z  99296458725c  unknown       FAIL     49576354289 / 402121
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/49576354289/sql/shard/09/summary_info
+2026-12-15T18:06:44Z  deb3d3aa7705  unknown       FAIL     49576368501 / 402001
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/49576368501/sql/shard/09/summary_info
+2026-12-15T17:57:42Z  f1c798d92394  unknown       FAIL     49576338729 / 401335
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/49576338729/sql/shard/09/summary_info
+2026-12-15T17:43:57Z  66cab5ca4986  unknown       FAIL     49576347470 / 401275
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/49576347470/sql/shard/09/summary_info
+2026-12-15T17:35:02Z  03fad9866fc7  unknown       FAIL     49576324722 / 401395
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/49576324722/sql/shard/09/summary_info
+2026-12-15T17:27:49Z  2c99fff02ef0  unknown       FAIL     49576320629 / 401455
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/49576320629/sql/shard/09/summary_info
+2026-12-15T17:15:31Z  ebbf7d43e9bd  unknown       FAIL     49576316013 / 401515
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/49576316013/sql/shard/09/summary_info
+2026-12-15T17:03:41Z  b0188452367a  unknown       FAIL     49576295291 / 401675
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/49576295291/sql/shard/09/summary_info
+2026-12-15T16:56:12Z  b6b1a0b827a7  unknown       FAIL     49576309943 / 400422
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/49576309943/sql/shard/09/summary_info
+2026-12-15T16:47:44Z  ee957d8b6339  unknown       FAIL     49576303140 / 400482
+  PR unknown; author unknown
+  http://192.168.1.48:30080/runs/49576303140/sql/shard/09/summary_info
+2026-12-15T16:39:48Z  ff9c11ce57d2  unknown       FAIL     49565312250 / 400602
+  PR #8847; author @hornetmj; title: [CBRD-28341] Stop the daemons that wake the page buffer daemons before destroying them at server shutdown; base: develop; head: CBRD-28341-shutdown-order; https://github.com/CUBRID/cubrid/pull/8847
+  http://192.168.1.48:30080/runs/49565312250/sql/shard/09/summary_info
+2026-12-15T16:23:14Z  0f3ad0c7a965  unknown       FAIL     49555897523 / 400662
+  PR #9094; author @hornetmj; title: [CBRD-28780] Stop the daemons that still log before the shutdown flushes the log for the log writers; base: develop; head: CBRD-28780; https://github.com/CUBRID/cubrid/pull/9094
+  http://192.168.1.48:30080/runs/49555897523/sql/shard/09/summary_info
+2026-12-15T16:19:02Z  7b358f3a43ee  unknown       FAIL     49554780322 / 400722
+  PR #9251; author @soheejung-cs; title: [CBRD-28924] Split EUC-KR index keys where their weights differ, as lang_fastcmp_ko () compares them; base: develop; head: CBRD-28924; https://github.com/CUBRID/cubrid/pull/9251
+  http://192.168.1.48:30080/runs/49554780322/sql/shard/09/summary_info
+2026-12-15T16:10:15Z  b1ac4c58fc12  unknown       FAIL     49549727033 / 400782
+  PR #9248; author @hgryoo; title: [CBRD-28922] Look up the key domain of a B-tree by its packed bytes; base: develop; head: CBRD-28922; https://github.com/CUBRID/cubrid/pull/9248
+  http://192.168.1.48:30080/runs/49549727033/sql/shard/09/summary_info
+2026-12-15T15:44:05Z  658bbe4a59a5  e1486e13868b  FAIL     49545385564 / 399785
+  PR #9249; author @soheejung-cs; title: [CBRD-28750] Read collected columns by position and skip the per-column histogram lookups of a class that has none; base: develop; head: CBRD-28750; https://github.com/CUBRID/cubrid/pull/9249
+  http://192.168.1.48:30080/runs/49545385564/sql/shard/09/summary_info
+2026-12-15T15:27:48Z  7cb9c893c93b  de98c356836c  FAIL     49537310351 / 399905
+  PR #9040; author @vimkim; title: [CBRD-28278] Reduce OOS latch scope, reclaim stats, and per-row overhead; base: develop; head: CBRD-28278; https://github.com/CUBRID/cubrid/pull/9040
+  http://192.168.1.48:30080/runs/49537310351/sql/shard/09/summary_info
+2026-12-15T15:21:23Z  dd9e5c8155dd  c8c590433257  FAIL     49536071808 / 399965
+  PR #9246; author @shparkcubrid; title: [CBRD-28903] Start a query over with all its plan variants when the recompile threshold is reached; base: develop; head: CBRD-28903; https://github.com/CUBRID/cubrid/pull/9246
+  http://192.168.1.48:30080/runs/49536071808/sql/shard/09/summary_info
+2026-12-15T14:58:04Z  27f46fdf9a9f  ea255d08936d  FAIL     49531116092 / 397937
+  PR #9218; author @Hamkua; title: [CBRD-28842] Do not run an unreferenced CTE or compute the unread columns of a materialized CTE; base: develop; head: CBRD-28842; https://github.com/CUBRID/cubrid/pull/9218
+  http://192.168.1.48:30080/runs/49531116092/sql/shard/09/summary_info
+2026-12-15T14:50:18Z  4a49e88b0fc0  12cd39aac734  FAIL     49523435631 / 397997
+  PR #9247; author @jongmin-won; title: [CBRD-28913] Compare the digits and scale of a float NUMERIC literal before sharing it in an expression program; base: develop; head: CBRD-28913; https://github.com/CUBRID/cubrid/pull/9247
+  http://192.168.1.48:30080/runs/49523435631/sql/shard/09/summary_info
+2026-12-15T14:38:31Z  928e44faec07  848c51a8cbe9  FAIL     49521804431 / 398057
+  PR #9059; author @hornetmj; title: [CBRD-26971] Take the unique statistics of a commit out of the MVCC table mutex: lock the entries before it and log after it; base: develop; head: CBRD-26971-commit-stats; https://github.com/CUBRID/cubrid/pull/9059
+  http://192.168.1.48:30080/runs/49521804431/sql/shard/09/summary_info
+2026-12-15T14:25:08Z  82e8c20f8a90  57b16d9f40ca  FAIL     49520778242 / 398117
+  PR #9244; author @jongmin-won; title: [CBRD-28890] Make TO_NUMBER convert the number it reads by the same rules as a string to NUMERIC cast; base: develop; head: CBRD-28890; https://github.com/CUBRID/cubrid/pull/9244
+  http://192.168.1.48:30080/runs/49520778242/sql/shard/09/summary_info
+2026-12-15T14:18:23Z  8f39dc7389e4  67a7ba4704ce  FAIL     49520498833 / 398177
+  PR #9124; author @vimkim; title: [CBRD-28276] Back off reruns of interrupted vacuum log blocks; base: develop; head: CBRD-28276; https://github.com/CUBRID/cubrid/pull/9124
+  http://192.168.1.48:30080/runs/49520498833/sql/shard/09/summary_info
+2026-12-15T14:10:43Z  1411103d8ff1  04c1dfd6a5ab  FAIL     49518570418 / 398237
+  PR #9245; author @jihyekim-0; title: [CBRD-28661] Keep XASL_CLASS_NO_TCARD for classes removed by the FK join elimination; base: develop; head: CBRD-28661; https://github.com/CUBRID/cubrid/pull/9245
+  http://192.168.1.48:30080/runs/49518570418/sql/shard/09/summary_info
+2026-12-15T14:02:36Z  17a6a8e7c054  49a7a8080482  FAIL     49517880336 / 398297
+  PR #9165; author @hgryoo; title: [CBRD-28802] Log only the changed bytes of a serial row write that does not replicate; base: develop; head: CBRD-28802-on-9140; https://github.com/CUBRID/cubrid/pull/9165
+  http://192.168.1.48:30080/runs/49517880336/sql/shard/09/summary_info
+2026-12-15T13:44:41Z  faa26745cee9  427d60a42377  FAIL     49517830832 / 397312
+  PR #8845; author @vimkim; title: [CBRD-27924] Apply OOS placement to rows that compactdb -S rewrites; base: develop; head: CBRD-27924; https://github.com/CUBRID/cubrid/pull/8845
+  http://192.168.1.48:30080/runs/49517830832/sql/shard/09/summary_info
+2026-12-15T13:25:33Z  81c44d007f48  a922ce2493b9  FAIL     49515790762 / 397432
+  PR #9242; author @hgryoo; title: [CBRD-28921] Write the last issued value of a serial as START WITH in unloaddb; base: develop; head: CBRD-28921; https://github.com/CUBRID/cubrid/pull/9242
+  http://192.168.1.48:30080/runs/49515790762/sql/shard/09/summary_info
+2026-12-15T13:04:47Z  3ad848cebf83  a53e9331439e  FAIL     49514565873 / 397552
+  PR #9243; author @soheejung-cs; title: [CBRD-28747] Hand the result cache over to a recompiled entry under the list cache lock, and plan a top-level set operation under its first bind values; base: develop; head: CBRD-28747; https://github.com/CUBRID/cubrid/pull/9243
+  http://192.168.1.48:30080/runs/49514565873/sql/shard/09/summary_info
+2026-12-15T12:51:25Z  2ed095bb646e  bda01dca4863  FAIL     49508304094 / 396433
+  PR #8493; author @vimkim; title: [CBRD-28281] Reuse emptied OOS pages in place instead of deallocating; base: develop; head: CBRD-27925-emptied-set; https://github.com/CUBRID/cubrid/pull/8493
+  http://192.168.1.48:30080/runs/49508304094/sql/shard/09/summary_info
+2026-12-15T12:25:49Z  0e608183eeba  533f1d3a8c8d  FAIL     49504871275 / 396069
+  PR #8844; author @vimkim; title: [CBRD-28051] Reject tables whose fixed-length part exceeds a page; base: develop; head: CBRD-28051; https://github.com/CUBRID/cubrid/pull/8844
+  http://192.168.1.48:30080/runs/49504871275/sql/shard/09/summary_info
+2026-12-15T12:09:08Z  f82ac8d13b02  6e2ce7482080  FAIL     49501327002 / 396723
+  PR #9203; author @ctshim; title: [CBRD-28621] Route rows loaded into a partitioned table to its partitions in server-side loaddb, and add --repartitioning; base: develop; head: CBRD-28621_loaddb-resplit-partitions; https://github.com/CUBRID/cubrid/pull/9203
+  http://192.168.1.48:30080/runs/49501327002/sql/shard/09/summary_info
+2026-12-15T05:19:47Z  1f1e3b0feaa0  4f817d7803f0  PASS     49465867669 / 388829
+  PR #9069; author @jihyekim-0; title: [CBRD-28114] Copy the upper bound of a ROWNUM-only WHERE into the ordered derived table it reads; base: develop; head: CBRD-28114; https://github.com/CUBRID/cubrid/pull/9069
+  http://192.168.1.48:30080/runs/49465867669/sql/shard/09/summary_info
+2026-12-11T09:35:22Z  696236314b04  a198ffe6061c  PASS     48704919836 / 347144
+  PR #9069; author @jihyekim-0; title: [CBRD-28114] Copy the upper bound of a ROWNUM-only WHERE into the ordered derived table it reads; base: develop; head: CBRD-28114; https://github.com/CUBRID/cubrid/pull/9069
+  http://192.168.1.48:30080/runs/48704919836/sql/shard/09/summary_info
+2026-12-09T16:34:14Z  af80ff1004fd  ec6f930df12c  PASS     48276616206 / 313308
+  PR #9069; author @jihyekim-0; title: [CBRD-28114] Copy the upper bound of a ROWNUM-only WHERE into the ordered derived table it reads; base: develop; head: CBRD-28114; https://github.com/CUBRID/cubrid/pull/9069
+  http://192.168.1.48:30080/runs/48276616206/sql/shard/09/summary_info

@@ -1,10 +1,10 @@
 # [CI] GitHub Actions(check.yml 등)에 다중 정적 분석 도구 추가 및 기존 cppcheck 검사 강화 제안
 
-**한 줄 요약**: `CUBRID/CUBRID` `develop` (`b6b1a0b827`) 4종 정적 분석 캠페인([CBRD-28952](https://jira.cubrid.org/browse/CBRD-28952))에서 현행 GitHub Actions CI(`.github/workflows/check.yml`의 변경 파일 단위 `cppcheck`)가 거르지 못한 Tier 1 결함 39건(신규 34건, 기존 5건)과 Tier 2 결함 약 135개 위치가 확인됨에 따라, PR 빠른 게이트 강화 및 야간/정기 다중 정적 분석 도입을 제안한다.
+**한 줄 요약**: `CUBRID/CUBRID` `develop` (`b6b1a0b827`) 4종 정적 분석 캠페인([CBRD-28952](https://jira.cubrid.org/browse/CBRD-28952))에서 현행 GitHub Actions CI(`.github/workflows/check.yml`의 변경 파일 단위 `cppcheck`)가 거르지 못한 Tier 1 결함 39건(신규 34건, 기존 5건)과 Tier 2 결함 약 135개 위치가 확인됨에 따라, PR 빠른 게이트 강화, 야간/정기 다중 정적 분석 도입, 그리고 CI와 개발자 로컬 환경이 공유하는 실행 스크립트(`check-static.sh`) 제공을 제안한다.
 
 ## Issue Triage
 
-**이슈 수행 목적**: PR 단계와 정기(야간/주간) GitHub Actions CI에 강화된 `cppcheck` 검사 및 다중 정적 분석(`Clang-Tidy`, `Clang Static Analyzer`, `CodeQL`)을 단계적으로 도입해 메모리/FD 누수, NULL 역참조, 버퍼 초과 쓰기, 가변인자·타입 절단 결함이 `develop`에 유입·누적되는 것을 조기에 차단한다.
+**이슈 수행 목적**: PR 단계와 정기(야간/주간) GitHub Actions CI에 강화된 `cppcheck` 검사 및 다중 정적 분석(`Clang-Tidy`, `Clang Static Analyzer`, `CodeQL`)을 단계적으로 도입하고, 개발자가 로컬 노트북에서도 동일 규칙을 사전 검증할 수 있는 공용 스크립트(`check-static.sh`) 구성을 검토해 메모리/FD 누수, NULL 역참조, 버퍼 초과 쓰기, 가변인자·타입 절단 결함이 `develop`에 유입·누적되는 것을 조기에 차단한다.
 
 **이슈 수행 이유**: 현행 `.github/workflows/check.yml`은 PR 변경 파일에만 컴파일 DB·컴파일러 매크로 없이 `cppcheck-2.13.0 --enable=warning`을 실행하고 `error:` 문자열만 실패로 판정하며, `.github/workflows/gha-ci.yml`은 빌드·회귀 테스트만 수행하고 정적 분석 잡이 전혀 없다. `develop` (`b6b1a0b827`) `src/` 560개 번역 단위(TU) 실측에서 확인된 Tier 1 결함 39건 중 92.3%(36건)가 단일 도구 단독 검출이었고, `Cppcheck`의 단독·교차 검출 비율은 10.3%(4/39)에 그쳐 현행 CI의 구조적 사각지대가 확인되었다.
 
@@ -152,6 +152,26 @@
   - `check.yml` PR 게이트는 변경 파일(diff)만 검사하고 사전 빌드 도구·캐시를 사용해 수 분 내 완료를 유지한다.
   - 무거운 전수 `Clang-SA`(32워커 319.4s)와 `CodeQL`(traced 약 11m23s, 고메모리)은 PR 경로 및 15:20 UTC(`cron: '20 15 * * *'`) 야간 회귀 배치 시간대와 겹치지 않는 비동기 스케줄에 배치해 `cubrid-arc-build` 경합을 피한다.
   - 1차 대표 모드(560 TU)와 `SERVER_MODE`/`CS_MODE`/`SA_MODE` 전수 모드(1,511 엔트리) 간 실행 시간·커버리지(`#ifdef CS_MODE` 전용 `log_applier.c` 등) 트레이드오프도 ANALYSIS에서 확정한다.
+
+#### 3.4 CI·로컬 단일 진입점(`check-static.sh`) 및 개인 개발자 노트북 실행 검토
+
+CI YAML(`.github/workflows/check.yml`) 안에 검사 명령을 직접 내장하면 개발자는 PR을 올린 뒤에야 실패를 확인하고 push를 반복하게 된다. `.github/workflows/check.yml`은 `check-static.sh --ci`를 호출하고, 개발자는 로컬 노트북·개발 서버에서 `./check-static.sh`를 직접 실행해 push 전 동일한 검사를 사전 검증하는 **Single Source of Truth** 구조를 `ANALYSIS`에서 함께 검토한다.
+
+1. **도구별 노트북 로컬 실행 적합성**:
+
+| 도구 | 노트북 실행 적합성 | 변경 1~5개 파일 소요 | 핵심 제약 |
+| --- | --- | --- | --- |
+| **Cppcheck** | **적합 (기본 포함)** | ~2~10초 | `compile_commands.json` 없이도 `-D`/`-I`로 동작 가능. OS별 버전 차이(예: `2.13` vs `2.22`)로 경고 편차 발생 가능 |
+| **Clang-Tidy** (`bugprone-*`) | **적합 (빌드 DB 존재 시)** | ~5~20초 | 1회 빌드된 `compile_commands.json`과 3rdparty·생성 헤더가 필수(미빌드 체크아웃에서는 스킵·안내 필요) |
+| **Clang-SA** (`clang++ --analyze`) | **선택적 (`--deep`, 변경 파일 한정)** | 파일당 ~5~30초 *(대형 4파일 제외)* | 전체 `src/`는 무겁지만 수정한 1~3개 파일 한정으로는 노트북에서도 실용적 (`DeadStores`/`MismatchedDeallocator` 억제 내장 필수) |
+| **CodeQL** (`cubrid-bugs.qls`) | **부적합 (CI/서버 전용)** | ~11분+, **피크 RAM ~35 GiB 수준** | 일반 노트북 메모리 한계 및 CLI 설치 부담으로 로컬 스크립트 대상에서 제외하고 CI 정기 실행 전용으로 유지 |
+
+2. **`ANALYSIS` 단계 검토 포인트 5가지**:
+   - **실행 티어와 기본 동작 (`fast` vs `--deep` vs `--ci`)**: 기본 `./check-static.sh`는 현재 브랜치의 변경 파일(`git diff origin/develop...HEAD`)만 빠르게 검사(`Cppcheck` + `compile_commands.json` 존재 시 `Clang-Tidy`)해 수십 초 내 완료를 목표로 하고, `./check-static.sh --deep`은 `Clang-SA` 추가, `./check-static.sh --ci`는 CI용 엄격 모드(도구·빌드 DB 누락 시 스킵 없이 실패), `./check-static.sh <file...>`는 직접 지정 실행으로 분리하는 방안 검토.
+   - **변경 라인(diff hunk) 기준 필터링**: 레거시 대형 `.c` 파일에서 몇 줄만 수정했을 때 기존 파일 전체 경고가 쏟아지는 문제를 막기 위해, 로컬 기본값과 PR 게이트 모두 변경 라인 범위에서 새로 발생한 경고만 표시·차단하고 전체 파일 점검은 `--full-file` 옵션으로 분리하는 방식 검토.
+   - **개발자 OS·도구 버전 편차 대응 (`--native` + `--docker`)**: 로컬 기본(`--native`)은 설치된 도구와 `compile_commands.json`을 자동 탐색해 미설치 항목은 안내만 출력하고 건너뛰되, `--docker` 옵션(예: CI 동일 컨테이너 이미지 실행)을 두어 macOS/WSL2/상이한 Linux 배포판에서도 CI와 동일한 결과를 재현할 수 있게 할지 검토.
+   - **설정 파일 분리 및 IDE(`clangd`/VSCode/CLion) 간섭 방지**: 억제 목록과 규칙을 스크립트에 하드코딩하지 않고 저장소 파일로 관리하되, 저장소 루트에 `.clang-tidy`를 두어 개발자 에디터(`clangd`)에 경고가 일괄 노출되는 부작용을 피하기 위해 `tools/static-analysis/clang-tidy.yml` 등 별도 경로 + `--config-file=` 방식을 쓸지 비교 결정.
+   - **스크립트 위치 및 기존 `check.yml` 검사 통합 범위**: 루트 `build.sh`·`.github/workflows/codestyle.sh`·`.github/workflows/check.yml` 인라인 검사(`license`, `memory-monitor-check`)와의 관계를 고려해 스크립트 위치(`check-static.sh` vs `scripts/check-static.sh`)와 순수 정적 분석 전용 vs PR 전 원스톱 점검 스크립트 확장 여부를 확정.
 
 ## Test Build
 

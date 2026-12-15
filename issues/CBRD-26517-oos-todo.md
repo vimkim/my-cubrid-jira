@@ -1,6 +1,6 @@
 # [OOS] 초기 기능 및 성능 TODO 전수 정리 및 종결 기록
 
-**한 줄 요약**: 초기 OOS TODO 메모([CBRD-26517](https://jira.cubrid.org/browse/CBRD-26517))의 17개 항목을 `develop`(`guava`) 코드와 live JIRA 이슈 및 OOS 규범 명세([CBRD-28315](https://jira.cubrid.org/browse/CBRD-28315)) 기준으로 전수 대조해, 구현 완료 10건·별도 이슈 추적 및 설계 종결 5건·보류 및 비채택 2건으로 정리하고 본 이슈 종결 근거를 남긴다.
+**한 줄 요약**: 초기 OOS TODO 메모([CBRD-26517](https://jira.cubrid.org/browse/CBRD-26517))의 17개 항목을 `develop`(`guava`) 코드와 live JIRA 이슈 및 OOS 규범 명세([CBRD-28315](https://jira.cubrid.org/browse/CBRD-28315)) 기준으로 전수 대조해, 구현 완료 10건·별도 이슈 추적 및 설계 종결 7건(비채택 기록 2건 [CBRD-28914](https://jira.cubrid.org/browse/CBRD-28914)·[CBRD-28915](https://jira.cubrid.org/browse/CBRD-28915) 포함)으로 정리하고 본 이슈를 종결한다.
 
 ## Issue Triage
 
@@ -8,9 +8,9 @@
 
 **이슈 수행 이유**: 2026-01-26 작성 이후 OOS 본체(`PR #7990`), 후속 안정화·성능 이슈, `CHAR` 가변화, CDC/flashback, 4GB Internal LOB 등이 순차 반영되거나 별도 EPIC([CBRD-26978](https://jira.cubrid.org/browse/CBRD-26978) TODO 1, [CBRD-28508](https://jira.cubrid.org/browse/CBRD-28508) TODO 2)으로 이관되었으나, `CBRD-26517` 본문이 초기 메모 상태 그대로 `Open` 으로 남아 있었다.
 
-**영향**: 해결 여부와 후속 담당 이슈가 불분명한 채 `Open` 상태로 남아 있으면 이미 완료되었거나 다른 이슈로 관리 중인 작업이 중복 검토될 수 있다. 전수 대조를 통해 남은 확인 대상 2건(보류·비채택 항목의 별도 티켓 생성 여부)만 식별하면 `CBRD-26517` 을 정리·종결할 수 있다.
+**영향**: 해결 여부와 후속 담당 이슈가 불분명한 채 `Open` 상태로 남아 있으면 이미 완료되었거나 다른 이슈로 관리 중인 작업이 중복 검토될 수 있다. 모든 17개 항목이 구현 완료 또는 별도 이슈로 정리되었으므로 `CBRD-26517` 을 종결해도 누락되는 작업이 없다.
 
-**이슈 수행 방안**: 아래 AI-Generated Context의 2026-12-15 전수 대조 결과를 기준으로 각 항목의 완료·이관·보류 상태를 확정한다. 별도 티켓이 없는 보류·비채택 2건(`oos_read` PEEK 모드, OOS 페이지 4~64등분 atomic latch)에 대해 추가 이슈 분리 여부를 최종 확인한 뒤 본 이슈를 종결한다.
+**이슈 수행 방안**: 아래 AI-Generated Context의 2026-12-15 전수 대조 결과와 비채택 기록 분리([CBRD-28914](https://jira.cubrid.org/browse/CBRD-28914), [CBRD-28915](https://jira.cubrid.org/browse/CBRD-28915))를 근거로 `CBRD-26517` 을 종결한다.
 
 ---
 
@@ -29,9 +29,8 @@
 | 분류 | 건수 | 내용 |
 |---|---|---|
 | 구현 완료 | 10건 | `develop` 에 코드 반영 완료(또는 전제 해소 후 대체 TC까지 완료) |
-| 별도 이슈 추적·설계 종결 | 5건 | 별도 JIRA 이슈에서 추적 중이거나 조사·설계 결정을 통해 방향 확정 |
-| 보류·비채택 (별도 티켓 없음) | 2건 | 규범 명세상 비채택 또는 향후 병목 시 검토로 보류 (`oos_read` PEEK 모드, OOS 페이지 4~64등분 atomic latch) |
-| **합계** | **17건** | **미해결 방치 항목 0건** |
+| 별도 이슈 추적·설계 종결 | 7건 | 별도 JIRA 이슈에서 추적 중이거나 조사·비채택 기록([CBRD-28914](https://jira.cubrid.org/browse/CBRD-28914)·[CBRD-28915](https://jira.cubrid.org/browse/CBRD-28915) 포함)으로 방향 확정 |
+| **합계** | **17건** | **미추적·미해결 방치 항목 0건** |
 
 ---
 
@@ -55,7 +54,7 @@
 | 7 | B. `oos_insert` 시점을 `attrinfo_force` 로 지연 (희수님 아이디어) + LSA queue 대안 | 대안 구현 완료 + 지연 시점 평가 별도 추적 중 | 원문에 적힌 대안(`oos_insert_lsa_queue` 에 LSA 를 쌓아 replication 로그를 생성하는 방식)은 `src/transaction/log_impl.h`, `src/storage/oos_file.cpp`, `src/transaction/replication.c` 에 구현 완료되었다. OOS 분리 시점 자체를 heap 쓰기 직전으로 지연하는 구조 평가는 [CBRD-27725](https://jira.cubrid.org/browse/CBRD-27725) (`OOS 분리 시점 지연 방식의 적용 가능성과 비용 평가`, `CBRD-28508` 하위, `Open`)에서 별도 추적 중이다. |
 | 8 | C. 여러 `oos_insert()` 수행 시 `pgbuf_fix` 최소화 | 구현 완료 | [CBRD-27006](https://jira.cubrid.org/browse/CBRD-27006) (`Closed (Fixed)`, `develop` 반영)에서 `oos_insert_many()` / `oos_insert_single_page_batch()` (`src/storage/oos_file.cpp`) 및 `oos_read_many()` 로 페이지 단위 일괄 fix 가 구현되었다. (`spage_insert_multiple()` 제안인 [CBRD-26383](https://jira.cubrid.org/browse/CBRD-26383) 은 `Closed (Won't Do)` 로 종결되었다.) |
 | 9 | E. OOS page fix 순서 보장을 통한 Deadlock 방지 | 조사 완료 (현재 불필요로 종결) | [CBRD-26759](https://jira.cubrid.org/browse/CBRD-26759) (`Resolved (Won't Fix)`)에서 전수 `pgbuf_fix` audit 을 완료했다. 현재 OOS 모듈은 모든 경로에서 single-page-hold invariant 를 지켜 OOS 페이지 버퍼 데드락이 발생하지 않으며, 향후 다중 페이지 동시 hold 최적화를 도입할 때만 VPID 오름차순 ordered fix 를 선결 조건으로 적용하기로 정리되었다([CBRD-28315](https://jira.cubrid.org/browse/CBRD-28315) §5). |
-| 10 | D. `oos_read` PEEK 모드 구현 (`is_oos` 제거, `oos_recdes` 분리) | API 정리 완료 + 복사 비용 절감 별도 추적 중 (순수 PEEK 는 비채택) | 내부 `malloc`/`free` 와 `OOS_RECDES` 분리는 [CBRD-26741](https://jira.cubrid.org/browse/CBRD-26741) (`Closed (Fixed)`, `oos_buffer` caller-owned span API, `src/storage/oos_file.hpp`)에서 해결했고, `heap_attrvalue_transform_to_dbvalue()` 의 `is_oos` 인자는 `copy_raw` 로 정리되었다(`src/storage/heap_file.c`). OOS 값 읽기의 중복 복사·할당 CPU 비용 절감은 [CBRD-28064](https://jira.cubrid.org/browse/CBRD-28064) (`[OOS] [TODO] OOS 값 읽기의 값당 CPU 비용 감소`, `CBRD-26978` 하위, `Develop`)에서 추적 중이다. OOS 페이지 래치를 잡은 채 `DB_VALUE` 를 생성하는 순수 PEEK 모드 자체는 OOS 규범 명세([CBRD-28315](https://jira.cubrid.org/browse/CBRD-28315) §5)에서 스펙 외(비채택)로 정리되었다. |
+| 10 | D. `oos_read` PEEK 모드 구현 (`is_oos` 제거, `oos_recdes` 분리) | API 정리 완료 + 복사 비용 절감 별도 추적 중 (순수 PEEK 는 비채택 종결) | 내부 `malloc`/`free` 와 `OOS_RECDES` 분리는 [CBRD-26741](https://jira.cubrid.org/browse/CBRD-26741) (`Closed (Fixed)`, `oos_buffer` caller-owned span API, `src/storage/oos_file.hpp`)에서 해결했고, `heap_attrvalue_transform_to_dbvalue()` 의 `is_oos` 인자는 `copy_raw` 로 정리되었다(`src/storage/heap_file.c`). OOS 값 읽기의 중복 복사·할당 CPU 비용 절감은 [CBRD-28064](https://jira.cubrid.org/browse/CBRD-28064) (`[OOS] [TODO] OOS 값 읽기의 값당 CPU 비용 감소`, `CBRD-26978` 하위, `Develop`)에서 추적 중이다. OOS 페이지 래치를 잡은 채 `DB_VALUE` 를 생성하는 순수 PEEK 모드 자체는 OOS 규범 명세([CBRD-28315](https://jira.cubrid.org/browse/CBRD-28315) §5)와 [CBRD-28914](https://jira.cubrid.org/browse/CBRD-28914) (`Resolved (Won't Do)`)에 비채택 근거를 정리하고 종결했다. |
 
 ---
 
@@ -81,14 +80,14 @@
 | # | 원문 항목 | 판정 | 추적 이슈 및 코드 근거 |
 |---|---|---|---|
 | 14 | OOS 컬럼 저장 방식 (여러 OOS 컬럼을 하나로 합쳐 저장 vs 개별 저장) | 설계 확정 + 대안 비교 별도 추적 중 | 11.5 규범 명세는 속성별 개별 값 체인 저장으로 확정되었다([CBRD-28315](https://jira.cubrid.org/browse/CBRD-28315) §5). 대안 저장 구조(OOS·Sidecar·Inner Table) 비교는 [CBRD-28077](https://jira.cubrid.org/browse/CBRD-28077) (`CBRD-28508` 하위, `Open`), 다중 컬럼 읽기 지역성은 [CBRD-27006](https://jira.cubrid.org/browse/CBRD-27006) (`Closed (Fixed)`) 및 [CBRD-27791](https://jira.cubrid.org/browse/CBRD-27791) (`CBRD-28508` 하위, `Open`)에서 추적 중이다. |
-| 15 | OOS page latch 경합 해결 (예찬님 방안: page 4~64등분 atomic latch, keep) | 보류 (keep), 별도 티켓 없음 | 작성 당시부터 "현재는 keep, 추후 latch 병목이 심할 경우 고려"로 보류되었고, 규범 명세([CBRD-28315](https://jira.cubrid.org/browse/CBRD-28315) §5)에도 비규범 보류 제안으로 기록되어 있다. 실제 관측된 동시 INSERT 경합은 [CBRD-27827](https://jira.cubrid.org/browse/CBRD-27827) (파일 헤더 경합, `Resolved (Fixed)`), [CBRD-28378](https://jira.cubrid.org/browse/CBRD-28378) (빈 페이지 버퍼 경합, `Resolved (Fixed)`), [CBRD-28278](https://jira.cubrid.org/browse/CBRD-28278) (heap header WRITE latch 경합, `Develop`)에서 별도 해결·추적 중이다. |
+| 15 | OOS page latch 경합 해결 (예찬님 방안: page 4~64등분 atomic latch, keep) | 비채택 종결 (별도 기록 분리) | 작성 당시부터 "현재는 keep, 추후 latch 병목이 심할 경우 고려"로 보류되었고 규범 명세([CBRD-28315](https://jira.cubrid.org/browse/CBRD-28315) §5)에도 비규범 보류 제안으로 기록되었다. slotted page 전역 상태·페이지 단위 `PGBUF_BCB`/LSA/`identity_stamp` 계약과의 충돌 및 상위 계층 회피 근거를 [CBRD-28915](https://jira.cubrid.org/browse/CBRD-28915) (`Resolved (Won't Do)`)로 분리해 종결했다. 실제 관측된 동시 INSERT 경합은 [CBRD-27827](https://jira.cubrid.org/browse/CBRD-27827) (파일 헤더 경합, `Resolved (Fixed)`), [CBRD-28378](https://jira.cubrid.org/browse/CBRD-28378) (빈 페이지 버퍼 경합, `Resolved (Fixed)`), [CBRD-28278](https://jira.cubrid.org/browse/CBRD-28278) (heap header WRITE latch 경합, `Develop`)에서 별도 해결·추적 중이다. |
 | 16 | OVF + OOS 동시 발생 TC 작성 (`char` 16K 초과 + `varchar` 512B 초과) | 전제 해소 + 대체 TC 작성 완료 | [CBRD-26956](https://jira.cubrid.org/browse/CBRD-26956) 으로 `CHAR` 가 가변 길이(OOS 대상)로 전환되었고, [CBRD-26937](https://jira.cubrid.org/browse/CBRD-26937) 및 [CBRD-27259](https://jira.cubrid.org/browse/CBRD-27259) (`Closed (Fixed)`)로 OOS 와 `REC_BIGONE` 공존을 금지(`ER_HEAP_OOS_OVERPASS_MAXOBJ_SIZE` 거부)하도록 스펙이 확정되었다. 대체 bigone 거부 TC 는 [CBRD-26659](https://jira.cubrid.org/browse/CBRD-26659) (`Closed (Fixed)`)의 `oos_record_boundaries`, `cbrd_26659_cs`, `cbrd_26659_unfill` 시나리오로 작성 완료되었다. |
 | 17 | `char` 타입 자체를 OOS 로 전송하는 방안 검토 | 구현 완료 | [CBRD-26956](https://jira.cubrid.org/browse/CBRD-26956) (`Closed (Fixed)`, `a9fca90020`, Fix Version `guava`)에서 `tp_Char` 의 `variable_p` 가 `1` 로 전환되어 `CHAR` 컬럼이 일반 가변 길이 컬럼과 동일하게 OOS 대상에 포함되었다([CBRD-28315](https://jira.cubrid.org/browse/CBRD-28315) §1). |
 
 ---
 
-### 종결 전 확인 항목 (별도 티켓 미생성 2건 및 빈 이슈 참고 1건)
+### 별도 분리 종결 기록 및 참고
 
-1. **`oos_read` 순수 PEEK 모드 (항목 10)**: caller-owned buffer API 정리는 [CBRD-26741](https://jira.cubrid.org/browse/CBRD-26741) 로 완료되었고, 복사 비용 절감 목표는 [CBRD-28064](https://jira.cubrid.org/browse/CBRD-28064) 에서 추적 중이다. 페이지 래치를 잡은 채 `DB_VALUE` 를 만드는 PEEK 모드 자체는 [CBRD-28315](https://jira.cubrid.org/browse/CBRD-28315) §5에서 비채택으로 정리되었으나, 추후 연구 과제로 남길지 별도 티켓 없이 종결할지는 담당자 판단 대상이다.
-2. **OOS page 4~64등분 atomic latch (항목 15)**: [CBRD-28315](https://jira.cubrid.org/browse/CBRD-28315) §5에 비규범 보류 아이디어로 남아 있으며, 실제 병목은 [CBRD-27827](https://jira.cubrid.org/browse/CBRD-27827)·[CBRD-28378](https://jira.cubrid.org/browse/CBRD-28378)·[CBRD-28278](https://jira.cubrid.org/browse/CBRD-28278) 으로 대응 중이다. 페이지 분할 atomic latch 아이디어를 [CBRD-28508](https://jira.cubrid.org/browse/CBRD-28508) 하위 연구 티켓으로 분리할지, 보류 메모로 남기고 종결할지는 담당자 판단 대상이다.
+1. **`oos_read` 순수 PEEK 모드 (항목 10)**: [CBRD-28508](https://jira.cubrid.org/browse/CBRD-28508) 하위 [CBRD-28914](https://jira.cubrid.org/browse/CBRD-28914) (`Resolved (Won't Do)`)로 비채택 근거(multi-chunk 불가, single-page-hold 불변식, 압축·역직렬화 복사 필수, [CBRD-26741](https://jira.cubrid.org/browse/CBRD-26741)·[CBRD-28064](https://jira.cubrid.org/browse/CBRD-28064) 대안)를 분리 기록하고 종결했다.
+2. **OOS page 4~64등분 atomic latch (항목 15)**: [CBRD-28508](https://jira.cubrid.org/browse/CBRD-28508) 하위 [CBRD-28915](https://jira.cubrid.org/browse/CBRD-28915) (`Resolved (Won't Do)`)로 비채택 근거(slotted page 전역 상태, 고정 분할의 큰 값 단편화, `PGBUF_BCB`·LSA·`identity_stamp` 페이지 단위 계약 충돌, [CBRD-26425](https://jira.cubrid.org/browse/CBRD-26425)·[CBRD-27006](https://jira.cubrid.org/browse/CBRD-27006)·[CBRD-27827](https://jira.cubrid.org/browse/CBRD-27827)·[CBRD-28378](https://jira.cubrid.org/browse/CBRD-28378)·[CBRD-28278](https://jira.cubrid.org/browse/CBRD-28278) 대응)를 분리 기록하고 종결했다.
 3. **참고 ([CBRD-28006](https://jira.cubrid.org/browse/CBRD-28006))**: `[OOS] LOB을 위한 record header 수정` 이 [CBRD-28508](https://jira.cubrid.org/browse/CBRD-28508) 하위 `Open` 빈 본문 이슈로 남아 있다. 본 TODO 5번의 `CBRD-26780` 설계 종결과 별도로 해당 빈 이슈의 유지·정리 여부는 별도 확인이 필요하다.

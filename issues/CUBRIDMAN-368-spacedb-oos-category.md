@@ -35,4 +35,4 @@
 ### 관련 이슈
 
 - CBRD-27350: `cubrid spacedb` 에 OOS 카테고리 추가(엔진, PR #8963)
-- CMS dbspaceinfo의 OOS 행 처리: TOOLS 쪽 별도 이슈(초안 `TOOLS-XXXXX-cms-dbspaceinfo-oos-row.md`)
+- CMS dbspaceinfo의 OOS 행 처리: [TOOLS-5123](https://jira.cubrid.org/browse/TOOLS-5123)

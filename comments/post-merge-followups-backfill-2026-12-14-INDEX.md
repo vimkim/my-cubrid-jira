@@ -1,9 +1,18 @@
 # 강제 머지 후속 요청 소급 기록 초안 목록 (2026-12-14)
 
 - 근거: 감사 보고서 `/home/vimkim/temp/herdr-commander/mhoh-followup-audit-2026-12-14.md` Part 1(F1~F23)과 Part 2.3~2.4(권장안 B)
-- 상태: **초안만 있음. JIRA에는 아무것도 쓰지 않았습니다.** 아래 명령은 모두 `--yes` 없는 dry-run이며, 실제 게시는 사용자 승인 뒤 `--yes` 를 붙여 실행합니다.
+- 상태: **2026-12-15 사용자 승인으로 게시함(QA 답변 제외).** 결과는 0절. QA 답변(F23)은 `(확인 필요)` 두 곳을 정한 뒤 게시합니다.
 - 기준 소스: CUBRID develop `0e61c6cdb8`(2026-12-14 11:36Z), CMS develop `6dbc069afd`, cubrid-manual develop `fe09d042`
 - 정책: 후속 항목마다 마커 댓글로 기록합니다. Resolved 이슈를 되돌리지 않습니다. 검증(verify) 항목은 work-tracker `후속:` 항목으로, 결함·다른 팀·문서 항목은 별도 이슈로 나눕니다. 원래 범위가 미완료인 항목이 없어 `보류(hold)` 처리는 없습니다.
+
+## 0. 게시 결과 (2026-12-15)
+
+- 결정: F1은 4~7번만 신규 이슈로, 1~3번은 CBRD-27213에서 처리. F1·F5 부모는 CBRD-26978.
+- 신규 이슈: F5 [CBRD-28910](https://jira.cubrid.org/browse/CBRD-28910), F1 [CBRD-28911](https://jira.cubrid.org/browse/CBRD-28911)(Relates CBRD-28378, CBRD-27213), F13 [TOOLS-5123](https://jira.cubrid.org/browse/TOOLS-5123), F14 [CUBRIDMAN-368](https://jira.cubrid.org/browse/CUBRIDMAN-368). 초안 파일 이름도 실제 키로 바꿨습니다.
+- 댓글: 마커 댓글 13건, CBRD-28818 범위 추가 1건 게시. **QA 답변 `CBRD-28312-qa-answer-cbrd-28399.md` 는 미게시.**
+- work-tracker 후속 항목: A #1261, B #1262, C #1263, D #1264, E #1265.
+- cleanup: 11개 PR 모두 `--followups record --apply`. CBRD-28017, CBRD-28187은 Resolved(Fixed, guava). CBRD-28022 worktree는 미추적 `.agent-logs/` 때문에 삭제되지 않았습니다.
+- 근거 로그: `/home/vimkim/temp/herdr-commander/mhoh-followup-stage2/publish-2026-12-15.log`, `cleanup-apply-2026-12-15.log`
 
 ## 1. 초안 목록
 

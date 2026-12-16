@@ -7,7 +7,7 @@
  "verdict": "draft_subtask",
  "origin_issue": null,
  "summary": "[TC][flaky] with_dml_2.sh: loaddb가 동시 DML보다 먼저 끝나면 기대한 트랜잭션 중단이 일어나지 않아 실패한다",
- "draft_file": "issues/flaky-2026-12-with_dml_2.md",
+ "draft_file": "issues/CBRD-29081-flaky-with_dml_2.md",
  "comment_file": null,
  "existing_issue": null,
  "failure_signature": "scenario 2 delete during server-side loaddb -i not aborted (load already done): count 999999 vs 1000000; fastest runs (~22s)",
@@ -16,8 +16,8 @@
   "none covering (top: CBRD-28598 tran_info.sh, CBRD-28869 other TCs)"
  ],
  "proposed_commands": [
-  "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary \"$SUMMARY\" --description-file issues/flaky-2026-12-with_dml_2.md --yes --output json",
-  "cubrid-tcr link shell/_35_cherry/issue_21654_server_side_loaddb/with_dml_2/cases/with_dml_2.sh --suite shell --issue <NEW_KEY> --relation tracks"
+  "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary \"$SUMMARY\" --description-file issues/CBRD-29081-flaky-with_dml_2.md --yes --output json",
+  "cubrid-tcr link shell/_35_cherry/issue_21654_server_side_loaddb/with_dml_2/cases/with_dml_2.sh --suite shell --issue CBRD-29081 --relation tracks"
  ],
  "notes": "2 FAILs ever recorded (since 2026-11-20, 2254 executions): run 49430176254 (PR #9210, 22.2s) and 49795178461 (PR #9283, 22.6s), identical diff in with_dml_2-5/-6. Strict flaky: same engine dba025e00e + TC 872e2eaa98 PASS run 49456564331 (24.0s). PASS durations 23.5-42.4s (median 30.0s); daily PASS median dropped from ~30s (12-09..12-14) to 26-27s (12-15, 12-16). TC unchanged since 2023-05-12.",
  "evidence": [

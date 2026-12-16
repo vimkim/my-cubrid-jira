@@ -7,7 +7,7 @@
  "verdict": "draft_subtask",
  "origin_issue": null,
  "summary": "[TC][flaky] bug_bts_13355.sh: 동시 삽입·삭제 부하가 쓴 페이지 수가 타이밍에 따라 13,376 기준을 넘어 실패한다",
- "draft_file": "issues/flaky-2026-12-bug_bts_13355.md",
+ "draft_file": "issues/CBRD-29080-flaky-bug_bts_13355.md",
  "comment_file": null,
  "existing_issue": null,
  "failure_signature": "used_page (PERMANENT DATA free pages before - after load) 15936..16128 > threshold 13376 with 20000 rows; timing-dependent page reuse",
@@ -16,8 +16,8 @@
   "none covering (top: CBRD-29014, CBRD-28870, CBRD-28587 other TCs)"
  ],
  "proposed_commands": [
-  "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary \"$SUMMARY\" --description-file issues/flaky-2026-12-bug_bts_13355.md --yes --output json",
-  "cubrid-tcr link shell/_06_issues/_14_1h/bug_bts_13355/cases/bug_bts_13355.sh --suite shell --issue <NEW_KEY> --relation tracks"
+  "cubrid-jira create --project CBRD --type Sub-task --parent CBRD-28582 --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --summary \"$SUMMARY\" --description-file issues/CBRD-29080-flaky-bug_bts_13355.md --yes --output json",
+  "cubrid-tcr link shell/_06_issues/_14_1h/bug_bts_13355/cases/bug_bts_13355.sh --suite shell --issue CBRD-29080 --relation tracks"
  ],
  "notes": "11 FAILs in history: 9 (12-02..12-07) from old verdict (free_page > 80000; values 79808/80000) on TC branches lacking 0e0b323a47 (CBRD-27358 #5244 changed verdict to used_page because label catalog adds 640 pages). 2 FAILs with current verdict: run 48399678173 (PR #8994, 12-10, used 16128), run 49698611643 (PR #9117, 12-16, used 15936). Strict flaky: PR #9117 engine b3337e904b FAIL 49698611643 then PASS 49741726312. Durations ~315s both pass/fail (not a timeout).",
  "evidence": [

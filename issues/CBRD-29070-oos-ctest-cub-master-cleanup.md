@@ -10,7 +10,7 @@
 
 **영향**: OOS CTest를 한 번 실행한 뒤 해당 설치 경로의 `cub_master`가 유휴 프로세스로 남아, 이후 `cmake --install` 기반 재설치 시 실행 중인 환경과 충돌하거나 구 설치본 바이너리 상태에서 테스트가 재실행될 위험이 있다. 상위 Epic은 `CBRD-28508`이다.
 
-**이슈 수행 방안**: `unit_tests/oos/scripts/test_oos_concurrent_insert.py`가 서버 기동 전 `cubrid server status` 출력으로 `cub_master` 기존 실행 여부를 기록하고, 테스트가 `cub_master`를 띄웠고 정리 시점에도 실행 중인 다른 서버가 없을 때만 `cubrid master stop`을 호출하도록 보완한다.
+**이슈 수행 방안**: `unit_tests/oos/scripts/test_oos_concurrent_insert.py`가 서버 기동 전 `cubrid server status` 출력으로 `cub_master` 기존 실행 여부를 기록하고, 테스트가 `cub_master`를 띄웠고 정리 시점에도 실행 중인 다른 서버가 없을 때만 `cub_commdb -A`을 호출하도록 보완한다.
 
 ---
 
@@ -30,10 +30,10 @@ ctest 실행 흐름:
 
 ## Expected Result
 
-- 테스트 시작 전 `cub_master`가 꺼져 있었다면, 테스트 종료 시점(`cubrid server stop` 완료 및 다른 실행 중 서버 부재 확인 후)에 `cubrid master stop`을 호출해 테스트가 기동한 `cub_master`가 남지 않는다.
+- 테스트 시작 전 `cub_master`가 꺼져 있었다면, 테스트 종료 시점(`cubrid server stop` 완료 및 다른 실행 중 서버 부재 확인 후)에 `cub_commdb -A`을 호출해 테스트가 기동한 `cub_master`가 남지 않는다.
 - 테스트 시작 전부터 `cub_master`가 이미 실행 중이었거나, 정리 시점에 다른 DB 서버가 실행 중이면 `cub_master`를 종료하지 않고 유지한다.
 - `cubrid server start` 도중 실패하더라도 테스트가 기동한 `cub_master`가 확인되면 `finally`에서 정리한다.
 
 ## Actual Result
 
-- `test_oos_concurrent_insert_1..3` 실행이 끝난 뒤에도 `cub_master` 프로세스가 종료되지 않고 남아, 동일 설치 경로(`$CUBRID`)에 대한 후속 재설치와 반복 CTest 실행 시 수동으로 `cubrid master stop` 또는 프로세스 종료를 해야 한다.
+- `test_oos_concurrent_insert_1..3` 실행이 끝난 뒤에도 `cub_master` 프로세스가 종료되지 않고 남아, 동일 설치 경로(`$CUBRID`)에 대한 후속 재설치와 반복 CTest 실행 시 수동으로 `cub_commdb -A` 또는 프로세스 종료를 해야 한다.

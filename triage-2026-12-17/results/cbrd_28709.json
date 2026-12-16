@@ -1,0 +1,35 @@
+{
+ "id": "cbrd_28709",
+ "suite": "sql",
+ "bucket": "untriaged_repeated",
+ "triage_stage": "analyze",
+ "path": "sql/_13_issues/_26_2h/cases/cbrd_28709.sql",
+ "verdict": "resolved",
+ "origin_issue": "CBRD-28709",
+ "summary": "",
+ "draft_file": null,
+ "comment_file": null,
+ "existing_issue": "CBRD-28709",
+ "failure_signature": "TC added with engine #9210 (CBRD-28709) on 2026-12-16 01:18Z, failed on PRs lacking #9210 and on develop commits where #9210 conflicted with #9058 (CBRD-27790); TC removed with revert #9261/#5114 at 05:06Z",
+ "relates_with": [
+  "cbrd_27790",
+  "cbrd_28394",
+  "cbrd_27579_rule2"
+ ],
+ "dup_candidates": [
+  "CBRD-28709 (origin, Develop; re-land in draft PR #9260)"
+ ],
+ "proposed_commands": [
+  "cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28709.sql --suite sql --issue CBRD-28709 --relation origin",
+  "cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28709.sql --suite sql --body \"CBRD-28582 triage 2026-12-17: 신규 JIRA 이슈 없음. 이 TC는 2026-12-16 01:18Z cubrid-testcases 713e4b0467(#5038)로 엔진 #9210(46c2b0b29c, CBRD-28709)과 함께 추가됐다가, #9210이 하루 먼저 머지된 #9058(CBRD-27790)의 클릭 카운터 대상 탐색과 충돌해 05:06Z 엔진 revert #9261(264aad6038)과 TC revert 5409d82c27(#5114)로 함께 삭제됐다. 실패 20회(12-16 01:37Z~16:27Z, PR 17개)는 이 사이 develop TC를 받은 PR run과 그 시점 develop 커밋을 다시 돌린 workflow_dispatch run(49832025999 등)에서 났고, 같은 run에서 cbrd_27790, cbrd_28394, cbrd_27579_rule2도 함께 실패했다. 현재 develop에는 이 TC가 없다. CBRD-28709 수정은 #9260(Draft)으로 다시 들어올 예정이며, 그때 TC가 다시 추가된다.\" --ref \"run:49832030876\" --reason resolved"
+ ],
+ "notes": "All 20 FAILs 2026-12-16 01:37Z..16:27Z (retained summary_info only, no diff files; duration ~82ms nok). Engines of PR runs lack 46c2b0b29c; workflow_dispatch develop engines b05ad28650/65b0e2ac1c contain #9210 but not the revert and still failed, matching the #9261 revert reason (#9210 x #9058 interaction: ERROR Attribute of derived class is not permitted in DECR()). TC path deleted on develop by 5409d82c27; GitHub contents API returns 404 for the path. No blocker added: the TC no longer exists on develop.",
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-17/evidence/cbrd_28709/diagnose.err",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-17/evidence/cbrd_28709/diagnose.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-17/evidence/cbrd_28709/explain-49692572336.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-17/evidence/cbrd_28709/explain.err",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-17/evidence/cbrd_28709/tcc-history.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-17/evidence/cbrd_28709/tcc-status.json"
+ ]
+}

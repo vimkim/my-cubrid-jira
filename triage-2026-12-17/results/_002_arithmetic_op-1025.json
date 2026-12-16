@@ -1,0 +1,37 @@
+{
+ "id": "_002_arithmetic_op-1025",
+ "suite": "sql",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "path": "sql/_04_operator_function/_01_all_types/_002_arithmetic_op/cases/1025.sql",
+ "verdict": "pr_caused",
+ "origin_issue": null,
+ "summary": "",
+ "draft_file": null,
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "NUMERIC output format changed by CTP cubrid-testtools#820; 1025.answer updated in bfe6a0dcd (CUBRIDQA-1704); failures on tc/pr-N branches lacking bfe6a0dcd; not intermittent",
+ "relates_with": [
+  "_008_round-1021",
+  "_010_trunc-1021",
+  "ctp_answer_cluster"
+ ],
+ "dup_candidates": [
+  "CBRD-28828 (medium _02_xtests answers after CTP change; different TCs, not covering)"
+ ],
+ "proposed_commands": [
+  "cubrid-tcr note sql/_04_operator_function/_01_all_types/_002_arithmetic_op/cases/1025.sql --suite sql --body \"CBRD-28582 triage 2026-12-17: 신규 JIRA 이슈 없음. flaky가 아니다. 2026-12-16 triage의 _008_round/1021, _010_trunc/1021과 같은 CTP 답지 cluster다. CTP 출력 형식 변경(CUBRID/cubrid-testtools#820, 2026-12-10 07:56Z 머지) 뒤 cubrid-testcases bfe6a0dcd([CUBRIDQA-1704], #4938)가 이 TC의 1025.answer를 갱신했다. 실패 44 run(위 두 TC와 run 집합 동일, 마지막 run 49237950110 PR #9017 TC fd0bfc9533)은 TC sha 33개 중 32개가 bfe6a0dcd를 포함하지 않는 tc/pr-N 브랜치 또는 옛 develop 커밋 재실행이다. 예외 1건(run 48583768219, PR #7566 feature/package)은 feature/package CTP가 #820을 늦게 받아 생긴 반대 방향 diff다. 마지막 실패(2026-12-14 10:03Z) 뒤 통과 333회, 실패 0회. 조치: 실패한 PR의 tc/pr-N 브랜치를 최신 cubrid-testcases develop 위로 rebase(또는 develop merge)한다.\" --ref \"run:49237950110\" --reason collateral"
+ ],
+ "notes": "Fail run set (44 runs) identical to 2026-12-16 _008_round/1021 cluster (comm -3 empty). 33 distinct failing TC shas: 9 behind + 23 diverged vs bfe6a0dcd9, 1 ahead = 8e65230379 (run 48583768219 PR #7566 feature/package CTP exception, same as 12-16 analysis). Last fail 2026-12-14T10:03Z, 333 PASS since. Retained evidence for execution 378439 has no diff file; diff symptom taken from 12-16 sweep failure-diffs for the same runs.",
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-17/evidence/_002_arithmetic_op-1025/ancestry.tsv",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-17/evidence/_002_arithmetic_op-1025/diagnose.err",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-17/evidence/_002_arithmetic_op-1025/diagnose.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-17/evidence/_002_arithmetic_op-1025/explain-49237950110.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-17/evidence/_002_arithmetic_op-1025/explain.err",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-17/evidence/_002_arithmetic_op-1025/fail-runs.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-17/evidence/_002_arithmetic_op-1025/fail-tc-shas.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-17/evidence/_002_arithmetic_op-1025/tcc-history.tsv",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-17/evidence/_002_arithmetic_op-1025/tcc-status.json"
+ ]
+}

@@ -1,0 +1,936 @@
+with_dml_2.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/with_dml_2/cases/with_dml_2.sh" time="22.550">
+      <failure message="Test failed" type="TestFailure"><![CDATA[
+EnvIdentify: EnvId=local[parallel-20]
+Hostname: cubrid-arc-586zc-runner-9dl98-workflow
+with_dml_2-1 : OK
+with_dml_2-2 : OK
+with_dml_2-3 : OK
+with_dml_2-4 : OK
+with_dml_2-5 : NOK
+diff data3.answer data3.log failed
+							      |	1 row affected. ( sec) 
+In the command from line ?,				      <
+							      <
+ERROR: Your transaction (index , DBA@) has been unilaterally  <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+              count(*)						              count(*)
+======================						======================
+               1000000					      |	                999999
+1 row selected. ( sec) 						1 row selected. ( sec) 
+In the command from line ?,					In the command from line ?,
+ERROR: Operation would have caused one or more unique constra	ERROR: Operation would have caused one or more unique constra
+1 row affected. ( sec) 						1 row affected. ( sec) 
+1 row affected. ( sec) 						1 row affected. ( sec) 
+with_dml_2-6 : NOK
+diff data4.answer data4.log failed
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+              count(*)						              count(*)
+======================						======================
+               1000001					      |	               1000000
+1 row selected. ( sec) 						1 row selected. ( sec) 
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+           id  name                				           id  name                
+===================================				===================================
+            1  'abc1'              			      <
+            2  'abc2'              				            2  'abc2'              
+            3  'abc3'              				            3  'abc3'              
+            4  'abc4'              				            4  'abc4'              
+            5  'new_name'          				            5  'new_name'          
+      2000000  'name_2000000'      				      2000000  'name_2000000'      
+6 rows selected. ( sec) 				      |	5 rows selected. ( sec) 
+22:09:07----/home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/with_dml_2/cases--- time=21
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Wed Dec 16 22:08:46 KST 2026)'
+[INFO] TEST START (Wed Dec 16 22:08:46 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/with_dml_2/cases
++ cd /home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/with_dml_2/cases
++ case_no=1
++ full_name=with_dml_2.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1797426526
+++ echo 1797426526
++ begin_time=1797426526
+++ date +%Y-%m-%d
++ date_str=2026-12-16
+++ date +%H:%M:%S
++ time_str=22:08:46
++ echo 22:08:46----/home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/with_dml_2/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/with_dml_2/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo with_dml_2
++ case_name=with_dml_2
++ result_file=with_dml_2.result
++ '[' -f with_dml_2.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f with_dml_2.result ']'
++ rm with_dml_2.result
++ touch with_dml_2.result
++ export OS
++ set +x
++ cubrid deletedb db1
+Database "db1" is unknown, or the file "databases.txt" cannot be accessed.
++ rm -rf db1
++ mkdir db1
++ cd db1
++ cubrid_createdb db1
++ parse_build_version
+++ cubrid_rel
+++ awk -F '(' '{print $2}'
+++ grep CUBRID
+++ sed 's/)//g'
++ build_ver='11.5.0.3521-6c3041f '
++ cubrid_major=11
+++ echo 11.5.0.3521-6c3041f
+++ awk -F . '{print $2}'
++ cubrid_minor=5
+++ cubrid_rel
+++ grep debug
+++ wc -l
++ isDebug=1
++ '[' 1 -eq 1 ']'
++ IGNORE_TEST_PERFORMANCE=TRUE
++ '[' 11 -ge 9 -a 5 -gt 1 ']'
++ cubrid createdb db1 en_US
+Creating database with 512.0M size using locale en_US. The total amount of disk space needed is 1.5G.
+
+CUBRID 11.5.0 (11.5.0.3521) (64 optdebug build)
+
++ cd ..
++ cubrid server start db1
+@ cubrid master start
+++ cubrid master start: success
+@ cubrid server start: db1
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3521) (64 optdebug build)
+
+++ cubrid server start: success
++ pid=66260
++ wait_loaddb_start
++ (( i=0 ))
++ (( i<10 ))
++ sleep 2
++ cubrid loaddb --no-user-specified-name -udba -C -s tdb_schema -d tdb_objects db1
++ '[' Linux == Windows_NT ']'
+++ ps ux
+++ grep 'cubrid loaddb --no-user-specified-name -udba -C -s tdb_schema -d tdb_objects'
+++ grep -v grep
+++ wc -l
++ cnt=2
++ '[' 2 -gt 0 ']'
++ break
++ csql -u dba db1 -C -c 'delete from foo where id=1'
++ csql -u dba db1 -C -c 'select count(*) from foo'
++ csql -u dba db1 -C -c 'update foo set id=3 where id=2'
++ csql -u dba db1 -C -c 'update foo set name='\''new_name'\'' where id=5'
++ csql -u dba db1 -C -c 'insert into foo values (2000000, '\''name_2000000'\'')'
++ sed -i 's/[0-9]*|[0-9]*|[0-9]*//g' data1.log
++ wait 66260
++ echo ';sc foo'
++ csql -u dba db1
++ csql -u dba db1 -c 'select count(*) from foo'
++ csql -u dba db1 -c 'select * from foo where id<6 or id>1000000 order by id'
++ compare_result_between_files schema1.answer schema1.log
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file schema1.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=schema1.answer
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'schema1.answer*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'schema1.answer*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f schema1.answer ']'
+++ newfilename=schema1.answer
+++ echo schema1.answer
+++ return 1
++ left=schema1.answer
+++ get_best_compat_file schema1.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=schema1.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'schema1.log*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'schema1.log*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f schema1.log ']'
+++ newfilename=schema1.log
+++ echo schema1.log
+++ return 1
++ right=schema1.log
++ '[' schema1.answer == '' ']'
++ '[' schema1.log == '' ']'
++ dos2unix schema1.answer
+dos2unix: converting file schema1.answer to Unix format...
++ dos2unix schema1.log
+dos2unix: converting file schema1.log to Unix format...
++ echo 'start to compare files: diff schema1.answer schema1.log'
+start to compare files: diff schema1.answer schema1.log
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ diff_ignore_lineno schema1.answer schema1.log -b
++ local f1=schema1.answer
++ local f2=schema1.log
++ local op=-b
++ local tmp1=schema1.answer_temp_diff
++ local tmp2=schema1.log_temp_diff
++ cp -f schema1.answer schema1.answer_temp_diff
++ cp -f schema1.log schema1.log_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' schema1.answer_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' schema1.log_temp_diff
++ diff schema1.answer_temp_diff schema1.log_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 1 : OK'
+----------------- 1 : OK
++ echo 'with_dml_2-1 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ sed -i 's/(.* sec)/( sec)/g' data1.log data2.log
++ compare_result_between_files data1.answer data1.log
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file data1.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=data1.answer
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ awk -F _D '{print $NF}'
+++ ls -l 'data1.answer*_D*'
+++ grep -E '_D[0-9\.]+'
+ls: cannot access 'data1.answer*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f data1.answer ']'
+++ newfilename=data1.answer
+++ echo data1.answer
+++ return 1
++ left=data1.answer
+++ get_best_compat_file data1.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=data1.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'data1.log*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'data1.log*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f data1.log ']'
+++ newfilename=data1.log
+++ echo data1.log
+++ return 1
++ right=data1.log
++ '[' data1.answer == '' ']'
++ '[' data1.log == '' ']'
++ dos2unix data1.answer
+dos2unix: converting file data1.answer to Unix format...
++ dos2unix data1.log
+dos2unix: converting file data1.log to Unix format...
++ echo 'start to compare files: diff data1.answer data1.log'
+start to compare files: diff data1.answer data1.log
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ diff_ignore_lineno data1.answer data1.log -b
++ local f1=data1.answer
++ local f2=data1.log
++ local op=-b
++ local tmp1=data1.answer_temp_diff
++ local tmp2=data1.log_temp_diff
++ cp -f data1.answer data1.answer_temp_diff
++ cp -f data1.log data1.log_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' data1.answer_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' data1.log_temp_diff
++ diff data1.answer_temp_diff data1.log_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 2 : OK'
+----------------- 2 : OK
++ echo 'with_dml_2-2 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ compare_result_between_files data2.answer data2.log
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file data2.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=data2.answer
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ grep -E '_D[0-9\.]+'
+++ ls -l 'data2.answer*_D*'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'data2.answer*_D*': No such file or directory
++++ wc -l
++++ cat listdrv
+++ '[' 0 -eq 0 ']'
+++ '[' -f data2.answer ']'
+++ newfilename=data2.answer
+++ echo data2.answer
+++ return 1
++ left=data2.answer
+++ get_best_compat_file data2.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=data2.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'data2.log*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'data2.log*_D*': No such file or directory
++++ wc -l
++++ cat listdrv
+++ '[' 0 -eq 0 ']'
+++ '[' -f data2.log ']'
+++ newfilename=data2.log
+++ echo data2.log
+++ return 1
++ right=data2.log
++ '[' data2.answer == '' ']'
++ '[' data2.log == '' ']'
++ dos2unix data2.answer
+dos2unix: converting file data2.answer to Unix format...
++ dos2unix data2.log
+dos2unix: converting file data2.log to Unix format...
++ echo 'start to compare files: diff data2.answer data2.log'
+start to compare files: diff data2.answer data2.log
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ diff_ignore_lineno data2.answer data2.log -b
++ local f1=data2.answer
++ local f2=data2.log
++ local op=-b
++ local tmp1=data2.answer_temp_diff
++ local tmp2=data2.log_temp_diff
++ cp -f data2.answer data2.answer_temp_diff
++ cp -f data2.log data2.log_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' data2.answer_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' data2.log_temp_diff
++ diff data2.answer_temp_diff data2.log_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 3 : OK'
+----------------- 3 : OK
++ echo 'with_dml_2-3 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ cubrid service stop
+@ cubrid broker stop
+++ cubrid broker is not running.
+@ cubrid manager server stop
+++ cubrid manager server is not running.
+@ cubrid master stop
+++ cubrid master stop: success
++ cubrid deletedb db1
++ rm -rf db1
++ cubrid deletedb db2
+Database "db2" is unknown, or the file "databases.txt" cannot be accessed.
++ rm -rf db2
++ mkdir db2
++ cd db2
++ cubrid_createdb db2
++ parse_build_version
+++ grep CUBRID
+++ awk -F '(' '{print $2}'
+++ cubrid_rel
+++ sed 's/)//g'
++ build_ver='11.5.0.3521-6c3041f '
++ cubrid_major=11
+++ echo 11.5.0.3521-6c3041f
+++ awk -F . '{print $2}'
++ cubrid_minor=5
+++ cubrid_rel
+++ wc -l
+++ grep debug
++ isDebug=1
++ '[' 1 -eq 1 ']'
++ IGNORE_TEST_PERFORMANCE=TRUE
++ '[' 11 -ge 9 -a 5 -gt 1 ']'
++ cubrid createdb db2 en_US
+Creating database with 512.0M size using locale en_US. The total amount of disk space needed is 1.5G.
+
+CUBRID 11.5.0 (11.5.0.3521) (64 optdebug build)
+
++ cd ..
++ cubrid server start db2
+@ cubrid master start
+++ cubrid master start: success
+@ cubrid server start: db2
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3521) (64 optdebug build)
+
+++ cubrid server start: success
++ pid=66553
++ wait_loaddb_start
++ (( i=0 ))
++ (( i<10 ))
++ sleep 2
++ cubrid loaddb --no-user-specified-name -udba -C -s tdb_schema -d tdb_objects -i tdb_indexes db2
++ '[' Linux == Windows_NT ']'
+++ ps ux
+++ grep 'cubrid loaddb --no-user-specified-name -udba -C -s tdb_schema -d tdb_objects'
+++ grep -v grep
+++ wc -l
++ cnt=2
++ '[' 2 -gt 0 ']'
++ break
++ csql -u dba db2 -C -c 'delete from foo where id=1'
++ csql -u dba db2 -C -c 'select count(*) from foo'
++ csql -u dba db2 -C -c 'update foo set id=3 where id=2'
++ csql -u dba db2 -C -c 'update foo set name='\''new_name'\'' where id=5'
++ csql -u dba db2 -C -c 'insert into foo values (2000000, '\''name_2000000'\'')'
++ sed -i 's/[0-9]*|[0-9]*|[0-9]*//g' data3.log
++ sed -i 's/@cubrid-arc-586zc-runner-9dl98-workflow|[0-9]*/@/g' data3.log
++ sed -i 's/index [0-9]*/index /g' data3.log
++ wait 66553
++ echo ';sc foo'
++ csql -u dba db2
++ csql -u dba db2 -c 'select count(*) from foo'
++ csql -u dba db2 -c 'select * from foo where id<6 or id>1000000 order by id'
++ compare_result_between_files schema2.answer schema2.log
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file schema2.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=schema2.answer
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'schema2.answer*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'schema2.answer*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f schema2.answer ']'
+++ newfilename=schema2.answer
+++ echo schema2.answer
+++ return 1
++ left=schema2.answer
+++ get_best_compat_file schema2.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=schema2.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'schema2.log*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'schema2.log*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f schema2.log ']'
+++ newfilename=schema2.log
+++ echo schema2.log
+++ return 1
++ right=schema2.log
++ '[' schema2.answer == '' ']'
++ '[' schema2.log == '' ']'
++ dos2unix schema2.answer
+dos2unix: converting file schema2.answer to Unix format...
++ dos2unix schema2.log
+dos2unix: converting file schema2.log to Unix format...
++ echo 'start to compare files: diff schema2.answer schema2.log'
+start to compare files: diff schema2.answer schema2.log
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ diff_ignore_lineno schema2.answer schema2.log -b
++ local f1=schema2.answer
++ local f2=schema2.log
++ local op=-b
++ local tmp1=schema2.answer_temp_diff
++ local tmp2=schema2.log_temp_diff
++ cp -f schema2.answer schema2.answer_temp_diff
++ cp -f schema2.log schema2.log_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' schema2.answer_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' schema2.log_temp_diff
++ diff schema2.answer_temp_diff schema2.log_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 4 : OK'
+----------------- 4 : OK
++ echo 'with_dml_2-4 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ sed -i 's/(.* sec)/( sec)/g' data1.log data2.log data3.log data4.log
++ compare_result_between_files data3.answer data3.log
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file data3.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=data3.answer
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ grep -E '_D[0-9\.]+'
+++ ls -l 'data3.answer*_D*'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'data3.answer*_D*': No such file or directory
++++ wc -l
++++ cat listdrv
+++ '[' 0 -eq 0 ']'
+++ '[' -f data3.answer ']'
+++ newfilename=data3.answer
+++ echo data3.answer
+++ return 1
++ left=data3.answer
+++ get_best_compat_file data3.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=data3.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'data3.log*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'data3.log*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f data3.log ']'
+++ newfilename=data3.log
+++ echo data3.log
+++ return 1
++ right=data3.log
++ '[' data3.answer == '' ']'
++ '[' data3.log == '' ']'
++ dos2unix data3.answer
+dos2unix: converting file data3.answer to Unix format...
++ dos2unix data3.log
+dos2unix: converting file data3.log to Unix format...
++ echo 'start to compare files: diff data3.answer data3.log'
+start to compare files: diff data3.answer data3.log
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ diff_ignore_lineno data3.answer data3.log -b
++ local f1=data3.answer
++ local f2=data3.log
++ local op=-b
++ local tmp1=data3.answer_temp_diff
++ local tmp2=data3.log_temp_diff
++ cp -f data3.answer data3.answer_temp_diff
++ cp -f data3.log data3.log_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' data3.answer_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' data3.log_temp_diff
++ diff data3.answer_temp_diff data3.log_temp_diff -b
+1,5c1
+< 
+< In the command from line ?,
+< 
+< ERROR: Your transaction (index , DBA@) has been unilaterally aborted by the system.
+< 
+---
+> 1 row affected. ( sec) 
+11c7
+<                1000000
+---
+>                 999999
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 5 : NOK'
+----------------- 5 : NOK
++ echo 'with_dml_2-5 : NOK'
+++ wc -l
+++ grep 'Internal Error' /home/CUBRID/log/server/db1_20261216_2208.err /home/CUBRID/log/server/db1_latest.err /home/CUBRID/log/server/db2_20261216_2209.err /home/CUBRID/log/server/db2_latest.err
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ echo 'diff data3.answer data3.log failed'
++ diff_ignore_lineno data3.answer data3.log -y
++ tee -a /home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/with_dml_2/cases/with_dml_2.result
++ local f1=data3.answer
++ local f2=data3.log
++ local op=-y
++ local tmp1=data3.answer_temp_diff
++ local tmp2=data3.log_temp_diff
++ cp -f data3.answer data3.answer_temp_diff
++ cp -f data3.log data3.log_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' data3.answer_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' data3.log_temp_diff
++ diff data3.answer_temp_diff data3.log_temp_diff -y
+							      |	1 row affected. ( sec) 
+In the command from line ?,				      <
+							      <
+ERROR: Your transaction (index , DBA@) has been unilaterally  <
+							      <
+
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+
+              count(*)						              count(*)
+======================						======================
+               1000000					      |	                999999
+
+1 row selected. ( sec) 						1 row selected. ( sec) 
+
+In the command from line ?,					In the command from line ?,
+
+ERROR: Operation would have caused one or more unique constra	ERROR: Operation would have caused one or more unique constra
+
+1 row affected. ( sec) 						1 row affected. ( sec) 
+1 row affected. ( sec) 						1 row affected. ( sec) 
++ let 'answer_no = answer_no + 1'
++ compare_result_between_files data4.answer data4.log
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file data4.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=data4.answer
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ awk -F _D '{print $NF}'
+++ ls -l 'data4.answer*_D*'
+++ grep -E '_D[0-9\.]+'
+ls: cannot access 'data4.answer*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f data4.answer ']'
+++ newfilename=data4.answer
+++ echo data4.answer
+++ return 1
++ left=data4.answer
+++ get_best_compat_file data4.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=data4.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'data4.log*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'data4.log*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f data4.log ']'
+++ newfilename=data4.log
+++ echo data4.log
+++ return 1
++ right=data4.log
++ '[' data4.answer == '' ']'
++ '[' data4.log == '' ']'
++ dos2unix data4.answer
+dos2unix: converting file data4.answer to Unix format...
++ dos2unix data4.log
+dos2unix: converting file data4.log to Unix format...
++ echo 'start to compare files: diff data4.answer data4.log'
+start to compare files: diff data4.answer data4.log
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ diff_ignore_lineno data4.answer data4.log -b
++ local f1=data4.answer
++ local f2=data4.log
++ local op=-b
++ local tmp1=data4.answer_temp_diff
++ local tmp2=data4.log_temp_diff
++ cp -f data4.answer data4.answer_temp_diff
++ cp -f data4.log data4.log_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' data4.answer_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' data4.log_temp_diff
++ diff data4.answer_temp_diff data4.log_temp_diff -b
+6c6
+<                1000001
+---
+>                1000000
+14d13
+<             1  'abc1'              
+21c20
+< 6 rows selected. ( sec) 
+---
+> 5 rows selected. ( sec) 
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 6 : NOK'
+----------------- 6 : NOK
++ echo 'with_dml_2-6 : NOK'
+++ wc -l
+++ grep 'Internal Error' /home/CUBRID/log/server/db1_20261216_2208.err /home/CUBRID/log/server/db1_latest.err /home/CUBRID/log/server/db2_20261216_2209.err /home/CUBRID/log/server/db2_latest.err
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ echo 'diff data4.answer data4.log failed'
++ diff_ignore_lineno data4.answer data4.log -y
++ local f1=data4.answer
++ local f2=data4.log
++ local op=-y
++ local tmp1=data4.answer_temp_diff
++ local tmp2=data4.log_temp_diff
++ cp -f data4.answer data4.answer_temp_diff
++ tee -a /home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/with_dml_2/cases/with_dml_2.result
++ cp -f data4.log data4.log_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' data4.answer_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' data4.log_temp_diff
++ diff data4.answer_temp_diff data4.log_temp_diff -y
+
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+
+              count(*)						              count(*)
+======================						======================
+               1000001					      |	               1000000
+
+1 row selected. ( sec) 						1 row selected. ( sec) 
+
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+
+           id  name                				           id  name                
+===================================				===================================
+            1  'abc1'              			      <
+            2  'abc2'              				            2  'abc2'              
+            3  'abc3'              				            3  'abc3'              
+            4  'abc4'              				            4  'abc4'              
+            5  'new_name'          				            5  'new_name'          
+      2000000  'name_2000000'      				      2000000  'name_2000000'      
+
+6 rows selected. ( sec) 				      |	5 rows selected. ( sec) 
++ let 'answer_no = answer_no + 1'
++ cubrid service stop
+@ cubrid broker stop
+++ cubrid broker is not running.
+@ cubrid manager server stop
+++ cubrid manager server is not running.
+@ cubrid master stop
+++ cubrid master stop: success
++ cubrid deletedb db2
++ rm -rf db2 data1.log data2.log data3.log data4.log db1_loaddb.log db2_loaddb.log load1.log load2.log schema1.log schema2.log csql.err data1.answer_temp_diff data1.log_temp_diff data2.answer_temp_diff data2.log_temp_diff data3.answer_temp_diff data3.log_temp_diff data4.answer_temp_diff data4.log_temp_diff schema1.answer_temp_diff schema1.log_temp_diff schema2.answer_temp_diff schema2.log_temp_diff
++ finish
++ rm -f 'userver.err.*'
++ rm -f 'uclient.err.*'
++ rm -f 'client.err.*'
++ rm -rf ./lob ./lobfile
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ '[' 1 -eq 1 ']'
++ count_time
+++ get_curr_second
++++ date +%s
+++ str=1797426547
+++ echo 1797426547
++ end_time=1797426547
++ duration=21
+++ date +%Y-%m-%d
++ date_str=2026-12-16
+++ date +%H:%M:%S
++ time_str=22:09:07
++ echo 22:09:07----/home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/with_dml_2/cases--- time=21
++ '[' 21 -gt 7200 ']'
++ '[' 21 -gt 3600 ']'
++ '[' 21 -gt 1800 ']'
++ '[' 21 -gt 600 ']'
++ release_broker_sharedmemory
++ '[' Linux == Linux -o Linux == AIX ']'
+++ ipcs
+++ grep root
+++ awk '{print $2}'
++ broker_sid=
++ '[' -n '' ']'
++ delete_ini
++ '[' Linux = Windows_NT ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
+cp: cannot stat '/home/CUBRID/conf/cubrid.conf.org': No such file or directory
++ restore_all_conf
++ restore_db_conf
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ restore_broker_conf
++ '[' -f /home/CUBRID/conf/cubrid_broker.conf.org ']'
++ restore_gateway_conf
++ '[' -f /home/CUBRID/conf/cubrid_gateway.conf.org ']'
++ restore_ha_conf
++ '[' -f /home/CUBRID/conf/cubrid_ha.conf.org ']'
+++ date
++ echo '[INFO] TEST STOP (Wed Dec 16 22:09:07 KST 2026)'
+[INFO] TEST STOP (Wed Dec 16 22:09:07 KST 2026)
+]]></failure>
+    

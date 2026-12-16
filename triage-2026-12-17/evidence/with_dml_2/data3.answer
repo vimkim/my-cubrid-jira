@@ -1,0 +1,20 @@
+
+In the command from line 1,
+
+ERROR: Your transaction (index , DBA@) has been unilaterally aborted by the system.
+
+
+=== <Result of SELECT Command in Line 1> ===
+
+              count(*)
+======================
+               1000000
+
+1 row selected. ( sec) 
+
+In the command from line 1,
+
+ERROR: Operation would have caused one or more unique constraint violations. INDEX pk_foo_id(B+tree: ) ON CLASS dba.foo(CLASS_OID: ). key: 3(OID: ).
+
+1 row affected. ( sec) 
+1 row affected. ( sec) 

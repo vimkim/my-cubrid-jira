@@ -1,0 +1,338 @@
+bug_bts_13355.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_14_1h/bug_bts_13355/cases/bug_bts_13355.sh" time="314.653">
+      <failure message="Test failed" type="TestFailure"><![CDATA[
+EnvIdentify: EnvId=local[parallel-00]
+Hostname: cubrid-arc-light-kn6f7-runner-l7274-workflow
+bug_bts_13355-1 : NOK row_count=20000 free_page=80000, expected 20000 rows and more than 80000 free pages of PERMANENT DATA
+19:29:20----/home/cubrid-testcases-private-ex/shell/_06_issues/_14_1h/bug_bts_13355/cases--- time=313
+============================= CONSOLE OUTPUT =============================
++ . /home/cubrid-testtools/CTP/shell/init_path/init.sh
+++ set -x
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Wed Dec  2 19:24:07 KST 2026)'
+[INFO] TEST START (Wed Dec  2 19:24:07 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_06_issues/_14_1h/bug_bts_13355/cases
++ cd /home/cubrid-testcases-private-ex/shell/_06_issues/_14_1h/bug_bts_13355/cases
++ case_no=1
++ full_name=bug_bts_13355.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1796207047
+++ echo 1796207047
++ begin_time=1796207047
+++ date +%Y-%m-%d
++ date_str=2026-12-02
+++ date +%H:%M:%S
++ time_str=19:24:07
++ echo 19:24:07----/home/cubrid-testcases-private-ex/shell/_06_issues/_14_1h/bug_bts_13355/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_06_issues/_14_1h/bug_bts_13355/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo bug_bts_13355
++ case_name=bug_bts_13355
++ result_file=bug_bts_13355.result
++ '[' -f bug_bts_13355.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f bug_bts_13355.result ']'
++ rm bug_bts_13355.result
++ touch bug_bts_13355.result
++ export OS
++ dbname=db13355
++ cubrid_createdb db13355
++ parse_build_version
+++ cubrid_rel
+++ grep CUBRID
+++ awk -F '(' '{print $2}'
+++ sed 's/)//g'
++ build_ver='11.5.0.3207-898ddb1 '
++ cubrid_major=11
+++ echo 11.5.0.3207-898ddb1
+++ awk -F . '{print $2}'
++ cubrid_minor=5
+++ cubrid_rel
+++ grep debug
+++ wc -l
++ isDebug=1
++ '[' 1 -eq 1 ']'
++ IGNORE_TEST_PERFORMANCE=TRUE
++ '[' 11 -ge 9 -a 5 -gt 1 ']'
++ cubrid createdb db13355 en_US
+Creating database with 512.0M size using locale en_US. The total amount of disk space needed is 1.5G.
+
+CUBRID 11.5.0 (11.5.0.3207) (64 optdebug build)
+
++ cubrid addvoldb -S --db-volume-size=512M -p data db13355
++ cubrid addvoldb -S --db-volume-size=512M -p index db13355
++ cubrid server start db13355
+@ cubrid master start
+++ cubrid master start: success
+@ cubrid server start: db13355
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3207) (64 optdebug build)
+
+++ cubrid server start: success
++ cubrid broker start
+@ cubrid broker start
+++ cubrid broker start: success
++ csql -u dba -i create.sql db13355
+Execute OK. (0.000573 sec) Committed. (0.000142 sec) 
+Execute OK. (0.007314 sec) Committed. (0.000234 sec) 
+++ get_broker_port_from_shell_config
++++ awk '/<port>/' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
+++ port='  <port>13091</port>'
+++ port='13091</port>'
+++ port=13091
+++ echo 13091
++ port=13091
++ javac TestOverflow.java
++ java TestOverflow localhost db13355 13091
+localhost db13355 13091
+Thread-26 (type:1) is started.
+Thread-5 (type:1) is started.
+Thread-10 (type:1) is started.
+Thread-27 (type:1) is started.
+Thread-9 (type:1) is started.
+Thread-11 (type:1) is started.
+Thread-30 (type:2) is started.
+Thread-25 (type:1) is started.
+Thread-6 (type:1) is started.
+Thread-22 (type:1) is started.
+Thread-24 (type:1) is started.
+Thread-16 (type:1) is started.
+Thread-1 (type:1) is started.
+Thread-2 (type:1) is started.
+Thread-21 (type:1) is started.
+Thread-19 (type:1) is started.
+Thread-14 (type:1) is started.
+Thread-17 (type:1) is started.
+Thread-29 (type:1) is started.
+Thread-7 (type:1) is started.
+Thread-15 (type:1) is started.
+Thread-12 (type:1) is started.
+Thread-4 (type:1) is started.
+Thread-23 (type:1) is started.
+Thread-0 (type:1) is started.
+Thread-28 (type:1) is started.
+Thread-8 (type:1) is started.
+Thread-13 (type:1) is started.
+Thread-3 (type:1) is started.
+Thread-18 (type:1) is started.
+Thread-20 (type:1) is started.
+Thread[Thread-30,5,main]
+OP(0) AVG(2), max(10), long(262)
+Thread[Thread-3,5,main]
+Thread[Thread-23,5,main]
+Thread[Thread-13,5,main]
+Thread[Thread-24,5,main]
+Thread[Thread-1,5,main]
+Thread[Thread-6,5,main]
+Thread[Thread-19,5,main]
+Thread[Thread-16,5,main]
+OP(0) AVG(1), max(300), long(306)
+OP(0) AVG(1), max(300), long(308)
+OP(0) AVG(1), max(300), long(307)
+OP(0) AVG(1), max(300), long(313)
+OP(0) AVG(1), max(300), long(314)
+OP(0) AVG(1), max(300), long(309)
+OP(0) AVG(1), max(300), long(306)
+OP(0) AVG(1), max(300), long(315)
+Thread[Thread-9,5,main]
+Thread[Thread-2,5,main]
+Thread[Thread-8,5,main]
+Thread[Thread-18,5,main]
+Thread[Thread-20,5,main]
+Thread[Thread-28,5,main]
+Thread[Thread-10,5,main]
+OP(0) AVG(1), max(300), long(307)
+OP(0) AVG(1), max(300), long(308)
+OP(0) AVG(1), max(300), long(303)
+Thread[Thread-14,5,main]
+OP(0) AVG(1), max(300), long(352)
+OP(0) AVG(1), max(300), long(313)
+OP(0) AVG(1), max(300), long(308)
+OP(0) AVG(1), max(300), long(302)
+OP(0) AVG(1), max(300), long(305)
+Thread[Thread-5,5,main]
+OP(0) AVG(1), max(300), long(303)
+Thread[Thread-21,5,main]
+Thread[Thread-12,5,main]
+Thread[Thread-11,5,main]
+Thread[Thread-0,5,main]
+Thread[Thread-25,5,main]
+Thread[Thread-22,5,main]
+Thread[Thread-27,5,main]
+OP(0) AVG(1), max(300), long(308)
+OP(0) AVG(1), max(300), long(305)
+OP(0) AVG(1), max(300), long(304)
+OP(0) AVG(1), max(300), long(306)
+OP(0) AVG(1), max(300), long(304)
+OP(0) AVG(1), max(300), long(304)
+OP(0) AVG(1), max(300), long(303)
+Thread[Thread-4,5,main]
+OP(0) AVG(1), max(300), long(349)
+Thread[Thread-17,5,main]
+OP(0) AVG(1), max(300), long(306)
+Thread[Thread-26,5,main]
+OP(0) AVG(1), max(300), long(307)
+Thread[Thread-29,5,main]
+OP(0) AVG(1), max(300), long(311)
+Thread[Thread-7,5,main]
+OP(0) AVG(1), max(300), long(304)
+Thread[Thread-15,5,main]
+OP(0) AVG(1), max(300), long(305)
++ cubrid spacedb db13355 --size-unit=PAGE -s
++ cat space.log
+Space description for database 'db13355' with pagesize 16.0K. (log pagesize: 16.0K)
+
+
+type                purpose            volume_count        used_pages          free_pages          total_pages
+PERMANENT           PERMANENT DATA                3             18304               80000                98304
+PERMANENT           TEMPORARY DATA                0                 0                   0                    0
+TEMPORARY           TEMPORARY DATA                0                 0                   0                    0
+-                   -                             3             18304               80000                98304
+
+++ awk '$1 == "PERMANENT" && $2 == "PERMANENT" && $3 == "DATA" {print $6}' space.log
++ free_page=80000
+++ csql -u dba db13355 -c 'select count(*) from foo'
+++ awk '/^ *[0-9]+ *$/ {print $1}'
++ row_count=20000
++ echo 'free_page=80000 row_count=20000'
+free_page=80000 row_count=20000
++ '[' 20000 -eq 20000 ']'
++ '[' 80000 -gt 80000 ']'
++ write_nok 'row_count=20000 free_page=80000, expected 20000 rows and more than 80000 free pages of PERMANENT DATA'
++ '[' -z 'row_count=20000 free_page=80000, expected 20000 rows and more than 80000 free pages of PERMANENT DATA' ']'
++ '[' -f 'row_count=20000 free_page=80000, expected 20000 rows and more than 80000 free pages of PERMANENT DATA' ']'
++ echo '----------------- 1 : NOK' row_count=20000 free_page=80000, expected 20000 rows and more than 80000 free pages of PERMANENT DATA
+----------------- 1 : NOK row_count=20000 free_page=80000, expected 20000 rows and more than 80000 free pages of PERMANENT DATA
++ echo 'bug_bts_13355-1 : NOK' row_count=20000 free_page=80000, expected 20000 rows and more than 80000 free pages of PERMANENT DATA
++ let 'case_no = case_no + 1'
++ cubrid server stop db13355
+@ cubrid server stop: db13355
+
+Server db13355 notified of shutdown.
+This may take several minutes. Please wait.
+++ cubrid server stop: success
++ cubrid deletedb db13355
++ cubrid broker stop
+@ cubrid broker stop
+++ cubrid broker stop: success
++ cubrid service stop
+@ cubrid broker stop
+++ cubrid broker is not running.
+@ cubrid manager server stop
+++ cubrid manager server is not running.
+@ cubrid master stop
+++ cubrid master stop: success
++ rm -f TestOverflow.class TestOverflowThread.class space.log
++ finish
++ rm -f 'userver.err.*'
++ rm -f 'uclient.err.*'
++ rm -f 'client.err.*'
++ rm -rf ./lob
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ '[' 1 -eq 1 ']'
++ count_time
+++ get_curr_second
++++ date +%s
+++ str=1796207360
+++ echo 1796207360
++ end_time=1796207360
++ duration=313
+++ date +%Y-%m-%d
++ date_str=2026-12-02
+++ date +%H:%M:%S
++ time_str=19:29:20
++ echo 19:29:20----/home/cubrid-testcases-private-ex/shell/_06_issues/_14_1h/bug_bts_13355/cases--- time=313
++ '[' 313 -gt 7200 ']'
++ '[' 313 -gt 3600 ']'
++ '[' 313 -gt 1800 ']'
++ '[' 313 -gt 600 ']'
++ release_broker_sharedmemory
++ '[' Linux == Linux -o Linux == AIX ']'
+++ ipcs
+++ grep root
+++ awk '{print $2}'
++ broker_sid=
++ '[' -n '' ']'
++ delete_ini
++ '[' Linux = Windows_NT ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
+cp: cannot stat '/home/CUBRID/conf/cubrid.conf.org': No such file or directory
++ restore_all_conf
++ restore_db_conf
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ restore_broker_conf
++ '[' -f /home/CUBRID/conf/cubrid_broker.conf.org ']'
++ restore_gateway_conf
++ '[' -f /home/CUBRID/conf/cubrid_gateway.conf.org ']'
++ restore_ha_conf
++ '[' -f /home/CUBRID/conf/cubrid_ha.conf.org ']'
+++ date
++ echo '[INFO] TEST STOP (Wed Dec  2 19:29:20 KST 2026)'
+[INFO] TEST STOP (Wed Dec  2 19:29:20 KST 2026)
+]]></failure>
+    

@@ -59,3 +59,4 @@ vacuum 블록의 재시도 간격(CBRD-28276), 실패한 heap만 다시 처리�
 
 - 상위 이슈: [CBRD-26978](https://jira.cubrid.org/browse/CBRD-26978)
 - 분리 원본: [CBRD-28276](https://jira.cubrid.org/browse/CBRD-28276) 체크리스트 3번, [PR #9124](https://github.com/CUBRID/cubrid/pull/9124)의 범위 밖 항목
+- 관련 결정: [CBRD-28521](https://jira.cubrid.org/browse/CBRD-28521)은 일시적 오류(-1123)에서 서버를 멈추는 동작을 By Design으로 유지했다. 재시작 복구가 회수를 끝내기 때문이다. 이 이슈는 재시작해도 오류가 계속되어 그 근거가 성립하지 않는 경우를 다룬다.

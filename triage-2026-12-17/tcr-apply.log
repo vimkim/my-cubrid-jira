@@ -1,0 +1,10 @@
++ cubrid-tcr link shell/_06_issues/_14_1h/bug_bts_13355/cases/bug_bts_13355.sh --suite shell --issue CBRD-29080 --relation tracks
+tracks CBRD-29080: added
++ cubrid-tcr link shell/_35_cherry/issue_21654_server_side_loaddb/with_dml_2/cases/with_dml_2.sh --suite shell --issue CBRD-29081 --relation tracks
+tracks CBRD-29081: added
++ cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_28709.sql --suite sql --issue CBRD-28709 --relation origin
+origin CBRD-28709: added
++ cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28709.sql --suite sql --body 'CBRD-28582 triage 2026-12-17: 신규 JIRA 이슈 없음. 이 TC는 2026-12-16 01:18Z cubrid-testcases 713e4b0467(#5038)로 엔진 #9210(46c2b0b29c, CBRD-28709)과 함께 추가됐다가, #9210이 하루 먼저 머지된 #9058(CBRD-27790)의 클릭 카운터 대상 탐색과 충돌해 05:06Z 엔진 revert #9261(264aad6038)과 TC revert 5409d82c27(#5114)로 함께 삭제됐다. 실패 20회(12-16 01:37Z~16:27Z, PR 17개)는 이 사이 develop TC를 받은 PR run과 그 시점 develop 커밋을 다시 돌린 workflow_dispatch run(49832025999 등)에서 났고, 같은 run에서 cbrd_27790, cbrd_28394, cbrd_27579_rule2도 함께 실패했다. 현재 develop에는 이 TC가 없다. CBRD-28709 수정은 #9260(Draft)으로 다시 들어올 예정이며, 그때 TC가 다시 추가된다.' --ref run:49832030876 --reason resolved
+note: added
++ cubrid-tcr note sql/_04_operator_function/_01_all_types/_002_arithmetic_op/cases/1025.sql --suite sql --body 'CBRD-28582 triage 2026-12-17: 신규 JIRA 이슈 없음. flaky가 아니다. 2026-12-16 triage의 _008_round/1021, _010_trunc/1021과 같은 CTP 답지 cluster다. CTP 출력 형식 변경(CUBRID/cubrid-testtools#820, 2026-12-10 07:56Z 머지) 뒤 cubrid-testcases bfe6a0dcd([CUBRIDQA-1704], #4938)가 이 TC의 1025.answer를 갱신했다. 실패 44 run(위 두 TC와 run 집합 동일, 마지막 run 49237950110 PR #9017 TC fd0bfc9533)은 TC sha 33개 중 32개가 bfe6a0dcd를 포함하지 않는 tc/pr-N 브랜치 또는 옛 develop 커밋 재실행이다. 예외 1건(run 48583768219, PR #7566 feature/package)은 feature/package CTP가 #820을 늦게 받아 생긴 반대 방향 diff다. 마지막 실패(2026-12-14 10:03Z) 뒤 통과 333회, 실패 0회. 조치: 실패한 PR의 tc/pr-N 브랜치를 최신 cubrid-testcases develop 위로 rebase(또는 develop merge)한다.' --ref run:49237950110 --reason collateral
+note: added

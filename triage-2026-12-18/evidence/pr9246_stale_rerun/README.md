@@ -1,0 +1,12 @@
+# PR #9246 stale-build rerun cluster (2026-12-17)
+
+- Run: https://github.com/CUBRID/cubrid/actions/runs/49984865643 (PR #9246, CBRD-28903, shell, 2026-12-17 06:37Z)
+- `build.read`: sha=a5aa0cf4ac (PR #9246 merged with its 2026-12-15 base 6c2db3e6a3), `run_id=49595255380` (build reused from the 2026-12-15 run).
+- `plan/split.meta`: units=535, rerun_changed=535 (rerun of TCs changed since the earlier run).
+- Between the two runs the TC repo merged c815324d9 (cubrid-testcases-private-ex #5349, CBRD-26929, 2026-12-16 06:17Z: rename BLOB/CLOB to BFILE/CFILE, update answers for internal BLOB/CLOB), and the engine merged c1d6e687bf (#8884, CBRD-26929, 2026-12-16), which adds the BFILE/CFILE keywords (absent in 6c2db3e6a3 grammar/keyword.c).
+- Result: 137 shell failures across all 10 shards. All 137 outputs show `dba.bfile is not defined` / `dba.cfile is not defined` or the new `lob` vs old `lobfile` LOB directory layout (see `bug_bts_4461-run49984865643.txt`).
+- Same engine a5aa0cf4ac passed these TCs in run 49595255380 (2026-12-15) with the older TC commit. Both runs record no testcase_sha, so the dashboard counted the pair as same-context PASS+FAIL and labelled 45 TCs strict flaky.
+- Other failures of the 44 TCs in the 14-day window (`collateral-table.tsv`): all on PR runs, almost all on PR-specific `tc/pr-N` TC branches, and many in mass-failure runs (median shell run has 2 failures; these runs had 13-836). No other same engine/TC/build pair has both PASS and FAIL. Exceptions checked by hand: cbrd_27361 failed once on develop push run 48513700992 (38 failures, plan output drift, 2026-12-10, passes since); cbrd_27743_forms failed once on PR #9043 (trigger ODKU attribute count error, PR engine only).
+- Recurrent sub-cluster (7 TCs: bug_xdbms_sus575, issue_11161_volume, bug_bts_5106 x2, bug_bts_5200, cbrd_20683, cbrd_20966) co-fail in every PR run whose base predates a catalog/answer update (Sensitivity Label 12-03, CBRD-28520 12-04, CBRD-28671 12-10, CBRD-26929 12-16): system catalog object/instance counts and LOB directory differ.
+- Verdict: pr_caused, `cubrid-tcr note --reason collateral`. Fix: rebase PR #9246 (and other stale PRs) onto develop and rerun the whole suite instead of `rerun changed` on an old build.
+- Tooling note: the strict-flaky detector treats a missing testcase_sha as equal; a `rerun changed` on a reused build with a newer TC repo can therefore create false strict-flaky pairs.

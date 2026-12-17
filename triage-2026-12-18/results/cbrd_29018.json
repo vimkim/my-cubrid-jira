@@ -1,0 +1,39 @@
+{
+  "id": "cbrd_29018",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_26_2h/cbrd_29018/cases/cbrd_29018.sh",
+  "verdict": "resolved",
+  "origin_issue": "CBRD-29018",
+  "flaky_label": false,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "case2 NOK 'expected 1010 results, got 1009: ERROR: Invalid XASL tree node content.' on in-flux TC revision c8f5bb4c1e (plan cache eviction); fixed by 2fe7678e79 max_plan_cache_entries=10000",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-28927 (Open, QUERY_CACHE subquery -452/-1361 without retry; underlying engine path the TC now avoids)"
+  ],
+  "proposed_commands": [
+    "cubrid-tcr note shell/_06_issues/_26_2h/cbrd_29018/cases/cbrd_29018.sh --suite shell --reason resolved --ref run:49964450287 --body \"CBRD-28582 triage 2026-12-18: 신규 JIRA 이슈 없음. flaky가 아니다. PR #9267 run 49964450287의 실패는 개발 중인 TC 수정본 c8f5bb4c1e를 한 번 돌린 결과다(case2 'Invalid XASL tree node content', 기본 plan cache에서 QUERY_CACHE 서브쿼리 계획이 prepare와 execute 사이에 밀려남). 통과한 run 49942400711은 이전 수정본, run 49970011320은 max_plan_cache_entries=10000을 넣은 2fe7678e79로 돌아 TC 내용이 서로 달랐다. 이 수정본이 2026-12-17 04:48Z develop에 병합(ca8e4b494)된 뒤 약 80회 통과했다. 이후 실패 2회는 CBRD-29018 수정 이전 빌드(PR #9191 04:44Z 빌드의 RSS 증가, PR #9246 12-15 빌드)다. -452 재시도 누락 자체는 CBRD-28927이 다룬다.\""
+  ],
+  "tcr_note_body": "CBRD-28582 triage 2026-12-18: 신규 JIRA 이슈 없음. flaky가 아니다. PR #9267 run 49964450287의 실패는 개발 중인 TC 수정본 c8f5bb4c1e를 한 번 돌린 결과다(case2 'Invalid XASL tree node content', 기본 plan cache에서 QUERY_CACHE 서브쿼리 계획이 prepare와 execute 사이에 밀려남). 통과한 run 49942400711은 이전 수정본, run 49970011320은 max_plan_cache_entries=10000을 넣은 2fe7678e79로 돌아 TC 내용이 서로 달랐다. 이 수정본이 2026-12-17 04:48Z develop에 병합(ca8e4b494)된 뒤 약 80회 통과했다. 이후 실패 2회는 CBRD-29018 수정 이전 빌드(PR #9191 04:44Z 빌드의 RSS 증가, PR #9246 12-15 빌드)다. -452 재시도 누락 자체는 CBRD-28927이 다룬다.",
+  "tcr_reason": "resolved",
+  "tcr_ref": "run:49964450287",
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/cbrd_29018/fail-417677-head.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/cbrd_29018/fail-421966-pr9191-head.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/cbrd_29018/build-and-split.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/cbrd_29018/tc-revision-2fe7678e79.diff"
+  ],
+  "gate": {
+    "dup_clear": true,
+    "checks_clean": null,
+    "dry_run_ok": null,
+    "failing_runs": 1,
+    "clear_cause": true
+  },
+  "notes": "TC PR CUBRID/cubrid-testcases-private-ex#5874 commits: 5123f958c3 (12-16 06:55Z), c8f5bb4c1e (12-17 01:19Z), 2fe7678e79 (03:43Z); squash ca8e4b494 04:48Z. Full run 416548 completed 01:21Z (pre-c8f5), FAIL rerun 417677 completed 03:08Z (c8f5, rerun_changed=1 = this TC), PASS rerun 417381 completed 03:49Z (2fe7). Engine fix 5482e0d074 merged 04:47Z; PR #9191 build 49977345011 built_at 04:44Z -> case1/2 RSS +8.6MB = the CBRD-29018 leak itself (stale base). PR #9246 run 49984865643 reused 12-15 build (stale). Optional: cubrid-tcr link to CBRD-28927 as related if the TC's plan-cache workaround should be removed once CBRD-28927 is fixed. No draft."
+}

@@ -1,0 +1,45 @@
+commit 409aec420b9ba0fe05eb0410c9d2c06b11c7eccb
+Author: Hamkua <heoja0123@naver.com>
+Date:   Thu Dec 17 17:29:54 2026 +0900
+
+    [CBRD-28840] Revise testcase for the trace of a statement that joins a CTE with views
+    
+    This issue makes the optimizer estimate the rows of a materialized CTE
+    from the query of the CTE instead of a fixed default, so the join order
+    of a statement that joins a CTE can change.
+    
+    cbrd_28247.sql and cbrd_28247_derived_table.sql print the trace of a
+    statement that joins a CTE with views. The CTE is now the first table
+    of its nested loops and the view that was first is the second, so the
+    list scan of that view is a hash list scan: one line of each answer
+    changes. The rows of the three executions and the parallel workers line
+    under SUBQUERY, which these testcases check, are the same.
+    
+    Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+
+diff --git a/sql/_13_issues/_26_2h/answers/cbrd_28247.answer b/sql/_13_issues/_26_2h/answers/cbrd_28247.answer
+index 6a2e1e126..333a876d8 100644
+--- a/sql/_13_issues/_26_2h/answers/cbrd_28247.answer
++++ b/sql/_13_issues/_26_2h/answers/cbrd_28247.answer
+@@ -41,7 +41,7 @@ trace
+ Trace Statistics:
+   SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+     SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-      SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++      SCAN (hash temp(m), build time: ?, time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+         SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+           SCAN (hash temp(m), build time: ?, time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+     SUBQUERY (uncorrelated)
+diff --git a/sql/_13_issues/_26_2h/answers/cbrd_28247_derived_table.answer b/sql/_13_issues/_26_2h/answers/cbrd_28247_derived_table.answer
+index 0d92672e7..d93ba4186 100644
+--- a/sql/_13_issues/_26_2h/answers/cbrd_28247_derived_table.answer
++++ b/sql/_13_issues/_26_2h/answers/cbrd_28247_derived_table.answer
+@@ -46,7 +46,7 @@ Trace Statistics:
+              (parallel workers: ?, time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+       SELECT (time: ?, fetch: ?, fetch_time: ?, ioread: ?)
+         SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+-          SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
++          SCAN (hash temp(m), build time: ?, time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+             SCAN (temp time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+               SCAN (hash temp(m), build time: ?, time: ?, fetch: ?, ioread: ?, readrows: ?, rows: ?)
+         SUBQUERY (uncorrelated)

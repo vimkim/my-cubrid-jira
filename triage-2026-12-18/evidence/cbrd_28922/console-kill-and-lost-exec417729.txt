@@ -1,0 +1,61 @@
+++ wc -l
++ started=16
+++ committed
+++ value 'select sum(c) from (select count(*) c from r0 union all select count(*) from r1 union all select count(*) from r2 union all select count(*) from r3) x'
+++ csql -u dba -t -N -c 'select sum(c) from (select count(*) c from r0 union all select count(*) from r1 union all select count(*) from r2 union all select count(*) from r3) x' db28922
+++ sed -n 's/^[[:space:]]*\(-\{0,1\}[0-9][0-9]*\)[[:space:]]*$/\1/p'
++ rows=1344
++ '[' 16 -eq 16 ']'
++ '[' 1344 -ge 2000 ']'
++ '[' 21 -gt 140 ']'
++ sleep 0.2
++ in_load
+++ wc -l
+++ grep -l round_1 recovery.s10.out recovery.s11.out recovery.s12.out recovery.s13.out recovery.s14.out recovery.s15.out recovery.s16.out recovery.s1.out recovery.s2.out recovery.s3.out recovery.s4.out recovery.s5.out recovery.s6.out recovery.s7.out recovery.s8.out recovery.s9.out
++ started=16
+++ committed
+++ value 'select sum(c) from (select count(*) c from r0 union all select count(*) from r1 union all select count(*) from r2 union all select count(*) from r3) x'
+++ csql -u dba -t -N -c 'select sum(c) from (select count(*) c from r0 union all select count(*) from r1 union all select count(*) from r2 union all select count(*) from r3) x' db28922
+++ sed -n 's/^[[:space:]]*\(-\{0,1\}[0-9][0-9]*\)[[:space:]]*$/\1/p'
++ rows=2240
++ '[' 16 -eq 16 ']'
++ '[' 2240 -ge 2000 ']'
++ return 0
+++ server_pid
+++ cubrid server status
+++ sed -n 's/^ *Server db28922 (.*, pid \([0-9]*\))$/\1/p'
++ pid=74911
++ '[' -n 74911 ']'
++ xkill_pid 74911
++ '[' Linux == Windows_NT ']'
++ kill -9 74911
++ wait 79117 79118 79119 79120 79121 79122 79123 79124 79125 79126 79127 79128 79129 79130 79131 79132
++ pids=
++ wait_until 60 eval '[ -z "$(server_pid)" ]'
++ local _wu_interval=1
++ '[' 60 = -i ']'
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=81
++ shift
++ eval '[ -z "$(server_pid)" ]'
++++ server_pid
++++ cubrid server status
++++ sed -n 's/^ *Server db28922 (.*, pid \([0-9]*\))$/\1/p'
+++ '[' -z '' ']'
++ return 0
+++ wc -l
+++ grep -lE 'Server no longer responding|due to server failure or mode change' recovery.s10.out recovery.s11.out recovery.s12.out recovery.s13.out recovery.s14.out recovery.s15.out recovery.s16.out recovery.s1.out recovery.s2.out recovery.s3.out recovery.s4.out recovery.s5.out recovery.s6.out recovery.s7.out recovery.s8.out recovery.s9.out
++ lost=15
++ verdict 'recovery: every session lost the server during its load' 16 15
++ '[' 16 = 15 ']'
+++ '[' -n '' ']'
++ write_nok 'recovery: every session lost the server during its load: expected [16], got [15] '
++ '[' -z 'recovery: every session lost the server during its load: expected [16], got [15] ' ']'
++ '[' -f 'recovery: every session lost the server during its load: expected [16], got [15] ' ']'
++ echo '----------------- 11 : NOK' recovery: every session lost the server during its load: expected '[16],' got '[15]'
+----------------- 11 : NOK recovery: every session lost the server during its load: expected [16], got [15]
++ echo 'cbrd_28922-11 : NOK' recovery: every session lost the server during its load: expected '[16],' got '[15]'
++ let 'case_no = case_no + 1'
++ restart recovery
++ cubrid server stop db28922
++ cubrid server start db28922

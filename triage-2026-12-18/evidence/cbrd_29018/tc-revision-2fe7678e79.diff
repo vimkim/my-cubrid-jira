@@ -1,0 +1,20 @@
+cbrd_29018: keep every plan cached (max_plan_cache_entries=10000)
+
+Under the default plan cache a QUERY_CACHE subquery plan evicted between
+prepare and execute fails with 'Invalid XASL tree node content', also on
+the base engine; that is not what this TC checks.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+@@ -194,6 +194,12 @@ cd $path
+ # the subquery result cache is on only when both are set
+ change_db_section_parameter common "max_query_cache_entries=100"
+ change_db_section_parameter common "query_cache_size_in_pages=1000"
++# Each case prepares 1010 statements of new texts, each with its subquery
++# as a separate plan. Keep every plan cached: a QUERY_CACHE subquery whose
++# plan is evicted between its prepare and the execution fails with "Invalid
++# XASL tree node content" (also without the fix), which is not what this TC
++# checks.
++change_db_section_parameter common "max_plan_cache_entries=10000"
+ start_server
+ # without the cache the subquery is never prepared on its own and even a
+ # build without the fix passes: make sure the server runs with both values

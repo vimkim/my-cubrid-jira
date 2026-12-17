@@ -1,0 +1,31 @@
+for n in $(seq 1 $sessions); do
+  cat > recovery.s$n.sql <<EOF
+;autocommit off
+$(rounds_of $n r 200)
+EOF
+done
+for n in $(seq 1 $sessions); do
+  stdbuf -oL csql -u dba -i recovery.s$n.sql $db > recovery.s$n.out 2>&1 &
+  pids="$pids $!"
+done
+committed ()
+{
+  value "select sum(c) from (select count(*) c from r0 union all select count(*) from r1 union all select count(*) from r2 union all select count(*) from r3) x"
+}
+# in_load: each session has the answer to its first round, and 2,000 rows are committed
+in_load ()
+{
+  started=$(grep -l "round_1" recovery.s*.out | wc -l)
+  rows=$(committed)
+  [ "${started:-0}" -eq $sessions ] && [ "${rows:-0}" -ge 2000 ]
+}
+wait_until -i 0.2 120 in_load || abort "recovery: after 120 s the load has ${rows:-no} committed rows, and ${started:-no} sessions have finished a round"
+pid=$(server_pid)
+[ -n "$pid" ] || abort "recovery: no pid of the server in cubrid server status"
+xkill_pid $pid
+wait $pids
+pids=
+wait_until 60 eval '[ -z "$(server_pid)" ]' || abort "recovery: the master still lists the server after SIGKILL"
+
+lost=$(grep -lE "Server no longer responding|due to server failure or mode change" recovery.s*.out | wc -l)
+verdict "recovery: every session lost the server during its load" $sessions $lost

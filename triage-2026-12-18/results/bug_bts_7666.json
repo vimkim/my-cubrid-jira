@@ -1,0 +1,42 @@
+{
+  "id": "bug_bts_7666",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_12_2h/bug_bts_7666/cases/bug_bts_7666.sh",
+  "verdict": "hold",
+  "origin_issue": null,
+  "flaky_label": true,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "bug_bts_7666-3 NOK: cnt4=0, no 'CAS MEMORY USAGE (..M) HAS EXCEEDED MAX SIZE' in broker sql_log after Test7666_4 with APPL_SERVER_MAX_SIZE=50",
+  "relates_with": [
+    "cbrd_28171",
+    "cbrd_26860"
+  ],
+  "dup_candidates": [
+    "CBRD-28581",
+    "CBRD-28835"
+  ],
+  "proposed_commands": [
+    "cubrid-tcr note shell/_06_issues/_12_2h/bug_bts_7666/cases/bug_bts_7666.sh --suite shell --ref run:50075205235 --body \"CBRD-28582 triage 2026-12-18: 판정 보류. PR #9327 엔진 d1b806b206 run 50075205235 shell/17에서 case 3(CAS MEMORY USAGE ... HAS EXCEEDED MAX SIZE 로그 0건)만 NOK, 같은 빌드 재실행 run 50088179447에서 통과. 2026-12-04 TC 수정(APPL_SERVER_MAX_SIZE=50) 이후 실패는 이 1회뿐이다. result4.log와 broker sql_log가 남지 않아 Test7666_4의 CAS가 50MB를 넘지 못했는지, psize 갱신 지연(CBRD-28835 계열)으로 재시작 로그가 빠졌는지 가릴 수 없다. 같은 run의 cbrd_28171과는 다른 runner이고 서버 중단 흔적이 없어 공통 원인 근거가 없다.\""
+  ],
+  "tcr_note_body": "CBRD-28582 triage 2026-12-18: 판정 보류. PR #9327 엔진 d1b806b206 run 50075205235 shell/17에서 case 3(CAS MEMORY USAGE ... HAS EXCEEDED MAX SIZE 로그 0건)만 NOK, 같은 빌드 재실행 run 50088179447에서 통과. 2026-12-04 TC 수정(APPL_SERVER_MAX_SIZE=50) 이후 실패는 이 1회뿐이다. result4.log와 broker sql_log가 남지 않아 Test7666_4의 CAS가 50MB를 넘지 못했는지, psize 갱신 지연(CBRD-28835 계열)으로 재시작 로그가 빠졌는지 가릴 수 없다. 같은 run의 cbrd_28171과는 다른 runner이고 서버 중단 흔적이 없어 공통 원인 근거가 없다.",
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/bug_bts_7666/fail-428156-case3-trace.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/bug_bts_7666/fail-428156-head.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/bug_bts_7666/pass-426818-rerun-testcases.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/bug_bts_7666/prior-failures-pre-revision-head.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/bug_bts_7666/run-50075205235-failed.list"
+  ],
+  "gate": {
+    "dup_clear": true,
+    "checks_clean": null,
+    "dry_run_ok": null,
+    "failing_runs": 1,
+    "clear_cause": false
+  },
+  "notes": "Post-revision (68290aef0, 2026-12-04, CBRD-28581: APPL_SERVER_MAX_SIZE=50) only 1 failure; the 12-03/12-04 failures (exec 220767, 248332) were the same case 3 but pre-revision (default 10x start limit no longer reached after CBRD-28581) and 261689 was a mass-failure stale run. Missing evidence: result4.log, broker sql_log (CAS STARTED / CAS MEMORY lines), CAS RSS at Test7666_4 end. Candidates: (a) CAS RSS margin vs 50MB after parser memory reduction, (b) restart log skipped by psize sampling lag / -1 overwrite race (CBRD-28835, Develop). Also TC noise: Test7666_3.java missing and 'pkill *_cub_cas_*' fails with regex error (not the NOK cause). Different runner pod from cbrd_28171; Internal Error count 0, server stop success -> no shared crash. Re-triage if it fails again; ask CI to retain broker sql_log."
+}

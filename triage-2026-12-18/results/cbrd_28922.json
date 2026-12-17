@@ -1,0 +1,44 @@
+{
+  "id": "cbrd_28922",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_40_guava/cbrd_28922/cases/cbrd_28922.sh",
+  "verdict": "tc_defect",
+  "origin_issue": "CBRD-28922",
+  "flaky_label": true,
+  "summary": "[TC][flaky] cbrd_28922.sh: 서버를 SIGKILL로 멈춘 뒤 일부 csql 세션 출력에 연결 끊김 메시지가 없어 recovery 판정이 실패한다",
+  "draft_file": "issues/flaky-qa-2026-12-cbrd_28922.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "cbrd_28922-11 NOK 'recovery: every session lost the server during its load: expected [16], got [15|14|10]'; all 22 other verdicts (recovery rows/indexes/t_ddl/checkdb, sa_mode) OK",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-28597",
+    "CBRD-28778",
+    "CBRD-28870",
+    "CBRD-28869",
+    "CBRD-29081"
+  ],
+  "proposed_commands": [
+    "cubrid-jira create --project CUBRIDQA --type Task --priority Minor --label flaky-tc --summary \"[TC][flaky] cbrd_28922.sh: 서버를 SIGKILL로 멈춘 뒤 일부 csql 세션 출력에 연결 끊김 메시지가 없어 recovery 판정이 실패한다\" --description-file issues/flaky-qa-2026-12-cbrd_28922.md --output json --yes",
+    "cubrid-jira link <NEW_KEY> --type Relates --to CBRD-28582 --yes",
+    "cubrid-tcr link shell/_40_guava/cbrd_28922/cases/cbrd_28922.sh --suite shell --issue <NEW_KEY> --relation tracks"
+  ],
+  "evidence": [
+    "triage-2026-12-18/evidence/cbrd_28922/failure-summary.txt",
+    "triage-2026-12-18/evidence/cbrd_28922/verdicts-exec417729.txt",
+    "triage-2026-12-18/evidence/cbrd_28922/console-kill-and-lost-exec417729.txt",
+    "triage-2026-12-18/evidence/cbrd_28922/verdicts-exec418798-lost10.txt",
+    "triage-2026-12-18/evidence/cbrd_28922/tc-recovery-lost-check-lines319-349.txt"
+  ],
+  "notes": "All 10 failures (9 PRs, 2026-12-16..17, only TC commit b8ae9b948) fail only verdict 11: after kill -9 of cub_server, the TC greps each recovery.s<n>.out for 'Server no longer responding|due to server failure or mode change' and expects 16 files; got 15 (7x), 14 (2x), 10 (1x). wait on all csql pids returned and the server vanished, and every recovery data check passed in every failure. csql -i stops at its first error, and the printed error depends on the client call in flight at kill time (e.g. network failure during class re-fetch in name resolution, db_get_attribute_force returning NULL in src/parser/name_resolution.c, can surface as a semantic error), so the exact-message check is timing dependent. The TC deletes *.out in cleanup and does not attach them on NOK, so the actual non-matching output is not retained; draft asks QA to keep it and to judge 'lost the server' by exit status/no round after kill. If the output turns out empty or shows a client crash, re-route to CBRD. Dup search: CUBRIDQA/CBRD text~cbrd_28922 = 0 hits; candidate-find hits are other TCs' flaky issues (none cover this). CBRD-28922 itself is Resolved (origin, Improve Function/Performance). PASS testcase blocks carry no output.",
+  "gate": {
+    "dup_clear": true,
+    "checks_clean": true,
+    "dry_run_ok": true,
+    "failing_runs": 10,
+    "clear_cause": true
+  },
+  "tcr_note_body": "10회 실패 모두 SIGKILL 뒤 csql 세션 출력에서 두 가지 서버 연결 끊김 문구만 찾는 11번 판정 하나만 NOK이고 복구 데이터·인덱스 검증은 모두 통과해, 타이밍에 따라 달라지는 오류 문구에 의존하는 TC 판정 결함으로 본다."
+}

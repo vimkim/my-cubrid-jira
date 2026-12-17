@@ -1,0 +1,30 @@
+<testcase classname="shell/_35_cherry/issue_21654_server_side_loaddb/with_dml_1/cases" name="shell/_35_cherry/issue_21654_server_side_loaddb/with_dml_1/cases/with_dml_1.sh" file="cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/with_dml_1/cases/with_dml_1.sh" time="22.703">
+      <failure message="Test failed" type="TestFailure"><![CDATA[
+EnvIdentify: EnvId=local[parallel-09]
+Hostname: cubrid-arc-586zc-runner-tdhft-workflow
+with_dml_1-1 : OK
+with_dml_1-2 : OK
+with_dml_1-3 : OK
+with_dml_1-4 : OK
+with_dml_1-5 : NOK
+diff data3.answer data3.log failed
+							      |	1 row affected. ( sec) 
+In the command from line ?,				      <
+							      <
+ERROR: Your transaction (index , DBA@) has been unilaterally  <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+              count(*)						              count(*)
+======================						======================
+               1000000					      |	                999999
+1 row selected. ( sec) 						1 row selected. ( sec) 
+In the command from line ?,					In the command from line ?,
+ERROR: Operation would have caused one or more unique constra	ERROR: Operation would have caused one or more unique constra
+1 row affected. ( sec) 						1 row affected. ( sec) 
+In the command from line ?,					In the command from line ?,
+ERROR: Operation would have caused one or more unique constra	ERROR: Operation would have caused one or more unique constra
+with_dml_1-6 : NOK
+diff data4.answer data4.log failed
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+              count(*)						              count(*)
+======================						======================

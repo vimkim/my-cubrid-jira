@@ -1,0 +1,45 @@
+
+      <failure message="Test failed" type="TestFailure"><![CDATA[
+EnvIdentify: EnvId=local[parallel-02]
+Hostname: cubrid-arc-586zc-runner-kpzjx-workflow
+bug_bts_4461-1 : NOK
+diff bug4461.answer bug4461.result failed
+column name:a						      <
+column type:BFILE					      <
+column name:b						      <
+column type:CFILE					      <
+column name:a column type:VARCHAR			      <
+column name:b column type:CFILE				      <
+column name:c column type:BFILE				      <
+15:14:39----/home/cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_4461/cases--- time=11
+============================= CONSOLE OUTPUT =============================
+[INFO] TEST START (Thu Dec 17 15:14:28 KST 2026)
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_06_issues/_11_1h/bug_bts_4461/cases/: Is a directory
+@ cubrid server stop: test1
+Could not connect to master server on localhost
+Database "test1" is unknown, or the file "databases.txt" cannot be accessed.
+Creating database with 512.0M size using locale en_US. The total amount of disk space needed is 1.5G.
+
+CUBRID 11.5.0 (11.5.0.3486) (64 optdebug build)
+
+@ cubrid master start
+@ cubrid server start: test1
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3486) (64 optdebug build)
+
+@ cubrid broker start
+SQLException : Semantic: before '  bfile, "b" cfile)'
+dba.bfile is not defined. create class [dba.bfiletest] ( a [dba.bfile], b [dba.cfile] ...[CAS INFO-localhost:13091,1,2966],[SESSION-1],[URL-jdbc:cubrid:localhost:13091:test1:dba:********:?charset=UTF-8].
+SQLException : Semantic: before '  cfile, "c" bfile)'
+dba.cfile is not defined. create class [dba.bfiletest2] ( a varchar(10), b [dba.cfile]...[CAS INFO-localhost:13091,1,2966],[SESSION-2],[URL-jdbc:cubrid:localhost:13091:test1:dba:********:?charset=UTF-8].
+ls: cannot access 'bug4461.answer*_D*': No such file or directory
+ls: cannot access 'bug4461.result*_D*': No such file or directory
+dos2unix: converting file bug4461.answer to Unix format...
+dos2unix: converting file bug4461.result to Unix format...
+start to compare files: diff bug4461.answer bug4461.result
+1,7d0
+< column name:a
+< column type:BFILE
+< column name:b

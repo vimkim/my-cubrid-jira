@@ -1,0 +1,15 @@
+# cbrd_28922.sh failing executions (14-day window, all failures), source: retained test-results/linux_shell_64bit_optdebug.xml
+# execution run_id PR shard engine | NOK verdict | answered rounds | committed rows at kill | OK/NOK count
+411950 run=49792797629 PR#9077 shard=04 engine=4ccf126118 2026-12-16T12:56:28Z | NOK recovery: every session lost the server during its load: expected [16], got [15] | the rows of the 144 answered | rows=2688 | OK=22 NOK=1
+416014 run=49935357496 PR#9294 shard=48 engine=047e0673f2 2026-12-17T00:33:03Z | NOK recovery: every session lost the server during its load: expected [16], got [14] | the rows of the 128 answered | rows=2324 | OK=22 NOK=1
+417729 run=49961253207 PR#9115 shard=40 engine=8a2b894115 2026-12-17T03:35:33Z | NOK recovery: every session lost the server during its load: expected [16], got [15] | the rows of the 113 answered | rows=2240 | OK=22 NOK=1
+418798 run=49971392062 PR#9224 shard=43 engine=a9a7bd8d66 2026-12-17T04:44:05Z | NOK recovery: every session lost the server during its load: expected [16], got [10] | the rows of the 135 answered | rows=2688 | OK=22 NOK=1
+419690 run=49978457742 PR#9115 shard=00 engine=8a2b894115 2026-12-17T05:03:40Z | NOK recovery: every session lost the server during its load: expected [16], got [15] | the rows of the 144 answered | rows=2744 | OK=22 NOK=1
+425423 run=50013787046 PR#9184 shard=09 engine=79f35a542b 2026-12-17T10:06:44Z | NOK recovery: every session lost the server during its load: expected [16], got [15] | the rows of the 133 answered | rows=2520 | OK=22 NOK=1
+426461 run=50056198189 PR#9327 shard=05 engine=744dcfd4be 2026-12-17T13:30:36Z | NOK recovery: every session lost the server during its load: expected [16], got [14] | the rows of the 128 answered | rows=2464 | OK=22 NOK=1
+426775 run=50062789730 PR#9284 shard=07 engine=2eb225cc2e 2026-12-17T14:06:48Z | NOK recovery: every session lost the server during its load: expected [16], got [15] | the rows of the 139 answered | rows=2688 | OK=22 NOK=1
+426725 run=50065232000 PR#9329 shard=07 engine=0331c02755 2026-12-17T14:17:05Z | NOK recovery: every session lost the server during its load: expected [16], got [15] | the rows of the 124 answered | rows=2380 | OK=22 NOK=1
+429835 run=50108558815 PR#9312 shard=17 engine=e28d88ed34 2026-12-17T18:15:21Z | NOK recovery: every session lost the server during its load: expected [16], got [15] | the rows of the 120 answered | rows=2268 | OK=22 NOK=1
+
+# strict same-context pairs: PR #9115 engine 8a2b894115 FAIL 49961253207 / FAIL 49978457742 vs PASS 49972423733 (exec 418743);
+# PR #9327 engine 744dcfd4be FAIL 50056198189 vs PASS 50069145196 (exec 426717, rerun failed, same build). PASS testcase blocks carry no output.

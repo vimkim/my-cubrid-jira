@@ -1,0 +1,39 @@
+{
+  "id": "cbrd_28171",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_26_2h/cbrd_28171/cases/cbrd_28171.sh",
+  "verdict": "tc_defect",
+  "origin_issue": "CBRD-28171",
+  "flaky_label": true,
+  "summary": "[TC][flaky] cbrd_28171.sh: 300회 INSERT 안에 래치 승격 타임아웃(-76)이 재현되지 않으면 경로를 검증하지 못했다며 실패한다",
+  "draft_file": "issues/flaky-qa-2026-12-cbrd_28171.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "NOK server_alive_after_promote_timeout: no insert reached the promotion timeout (-76) in 300 inserts, the path was not tested (5 x -76 without pgbuf_promote_read_latch stack; server alive)",
+  "relates_with": [
+    "bug_bts_7666",
+    "cbrd_26860"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-jira create --project CUBRIDQA --type Task --summary \"[TC][flaky] cbrd_28171.sh: 300회 INSERT 안에 래치 승격 타임아웃(-76)이 재현되지 않으면 경로를 검증하지 못했다며 실패한다\" --description-file issues/flaky-qa-2026-12-cbrd_28171.md --priority Minor --label flaky-tc --link-relates CBRD-28582 --yes",
+    "cubrid-tcr link shell/_06_issues/_26_2h/cbrd_28171/cases/cbrd_28171.sh --suite shell --issue <CUBRIDQA_KEY> --relation tracks"
+  ],
+  "tcr_note_body": "CBRD-28582 triage 2026-12-18: TC 결함(flaky). PR #9327 엔진 d1b806b206 run 50075205235 shell/47에서 300회 INSERT 중 -76이 5회 났지만 pgbuf_promote_read_latch 스택을 가진 승격 타임아웃은 0회로 집계되어 'the path was not tested' NOK가 났고 서버는 살아 있었다. 같은 빌드 재실행 run 50088179447에서 통과. 경합 재현 실패를 NOK로 내는 TC 설계 문제로 CUBRIDQA Task로 등록한다.",
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/cbrd_28171/fail-428186-head.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/cbrd_28171/fail-428186-loop-summary.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/cbrd_28171/pass-426818-rerun-testcases.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/cbrd_28171/run-50075205235-failed.list"
+  ],
+  "gate": {
+    "dup_clear": true,
+    "checks_clean": true,
+    "dry_run_ok": true,
+    "failing_runs": 1,
+    "clear_cause": true
+  },
+  "notes": "Single failing run, but the NOK text itself states the race precondition was not reached; TC DESCRIPTION says it deliberately fails when the -76 promotion path is not hit. Server pid unchanged (no CBRD-28171 regression). 5 inserts hit -76 at attempts 215/220/227/230/290 but stack-based counter found 0 promotions (other WRITE fix path or stack not yet flushed). Fail 35.1s vs pass median 27.8s. Same run also failed bug_bts_7666 (shard 17) and cbrd_26860 (shard 13) on different runner pods; no shared crash evidence. Validator passed with only inline-code/Hangul spacing warnings."
+}

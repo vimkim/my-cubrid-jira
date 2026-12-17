@@ -1,0 +1,23 @@
+cbrd_28922-1 : OK  first_use: the sessions wait at the gate, so they start together
+cbrd_28922-2 : OK  first_use: no session got an error
+cbrd_28922-3 : OK  first_use: every row of t_first was updated twice
+cbrd_28922-4 : OK  first_use: i_svid gives the rows of t_first
+cbrd_28922-5 : OK  first_use: i_vn gives the rows of t_first
+cbrd_28922-6 : OK  first_use: i_ns gives the rows of t_first
+cbrd_28922-7 : OK  first_use: the rows of each round are as its session was told (rounds, wrong rounds)
+cbrd_28922-8 : OK  first_use: each of the 24 indexes gives the rows that its table holds
+cbrd_28922-9 : OK  first_use: vacuum has gone through the log of the load
+cbrd_28922-10 : OK  first_use: checkdb
+cbrd_28922-11 : NOK recovery: every session lost the server during its load: expected [16], got [15]
+cbrd_28922-12 : OK  recovery: the rows of the 113 answered rounds are as their sessions were told
+cbrd_28922-13 : OK  recovery: each of the 24 indexes gives the rows that its table holds
+cbrd_28922-14 : OK  recovery: UPDATE of the altered key
+cbrd_28922-15 : OK  recovery: a repeated key is refused
+cbrd_28922-16 : OK  recovery: u_ddl gives the rows of t_ddl
+cbrd_28922-17 : OK  recovery: rows with the values of the updates before and after the kill
+cbrd_28922-18 : OK  recovery: checkdb
+cbrd_28922-19 : OK  sa_mode: the process opened the database again twice
+cbrd_28922-20 : OK  sa_mode: each connection refuses a repeated key
+cbrd_28922-21 : OK  sa_mode: no other error
+cbrd_28922-22 : OK  sa_mode: each connection reads its rows and those of the connections before it
+cbrd_28922-23 : OK  sa_mode: checkdb

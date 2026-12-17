@@ -1,0 +1,8 @@
+<testcase classname="shell/_06_issues/_26_2h/cbrd_29018/cases" name="shell/_06_issues/_26_2h/cbrd_29018/cases/cbrd_29018.sh" file="cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_29018/cases/cbrd_29018.sh" time="18.497">
+      <failure message="Test failed" type="TestFailure"><![CDATA[
+EnvIdentify: EnvId=local[parallel-00]
+Hostname: cubrid-arc-light-kn6f7-runner-9rb68-workflow
+cbrd_29018-1 : OK  case1: QUERY_CACHE IN subquery, a new text each time -- RSS grew by 72KB then -4KB over 500+500 statements, within 2048KB
+cbrd_29018-2 : NOK case2: QUERY_CACHE CTE, a new text each time -- expected 1010 results, got 1009: ERROR: Invalid XASL tree node content.
+cbrd_29018-3 : OK  case3: IN subquery without the hint, a new text each time -- RSS grew by 52KB then 0KB over 500+500 statements, within 2048KB
+12:08:18----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_29018/cases--- time=17

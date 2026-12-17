@@ -1,0 +1,63 @@
++ java Test7666_2
+++ wc -l
++ cnt1=1
+++ grep 'was not found' /home/CUBRID/log/broker/error_log/broker1_1.err
+++ wc -l
++ cnt2=1
++ jpid=14275
++ sleep 2
++ java Test7666_3
++ pkill '*_cub_cas_*'
+Invalid preceding regular expression+ change_broker_parameter APPL_SERVER_MAX_SIZE=50
+++ echo APPL_SERVER_MAX_SIZE=50
+++ awk -F= '{print $1}'
++ name=APPL_SERVER_MAX_SIZE
++ '[' -f /home/CUBRID/conf/cubrid_broker.conf.org ']'
++ cp /home/CUBRID/conf/cubrid_broker.conf /home/CUBRID/conf/cubrid_broker.conf.org
++ sed -i /APPL_SERVER_MAX_SIZE/d /home/CUBRID/conf/cubrid_broker.conf
++ sed -i '/\[%.*\]/aAPPL_SERVER_MAX_SIZE=50' /home/CUBRID/conf/cubrid_broker.conf
++ cubrid broker restart
+@ cubrid broker stop
+++ cubrid broker stop: success
+@ cubrid broker start
+++ cubrid broker start: success
++ sleep 5
++ java Test7666_4
++ java Test7666
+++ wc -l
++ cnt3=0
+++ wc -l
++ cnt4=0
++ '[' 1 -eq 0 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 1 : OK'
+----------------- 1 : OK
++ echo 'bug_bts_7666-1 : OK'
++ let 'case_no = case_no + 1'
++ '[' Linux '!=' Windows_NT ']'
++ '[' 1 -eq 0 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 2 : OK'
+----------------- 2 : OK
++ echo 'bug_bts_7666-2 : OK'
++ let 'case_no = case_no + 1'
++ '[' 0 -eq 0 ']'
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 3 : NOK'
+----------------- 3 : NOK
++ echo 'bug_bts_7666-3 : NOK'
+++ grep 'Internal Error' /home/CUBRID/log/server/7666_20261217_2335.err /home/CUBRID/log/server/7666_latest.err
+++ wc -l
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
+++ grep 'The column name is invalid' result1.log
+++ wc -l
++ '[' 1 -eq 0 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 4 : OK'
+----------------- 4 : OK

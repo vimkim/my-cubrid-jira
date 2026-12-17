@@ -1,0 +1,42 @@
+{
+  "id": "cbrd_28247_derived_table",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_13_issues/_26_2h/cases/cbrd_28247_derived_table.sql",
+  "verdict": "pr_caused",
+  "origin_issue": "CBRD-28247",
+  "flaky_label": false,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "trace answer diff: one SCAN line becomes 'hash temp(m)' list scan under PR #9279 CTE row estimate; earlier fails = PR builds lacking CBRD-28247 fix",
+  "relates_with": [
+    "cbrd_28243",
+    "cbrd_28247"
+  ],
+  "dup_candidates": [
+    "CBRD-28247 (origin, Test)"
+  ],
+  "proposed_commands": [
+    "cubrid-tcr note sql/_13_issues/_26_2h/cases/cbrd_28247_derived_table.sql --suite sql --reason collateral --ref run:49977958030 --body \"CBRD-28582 triage 2026-12-18: 신규 JIRA 이슈 없음. flaky가 아니다. strict 쌍의 실패는 열린 PR #9279(CBRD-28840) run 49977958030 sql/03에서 cbrd_28247.sql과 함께 났다. PR 변경으로 CTE가 nested loop의 첫 테이블이 되어 trace의 한 줄이 hash list scan으로 바뀌었고, tc/pr-9279의 답지 수정 409aec420(2026-12-17 08:29Z) 뒤 같은 빌드의 rerun 50011678063에서 통과했다. 나머지 실패 3회(PR #9179 run 48734396557·49216505535, PR #9178 run 48736608393)는 CBRD-28247 엔진 수정 8a4a85407e가 없는 PR 빌드에서 났다. develop 실행에서는 실패가 없다.\""
+  ],
+  "tcr_note_body": "CBRD-28582 triage 2026-12-18: 신규 JIRA 이슈 없음. flaky가 아니다. strict 쌍의 실패는 열린 PR #9279(CBRD-28840) run 49977958030 sql/03에서 cbrd_28247.sql과 함께 났다. PR 변경으로 CTE가 nested loop의 첫 테이블이 되어 trace의 한 줄이 hash list scan으로 바뀌었고, tc/pr-9279의 답지 수정 409aec420(2026-12-17 08:29Z) 뒤 같은 빌드의 rerun 50011678063에서 통과했다. 나머지 실패 3회(PR #9179 run 48734396557·49216505535, PR #9178 run 48736608393)는 CBRD-28247 엔진 수정 8a4a85407e가 없는 PR 빌드에서 났다. develop 실행에서는 실패가 없다.",
+  "tcr_reason": "collateral",
+  "tcr_ref": "run:49977958030",
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/cbrd_28247_derived_table/fail-419754-summary_info-excerpt.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/cbrd_28247_derived_table/fail-419754-failed.list",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/cbrd_28247_derived_table/pass-422639-split.meta",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/cbrd_28247_derived_table/answer-revision-409aec420.diff"
+  ],
+  "gate": {
+    "dup_clear": true,
+    "checks_clean": null,
+    "dry_run_ok": null,
+    "failing_runs": 4,
+    "clear_cause": true
+  },
+  "notes": "Shared cause with cbrd_28243 (same PR #9279 run, same TC-author fix commits at 08:29Z in both TC repos). Pass rerun 422639 shard.list includes both cbrd_28247 cases (ok). Engine builds cfabb4b68d, d86fef67d2, bf875ce2e3 are PR heads without 8a4a85407e (CBRD-28247 fix, merged 2026-12-11 06:42Z); EPIC CBRD-28582 already records PR #9179 run 49216505535 as PR-only cluster. No draft."
+}

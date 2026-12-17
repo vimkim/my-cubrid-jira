@@ -1,0 +1,59 @@
+commit 453ded6641aeb42b9863e834c721ae4697f9457a
+Author: Hamkua <heoja0123@naver.com>
+Date:   Thu Dec 17 17:29:55 2026 +0900
+
+    [CBRD-28840] Revise testcase for a CTE joined with itself: keep the joins nested loops with USE_NL
+    
+    This issue makes the optimizer estimate the rows of a materialized CTE
+    from the query of the CTE instead of a fixed default, so a join of two
+    CTEs of many rows becomes a hash join.
+    
+    cbrd_28243 checks that a parallel list scan does not hang when its
+    workers read the same CTE list again in the inner side of a nested
+    loop, and it takes a trace with a hash join as a failure, because a
+    hash join did not hang before that fix either. The join of the CTE
+    with itself in check 2 and in check 5 became a hash join. Both get the
+    USE_NL hint, and so do their serial runs in check 6, which keeps these
+    joins nested loops.
+    
+    Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+
+diff --git a/shell/_06_issues/_26_2h/cbrd_28243/cases/cbrd_28243.sh b/shell/_06_issues/_26_2h/cbrd_28243/cases/cbrd_28243.sh
+index 7183228b3..5ecc2f84a 100644
+--- a/shell/_06_issues/_26_2h/cbrd_28243/cases/cbrd_28243.sh
++++ b/shell/_06_issues/_26_2h/cbrd_28243/cases/cbrd_28243.sh
+@@ -30,6 +30,8 @@ Test:
+      cub_server pid unchanged.
+   The traces of 1 to 5 have no hash_probe line: the hash join already read its input pages with the
+   READ latch before the fix, so a plan that turned a join into a hash join would pass without the bug.
++  The joins of 2 and 5 carry USE_NL, as the join of 4 does: the optimizer joins a CTE by the row count
++  estimated for its query (CBRD-28840) and picks a hash join for these two without the hint.
+ DESCRIPTION
+ 
+ . $init_path/init.sh
+@@ -158,7 +160,7 @@ cat $CUBRID/log/server/${dbname}_2*.err > err_before.log 2>/dev/null
+ 
+ # --- Case 2: the join reads the CTE on both sides ----------------------------
+ check_parallel_query "join reading the CTE twice" join.log "40000 1980000" \
+-    "with c as (select id i, v from dl_t) select count(*), sum(c2.i) from c c1 left join c c2 on c2.i = c1.v;"
++    "with c as (select id i, v from dl_t) select /*+ USE_NL */ count(*), sum(c2.i) from c c1 left join c c2 on c2.i = c1.v;"
+ 
+ # --- Case 3: a subquery reads the CTE for every row --------------------------
+ check_parallel_query "subquery reading the CTE again" subquery.log "40000 1980000" \
+@@ -172,13 +174,13 @@ select /*+ USE_NL */ count(*), sum(a.v) from dl_v a right join dl_v b on a.i = b
+ 
+ # --- Case 5: tuples longer than a page ---------------------------------------
+ check_parallel_query "join of a CTE of long tuples" long.log "400 20200 7040000 400" \
+-    "with c as (select id i, k, big from dl_long) select count(*), sum(c2.i), sum(length(c2.big)), sum((select /*+ NO_PARALLEL_SCAN */ count(*) from dl_long d where d.id = c2.i and d.big = c2.big)) from c c1 left join c c2 on c2.i = c1.k + 1;"
++    "with c as (select id i, k, big from dl_long) select /*+ USE_NL */ count(*), sum(c2.i), sum(length(c2.big)), sum((select /*+ NO_PARALLEL_SCAN */ count(*) from dl_long d where d.id = c2.i and d.big = c2.big)) from c c1 left join c c2 on c2.i = c1.k + 1;"
+ 
+ # --- Case 6: serial runs return the same values ------------------------------
+ timeout ${csql_timeout} csql -u dba ${dbname} > serial.log 2>&1 <<'EOF'
+-with c as (select id i, v from dl_t) select /*+ NO_PARALLEL_SCAN */ count(*), sum(c2.i) from c c1 left join c c2 on c2.i = c1.v;
++with c as (select id i, v from dl_t) select /*+ USE_NL NO_PARALLEL_SCAN */ count(*), sum(c2.i) from c c1 left join c c2 on c2.i = c1.v;
+ with c as (select id i, v from dl_t) select /*+ NO_PARALLEL_SCAN */ count(*), sum((select /*+ NO_PARALLEL_SCAN */ c2.v from c c2 where c2.i = c1.v + 1)) from c c1;
+-with c as (select id i, k, big from dl_long) select /*+ NO_PARALLEL_SCAN */ count(*), sum(c2.i), sum(length(c2.big)), sum((select /*+ NO_PARALLEL_SCAN */ count(*) from dl_long d where d.id = c2.i and d.big = c2.big)) from c c1 left join c c2 on c2.i = c1.k + 1;
++with c as (select id i, k, big from dl_long) select /*+ USE_NL NO_PARALLEL_SCAN */ count(*), sum(c2.i), sum(length(c2.big)), sum((select /*+ NO_PARALLEL_SCAN */ count(*) from dl_long d where d.id = c2.i and d.big = c2.big)) from c c1 left join c c2 on c2.i = c1.k + 1;
+ set system parameters 'max_hash_list_scan_size=16K';
+ select /*+ USE_NL NO_PARALLEL_SCAN */ count(*), sum(a.v) from dl_v a right join dl_v b on a.i = b.i;
+ EOF

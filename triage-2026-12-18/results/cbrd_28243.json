@@ -1,0 +1,40 @@
+{
+  "id": "cbrd_28243",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_26_2h/cbrd_28243/cases/cbrd_28243.sh",
+  "verdict": "pr_caused",
+  "origin_issue": "CBRD-28243",
+  "flaky_label": false,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "check 2 NOK: join reading the CTE twice became a hash join (hash_probe) under PR #9279 optimizer change (CBRD-28840)",
+  "relates_with": [
+    "cbrd_28247_derived_table",
+    "cbrd_28247"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note shell/_06_issues/_26_2h/cbrd_28243/cases/cbrd_28243.sh --suite shell --reason collateral --ref run:49977958030 --body \"CBRD-28582 triage 2026-12-18: 신규 JIRA 이슈 없음. flaky가 아니다. 실패 1회는 열린 PR #9279(CBRD-28840, 물리화 CTE 행 수를 CTE 계획으로 추정) run 49977958030 shell/30에서 났다. 이 변경으로 check 2의 CTE 자기 조인이 hash join이 되어 'got ... hash_probe' NOK가 났고, tc/pr-9279에 USE_NL 힌트를 넣은 TC 수정 453ded664(2026-12-17 08:29Z)가 들어간 뒤 같은 빌드의 rerun 50011678063(08:42Z)에서 통과했다. 실패와 통과는 서로 다른 TC 내용으로 돌았다. develop 실행에서는 실패가 없다. 2026-12-06~07의 ERROR 4회는 TC 수정 7ffb57d8d 이전 PR 실행이다.\""
+  ],
+  "tcr_note_body": "CBRD-28582 triage 2026-12-18: 신규 JIRA 이슈 없음. flaky가 아니다. 실패 1회는 열린 PR #9279(CBRD-28840, 물리화 CTE 행 수를 CTE 계획으로 추정) run 49977958030 shell/30에서 났다. 이 변경으로 check 2의 CTE 자기 조인이 hash join이 되어 'got ... hash_probe' NOK가 났고, tc/pr-9279에 USE_NL 힌트를 넣은 TC 수정 453ded664(2026-12-17 08:29Z)가 들어간 뒤 같은 빌드의 rerun 50011678063(08:42Z)에서 통과했다. 실패와 통과는 서로 다른 TC 내용으로 돌았다. develop 실행에서는 실패가 없다. 2026-12-06~07의 ERROR 4회는 TC 수정 7ffb57d8d 이전 PR 실행이다.",
+  "tcr_reason": "collateral",
+  "tcr_ref": "run:49977958030",
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/cbrd_28243/fail-419791-head.txt",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/cbrd_28243/fail-419791-failed.list",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/cbrd_28243/pass-422640-split.meta",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/cbrd_28243/tc-revision-453ded664.diff"
+  ],
+  "gate": {
+    "dup_clear": true,
+    "checks_clean": null,
+    "dry_run_ok": null,
+    "failing_runs": 1,
+    "clear_cause": true
+  },
+  "notes": "PR #9279 is OPEN (develop not affected). TC fix 453ded664 lives only on tc/pr-9279 and must merge with the PR. Pass rerun 422640 rerun_changed=1 = this TC. If tcr reason vocabulary allows a PR-only reason, prefer it over collateral. No draft; checks/dry-run not applicable."
+}

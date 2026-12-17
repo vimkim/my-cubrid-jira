@@ -1,0 +1,36 @@
+# insert attempts whose insert.log matched 'timed out waiting on WRITE on page' (promote_timeouts then counted 0 each time)
++ attempts=215
++ attempts=220
++ attempts=227
++ attempts=230
++ attempts=290
+
++ '[' '!' -f stop ']'
++ '[' '!' -f stop ']'
++ '[' '!' -f stop ']'
++ sleep 3
+++ promote_timeouts
+++ csql -u dba db28171 -c 'select id / (id - id) from t1 where id = 1;'
+++ cat /home/CUBRID/log/server/db28171_20261217_2350.err
+++ awk '
+        /^Time: / { if (in76 && promote) n++; in76 = 0; promote = 0 }
+        /ERROR CODE = -76,/ { in76 = 1 }
+        in76 && /pgbuf_promote_read_latch/ { promote = 1 }
+        END { if (in76 && promote) n++; print n + 0 }'
++ hits=0
++ echo 'promotion timeouts (-76 with pgbuf_promote_read_latch in the server stack): 0, inserts: 300'
+promotion timeouts (-76 with pgbuf_promote_read_latch in the server stack): 0, inserts: 300
+++ server_pid
++++ whoami
+++ awk -v db=db28171 '
+        $3 ~ /cub_server$/ && $4 == db { pid[$1] = $2 }
+        END { for (p in pid) if (!(pid[p] in pid)) print p }'
+++ ps -u root -o pid=,ppid=,args=
++ '[' 41058 '!=' 41058 ']'
++ '[' 0 -eq 0 ']'
++ write_nok 'server_alive_after_promote_timeout : no insert reached the promotion timeout (-76) in 300 inserts, the path was not tested'
++ '[' -z 'server_alive_after_promote_timeout : no insert reached the promotion timeout (-76) in 300 inserts, the path was not tested' ']'
++ '[' -f 'server_alive_after_promote_timeout : no insert reached the promotion timeout (-76) in 300 inserts, the path was not tested' ']'
++ echo '----------------- 1 : NOK' server_alive_after_promote_timeout : no insert reached the promotion timeout '(-76)' in 300 inserts, the path was not tested
+----------------- 1 : NOK server_alive_after_promote_timeout : no insert reached the promotion timeout (-76) in 300 inserts, the path was not tested
++ echo 'cbrd_28171-1 : NOK' server_alive_after_promote_timeout : no insert reached the promotion timeout '(-76)' in 300 inserts, the path was not tested

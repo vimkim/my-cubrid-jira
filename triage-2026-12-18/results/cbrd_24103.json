@@ -1,0 +1,30 @@
+{
+  "id": "cbrd_24103",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_22_1h/cbrd_24103/cases/cbrd_24103.sh",
+  "verdict": "pr_caused",
+  "origin_issue": null,
+  "flaky_label": false,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "Strict-flaky pair only from PR #9246 stale-build rerun 49984865643 (BFILE/CFILE undefined, lob vs lobfile); all other failures PR-specific with no same-context pass",
+  "relates_with": [
+    "pr9246_stale_rerun"
+  ],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note shell/_06_issues/_22_1h/cbrd_24103/cases/cbrd_24103.sh --suite shell --reason collateral --ref run:49984865643 --body \"CBRD-28582 triage 2026-12-18: 신규 JIRA 이슈 없음. flaky가 아니다. strict flaky 판정은 PR #9246 run 49984865643(2026-12-17)의 실패 1회에서 나왔다. 이 run은 2026-12-15 빌드(엔진 a5aa0cf4ac, CBRD-26929 c1d6e687bf 없음)를 재사용해 변경 TC 535개만 다시 돌렸고, 그 사이 TC 저장소에 c815324d9(BLOB/CLOB을 BFILE/CFILE로 바꾼 답지)가 들어와 shell 137개가 함께 실패했다(BFILE/CFILE 미정의, lob 디렉터리 이름 차이). 같은 엔진의 2026-12-15 run 49595255380은 통과했고 두 run 모두 TC 커밋이 기록되지 않아 같은 문맥으로 집계됐다. 2026-12-03 이후 나머지 실패 7회는 모두 PR 실행(#8886, #8901, #9009, #9016, #9048, #9060, #9090)이고 7회는 PR 전용 tc/pr-N TC 브랜치, 5회는 한 run에 10개 넘게 실패한 대량 실패 run이며, 같은 엔진·TC·빌드 조합에서 통과한 기록이 없다. 조치: PR #9246을 develop 위로 rebase한 뒤 전체 재실행한다.\""
+  ],
+  "tcr_note_body": "CBRD-28582 triage 2026-12-18: 신규 JIRA 이슈 없음. flaky가 아니다. strict flaky 판정은 PR #9246 run 49984865643(2026-12-17)의 실패 1회에서 나왔다. 이 run은 2026-12-15 빌드(엔진 a5aa0cf4ac, CBRD-26929 c1d6e687bf 없음)를 재사용해 변경 TC 535개만 다시 돌렸고, 그 사이 TC 저장소에 c815324d9(BLOB/CLOB을 BFILE/CFILE로 바꾼 답지)가 들어와 shell 137개가 함께 실패했다(BFILE/CFILE 미정의, lob 디렉터리 이름 차이). 같은 엔진의 2026-12-15 run 49595255380은 통과했고 두 run 모두 TC 커밋이 기록되지 않아 같은 문맥으로 집계됐다. 2026-12-03 이후 나머지 실패 7회는 모두 PR 실행(#8886, #8901, #9009, #9016, #9048, #9060, #9090)이고 7회는 PR 전용 tc/pr-N TC 브랜치, 5회는 한 run에 10개 넘게 실패한 대량 실패 run이며, 같은 엔진·TC·빌드 조합에서 통과한 기록이 없다. 조치: PR #9246을 develop 위로 rebase한 뒤 전체 재실행한다.",
+  "tcr_reason": "collateral",
+  "tcr_ref": "run:49984865643",
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/pr9246_stale_rerun/README.md",
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-18/evidence/pr9246_stale_rerun/collateral-table.tsv"
+  ],
+  "notes": "fails since 12-03=8, passes=1548, other fails=7 (tc/pr branch 7, mass 5, no-PR 0); last other fail 2026-12-09T18:31:07Z"
+}

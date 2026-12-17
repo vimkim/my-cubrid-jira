@@ -21,7 +21,7 @@
 
 ## Description
 
-Epic [CBRD-29093](https://jira.cubrid.org/browse/CBRD-29093) 아래 Sub-task 다. PR #9305 의 3차 self-review 에서 기존 결함(PRE-1)으로 보고되었다. 라인은 develop `3d41155f12` 에 PR #9305 를 적용한 상태 기준이다.
+PR #9305 (C++ 예외 전수조사 Epic [CBRD-29093](https://jira.cubrid.org/browse/CBRD-29093) 의 첫 PR) 의 3차 self-review 에서 기존 결함(PRE-1)으로 보고되었다. 예외 처리와는 별개의 판단 오류라서 Epic 의 Sub-task 가 아닌 독립 이슈로 다룬다. 라인은 develop `3d41155f12` 에 PR #9305 를 적용한 상태 기준이다.
 
 ### 현재 동작
 
@@ -31,6 +31,12 @@ Epic [CBRD-29093](https://jira.cubrid.org/browse/CBRD-29093) 아래 Sub-task 다
 | 2 | `file_tracker_item_collect_invalid_file` (`file_manager.c:12021-12052`) | `false` 이면 class OID 를 무효 목록에 넣고, 그 파일을 삭제 대상(`invalid_files`)에 넣는다. |
 | 3 | `xfile_tracker_clean_invalid_file` (`file_manager.c:12184-12197`) | 순회가 오류 없이 끝나면 삭제 대상 파일을 모두 삭제한다. |
 
+### 영향받는 릴리스 (소스 확인, 미실행)
+
+- 이 판단과 삭제 경로는 [CBRD-26527](https://jira.cubrid.org/browse/CBRD-26527)(`cleanfiledb` 숨은 유틸리티)에서 들어왔다. 그 이슈의 Fix Version 은 10.2 Patch 18, 11.0 Patch 16, 11.3 Patch 5, 11.4 Patch 5, guava 이다.
+- `release/10.2`, `release/11.0`, `release/11.3`, `release/11.4` 의 `file_manager.c` 에 같은 판단(`heap_get_class_record (..., PEEK) != S_SUCCESS` 이면 무효)과 `file_delete_invalid_file` 호출이 있다. `release/11.2` 에는 이 코드가 없다.
+- Affects Version 은 develop(guava)만 적었다. 다른 릴리스는 실행으로 확인하지 않았다.
+
 ### 확인할 점
 
 - `heap_get_class_record` 가 `S_ERROR` 를 반환하면서 `er_errid ()` 를 남기는 경로가 무엇인지 정리한다. 이때 순회를 계속하면 안 되는 오류가 무엇인지도 정한다.
@@ -39,6 +45,7 @@ Epic [CBRD-29093](https://jira.cubrid.org/browse/CBRD-29093) 아래 Sub-task 다
 
 ### 관련 이슈
 
+- [CBRD-26527](https://jira.cubrid.org/browse/CBRD-26527): 이 판단과 삭제 경로를 들여온 이슈.
 - [CBRD-29094](https://jira.cubrid.org/browse/CBRD-29094): 같은 tracker 순회의 할당 실패 처리(PR #9305).
 - [CBRD-29116](https://jira.cubrid.org/browse/CBRD-29116): 같은 순회에서 `heap_get_class_record` 가 할당하는 경로(1b 항목).
 

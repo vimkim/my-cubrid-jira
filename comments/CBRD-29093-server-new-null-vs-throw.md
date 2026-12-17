@@ -15,4 +15,4 @@
 **참고**
 
 - 201곳 중 NULL 검사나 `catch` 가 빠진 곳은 전수 확인하지 않았습니다. 파일별 목록이 필요하면 [CBRD-29124](https://jira.cubrid.org/browse/CBRD-29124) 조사에 넘기겠습니다.
-- 같은 `operator new (size_t, const char *, int)` 는 C++17 정렬 오버로드가 없어 `alignas (64)` 객체 6곳에 16바이트 정렬 메모리를 줍니다. 위의 placement delete 누락과 함께 [CBRD-29099](https://jira.cubrid.org/browse/CBRD-29099) 의 Sub-task 14(등록 예정)에서 다룹니다. 이 Epic에서 "서버 `new` 를 예외를 던지게 바꾼다"를 고르면 두 작업이 같은 코드를 바꾸므로 함께 진행하는 것이 좋습니다.
+- 같은 `operator new (size_t, const char *, int)` 는 C++17 정렬 오버로드가 없어 `alignas (64)` 객체 6곳에 16바이트 정렬 메모리를 줍니다. 위의 placement delete 누락과 함께 [CBRD-29099](https://jira.cubrid.org/browse/CBRD-29099) 의 Sub-task [CBRD-29138](https://jira.cubrid.org/browse/CBRD-29138)에서 다룹니다. 이 Epic에서 "서버 `new` 를 예외를 던지게 바꾼다"를 고르면 두 작업이 같은 코드를 바꾸므로 함께 진행하는 것이 좋습니다.

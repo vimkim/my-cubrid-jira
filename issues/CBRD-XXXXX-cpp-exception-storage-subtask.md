@@ -1,6 +1,6 @@
 # [storage] 페이지 래치와 복구 경로에서 C++ 예외가 C 에러코드 경계를 넘는 지점을 정비한다 (1차)
 
-**한 줄 요약**: C++ 예외 전수조사 Epic 의 1차 Sub-task 다. `src/storage` 조사에서 확인한 R1 16건과 R2 7건을 정비한다. R1 은 페이지 래치, mutex, LOG_CS, 복구 postpone, worker task 진입점에서 예외가 날 수 있는 지점이고, R2 는 catch 없이 C 경계로 새어 나가는 지점이다. 공통 변환 helper 와 할당 실패 주입 테스트도 함께 마련한다.
+**한 줄 요약**: C++ 예외 전수조사 Epic(CBRD-29093)의 1차 Sub-task 다. `src/storage` 조사에서 확인한 R1 16건과 R2 7건을 정비한다. R1 은 페이지 래치, mutex, LOG_CS, 복구 postpone, worker task 진입점에서 예외가 날 수 있는 지점이고, R2 는 catch 없이 C 경계로 새어 나가는 지점이다. 공통 변환 helper 와 할당 실패 주입 테스트도 함께 마련한다.
 
 ## Issue Triage
 
@@ -16,7 +16,7 @@
 
 ## Description
 
-C++ 예외 전수조사 Epic(번호 발급 후 기입)의 1차 범위로 `src/storage` 만 다룬다. 서버의 예외 처리 현황과 단계 구성은 Epic 을 따른다. 판정 기준은 다음과 같다.
+C++ 예외 전수조사 Epic [CBRD-29093](https://jira.cubrid.org/browse/CBRD-29093) 의 1차 범위로 `src/storage` 만 다룬다. 서버의 예외 처리 현황과 단계 구성은 Epic 을 따른다. 판정 기준은 다음과 같다.
 
 - **R1**: 페이지 fix/래치, 락, critical section, mutex, 시스템 오퍼레이션을 쥔 채, 또는 복구/postpone/vacuum/worker task 진입점에서 예외가 날 수 있다.
 - **R2**: 자원은 쥐지 않았지만 catch 없이 에러코드 계약 함수 밖으로 예외가 나간다.

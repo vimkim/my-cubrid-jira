@@ -23,6 +23,7 @@ Epic [CBRD-29093](https://jira.cubrid.org/browse/CBRD-29093) 의 storage Sub-tas
 | # | 모듈 | 대상 함수 | 소스 위치 | 근거 |
 |---|---|---|---|---|
 | 1 | heap | `heap_scancache::alloc_area` | `heap_file.c:37351-37374` (호출 8965, 8985, 29376, 36509 등) | COPY 조회에서 첫 읽기 때 영역을 할당한다. 이때 페이지가 이미 fix 되어 있다. `single_block_allocator` 생성자의 `std::function (std::bind)` 가 throw 할 수 있고, `new` 의 NULL 은 검사하지 않는다. |
+| 1b | heap (file tracker 경유) | `heap_get_class_record` ← `file_is_valid_heap_file` | `file_manager.c:11694-11705` (호출 11839, 12021) | `cleanfiledb` 의 tracker 순회가 tracker 페이지를 래치한 채 class 레코드를 PEEK 로 읽는다. REC_RELOCATION/REC_BIGONE 이면 1번과 같은 scan cache 영역 할당이 일어난다. SERVER_MODE 에서는 `db_private_alloc` 결과를 `assert` 로만 검사하고, SA_MODE 에서는 throw 가 래치를 쥔 순회를 지나간다(PR #9305 리뷰 M3). |
 | 2 | heap 복구 | `heap_unpack_append_pages_log_data` | `heap_file.c:37723, 37730` (호출 37767, 37971) | `std::vector<VPID>` 의 `reserve` 와 `push_back` 이다. 커밋 run-postpone 과 재시작 복구의 `heap_rv_postpone_*` 에서 호출된다. |
 | 3 | heap | `heap_scancache_start_modify` | `heap_file.c:8074-8080` | 기존 객체를 delete 한 뒤 바로 `new` 한다. NULL 을 검사하지 않고, 포인터를 NULL 로 바꾸지도 않는다. `std::map` 삽입이 throw 하면 classrepr cache 가 해제되지 않는다(8065 에서 얻고 8084 에서 해제). |
 | 4 | heap | `heap_attrinfo_transform_to_disk`, `_except_lobfile`, `_keep_form` | `heap_file.c:17392, 17413, 17432` | bad_alloc catch 는 `heap_attrinfo_prepare_record_internal` (17282) 에만 있다. 이 공개 래퍼 3개는 보호받지 못한다. 호출자: `locator_sr.c:11169, 11173`, `serial.c:1866, 2437, 2763`. |
@@ -30,7 +31,7 @@ Epic [CBRD-29093](https://jira.cubrid.org/browse/CBRD-29093) 의 storage Sub-tas
 
 ### 처리 후보 (ANALYSIS 에서 확정)
 
-- **1:** `heap_scancache_start` 에서 영역을 미리 할당한다. 또는 `alloc_area` 가 에러코드를 반환하게 한다(호출자는 이미 int 를 검사한다).
+- **1, 1b:** `heap_scancache_start` 에서 영역을 미리 할당한다. 또는 `alloc_area` 가 에러코드를 반환하게 한다(호출자는 이미 int 를 검사한다).
 - **2:** 할당을 없애고 `recv->data` 에서 VPID 를 바로 읽는다.
 - **3:** delete 직후 포인터를 NULL 로 바꾸고, `new_nothrow` 를 쓰고, `std::map` 삽입을 catch 한다.
 - **4:** catch 를 `heap_attrinfo_transform_to_disk_internal` 로 옮긴다.

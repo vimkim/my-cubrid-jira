@@ -6,7 +6,7 @@
 
 **이슈 수행 목적**: 서버 코드에서 C++ 예외가 에러코드를 반환하는 함수 밖으로 새어 나가지 않게 한다. 메모리 부족 같은 실패가 서버 abort 대신 해당 요청의 `ER_OUT_OF_VIRTUAL_MEMORY` 오류로 끝나게 하고, 페이지 래치, 락, 시스템 오퍼레이션을 쥔 구간에서는 예외가 아예 발생하지 않게 한다.
 
-**이슈 수행 이유**: CUBRID 는 `.c` 파일도 C++ 로 컴파일하고 모듈 경계는 C 에러코드로 동작한다. 그러나 `std::vector`, `std::map`, `std::function` 등 예외를 던지는 코드가 늘었다. 서버에는 예외를 받는 top-level 처리가 없어서, 새어 나간 예외는 모두 `std::terminate` 로 서버를 abort 시킨다. `src/storage` 조사(develop `ee957d8b63`)에서는 페이지 래치, mutex, LOG_CS, 복구 postpone 경로, worker task 진입점에서 예외가 날 수 있는 지점이 16곳 확인되었다.
+**이슈 수행 이유**: CUBRID 는 `.c` 파일도 C++ 로 컴파일하고 모듈 경계는 C 에러코드로 동작한다. 그러나 `std::vector`, `std::map`, `std::function` 등 예외를 던지는 코드가 늘었다. 서버에는 예외를 받는 top-level 처리가 없어서, 새어 나간 예외는 모두 `std::terminate` 로 서버를 abort 시킨다. `src/storage` 조사(develop `ee957d8b63`)에서는 페이지 래치, mutex, 복구 postpone 경로, worker task 진입점에서 예외가 날 수 있는 지점이 16곳 확인되었다.
 
 **영향**: 메모리가 부족해지면 요청 하나가 실패하는 대신 서버 전체가 abort 되고 재시작과 crash recovery 를 거친다. 모든 세션이 끊긴다. 예외가 래치나 mutex 를 쥔 채 C 프레임을 통과하면 abort 전에 해제가 생략되어 hang 이나 use-after-free 로 이어질 수 있다. 실제 발생 빈도는 메모리 부족 상황에 한정되지만, 실패한 결과가 서버 전체로 번진다.
 

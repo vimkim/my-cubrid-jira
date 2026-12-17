@@ -61,21 +61,21 @@ High 5건은 다음과 같다.
 
 ### Sub-task 분할 계획
 
-| # | 제목 요지 | 등급 | 위치 |
-|---|---|---|---|
-| 01 | 공개 C API 헤더 `extern "C"` 복구 (`db_date.h`, `db_elo.h`, `cci_xa.h`, C 클라이언트의 `bool`) | High | 이 Epic |
-| 02 | loaddb SA `longjmp` 가 C++ parser 를 건너뜀 | High | 이 Epic |
-| 03 | 서버 fatal `exit()` 가 정적 소멸자를 실행함 | High | 이 Epic |
-| 04 | 신호 핸들러의 종료/점프 (cub_master SIGTERM 의 `exit()`, createdb Ctrl-C 의 `longjmp`) | Medium | 이 Epic |
-| 05 | parser OOM `longjmp` 가 C++ local 을 건너뜀 | Medium | 이 Epic |
-| 06 | `er_event` 재진입으로 인한 error log mutex self-deadlock | Medium | 이 Epic |
-| 07 | `dbtype_function.i` 의 C/C++ 이중 빌드 동작 차이 | Medium | 이 Epic |
-| 08 | 우연에 기댄 링키지 정리 (`chartype.h` inline, 생성 timezone/locale 라이브러리, mangled 이름 교차 참조, `dlsym` 유틸리티 조회) | Medium | 이 Epic |
-| 09 | non-trivial 타입에 쓰인 C 메모리 연산(`malloc`/`realloc`/`memset`/`memcpy`) 정리 | Low | 이 Epic |
-| 10 | CI cppcheck 를 C++ 모드로 전환하고 suppression 재검토 | High | [CBRD-28952](https://jira.cubrid.org/browse/CBRD-28952) 의 Sub-task (관련) |
-| 11 | 경고 게이트 복구 (`(void *)` 캐스트로 가려진 `-Wclass-memaccess`, C++ TU 의 `-Wmissing-declarations`, `-fstack-protector-strong`) | Medium | [CBRD-28961](https://jira.cubrid.org/browse/CBRD-28961) 의 Sub-task (관련) |
-| 12 | 포매터와 확장자 방침 결정 (GNU `indent` 대체, 새 `.c` 추가 규칙, `.cpp` rename 여부) | High (프로세스) | 이 Epic |
-| 13 | 소규모 C 결함 묶음 (`realloc` 결과 덮어쓰기, `va_list` 처리, 불필요한 `__cplusplus` 조건) | Low | 이 Epic |
+| # | 이슈 | 제목 요지 | 등급 | 위치 |
+|---|---|---|---|---|
+| 01 | [CBRD-29100](https://jira.cubrid.org/browse/CBRD-29100) | 공개 C API 헤더 `extern "C"` 복구 (`db_date.h`, `db_elo.h`, `cci_xa.h`, C 클라이언트의 `bool`) | High | 이 Epic |
+| 02 | [CBRD-29101](https://jira.cubrid.org/browse/CBRD-29101) | loaddb SA `longjmp` 가 C++ parser 를 건너뜀 | High | 이 Epic |
+| 03 | [CBRD-29102](https://jira.cubrid.org/browse/CBRD-29102) | 서버 fatal `exit()` 가 정적 소멸자를 실행함 | High | 이 Epic |
+| 04 | [CBRD-29103](https://jira.cubrid.org/browse/CBRD-29103) | 신호 핸들러의 종료/점프 (cub_master SIGTERM 의 `exit()`, createdb Ctrl-C 의 `longjmp`) | Medium | 이 Epic |
+| 05 | [CBRD-29104](https://jira.cubrid.org/browse/CBRD-29104) | parser OOM `longjmp` 가 C++ local 을 건너뜀 | Medium | 이 Epic |
+| 06 | [CBRD-29105](https://jira.cubrid.org/browse/CBRD-29105) | `er_event` 재진입으로 인한 error log mutex self-deadlock | Medium | 이 Epic |
+| 07 | [CBRD-29106](https://jira.cubrid.org/browse/CBRD-29106) | `dbtype_function.i` 의 C/C++ 이중 빌드 동작 차이 | Medium | 이 Epic |
+| 08 | [CBRD-29107](https://jira.cubrid.org/browse/CBRD-29107) | 우연에 기댄 링키지 정리 (`chartype.h` inline, 생성 timezone/locale 라이브러리, mangled 이름 교차 참조, `dlsym` 유틸리티 조회) | Medium | 이 Epic |
+| 09 | [CBRD-29108](https://jira.cubrid.org/browse/CBRD-29108) | non-trivial 타입에 쓰인 C 메모리 연산(`malloc`/`realloc`/`memset`/`memcpy`) 정리 | Low | 이 Epic |
+| 10 | [CBRD-29111](https://jira.cubrid.org/browse/CBRD-29111) | CI cppcheck 를 C++ 모드로 전환하고 suppression 재검토 | High | [CBRD-28952](https://jira.cubrid.org/browse/CBRD-28952) 의 Sub-task (관련) |
+| 11 | [CBRD-29112](https://jira.cubrid.org/browse/CBRD-29112) | 경고 게이트 복구 (`(void *)` 캐스트로 가려진 `-Wclass-memaccess`, C++ TU 의 `-Wmissing-declarations`, `-fstack-protector-strong`) | Medium | [CBRD-28961](https://jira.cubrid.org/browse/CBRD-28961) 의 Sub-task (관련) |
+| 12 | [CBRD-29109](https://jira.cubrid.org/browse/CBRD-29109) | 포매터와 확장자 방침 결정 (GNU `indent` 대체, 새 `.c` 추가 규칙, `.cpp` rename 여부) | High (프로세스) | 이 Epic |
+| 13 | [CBRD-29110](https://jira.cubrid.org/browse/CBRD-29110) | 소규모 C 결함 묶음 (`realloc` 결과 덮어쓰기, `va_list` 처리, 불필요한 `__cplusplus` 조건) | Low | 이 Epic |
 
 - 10, 11은 기존 Epic 의 범위와 겹치므로 해당 Epic 아래에 두고 이 Epic 에서는 관련 링크로만 추적한다. 10은 CI `cppcheck` 잡 강화를 제안한 [CBRD-29001](https://jira.cubrid.org/browse/CBRD-29001) 과 대상이 같다. CBRD-29001 은 컴파일 DB, `-D` 매크로 부재와 suppression 목록을 지적하지만 `.c` 파일을 C 로 파싱하는 문제(`--language=c++`)는 다루지 않는다. 10은 CBRD-29001 이 전제로 삼는 선행 작업(파싱 언어 지정)만 다루는 별도 Sub-task 로 CBRD-28952 아래에 두고, CBRD-29001 과 Relates 로 연결한다. CBRD-28952 담당자가 하나로 합치기를 원하면 10의 측정 결과를 CBRD-29001 댓글로 옮긴다.
 - 12는 코드 결함이 아니라 방침 결정이다. 결정 결과가 07, 08, 이후 새 코드의 작성 기준이 된다.

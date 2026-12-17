@@ -8,9 +8,9 @@
   "origin_issue": "CBRD-28922",
   "flaky_label": true,
   "summary": "[TC][flaky] cbrd_28922.sh: 서버를 SIGKILL로 멈춘 뒤 일부 csql 세션 출력에 연결 끊김 메시지가 없어 recovery 판정이 실패한다",
-  "draft_file": "issues/flaky-qa-2026-12-cbrd_28922.md",
+  "draft_file": "issues/CUBRIDQA-1807-flaky-cbrd_28922.md",
   "comment_file": null,
-  "existing_issue": null,
+  "existing_issue": "CUBRIDQA-1807",
   "failure_signature": "cbrd_28922-11 NOK 'recovery: every session lost the server during its load: expected [16], got [15|14|10]'; all 22 other verdicts (recovery rows/indexes/t_ddl/checkdb, sa_mode) OK",
   "relates_with": [],
   "dup_candidates": [
@@ -22,8 +22,8 @@
   ],
   "proposed_commands": [
     "cubrid-jira create --project CUBRIDQA --type Task --priority Minor --label flaky-tc --summary \"[TC][flaky] cbrd_28922.sh: 서버를 SIGKILL로 멈춘 뒤 일부 csql 세션 출력에 연결 끊김 메시지가 없어 recovery 판정이 실패한다\" --description-file issues/flaky-qa-2026-12-cbrd_28922.md --output json --yes",
-    "cubrid-jira link <NEW_KEY> --type Relates --to CBRD-28582 --yes",
-    "cubrid-tcr link shell/_40_guava/cbrd_28922/cases/cbrd_28922.sh --suite shell --issue <NEW_KEY> --relation tracks"
+    "cubrid-jira link CUBRIDQA-1807 --type Relates --to CBRD-28582 --yes",
+    "cubrid-tcr link shell/_40_guava/cbrd_28922/cases/cbrd_28922.sh --suite shell --issue CUBRIDQA-1807 --relation tracks"
   ],
   "evidence": [
     "triage-2026-12-18/evidence/cbrd_28922/failure-summary.txt",
@@ -40,5 +40,6 @@
     "failing_runs": 10,
     "clear_cause": true
   },
-  "tcr_note_body": "10회 실패 모두 SIGKILL 뒤 csql 세션 출력에서 두 가지 서버 연결 끊김 문구만 찾는 11번 판정 하나만 NOK이고 복구 데이터·인덱스 검증은 모두 통과해, 타이밍에 따라 달라지는 오류 문구에 의존하는 TC 판정 결함으로 본다."
+  "tcr_note_body": "10회 실패 모두 SIGKILL 뒤 csql 세션 출력에서 두 가지 서버 연결 끊김 문구만 찾는 11번 판정 하나만 NOK이고 복구 데이터·인덱스 검증은 모두 통과해, 타이밍에 따라 달라지는 오류 문구에 의존하는 TC 판정 결함으로 본다.",
+  "created_issue": "CUBRIDQA-1807"
 }

@@ -16,7 +16,7 @@
 
 ## Description
 
-상위 Epic `[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`(c-cpp-mismatch)의 Sub-task 01이다. 설치되는 공개 C API 헤더의 링키지를 다룬다.
+상위 Epic [CBRD-29099](https://jira.cubrid.org/browse/CBRD-29099) (`[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`)의 Sub-task 01이다. 설치되는 공개 C API 헤더의 링키지를 다룬다.
 
 ### 현재 동작
 

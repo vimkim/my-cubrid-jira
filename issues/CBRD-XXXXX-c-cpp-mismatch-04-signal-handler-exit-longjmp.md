@@ -16,7 +16,7 @@
 
 ## Description
 
-상위 Epic `[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`(c-cpp-mismatch)의 Sub-task로, 신호 핸들러가 `exit()`나 `longjmp`로 C++ 소멸자를 실행하거나 건너뛰는 경로를 다룬다. 기준은 `develop` `ee957d8b63`, GCC 11.5 `-std=c++17`, Linux x86-64이다.
+상위 Epic [CBRD-29099](https://jira.cubrid.org/browse/CBRD-29099) (`[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`)의 Sub-task로, 신호 핸들러가 `exit()`나 `longjmp`로 C++ 소멸자를 실행하거나 건너뛰는 경로를 다룬다. 기준은 `develop` `ee957d8b63`, GCC 11.5 `-std=c++17`, Linux x86-64이다.
 
 | # | 모듈 | 대상 함수 | 소스 위치 | 근거/검출 도구 |
 |---|---|---|---|---|

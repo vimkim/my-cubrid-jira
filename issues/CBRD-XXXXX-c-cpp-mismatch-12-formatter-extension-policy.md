@@ -16,7 +16,7 @@
 
 ## Description
 
-상위 Epic `[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`(c-cpp-mismatch)의 Sub-task로, `.c` 파일이 C++로 컴파일된다는 사실과 포매터, 확장자, 개발 관행이 어긋나는 문제를 하나의 정책 결정으로 묶는다. 기준은 `develop` `ee957d8b63`이다.
+상위 Epic [CBRD-29099](https://jira.cubrid.org/browse/CBRD-29099) (`[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`)의 Sub-task로, `.c` 파일이 C++로 컴파일된다는 사실과 포매터, 확장자, 개발 관행이 어긋나는 문제를 하나의 정책 결정으로 묶는다. 기준은 `develop` `ee957d8b63`이다.
 
 ### 1. 포매터: C 전용 GNU `indent`가 C++ 코드를 망가뜨린다 (D-2, High)
 
@@ -98,7 +98,7 @@
 - [CBRD-26855](https://jira.cubrid.org/browse/CBRD-26855) (Open): 기여자용 포매팅 가이드 문서화다. 포매터 전환은 범위 밖으로 두고 있으므로, 이 Task의 결정에 따라 문서 내용(`clang-format` 사용 금지 안내, `indent` 우회 절차)이 바뀔 수 있다.
 - [CBRD-23943](https://jira.cubrid.org/browse/CBRD-23943) (Open): 트리 전체에 `indent`를 한 번에 적용하자는 제안이다. 후보 (a)의 일괄 재포맷과 같은 비용 구조를 가지며, 현재 포매터로 진행하면 guard 밖 C++ 코드의 손상이 더 늘어난다. 이 Task의 결정에 따라 함께 정리한다.
 - [CBRD-28409](https://jira.cubrid.org/browse/CBRD-28409) (Resolved): rename된 파일이 PR 검사를 건너뛰던 문제를 고쳤다. 후보 (b)의 전제다.
-- CI cppcheck가 `.c`/`.h`를 C로 파싱하는 문제는 [CBRD-28952](https://jira.cubrid.org/browse/CBRD-28952) 하위의 별도 Sub-task에서, 공개 헤더와 진짜 C TU의 링크 문제는 상위 Epic c-cpp-mismatch의 다른 Sub-task에서 다룬다.
+- CI cppcheck가 `.c`/`.h`를 C로 파싱하는 문제는 [CBRD-28952](https://jira.cubrid.org/browse/CBRD-28952) 하위의 별도 Sub-task에서, 공개 헤더와 진짜 C TU의 링크 문제는 상위 Epic CBRD-29099의 다른 Sub-task에서 다룬다.
 
 ### Deliverables
 

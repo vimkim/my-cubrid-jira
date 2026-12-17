@@ -16,7 +16,7 @@
 
 ## Description
 
-상위 Epic `[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`(c-cpp-mismatch)의 Sub-task로, SA 모드 loaddb의 `longjmp` 중단 경로가 C++ parser 프레임을 건너뛰는 문제를 다룬다. 기준은 `develop` `ee957d8b63`, GCC 11.5 `-std=c++17`, Linux x86-64이다.
+상위 Epic [CBRD-29099](https://jira.cubrid.org/browse/CBRD-29099) (`[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`)의 Sub-task로, SA 모드 loaddb의 `longjmp` 중단 경로가 C++ parser 프레임을 건너뛰는 문제를 다룬다. 기준은 `develop` `ee957d8b63`, GCC 11.5 `-std=c++17`, Linux x86-64이다.
 
 ### 호출 체인 (코드로 확인)
 
@@ -54,7 +54,7 @@
 
 ### 관련 이슈
 
-- 상위 Epic `[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`(c-cpp-mismatch)
+- 상위 Epic [CBRD-29099](https://jira.cubrid.org/browse/CBRD-29099) (`[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`)
 - [CBRD-28002](https://jira.cubrid.org/browse/CBRD-28002) (Fixed): SA 모드의 두 단계(문법 검사, 적재) 구조에서 1단계 오류 메시지가 반복되던 문제다. 2단계가 첫 오류에서 트랜잭션을 abort하고 끝난다는 동작을 함께 기록했는데, 이 이슈는 그 abort가 지나가는 `longjmp` 경로를 다룬다. 중복은 아니다.
 - [CBRD-29093](https://jira.cubrid.org/browse/CBRD-29093): C++ 예외가 C 에러코드 경계를 넘는 문제의 Epic이다. 이 이슈와 "unwinding이 생략된다"는 축은 같지만 원인이 다르다. 저쪽은 예외, 이쪽은 `longjmp`이므로 중복이 아니다. 수정 방식을 예외로 정하면 저쪽과 조율한다.
 

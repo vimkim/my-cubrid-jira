@@ -16,7 +16,7 @@
 
 ## Description
 
-상위 Epic `[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`(c-cpp-mismatch)의 Sub-task 08이다. C/C++ 링키지 규칙의 차이에 우연히 기대는 심볼 연결 4곳을 묶어 다룬다.
+상위 Epic [CBRD-29099](https://jira.cubrid.org/browse/CBRD-29099) (`[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`)의 Sub-task 08이다. C/C++ 링키지 규칙의 차이에 우연히 기대는 심볼 연결 4곳을 묶어 다룬다.
 
 | # | 모듈 | 대상 함수 | 소스 위치 | 근거/검출 도구 |
 |---|---|---|---|---|

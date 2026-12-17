@@ -16,7 +16,7 @@
 
 ## Description
 
-상위 [CBRD-28961](https://jira.cubrid.org/browse/CBRD-28961) (`[Epic] CUBRID remove warning flags`)의 Sub-task다. 원인이 `.c` 파일의 C++ 컴파일에 있으므로 상위 Epic `[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`(c-cpp-mismatch)와도 관련된다. 기준은 `develop` `ee957d8b63`, GCC 11.5, Linux x86-64이다.
+상위 [CBRD-28961](https://jira.cubrid.org/browse/CBRD-28961) (`[Epic] CUBRID remove warning flags`)의 Sub-task다. 원인이 `.c` 파일의 C++ 컴파일에 있으므로 Epic [CBRD-29099](https://jira.cubrid.org/browse/CBRD-29099) (`[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`)와도 관련된다. 기준은 `develop` `ee957d8b63`, GCC 11.5, Linux x86-64이다.
 
 ### 왜 C/C++ 불일치인가
 
@@ -62,7 +62,7 @@ C++ 컴파일 `.c` 엔트리 947개 전체에 `g++ -fsyntax-only -Wmissing-decla
 
 - [CBRD-29049](https://jira.cubrid.org/browse/CBRD-29049) (Wave 1): `build.sh`의 Clang 억제 4종(`-Wno-non-pod-varargs` 포함), `CMakeLists.txt`의 `-Wno-cast-qual`/`-Wno-unused-result`, `-Wno-unknown-pragmas`를 제거하고 GCC 16/Clang 22·23 고신호 경고를 정리한다. 이 Sub-task는 `-Wno-*` 플래그를 지우는 작업이 아니다. 코드 수준 가림(캐스트, 매크로, pragma)을 걷어 내고, C++ TU에 빠진 플래그(`-Wmissing-declarations`, `-fstack-protector-strong`)를 추가한다. `CMakeLists.txt:643-647`의 같은 줄을 고치므로 반영 순서만 조율한다.
 - [CBRD-29051](https://jira.cubrid.org/browse/CBRD-29051) (Wave 3, `-Wno-unused-function` 제거): 58개 중 38개를 static으로 바꾸면 참조가 없는 함수(예: `pt_is_group_concat`, `verify_test`)는 `-Wunused-function` 대상이 된다. 두 Sub-task 중 먼저 반영하는 쪽이 이 함수들을 삭제하거나 가드를 맞추도록 조율한다.
-- 상위 Epic c-cpp-mismatch의 "비자명 C++ 타입에 대한 C 메모리 연산" Sub-task: `lock_group` `realloc`, lock-free hash 구 경로, `or_attribute` `calloc`, `std::atomic` 멤버 구조체, `LOG_HEADER` `memcpy`, `AREA_BLOCK` bitmap, scan ID `offsetof`의 대상 코드를 C++ 수명 규칙에 맞게 고친다. 이 Sub-task의 캐스트, 매크로, pragma 제거는 그 수정에 의존한다. 순서는 대상 코드 수정이 먼저이거나, 같은 PR에서 함께 한다. 테스트 전용 `unittests_snapshot.c:235`의 `LOG_TDES` memset 수정은 이 Sub-task가 맡는다.
+- Epic CBRD-29099의 "비자명 C++ 타입에 대한 C 메모리 연산" Sub-task: `lock_group` `realloc`, lock-free hash 구 경로, `or_attribute` `calloc`, `std::atomic` 멤버 구조체, `LOG_HEADER` `memcpy`, `AREA_BLOCK` bitmap, scan ID `offsetof`의 대상 코드를 C++ 수명 규칙에 맞게 고친다. 이 Sub-task의 캐스트, 매크로, pragma 제거는 그 수정에 의존한다. 순서는 대상 코드 수정이 먼저이거나, 같은 PR에서 함께 한다. 테스트 전용 `unittests_snapshot.c:235`의 `LOG_TDES` memset 수정은 이 Sub-task가 맡는다.
 
 - 관련 이슈: [CBRD-26698](https://jira.cubrid.org/browse/CBRD-26698)이 `-fstack-protector-strong`을 도입하고 Debug 전용으로 옮겼다. [CBRD-27004](https://jira.cubrid.org/browse/CBRD-27004) (Closed)의 코멘트도 `-fstack-protector-strong`을 포함한 보안 강화 빌드 옵션을 권고했다. Release 빌드 적용 여부는 이 Sub-task 범위가 아니다.
 

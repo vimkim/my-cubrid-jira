@@ -16,7 +16,7 @@
 
 ## Description
 
-[CBRD-28952](https://jira.cubrid.org/browse/CBRD-28952) (`[EPIC] CUBRID Static Analysis`)의 Sub-task로, 정적 분석 도구가 C++로 컴파일되는 `.c`/`.h` 파일을 C로 해석해 분석을 건너뛰는 문제를 다룬다. 원인이 `.c` 파일의 C++ 컴파일에 있으므로 상위 Epic `[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`(c-cpp-mismatch)와도 관련된다. 기준은 `develop` `ee957d8b63`이다.
+[CBRD-28952](https://jira.cubrid.org/browse/CBRD-28952) (`[EPIC] CUBRID Static Analysis`)의 Sub-task로, 정적 분석 도구가 C++로 컴파일되는 `.c`/`.h` 파일을 C로 해석해 분석을 건너뛰는 문제를 다룬다. 원인이 `.c` 파일의 C++ 컴파일에 있으므로 Epic [CBRD-29099](https://jira.cubrid.org/browse/CBRD-29099) (`[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`)와도 관련된다. 기준은 `develop` `ee957d8b63`이다.
 
 ### 현재 동작
 
@@ -46,7 +46,7 @@
 - 반대로 매크로만 넣고 언어를 C로 두어도 부족하다. `src/query/query_hash_join.c`에 GCC 매크로를 넣고 C로 돌리면 `src/query/expr_batch.h:75`의 `namespace cubxasl {`에서 0.12초 만에 멈추고, C++로 돌리면 6초 동안 분석해 warning 887건과 style 113건을 낸다.
 - 헤더도 같다. `src/storage/heap_file.h`를 단독 검사하면 `oos_small_vector.hpp:36`의 `template<...`에서 멈춘다. C++ 토큰이 있는 `src/*.h`는 54개다.
 - C++ 모드에서만 나온 지적의 대부분은 노이즈성 규칙이다(`uninitMemberVarNoCtor` 3,066, `dangerousTypeCast` 2,164). 의미 있는 규칙 511건의 내역은 `nullPointerRedundantCheck` 325, `assertWithSideEffect` 117, `invalidPrintfArgType_sint` 23, `ctunullpointer` 9, `nullPointerOutOfMemory` 7, `uninitvar` 6, `nullPointer` 6, `wrongPrintfScanfArgNum` 6, `autoVariables` 5, `memleakOnRealloc` 4 등이다. 표본 2건만 확인했고 나머지는 후보다.
-  - 실제 결함: `src/executables/master_heartbeat.c:1452` `pids = (pid_t *) realloc (pids, size);`는 `realloc`이 실패하면 원래 포인터를 잃는다. C++ 모드의 `memleakOnRealloc` 4건(`master_heartbeat.c:1452, 6415`, `parser_support.c:4703`, `name_resolution.c:352`, 코드 확인으로 같은 구조체의 `:334` 추가)은 모두 상위 Epic c-cpp-mismatch의 소규모 C 결함 Sub-task에서 수정을 추적하며, 이 Sub-task는 수정을 맡지 않는다. `master_heartbeat.c:1452, 6415`는 [CBRD-29001](https://jira.cubrid.org/browse/CBRD-29001)의 Tier 2 교차 검출 목록에도 있다.
+  - 실제 결함: `src/executables/master_heartbeat.c:1452` `pids = (pid_t *) realloc (pids, size);`는 `realloc`이 실패하면 원래 포인터를 잃는다. C++ 모드의 `memleakOnRealloc` 4건(`master_heartbeat.c:1452, 6415`, `parser_support.c:4703`, `name_resolution.c:352`, 코드 확인으로 같은 구조체의 `:334` 추가)은 모두 Epic CBRD-29099의 소규모 C 결함 Sub-task에서 수정을 추적하며, 이 Sub-task는 수정을 맡지 않는다. `master_heartbeat.c:1452, 6415`는 [CBRD-29001](https://jira.cubrid.org/browse/CBRD-29001)의 Tier 2 교차 검출 목록에도 있다.
   - 오탐: `src/storage/heap_file.c:20092` `wrongPrintfScanfArgNum`은 cppcheck에 `-I`가 없어 `VFID_AS_ARGS` 매크로를 펼치지 못해 생긴다.
 
 ### 부차 범위: clang-tidy, clangd 언어 판정과 설정 부재 (D-4)
@@ -60,7 +60,7 @@
 
 - [CBRD-29001](https://jira.cubrid.org/browse/CBRD-29001) (Open): CI 정적 분석 강화 제안이다. cppcheck 버전 업그레이드, 컴파일러 매크로와 `-I`/compile DB 주입, suppression 목록과 심각도 재검토, clang-tidy/Clang-SA/CodeQL 추가, PR 게이트와 정기 분석의 분리를 다룬다. 2026-12-16 리뷰 코멘트에서 "정기 분석부터, PR 차단은 오탐률 확인 뒤"로 단계가 정해졌다. CBRD-29001은 조용한 스킵의 원인을 매크로 미지정으로 설명하지만, 언어 판정(`.c`가 C로 파싱됨)은 다루지 않는다. 이 Sub-task는 그 빠진 축을 측정 근거와 함께 보완하며, 도입 단계와 차단 정책은 CBRD-29001의 결정을 따른다.
 - [CBRD-28957](https://jira.cubrid.org/browse/CBRD-28957) (`[Scan][Cppcheck]`, Resolved): 컴파일러 매크로를 보완한 cppcheck로 `src/` 전체를 한 번 스캔하고 트리아지한 작업이다. 이 Sub-task는 CI와 개발 도구의 상시 설정을 다루며, C++ 모드 지적 511건의 개별 트리아지는 범위 밖이다(필요하면 CBRD-28957 방식으로 별도 등록).
-- `realloc` 누수 수정(`master_heartbeat.c:1452, 6415`, `parser_support.c:4703`, `name_resolution.c:334, 352`)은 상위 Epic c-cpp-mismatch의 소규모 C 결함 Sub-task가 맡는다. 이 Sub-task는 그 누수들이 CI에서 보이지 않았던 원인(언어 판정)만 다룬다.
+- `realloc` 누수 수정(`master_heartbeat.c:1452, 6415`, `parser_support.c:4703`, `name_resolution.c:334, 352`)은 Epic CBRD-29099의 소규모 C 결함 Sub-task가 맡는다. 이 Sub-task는 그 누수들이 CI에서 보이지 않았던 원인(언어 판정)만 다룬다.
 
 ### ANALYSIS 확인 사항
 

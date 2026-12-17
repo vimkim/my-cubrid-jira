@@ -16,7 +16,7 @@
 
 ## Description
 
-상위 Epic `[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`(c-cpp-mismatch)의 Sub-task 07이다. 한 소스를 C 와 C++ 로 이중 빌드하는 `dbtype_function.i` 의 동작 차이를 다룬다.
+상위 Epic [CBRD-29099](https://jira.cubrid.org/browse/CBRD-29099) (`[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`)의 Sub-task 07이다. 한 소스를 C 와 C++ 로 이중 빌드하는 `dbtype_function.i` 의 동작 차이를 다룬다.
 
 ### 이중 빌드 구조
 

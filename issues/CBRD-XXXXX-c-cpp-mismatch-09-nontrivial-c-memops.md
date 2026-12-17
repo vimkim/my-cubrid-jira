@@ -16,7 +16,7 @@
 
 ## Description
 
-상위 Epic `[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`(c-cpp-mismatch)의 Sub-task로, `.c` 파일의 C++ 컴파일 이후 C 메모리 관용구가 C++ 객체 수명 규칙과 어긋난 지점 가운데 Low 등급 7개 패턴을 묶어 다룬다. 기준은 `develop` `ee957d8b63`, GCC 11.5 `-std=c++17`, Linux x86-64이다.
+상위 Epic [CBRD-29099](https://jira.cubrid.org/browse/CBRD-29099) (`[Epic] .c 소스의 C++ 컴파일에 따른 C/C++ 불일치 정리`)의 Sub-task로, `.c` 파일의 C++ 컴파일 이후 C 메모리 관용구가 C++ 객체 수명 규칙과 어긋난 지점 가운데 Low 등급 7개 패턴을 묶어 다룬다. 기준은 `develop` `ee957d8b63`, GCC 11.5 `-std=c++17`, Linux x86-64이다.
 
 | # | 모듈 | 대상 함수 | 소스 위치 | 근거/검출 도구 |
 |---|---|---|---|---|

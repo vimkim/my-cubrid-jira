@@ -15,7 +15,7 @@
 - px `worker_manager::push_task` 는 `m_active_tasks` 를 먼저 올린 뒤 push 한다(`px_worker_manager.cpp:116-122`). push 가 throw 하면 이 카운트가 내려가지 않는다. 그러면 `wait_workers` (107-113)가 영원히 돈다.
 - worker 의 `execute_current_task` (`thread_worker_pool_impl.hpp:1853-1873`)에는 catch 가 없다.
 
-storage 의 병렬 경로(병렬 dispatch Sub-task)를 호출자 쪽에서 정리해도, 이 공급원이 남으면 완전히 막을 수 없다.
+storage 의 병렬 경로([CBRD-29118](https://jira.cubrid.org/browse/CBRD-29118))를 호출자 쪽에서 정리해도, 이 공급원이 남으면 완전히 막을 수 없다.
 
 **영향**: 병렬 정렬, 병렬 인덱스 빌드, 백업, 용량 조회 등 모든 병렬 경로에서, 메모리가 부족하면 서버 abort 나 hang 이 생긴다.
 
@@ -25,7 +25,7 @@ storage 의 병렬 경로(병렬 dispatch Sub-task)를 호출자 쪽에서 정�
 
 ## Description
 
-Epic [CBRD-29093](https://jira.cubrid.org/browse/CBRD-29093) 의 공급원 모듈 Sub-task 다. 라인은 develop `b5d51de261` 기준이다. 관련 storage Sub-task 는 병렬 dispatch Sub-task 와 CBRD-29094 (백업 reader task)다.
+Epic [CBRD-29093](https://jira.cubrid.org/browse/CBRD-29093) 의 공급원 모듈 Sub-task 다. 라인은 develop `b5d51de261` 기준이다. 관련 storage Sub-task 는 병렬 dispatch [CBRD-29118](https://jira.cubrid.org/browse/CBRD-29118) 와 [CBRD-29094](https://jira.cubrid.org/browse/CBRD-29094) (백업 reader task)다.
 
 ### 대상
 

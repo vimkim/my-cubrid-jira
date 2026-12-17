@@ -26,7 +26,7 @@
 
 ## Description
 
-Epic [CBRD-29093](https://jira.cubrid.org/browse/CBRD-29093) 의 storage 첫 Sub-task 다. storage 의 다른 R1/R2 지점(heap, bestspace, 병렬 정렬/인덱스 빌드 dispatch, 잔여 항목)은 Epic 아래 별도 Sub-task 에서 다룬다. 라인은 develop `b5d51de261` 기준이다.
+Epic [CBRD-29093](https://jira.cubrid.org/browse/CBRD-29093) 의 storage 첫 Sub-task 다. storage 의 다른 R1/R2 지점은 Epic 아래 별도 Sub-task 에서 다룬다: heap [CBRD-29116](https://jira.cubrid.org/browse/CBRD-29116), bestspace [CBRD-29117](https://jira.cubrid.org/browse/CBRD-29117), 병렬 dispatch [CBRD-29118](https://jira.cubrid.org/browse/CBRD-29118), 잔여 항목 [CBRD-29119](https://jira.cubrid.org/browse/CBRD-29119). 라인은 develop `b5d51de261` 기준이다.
 
 ### 대상
 
@@ -65,7 +65,7 @@ Epic [CBRD-29093](https://jira.cubrid.org/browse/CBRD-29093) 의 storage 첫 Sub
 
 ### 범위 밖
 
-- 백업 task 를 넣을 때(`push_task`) worker pool 내부의 `std::deque` 가 할당할 수 있다. 이는 cubthread 소관이라 별도 Sub-task 에서 다룬다.
+- 백업 task 를 넣을 때(`push_task`) worker pool 내부의 `std::deque` 가 할당할 수 있다. 이는 cubthread 소관이라 [CBRD-29121](https://jira.cubrid.org/browse/CBRD-29121) 에서 다룬다.
 - `cleanfiledb` 의 목록 출력 경로는 `file_dump_file_list` 의 반환값을 무시한다(기존 동작). 그래서 서버가 에러를 반환해도 유틸리티 종료 코드는 0 이다.
 
 ### Acceptance Criteria

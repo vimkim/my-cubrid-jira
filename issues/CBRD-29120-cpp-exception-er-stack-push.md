@@ -30,6 +30,8 @@ Epic [CBRD-29093](https://jira.cubrid.org/browse/CBRD-29093) 의 공급원 모�
 
 ### storage 에서 확인한 위험 지점
 
+이 지점들은 이 Sub-task 가 해결한다. 1번과 2번은 [CBRD-29118](https://jira.cubrid.org/browse/CBRD-29118) 의 online index 경로와 같은 함수 안에 있다.
+
 | # | 대상 함수 | 소스 위치 | 쥔 자원 |
 |---|---|---|---|
 | 1 | `bt_load_log_page` | `btree_load.c:2802` | 페이지 WRITE 래치 |

@@ -30,7 +30,7 @@
 
 Epic [CBRD-29093](https://jira.cubrid.org/browse/CBRD-29093) 의 storage Sub-task 중 병렬 task dispatch 를 맡는다. 라인은 develop `b5d51de261` 기준이다.
 
-worker pool 자체의 enqueue 할당과 worker 진입점의 catch 부재는 cubthread Sub-task 에서 다룬다. 이 Sub-task 는 storage 호출자 쪽 정리를 맡는다. `px_sort.h` 의 매크로는 `src/query/parallel` 소유지만 3번 경로를 고치려면 필요하므로 여기 포함한다.
+worker pool 자체의 enqueue 할당과 worker 진입점의 catch 부재는 cubthread Sub-task [CBRD-29121](https://jira.cubrid.org/browse/CBRD-29121) 에서 다룬다. 이 Sub-task 는 storage 호출자 쪽 정리를 맡는다. `px_sort.h` 의 매크로는 `src/query/parallel` 소유지만 3번 경로를 고치려면 필요하므로 여기 포함한다.
 
 [CBRD-28999](https://jira.cubrid.org/browse/CBRD-28999) (Open) 가 병렬 CREATE INDEX, 병렬 외부 정렬, heap 용량 조회의 worker 예약 API 를 통합한다. 이 Sub-task 의 대상 코드와 겹치므로 순서와 범위를 조율한다.
 

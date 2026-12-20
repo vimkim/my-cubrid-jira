@@ -1,0 +1,72 @@
+# bug_xdbms913.sh (CUBRID/cubrid-testcases-private-ex develop; last change ba1b56a655 2022-04-07 [CBRD-23844]) -- helper + the failing scenario
+# lines 8-16 insert_data_with_background, 28-44 check_data_count, 511-551 failing scenario
+
+   8  function insert_data_with_background
+   9  {
+  10     start=$1
+  11     end=$2
+  12     dbname=$3
+  13  
+  14     java CUBRID913i $start $end $dbname &
+  15     #sleep 1
+  16  }
+  28  function check_data_count 
+  29  {
+  30     start=$1
+  31     end=$2
+  32     dbname=$3
+  33     answer_cnt=$4
+  34  
+  35     all=`java CUBRID913s $start $end $dbname`
+  36     if [ $all -eq $answer_cnt ]
+  37     then
+  38        #echo "OK"
+  39        write_ok
+  40     else
+  41        echo "NOK"
+  42        write_nok "check data count error, line $5"
+  43     fi
+  44  }
+ 511  make_initdb
+ 512  
+ 513  backuptime_lv0=`date +%d-%m-%Y:%T`
+ 514  sleep 3
+ 515  cubrid backupdb -C pdb
+ 516  
+ 517  insert_data_with_background 10001 3000000 pdb 
+ 518  backuptime_lv1=`date +%d-%m-%Y:%T`
+ 519  cubrid backupdb -l 1 -C pdb
+ 520  xkill -f "CUBRID913i"
+ 521  
+ 522  #check_inserting 
+ 523  
+ 524  insert_data_with_background 30001 5000000 pdb
+ 525  backuptime_lv2=`date +%d-%m-%Y:%T`
+ 526  cubrid backupdb -l 2 -C pdb
+ 527  xkill -f "CUBRID913i"
+ 528  
+ 529  #check_inserting 
+ 530  
+ 531  backuptime_lv3=`date +%d-%m-%Y:%T`
+ 532  
+ 533  insert_data 50001 60000 pdb
+ 534  
+ 535  cubrid server stop pdb
+ 536  
+ 537  \rm -rf pdb 
+ 538  
+ 539  if cubrid restoredb --up-to-date=$backuptime_lv3 pdb
+ 540  then
+ 541     #echo "OK"
+ 542     write_ok
+ 543  else
+ 544     #echo "NOK"
+ 545     write_nok $LINENO
+ 546  fi
+ 547  
+ 548  cubrid server start pdb
+ 549  cubrid broker restart
+ 550  
+ 551  check_data_count 1 70000 pdb 10000 $LINENO
+
+# CUBRID913i.java: autocommit=false, one conn.commit() after the whole loop (commit time == end of java run)

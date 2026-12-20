@@ -1,0 +1,159 @@
+===== execution 425739 run 50032633658 (PR9323, shard 42) https://github.com/CUBRID/cubrid/actions/runs/50032633658
+TEST START Thu Dec 17 20:18:09 KST 2026 -> TEST STOP Thu Dec 17 20:18:40 KST 2026
+<failure message="Test failed" type="TestFailure"><![CDATA[
+EnvIdentify: EnvId=local[parallel-42]
+Hostname: cubrid-arc-586zc-runner-vczm8-workflow
+with_ddl_2-1 : OK
+with_ddl_2-2 : OK
+with_ddl_2-3 : OK
+with_ddl_2-4 : NOK
+diff schema2.answer schema2.log failed
+=== <Help: Schema of a Class> ===				=== <Help: Schema of a Class> ===
+ <Class Name> 							 <Class Name> 
+     dba.foo							     dba.foo
+ <Attributes> 							 <Attributes> 
+     id                   INTEGER AUTO_INCREMENT  NOT NULL	     id                   INTEGER AUTO_INCREMENT  NOT NULL
+     name                 CHARACTER VARYING(50)			     name                 CHARACTER VARYING(50)
+ <Constraints> 							 <Constraints> 
+     PRIMARY KEY pk_foo_id ON dba.foo (id)			     PRIMARY KEY pk_foo_id ON dba.foo (id)
+     INDEX idx_foo_name ON dba.foo (name)			     INDEX idx_foo_name ON dba.foo (name)
+							      >	     INDEX idx_foo_all ON dba.foo (id, name)
+with_ddl_2-5 : OK
+with_ddl_2-6 : NOK
+diff test2.answer test2.log failed
+							      |	Execute OK. ( sec) 
+In the command from line ?,				      <
+							      <
+ERROR: Your transaction (index ) has been unilaterally aborte <
+							      <
+with_ddl_2-7 : OK
+with_ddl_2-8 : OK
+with_ddl_2-9 : OK
+
+===== execution 426745 run 50065232000 (PR9329, shard 27) https://github.com/CUBRID/cubrid/actions/runs/50065232000
+TEST START Thu Dec 17 23:14:13 KST 2026 -> TEST STOP Thu Dec 17 23:14:43 KST 2026
+<failure message="Test failed" type="TestFailure"><![CDATA[
+EnvIdentify: EnvId=local[parallel-27]
+Hostname: cubrid-arc-586zc-runner-svvxp-workflow
+with_ddl_2-1 : OK
+with_ddl_2-2 : OK
+with_ddl_2-3 : OK
+with_ddl_2-4 : NOK
+diff schema2.answer schema2.log failed
+=== <Help: Schema of a Class> ===				=== <Help: Schema of a Class> ===
+ <Class Name> 							 <Class Name> 
+     dba.foo							     dba.foo
+ <Attributes> 							 <Attributes> 
+     id                   INTEGER AUTO_INCREMENT  NOT NULL	     id                   INTEGER AUTO_INCREMENT  NOT NULL
+     name                 CHARACTER VARYING(50)			     name                 CHARACTER VARYING(50)
+ <Constraints> 							 <Constraints> 
+     PRIMARY KEY pk_foo_id ON dba.foo (id)			     PRIMARY KEY pk_foo_id ON dba.foo (id)
+     INDEX idx_foo_name ON dba.foo (name)			     INDEX idx_foo_name ON dba.foo (name)
+							      >	     INDEX idx_foo_all ON dba.foo (id, name)
+with_ddl_2-5 : OK
+with_ddl_2-6 : NOK
+diff test2.answer test2.log failed
+							      |	Execute OK. ( sec) 
+In the command from line ?,				      <
+							      <
+ERROR: Your transaction (index ) has been unilaterally aborte <
+							      <
+with_ddl_2-7 : OK
+with_ddl_2-8 : OK
+with_ddl_2-9 : OK
+
+===== execution 435191 run 50253666752 (PR9348, shard 43) https://github.com/CUBRID/cubrid/actions/runs/50253666752
+TEST START Fri Dec 18 17:40:00 KST 2026 -> TEST STOP Fri Dec 18 17:40:25 KST 2026
+<failure message="Test failed" type="TestFailure"><![CDATA[
+EnvIdentify: EnvId=local[parallel-43]
+Hostname: cubrid-arc-586zc-runner-nmd5d-workflow
+with_ddl_2-1 : OK
+with_ddl_2-2 : OK
+with_ddl_2-3 : OK
+with_ddl_2-4 : NOK
+diff schema2.answer schema2.log failed
+=== <Help: Schema of a Class> ===				=== <Help: Schema of a Class> ===
+ <Class Name> 							 <Class Name> 
+     dba.foo							     dba.foo
+ <Attributes> 							 <Attributes> 
+     id                   INTEGER AUTO_INCREMENT  NOT NULL	     id                   INTEGER AUTO_INCREMENT  NOT NULL
+     name                 CHARACTER VARYING(50)			     name                 CHARACTER VARYING(50)
+ <Constraints> 							 <Constraints> 
+     PRIMARY KEY pk_foo_id ON dba.foo (id)			     PRIMARY KEY pk_foo_id ON dba.foo (id)
+     INDEX idx_foo_name ON dba.foo (name)			     INDEX idx_foo_name ON dba.foo (name)
+							      >	     INDEX idx_foo_all ON dba.foo (id, name)
+with_ddl_2-5 : OK
+with_ddl_2-6 : NOK
+diff test2.answer test2.log failed
+							      |	Execute OK. ( sec) 
+In the command from line ?,				      <
+							      <
+ERROR: Your transaction (index ) has been unilaterally aborte <
+							      <
+with_ddl_2-7 : OK
+with_ddl_2-8 : OK
+with_ddl_2-9 : OK
+
+===== execution 447372 run 50558910604 (PR9127, shard 21) https://github.com/CUBRID/cubrid/actions/runs/50558910604
+TEST START Sun Dec 20 09:58:18 KST 2026 -> TEST STOP Sun Dec 20 09:58:41 KST 2026
+<failure message="Test failed" type="TestFailure"><![CDATA[
+EnvIdentify: EnvId=local[parallel-21]
+Hostname: cubrid-arc-586zc-runner-r72wm-workflow
+with_ddl_2-1 : OK
+with_ddl_2-2 : OK
+with_ddl_2-3 : OK
+with_ddl_2-4 : NOK
+diff schema2.answer schema2.log failed
+=== <Help: Schema of a Class> ===				=== <Help: Schema of a Class> ===
+ <Class Name> 							 <Class Name> 
+     dba.foo							     dba.foo
+ <Attributes> 							 <Attributes> 
+     id                   INTEGER AUTO_INCREMENT  NOT NULL	     id                   INTEGER AUTO_INCREMENT  NOT NULL
+     name                 CHARACTER VARYING(50)			     name                 CHARACTER VARYING(50)
+ <Constraints> 							 <Constraints> 
+     PRIMARY KEY pk_foo_id ON dba.foo (id)			     PRIMARY KEY pk_foo_id ON dba.foo (id)
+     INDEX idx_foo_name ON dba.foo (name)			     INDEX idx_foo_name ON dba.foo (name)
+							      >	     INDEX idx_foo_all ON dba.foo (id, name)
+with_ddl_2-5 : OK
+with_ddl_2-6 : NOK
+diff test2.answer test2.log failed
+							      |	Execute OK. ( sec) 
+In the command from line ?,				      <
+							      <
+ERROR: Your transaction (index ) has been unilaterally aborte <
+							      <
+with_ddl_2-7 : OK
+with_ddl_2-8 : OK
+with_ddl_2-9 : OK
+
+===== execution 448651 run 50637942818 (PR9283, shard 23) https://github.com/CUBRID/cubrid/actions/runs/50637942818
+TEST START Mon Dec 21 00:10:37 KST 2026 -> TEST STOP Mon Dec 21 00:11:00 KST 2026
+<failure message="Test failed" type="TestFailure"><![CDATA[
+EnvIdentify: EnvId=local[parallel-23]
+Hostname: cubrid-arc-586zc-runner-5n57m-workflow
+with_ddl_2-1 : OK
+with_ddl_2-2 : OK
+with_ddl_2-3 : OK
+with_ddl_2-4 : NOK
+diff schema2.answer schema2.log failed
+=== <Help: Schema of a Class> ===				=== <Help: Schema of a Class> ===
+ <Class Name> 							 <Class Name> 
+     dba.foo							     dba.foo
+ <Attributes> 							 <Attributes> 
+     id                   INTEGER AUTO_INCREMENT  NOT NULL	     id                   INTEGER AUTO_INCREMENT  NOT NULL
+     name                 CHARACTER VARYING(50)			     name                 CHARACTER VARYING(50)
+ <Constraints> 							 <Constraints> 
+     PRIMARY KEY pk_foo_id ON dba.foo (id)			     PRIMARY KEY pk_foo_id ON dba.foo (id)
+     INDEX idx_foo_name ON dba.foo (name)			     INDEX idx_foo_name ON dba.foo (name)
+							      >	     INDEX idx_foo_all ON dba.foo (id, name)
+with_ddl_2-5 : OK
+with_ddl_2-6 : NOK
+diff test2.answer test2.log failed
+							      |	Execute OK. ( sec) 
+In the command from line ?,				      <
+							      <
+ERROR: Your transaction (index ) has been unilaterally aborte <
+							      <
+with_ddl_2-7 : OK
+with_ddl_2-8 : OK
+with_ddl_2-9 : OK

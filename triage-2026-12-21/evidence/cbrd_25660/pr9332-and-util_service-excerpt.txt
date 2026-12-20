@@ -1,0 +1,15 @@
+# PR #9332 [CBRD-29147] "Check every 100 ms while utilities wait for the master and server", merged 2026-12-18T07:03:38Z (a875107fdf)
+Files: src/executables/util_service.c, src/executables/master_util.c
+PR body (excerpt, translated): the cubrid utility used to poll master/server state with sleep(1); now every 0.1 s. "cub_commdb returns from server stop when
+the server process ends, but the master removes the server from its list only after it sees the connection close. With 1 s polling this gap was hidden
+in the wait; with 0.1 s polling a `cubrid server restart` start can still see the server in the list, print `server 'db' is running.` and skip the start
+(cbrd_21565-3 in /run all of this PR and #9281). So after a successful stop, wait until the server is unlisted (wait_server_unlisted(), max 10 s)."
+Measured: server start 2.1-3.1 s -> 1.2-1.4 s, server stop 1.09 s -> 0.37 s (debug build); gha-ci shell suite job time sum -10.5%.
+
+# develop src/executables/util_service.c (fetched 2026-12-21)
+static bool is_server_running (const char *type, const char *server_name, int pid)  /* pid<=0 -> single check_server() */
+static void wait_server_unlisted (const char *server_name)   /* used only after a successful `server stop` (line ~1901) */
+ note: "cub_commdb returns from a server stop when the server process ends, and the master takes the server out of its list only when it sees the
+        connection close. A server start right after the stop (cubrid server restart) would find the server still listed and skip the start."
+`cubrid server start` -> process_server(): if (is_server_running (CHECK_SERVER, token, 0)) print "server 'db' is running." and skip.
+The SIGKILL path in cbrd_25660 (xkill cub_server, then cubrid server start) has no wait_server_unlisted().

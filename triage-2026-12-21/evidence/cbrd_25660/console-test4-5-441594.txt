@@ -1,0 +1,153 @@
+# execution 441594 run 50325822668 (develop dispatch (no PR), shard 20) https://github.com/CUBRID/cubrid/actions/runs/50325822668
+# TEST START Sat Dec 19 02:06:27 KST 2026 -> TEST STOP Sat Dec 19 02:07:43 KST 2026
+# --- verdict summary ---
+<failure message="Test failed" type="TestFailure"><![CDATA[
+EnvIdentify: EnvId=local[parallel-20]
+Hostname: cubrid-arc-586zc-runner-htxj4-workflow
+cbrd_25660-1 : OK
+cbrd_25660-2 : OK
+cbrd_25660-3 : OK
+cbrd_25660-4 : OK
+cbrd_25660-5 : NOK
+cbrd_25660-6 : OK
+cbrd_25660-7 : OK
+cbrd_25660-8 : OK
+cbrd_25660-9 : OK
+cbrd_25660-10 : OK
+cbrd_25660-11 : OK
+cbrd_25660-12 : OK
+cbrd_25660-13 : OK
+cbrd_25660-14 : OK
+cbrd_25660-15 : OK
+cbrd_25660-16 : OK
+cbrd_25660-17 : OK
+cbrd_25660-18 : OK
+cbrd_25660-19 : OK
+# --- set -x trace: end of test 4 (xkill cub_server) through verdict of test 5 ---
++++ ps uxf
++++ grep 'cub_pl db25660_1'
++++ grep -v grep
++++ awk '{print $2}'
+++ ps_pid=71339
+++ [[ 71339 =~ ^[0-9]+$ ]]
+++ echo 71339
++ pl_pid_a=71339
++ xkill cub_server
++ strkill=
++ fullCommand=0
++ '[' 1 -eq 1 ']'
++ strkill=cub_server
++ '[' Linux == Windows_NT ']'
++ '[' 0 -eq 1 ']'
+++ ps -u root -o pid,comm
+++ grep cub_server
+++ grep -v grep
+++ awk '{print $1}'
++ pids=71336
++ for pid in $pids
++ kill -9 71336
++ wait_ps_gone cub_pl
++ local proc=cub_pl proc_db=
++ wait_until -i 0.5 60 eval '[ -z "$(check_ps $proc $proc_db)" ]'
++ local _wu_interval=1
++ '[' -i = -i ']'
++ _wu_interval=0.5
++ shift 2
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=76
++ shift
++ eval '[ -z "$(check_ps $proc $proc_db)" ]'
++++ check_ps cub_pl
++++ pname=cub_pl
++++ dname=
++++ '[' -z ']'
++++ dname=db25660_1
++++ '[' Linux = Windows_NT ']'
+++++ ps uxf
+++++ grep 'cub_pl db25660_1'
+++++ grep -v grep
+++++ awk '{print $2}'
++++ ps_pid=
++++ [[ '' =~ ^[0-9]+$ ]]
++++ echo ''
+++ '[' -z '' ']'
++ return 0
+++ check_ps cub_pl
+++ pname=cub_pl
+++ dname=
+++ '[' -z ']'
+++ dname=db25660_1
+++ '[' Linux = Windows_NT ']'
++++ ps uxf
++++ grep 'cub_pl db25660_1'
++++ grep -v grep
++++ awk '{print $2}'
+++ ps_pid=
+++ [[ '' =~ ^[0-9]+$ ]]
+++ echo ''
++ pl_pid_b=
++ '[' 71339 '!=' '' -a '' = '' ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 4 : OK'
+----------------- 4 : OK
++ echo 'cbrd_25660-4 : OK'
++ let 'case_no = case_no + 1'
++ cubrid server start db25660_1
+@ cubrid server start: db25660_1
+++ cubrid server 'db25660_1' is running.
+++ check_ps cub_pl
+++ pname=cub_pl
+++ dname=
+++ '[' -z ']'
+++ dname=db25660_1
+++ '[' Linux = Windows_NT ']'
++++ ps uxf
++++ grep 'cub_pl db25660_1'
++++ grep -v grep
++++ awk '{print $2}'
+++ ps_pid=
+++ [[ '' =~ ^[0-9]+$ ]]
+++ echo ''
++ pl_pid_a=
++ cubrid server restart db25660_1
+@ cubrid server stop: db25660_1
+++ cubrid server 'db25660_1' is not running.
+@ cubrid server start: db25660_1
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3577) (64 optdebug build)
+
+++ cubrid server start: success
+++ run_func
+++ dbname=
+++ '[' -z ']'
+++ dbname=db25660_1
+++ return=0
+++ csql -udba db25660_1 -c 'select fntest('\''restart pl'\'') result'
++++ grep 'fntest restart pl' run_function.log
++++ wc -l
+++ return=1
+++ echo 1
++ result_func=1
+++ check_ps cub_pl
+++ pname=cub_pl
+++ dname=
+++ '[' -z ']'
+++ dname=db25660_1
+++ '[' Linux = Windows_NT ']'
++++ ps uxf
++++ grep 'cub_pl db25660_1'
++++ grep -v grep
++++ awk '{print $2}'
+++ ps_pid=71511
+++ [[ 71511 =~ ^[0-9]+$ ]]
+++ echo 71511
++ pl_pid_b=71511
++ '[' 71511 '!=' '' -a '' '!=' '' -a 71511 '!=' '' -a 1 -eq 1 ']'
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 5 : NOK'
+----------------- 5 : NOK
++ echo 'cbrd_25660-5 : NOK'

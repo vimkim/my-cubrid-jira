@@ -1,0 +1,515 @@
+{
+  "schema_version": 2,
+  "identity": {
+    "id": 18892,
+    "repository": "CUBRID/cubrid-testcases-private-ex",
+    "suite": "shell",
+    "path": "shell/_06_issues/_18_2h/cbrd_22220/cases/cbrd_22220.sh",
+    "variant": null
+  },
+  "target": {
+    "id": 442213,
+    "snapshot_key": "5747b7668f01b2430b9282ed7fc6212c51606bcd9fabac0cff600442b483a127",
+    "parser_version": 4,
+    "repository": "CUBRID/cubrid",
+    "run_id": 50404922843,
+    "suite": "shell",
+    "shard": "23",
+    "engine_sha": "e64c1db65775dc34b26b4131cc396b384f172931",
+    "testcase_sha": null,
+    "testcase_branch": null,
+    "build_mode": "debug",
+    "completed_at": "2026-12-18T23:30:35Z",
+    "attempt": null,
+    "job_id": null,
+    "complete": 0,
+    "diagnostics": [
+      {
+        "detail": "tc.read.tc_sha: missing or invalid full SHA",
+        "reason": "provenance_unresolved"
+      },
+      {
+        "detail": "the test runner did not report successful completion",
+        "reason": "runner_error"
+      }
+    ],
+    "metadata": {
+      "attribution": "partial",
+      "candidate_job_id": 155517630128,
+      "completed_at": "2026-12-18T23:30:35Z",
+      "event": "issue_comment",
+      "fetch_consistency": "stable",
+      "github_metadata_digest": "1231a0932cb0c4de9fb78c9bc1546f4db832e6d73327f3865c0408f8d85bc9d5",
+      "ordering": "unique_job",
+      "repository": "CUBRID/cubrid",
+      "retrieved_at": "2026-12-19T00:00:37Z",
+      "run_attempts": 1,
+      "run_url": "https://github.com/CUBRID/cubrid/actions/runs/50404922843",
+      "workflow_branch": "develop",
+      "workflow_sha": "a26e7785700ed8dbae88500a05887229c8d05bef"
+    },
+    "manifest_digest": "6e08aa69b9adec19c3925bd4af18e84d1478ceaea096841e201049f62157d47c",
+    "first_seen": "2026-12-19T00:00:37Z",
+    "last_seen": "2026-12-19T00:00:37Z",
+    "active": 1,
+    "ordinal": 1,
+    "outcome": "FAIL",
+    "duration_ms": 22280.0,
+    "original": "shell/_06_issues/_18_2h/cbrd_22220/cases/cbrd_22220.sh",
+    "raw_verdict": "failure",
+    "evidence": "test-results/linux_shell_64bit_optdebug.xml",
+    "locator": "testcase[40]",
+    "pull_request": {
+      "association": "run_title",
+      "author": "H2SU",
+      "author_url": "https://github.com/H2SU",
+      "base_ref": "develop",
+      "checked_at": "2026-12-19T00:00:32Z",
+      "head_ref": "CBRD-29085",
+      "metadata_digest": "52517e9a83b21299e2692098a3698a0f9934fcac035520cd176b4a925d114784",
+      "number": 9324,
+      "title": "[CBRD-29085] Prepare LOB streaming of INSERT/UPDATE/MERGE only when a BLOB/CLOB value is bound",
+      "url": "https://github.com/CUBRID/cubrid/pull/9324"
+    },
+    "engine_branch": null,
+    "source": "http://192.168.1.48:30080/runs/50404922843/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml",
+    "evidence_digest": "d30461de53bddc1d81a0ab245972929af7998b737e262b2a1f4d5dd044e68652"
+  },
+  "history_result": "SEEN_BEFORE",
+  "prior_verified_executions": 3,
+  "prior_failures": [
+    437754,
+    438078,
+    441913
+  ],
+  "failed_commits": [
+    "94999e4ae7bd05f44e789e889513ee6f3049128c",
+    "a16e4cc0418a54f0cb4d8e79906b41aba46dc5dd",
+    "e64c1db65775dc34b26b4131cc396b384f172931"
+  ],
+  "occurrences": [
+    {
+      "id": 437754,
+      "snapshot_key": "122e131434cd4affc08fa61f7717bfe1c3ab386d0ec063361a91c7df82010b18",
+      "parser_version": 4,
+      "repository": "CUBRID/cubrid",
+      "run_id": 50283846474,
+      "suite": "shell",
+      "shard": "24",
+      "engine_sha": "a16e4cc0418a54f0cb4d8e79906b41aba46dc5dd",
+      "testcase_sha": null,
+      "testcase_branch": null,
+      "build_mode": "debug",
+      "completed_at": "2026-12-18T12:00:05Z",
+      "attempt": null,
+      "job_id": null,
+      "complete": 0,
+      "diagnostics": [
+        {
+          "detail": "tc.read.tc_sha: missing or invalid full SHA",
+          "reason": "provenance_unresolved"
+        },
+        {
+          "detail": "the test runner did not report successful completion",
+          "reason": "runner_error"
+        }
+      ],
+      "metadata": {
+        "attribution": "partial",
+        "candidate_job_id": 155099728066,
+        "completed_at": "2026-12-18T12:00:05Z",
+        "event": "issue_comment",
+        "fetch_consistency": "stable",
+        "github_metadata_digest": "4b39c4f8f3943205784c72a8eb89f309dc9e11c65f778a800f40fa69df25b4e6",
+        "ordering": "unique_job",
+        "repository": "CUBRID/cubrid",
+        "retrieved_at": "2026-12-18T12:00:40Z",
+        "run_attempts": 1,
+        "run_url": "https://github.com/CUBRID/cubrid/actions/runs/50283846474",
+        "workflow_branch": "develop",
+        "workflow_sha": "e8ea193be668587b1b2e802323fa396b88310fd8"
+      },
+      "manifest_digest": "08d877a3b582707917c4b3cbd51f1c515b6a2df060d6d3a2eec2061543b90004",
+      "first_seen": "2026-12-18T12:00:40Z",
+      "last_seen": "2026-12-18T12:00:40Z",
+      "active": 1,
+      "ordinal": 1,
+      "outcome": "FAIL",
+      "duration_ms": 25205.0,
+      "original": "shell/_06_issues/_18_2h/cbrd_22220/cases/cbrd_22220.sh",
+      "raw_verdict": "failure",
+      "evidence": "test-results/linux_shell_64bit_optdebug.xml",
+      "locator": "testcase[39]",
+      "pull_request": {
+        "association": "run_title",
+        "author": "vimkim",
+        "author_url": "https://github.com/vimkim",
+        "base_ref": "develop",
+        "checked_at": "2026-12-18T13:01:23Z",
+        "head_ref": "CBRD-29094",
+        "metadata_digest": "2d4950e80da0b1de2d055fdef997af9ddbce7893d3ec6c73b353e4b1df70f53c",
+        "number": 9305,
+        "title": "[CBRD-29094] Catch allocation failures in file tracker and backup paths",
+        "url": "https://github.com/CUBRID/cubrid/pull/9305"
+      },
+      "engine_branch": null,
+      "source": "http://192.168.1.48:30080/runs/50283846474/shell/shard/24/test-results/linux_shell_64bit_optdebug.xml",
+      "evidence_digest": "73fb124243a7d32a998f55f828e2290fe7bd2bed20e957a687f14cd884ec554c"
+    },
+    {
+      "id": 438078,
+      "snapshot_key": "c42df48d23f9da8a66447c998fdcef80100c3fb587420e436cdc06037340161b",
+      "parser_version": 4,
+      "repository": "CUBRID/cubrid",
+      "run_id": 50283846474,
+      "suite": "shell",
+      "shard": "24",
+      "engine_sha": "a16e4cc0418a54f0cb4d8e79906b41aba46dc5dd",
+      "testcase_sha": null,
+      "testcase_branch": null,
+      "build_mode": "debug",
+      "completed_at": "2026-12-18T12:00:05Z",
+      "attempt": null,
+      "job_id": null,
+      "complete": 0,
+      "diagnostics": [
+        {
+          "detail": "tc.read.tc_sha: missing or invalid full SHA",
+          "reason": "provenance_unresolved"
+        },
+        {
+          "detail": "the test runner did not report successful completion",
+          "reason": "runner_error"
+        }
+      ],
+      "metadata": {
+        "attribution": "partial",
+        "candidate_job_id": 155099728066,
+        "completed_at": "2026-12-18T12:00:05Z",
+        "event": "issue_comment",
+        "fetch_consistency": "stable",
+        "github_metadata_digest": "1c75e0540fb454baf4147e46fbd3cff1d0538b267ec59b41d1f2c267dbf415d7",
+        "ordering": "unique_job",
+        "repository": "CUBRID/cubrid",
+        "retrieved_at": "2026-12-18T13:01:25Z",
+        "run_attempts": 1,
+        "run_url": "https://github.com/CUBRID/cubrid/actions/runs/50283846474",
+        "workflow_branch": "develop",
+        "workflow_sha": "e8ea193be668587b1b2e802323fa396b88310fd8"
+      },
+      "manifest_digest": "12d8c5eddaa10ceaaee94082d95d13c2c8613b7f4eb1b2d1a6782236bfcf2918",
+      "first_seen": "2026-12-18T13:01:25Z",
+      "last_seen": "2026-12-18T13:01:25Z",
+      "active": 1,
+      "ordinal": 1,
+      "outcome": "FAIL",
+      "duration_ms": 25205.0,
+      "original": "shell/_06_issues/_18_2h/cbrd_22220/cases/cbrd_22220.sh",
+      "raw_verdict": "failure",
+      "evidence": "test-results/linux_shell_64bit_optdebug.xml",
+      "locator": "testcase[39]",
+      "pull_request": {
+        "association": "run_title",
+        "author": "vimkim",
+        "author_url": "https://github.com/vimkim",
+        "base_ref": "develop",
+        "checked_at": "2026-12-18T13:01:23Z",
+        "head_ref": "CBRD-29094",
+        "metadata_digest": "2d4950e80da0b1de2d055fdef997af9ddbce7893d3ec6c73b353e4b1df70f53c",
+        "number": 9305,
+        "title": "[CBRD-29094] Catch allocation failures in file tracker and backup paths",
+        "url": "https://github.com/CUBRID/cubrid/pull/9305"
+      },
+      "engine_branch": null,
+      "source": "http://192.168.1.48:30080/runs/50283846474/shell/shard/24/test-results/linux_shell_64bit_optdebug.xml",
+      "evidence_digest": "73fb124243a7d32a998f55f828e2290fe7bd2bed20e957a687f14cd884ec554c"
+    },
+    {
+      "id": 441913,
+      "snapshot_key": "cf076e3b98b09d54bed73943aa1300da8632591479b620c3eac11460a9cf57db",
+      "parser_version": 4,
+      "repository": "CUBRID/cubrid",
+      "run_id": 50359363207,
+      "suite": "shell",
+      "shard": "17",
+      "engine_sha": "94999e4ae7bd05f44e789e889513ee6f3049128c",
+      "testcase_sha": null,
+      "testcase_branch": null,
+      "build_mode": "debug",
+      "completed_at": "2026-12-18T19:00:42Z",
+      "attempt": null,
+      "job_id": null,
+      "complete": 0,
+      "diagnostics": [
+        {
+          "detail": "tc.read.tc_sha: missing or invalid full SHA",
+          "reason": "provenance_unresolved"
+        },
+        {
+          "detail": "the test runner did not report successful completion",
+          "reason": "runner_error"
+        }
+      ],
+      "metadata": {
+        "attribution": "partial",
+        "candidate_job_id": 155360214600,
+        "completed_at": "2026-12-18T19:00:42Z",
+        "event": "issue_comment",
+        "fetch_consistency": "stable",
+        "github_metadata_digest": "84e4b72a6264ba45db7f6fa690495844277c70f325b70cd6f63bd33c37649fa8",
+        "ordering": "unique_job",
+        "repository": "CUBRID/cubrid",
+        "retrieved_at": "2026-12-18T20:00:40Z",
+        "run_attempts": 1,
+        "run_url": "https://github.com/CUBRID/cubrid/actions/runs/50359363207",
+        "workflow_branch": "develop",
+        "workflow_sha": "a26e7785700ed8dbae88500a05887229c8d05bef"
+      },
+      "manifest_digest": "f19ecb193905a461fd0a1baaff2867033876f3dc70b8cf8772c2cf0a479df3bc",
+      "first_seen": "2026-12-18T20:00:40Z",
+      "last_seen": "2026-12-20T11:02:23Z",
+      "active": 1,
+      "ordinal": 1,
+      "outcome": "FAIL",
+      "duration_ms": 21034.0,
+      "original": "shell/_06_issues/_18_2h/cbrd_22220/cases/cbrd_22220.sh",
+      "raw_verdict": "failure",
+      "evidence": "test-results/linux_shell_64bit_optdebug.xml",
+      "locator": "testcase[36]",
+      "pull_request": {
+        "association": "run_title",
+        "author": "hornetmj",
+        "author_url": "https://github.com/hornetmj",
+        "base_ref": "develop",
+        "checked_at": "2026-12-20T11:02:21Z",
+        "head_ref": "CBRD-28339-changemode-gap",
+        "metadata_digest": "dc121321a24a0a73694f386823478b08a8aceca4e4c9cbffdd4587335e2cef1a",
+        "number": 8983,
+        "title": "[CBRD-28339] cub_master never terminates a server that does not answer change-mode requests",
+        "url": "https://github.com/CUBRID/cubrid/pull/8983"
+      },
+      "engine_branch": null,
+      "source": "http://192.168.1.48:30080/runs/50359363207/shell/shard/17/test-results/linux_shell_64bit_optdebug.xml",
+      "evidence_digest": "9a68492f6dac9801a789e87a6d5c0d284cf3a1dbe3fd80945a64e0f317cdb881"
+    },
+    {
+      "id": 442213,
+      "snapshot_key": "5747b7668f01b2430b9282ed7fc6212c51606bcd9fabac0cff600442b483a127",
+      "parser_version": 4,
+      "repository": "CUBRID/cubrid",
+      "run_id": 50404922843,
+      "suite": "shell",
+      "shard": "23",
+      "engine_sha": "e64c1db65775dc34b26b4131cc396b384f172931",
+      "testcase_sha": null,
+      "testcase_branch": null,
+      "build_mode": "debug",
+      "completed_at": "2026-12-18T23:30:35Z",
+      "attempt": null,
+      "job_id": null,
+      "complete": 0,
+      "diagnostics": [
+        {
+          "detail": "tc.read.tc_sha: missing or invalid full SHA",
+          "reason": "provenance_unresolved"
+        },
+        {
+          "detail": "the test runner did not report successful completion",
+          "reason": "runner_error"
+        }
+      ],
+      "metadata": {
+        "attribution": "partial",
+        "candidate_job_id": 155517630128,
+        "completed_at": "2026-12-18T23:30:35Z",
+        "event": "issue_comment",
+        "fetch_consistency": "stable",
+        "github_metadata_digest": "1231a0932cb0c4de9fb78c9bc1546f4db832e6d73327f3865c0408f8d85bc9d5",
+        "ordering": "unique_job",
+        "repository": "CUBRID/cubrid",
+        "retrieved_at": "2026-12-19T00:00:37Z",
+        "run_attempts": 1,
+        "run_url": "https://github.com/CUBRID/cubrid/actions/runs/50404922843",
+        "workflow_branch": "develop",
+        "workflow_sha": "a26e7785700ed8dbae88500a05887229c8d05bef"
+      },
+      "manifest_digest": "6e08aa69b9adec19c3925bd4af18e84d1478ceaea096841e201049f62157d47c",
+      "first_seen": "2026-12-19T00:00:37Z",
+      "last_seen": "2026-12-19T00:00:37Z",
+      "active": 1,
+      "ordinal": 1,
+      "outcome": "FAIL",
+      "duration_ms": 22280.0,
+      "original": "shell/_06_issues/_18_2h/cbrd_22220/cases/cbrd_22220.sh",
+      "raw_verdict": "failure",
+      "evidence": "test-results/linux_shell_64bit_optdebug.xml",
+      "locator": "testcase[40]",
+      "pull_request": {
+        "association": "run_title",
+        "author": "H2SU",
+        "author_url": "https://github.com/H2SU",
+        "base_ref": "develop",
+        "checked_at": "2026-12-19T00:00:32Z",
+        "head_ref": "CBRD-29085",
+        "metadata_digest": "52517e9a83b21299e2692098a3698a0f9934fcac035520cd176b4a925d114784",
+        "number": 9324,
+        "title": "[CBRD-29085] Prepare LOB streaming of INSERT/UPDATE/MERGE only when a BLOB/CLOB value is bound",
+        "url": "https://github.com/CUBRID/cubrid/pull/9324"
+      },
+      "engine_branch": null,
+      "source": "http://192.168.1.48:30080/runs/50404922843/shell/shard/23/test-results/linux_shell_64bit_optdebug.xml",
+      "evidence_digest": "d30461de53bddc1d81a0ab245972929af7998b737e262b2a1f4d5dd044e68652"
+    }
+  ],
+  "coverage": {
+    "source": "gha-ci",
+    "repository": "CUBRID/cubrid",
+    "window": {
+      "since": "2026-12-07T00:00:00Z",
+      "until": "2026-12-20T22:00:04Z",
+      "basis": "run_creation_utc"
+    },
+    "discovery_complete": true,
+    "enumerated_runs": 5029,
+    "executions": 160731,
+    "complete_results": 44568,
+    "partial_results": 116163,
+    "unresolved_attempts": 160731,
+    "unresolved_revisions": 84911,
+    "unordered_executions": 84537,
+    "reasons": [
+      "access_denied_or_missing",
+      "attempt_unresolved",
+      "count_mismatch",
+      "counts_unavailable",
+      "execution_inventory_unknown",
+      "failure_list_only",
+      "incomplete_shard",
+      "invocation_unresolved",
+      "no_observations",
+      "not_indexed",
+      "ordering_unknown",
+      "parse_unsupported",
+      "provenance_conflict",
+      "provenance_unresolved",
+      "results_unavailable",
+      "runner_error",
+      "runs_in_progress",
+      "size_limit_exceeded",
+      "source_unreachable",
+      "verdict_conflict"
+    ],
+    "refreshable_reasons": [
+      "not_indexed",
+      "runs_in_progress",
+      "source_unreachable"
+    ],
+    "structural_reasons": [
+      "access_denied_or_missing",
+      "attempt_unresolved",
+      "count_mismatch",
+      "counts_unavailable",
+      "execution_inventory_unknown",
+      "failure_list_only",
+      "incomplete_shard",
+      "invocation_unresolved",
+      "no_observations",
+      "ordering_unknown",
+      "parse_unsupported",
+      "provenance_conflict",
+      "provenance_unresolved",
+      "results_unavailable",
+      "runner_error",
+      "size_limit_exceeded",
+      "verdict_conflict"
+    ],
+    "needs_refresh": true,
+    "suggested_sync": [
+      "cubrid-tcc",
+      "sync-data",
+      "--since",
+      "2026-12-11T06:35:27Z",
+      "--until",
+      "2026-12-20T21:29:12Z",
+      "--suite",
+      "shell",
+      "--revisit-limit",
+      "0"
+    ],
+    "complete": false,
+    "excluded_sources": [
+      "CircleCI",
+      "QA portal",
+      "unit tests"
+    ],
+    "upstream_limit": "Runs deleted before initial collection may be undetectable.",
+    "last_sync": "2026-12-20T22:03:50Z",
+    "generation": 5353303,
+    "earliest_retained_execution": "2026-12-07T00:56:13Z",
+    "gap_counts": {
+      "missing_runs": 0,
+      "stale_runs": 0,
+      "unverified_runs": 0,
+      "missing_shards": 0,
+      "gaps": 53098,
+      "in_progress_runs": 1
+    }
+  },
+  "comparison_groups": {
+    "ancestors": [],
+    "same_branch": [],
+    "other_or_unknown_branch": [
+      {
+        "execution_id": 437754,
+        "ancestry": null,
+        "context": {
+          "testcase_sha": "unknown",
+          "build_mode": "equal",
+          "ctp_sha": "unknown",
+          "platform": "unknown",
+          "configuration_digest": "unknown",
+          "execution_variant": "unknown"
+        }
+      },
+      {
+        "execution_id": 438078,
+        "ancestry": null,
+        "context": {
+          "testcase_sha": "unknown",
+          "build_mode": "equal",
+          "ctp_sha": "unknown",
+          "platform": "unknown",
+          "configuration_digest": "unknown",
+          "execution_variant": "unknown"
+        }
+      },
+      {
+        "execution_id": 441913,
+        "ancestry": null,
+        "context": {
+          "testcase_sha": "unknown",
+          "build_mode": "equal",
+          "ctp_sha": "unknown",
+          "platform": "unknown",
+          "configuration_digest": "unknown",
+          "execution_variant": "unknown"
+        }
+      }
+    ]
+  },
+  "inconsistent_observed_outcomes": [],
+  "scope": {
+    "branches": "all indexed branches",
+    "engine_sha": null,
+    "ancestor_of": null,
+    "outcome": "FAIL",
+    "pr": null
+  },
+  "reasons": [],
+  "target_run_indexed": null,
+  "suggested_sync": null,
+  "not_indexed_reason": null,
+  "suite_last_sync": null,
+  "suite_last_checked": null,
+  "target_selection": "latest_indexed_failure"
+}

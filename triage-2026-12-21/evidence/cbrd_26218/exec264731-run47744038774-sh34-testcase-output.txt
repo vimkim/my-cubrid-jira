@@ -1,0 +1,347 @@
+TESTCASE {'classname': 'shell/_40_guava/cbrd_26218/cases', 'name': 'shell/_40_guava/cbrd_26218/cases/cbrd_26218.sh', 'file': 'cubrid-testcases-private-ex/shell/_40_guava/cbrd_26218/cases/cbrd_26218.sh', 'time': '13.538'}
+CHILD failure {'message': 'Test failed', 'type': 'TestFailure'}
+
+EnvIdentify: EnvId=local[parallel-34]
+Hostname: cubrid-arc-586zc-runner-j52fk-workflow
+cbrd_26218-1 : NOK
+diff cbrd_26218.log cbrd_26218.answer failed
+next: fetch after kill query: -4				next: fetch after kill query: -4
+next: fetch again: -21019				      |	next: fetch again: error
+prev: fetch after kill query: -4				prev: fetch after kill query: -4
+prev: move back 300 rows: 0					prev: move back 300 rows: 0
+prev: fetch again: -21019				      |	prev: fetch again: error
+count: 3000							count: 3000
+same cas: no						      |	same cas: yes
+14:43:49----/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26218/cases--- time=12
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Mon Dec  7 14:43:37 KST 2026)'
+[INFO] TEST START (Mon Dec  7 14:43:37 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26218/cases
++ cd /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26218/cases
++ case_no=1
++ full_name=cbrd_26218.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1796622217
+++ echo 1796622217
++ begin_time=1796622217
+++ date +%Y-%m-%d
++ date_str=2026-12-07
+++ date +%H:%M:%S
++ time_str=14:43:37
++ echo 14:43:37----/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26218/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26218/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/broker /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo cbrd_26218
++ case_name=cbrd_26218
++ result_file=cbrd_26218.result
++ '[' -f cbrd_26218.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f cbrd_26218.result ']'
++ rm cbrd_26218.result
++ touch cbrd_26218.result
++ export OS
++ set -x
++ db=db26218
+++ get_broker_port_from_shell_config
++++ awk '/<port>/' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
+++ port='  <port>13091</port>'
+++ port='13091</port>'
+++ port=13091
+++ echo 13091
++ broker_port=13091
++ rm -rf db26218
++ mkdir db26218
++ cd db26218
++ cubrid_createdb -r db26218 --db-volume-size=20M --log-volume-size=20M
++ parse_build_version
+++ cubrid_rel
+++ grep CUBRID
+++ awk -F '(' '{print $2}'
+++ sed 's/)//g'
++ build_ver='11.5.0.2749-3c3b907 '
++ cubrid_major=11
+++ echo 11.5.0.2749-3c3b907
+++ awk -F . '{print $2}'
++ cubrid_minor=5
+++ cubrid_rel
+++ grep debug
+++ wc -l
++ isDebug=1
++ '[' 1 -eq 1 ']'
++ IGNORE_TEST_PERFORMANCE=TRUE
++ '[' 11 -ge 9 -a 5 -gt 1 ']'
++ cubrid createdb -r db26218 --db-volume-size=20M --log-volume-size=20M en_US
+Creating database with 64.0M size using locale en_US. The total amount of disk space needed is 104.0M.
+
+CUBRID 11.5.0 (11.5.0.2749) (64 optdebug build)
+
++ cd ..
++ cubrid server start db26218
+@ cubrid master start
+++ cubrid master start: success
+@ cubrid server start: db26218
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.2749) (64 optdebug build)
+
+++ cubrid server start: success
++ cubrid broker start
+@ cubrid broker start
+++ cubrid broker start: success
++ csql -u dba db26218
+Execute OK. (0.004192 sec) Committed. (0.000308 sec) 
+3000 rows affected. (0.082001 sec) Committed. (0.000012 sec) 
++ javac cbrd_26218.java
++ java cbrd_26218 13091 db26218
++ compare_result_between_files cbrd_26218.log cbrd_26218.answer
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file cbrd_26218.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=cbrd_26218.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'cbrd_26218.log*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'cbrd_26218.log*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f cbrd_26218.log ']'
+++ newfilename=cbrd_26218.log
+++ echo cbrd_26218.log
+++ return 1
++ left=cbrd_26218.log
+++ get_best_compat_file cbrd_26218.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=cbrd_26218.answer
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'cbrd_26218.answer*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'cbrd_26218.answer*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f cbrd_26218.answer ']'
+++ newfilename=cbrd_26218.answer
+++ echo cbrd_26218.answer
+++ return 1
++ right=cbrd_26218.answer
++ '[' cbrd_26218.log == '' ']'
++ '[' cbrd_26218.answer == '' ']'
++ dos2unix cbrd_26218.log
+dos2unix: converting file cbrd_26218.log to Unix format...
++ dos2unix cbrd_26218.answer
+dos2unix: converting file cbrd_26218.answer to Unix format...
++ echo 'start to compare files: diff cbrd_26218.log cbrd_26218.answer'
+start to compare files: diff cbrd_26218.log cbrd_26218.answer
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ diff_ignore_lineno cbrd_26218.log cbrd_26218.answer -b
++ local f1=cbrd_26218.log
++ local f2=cbrd_26218.answer
++ local op=-b
++ local tmp1=cbrd_26218.log_temp_diff
++ local tmp2=cbrd_26218.answer_temp_diff
++ cp -f cbrd_26218.log cbrd_26218.log_temp_diff
++ cp -f cbrd_26218.answer cbrd_26218.answer_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' cbrd_26218.log_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' cbrd_26218.answer_temp_diff
++ diff cbrd_26218.log_temp_diff cbrd_26218.answer_temp_diff -b
+2c2
+< next: fetch again: -21019
+---
+> next: fetch again: error
+5c5
+< prev: fetch again: -21019
+---
+> prev: fetch again: error
+7c7
+< same cas: no
+---
+> same cas: yes
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 1 : NOK'
+----------------- 1 : NOK
++ echo 'cbrd_26218-1 : NOK'
+++ grep 'Internal Error' /home/CUBRID/log/server/db26218_20261207_1443.err /home/CUBRID/log/server/db26218_latest.err
+++ wc -l
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ echo 'diff cbrd_26218.log cbrd_26218.answer failed'
++ diff_ignore_lineno cbrd_26218.log cbrd_26218.answer -y
++ local f1=cbrd_26218.log
++ local f2=cbrd_26218.answer
++ local op=-y
++ local tmp1=cbrd_26218.log_temp_diff
++ local tmp2=cbrd_26218.answer_temp_diff
++ cp -f cbrd_26218.log cbrd_26218.log_temp_diff
++ tee -a /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26218/cases/cbrd_26218.result
++ cp -f cbrd_26218.answer cbrd_26218.answer_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' cbrd_26218.log_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' cbrd_26218.answer_temp_diff
++ diff cbrd_26218.log_temp_diff cbrd_26218.answer_temp_diff -y
+next: fetch after kill query: -4				next: fetch after kill query: -4
+next: fetch again: -21019				      |	next: fetch again: error
+prev: fetch after kill query: -4				prev: fetch after kill query: -4
+prev: move back 300 rows: 0					prev: move back 300 rows: 0
+prev: fetch again: -21019				      |	prev: fetch again: error
+count: 3000							count: 3000
+same cas: no						      |	same cas: yes
++ let 'answer_no = answer_no + 1'
++ cubrid broker stop
+@ cubrid broker stop
+++ cubrid broker stop: success
++ cubrid server stop db26218
+@ cubrid server stop: db26218
+
+Server db26218 notified of shutdown.
+This may take several minutes. Please wait.
+++ cubrid server stop: success
++ cubrid deletedb db26218
++ rm -rf db26218 cbrd_26218.class cbrd_26218.log csql.err
++ finish
++ rm -f 'userver.err.*'
++ rm -f 'uclient.err.*'
++ rm -f 'client.err.*'
++ rm -rf ./lob
++ cubrid service stop
+@ cubrid broker stop
+++ cubrid broker is not running.
+@ cubrid manager server stop
+++ cubrid manager server is not running.
+@ cubrid master stop
+++ cubrid master stop: success
++ pkill cub
++ '[' 1 -eq 1 ']'
++ count_time
+++ get_curr_second
++++ date +%s
+++ str=1796622229
+++ echo 1796622229
++ end_time=1796622229
++ duration=12
+++ date +%Y-%m-%d
++ date_str=2026-12-07
+++ date +%H:%M:%S
++ time_str=14:43:49
++ echo 14:43:49----/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26218/cases--- time=12
++ '[' 12 -gt 7200 ']'
++ '[' 12 -gt 3600 ']'
++ '[' 12 -gt 1800 ']'
++ '[' 12 -gt 600 ']'
++ release_broker_sharedmemory
++ '[' Linux == Linux -o Linux == AIX ']'
+++ ipcs
+++ grep root
+++ awk '{print $2}'
++ broker_sid=
++ '[' -n '' ']'
++ delete_ini
++ '[' Linux = Windows_NT ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
+cp: cannot stat '/home/CUBRID/conf/cubrid.conf.org': No such file or directory
++ restore_all_conf
++ restore_db_conf
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ restore_broker_conf
++ '[' -f /home/CUBRID/conf/cubrid_broker.conf.org ']'
++ restore_gateway_conf
++ '[' -f /home/CUBRID/conf/cubrid_gateway.conf.org ']'
++ restore_ha_conf
++ '[' -f /home/CUBRID/conf/cubrid_ha.conf.org ']'
+++ date
++ echo '[INFO] TEST STOP (Mon Dec  7 14:43:49 KST 2026)'
+[INFO] TEST STOP (Mon Dec  7 14:43:49 KST 2026)
+

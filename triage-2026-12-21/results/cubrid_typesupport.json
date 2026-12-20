@@ -1,0 +1,37 @@
+{
+ "id": "cubrid_typesupport",
+ "suite": "shell",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "path": "shell/_37_elderberry/cbrd_23843_dblink/cubrid_typesupport/cases/cubrid_typesupport.sh",
+ "verdict": "pr_caused",
+ "origin_issue": null,
+ "flaky_label": false,
+ "summary": "",
+ "draft_file": null,
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "PR #7837 PoC mass-failure runs (50366898171); strict pair = PR #9246 stale rerun",
+ "relates_with": [
+  "cbrd_25619",
+  "cbrd_23843_3",
+  "cbrd_26796_cubrid",
+  "cbrd_27389",
+  "cbrd_28140",
+  "bigdata_alltype_test",
+  "bug_bts_10505",
+  "bug_xdbms3678",
+  "cbrd_28286"
+ ],
+ "dup_candidates": [],
+ "proposed_commands": [
+  "cubrid-tcr note shell/_37_elderberry/cbrd_23843_dblink/cubrid_typesupport/cases/cubrid_typesupport.sh --suite shell --body '<body>' --ref run:50366898171 --reason collateral"
+ ],
+ "evidence": [
+  "triage-2026-12-21/evidence/cubrid_typesupport/history-summary.json",
+  "triage-2026-12-21/evidence/pr7837_poc/"
+ ],
+ "notes": "CBRD-28582 triage 2026-12-21: 신규 JIRA 이슈 없음. flaky가 아니다. strict flaky 판정은 PR #9246 run 49984865643 실패와 run 49595255380 통과의 쌍뿐이다. run 49984865643은 2026-12-15 빌드(엔진 a5aa0cf4ac)를 재사용해 바뀐 TC만 다시 돌렸고, 그 사이 들어온 TC 저장소 c815324d9(BLOB/CLOB을 BFILE/CFILE로 바꾼 답지)와 엔진이 맞지 않아 shell 137개가 함께 실패했다(2026-12-18 triage에서 같은 run의 다른 TC 44개를 collateral로 처리). 2026-12-17 이후 새 ERROR(러너 오류)는 모두 draft PoC PR #7837(CBRD-27430, CAS·SQL 컴파일러 서버 통합)의 run 50366898171에서 나왔다. 이 PR의 run은 shell TC를 한 번에 대량으로 실패시킨다(run 50366898171 336개, 50416850499 201개, 50432279881 136개, 50441452006 109개, 50468642537 48개). develop과 다른 PR에서는 2026-12-17 이후 실패가 없다. 조치: 없음(PR #7837 쪽 변경으로 생긴 실패).",
+ "tcr_note_body": "CBRD-28582 triage 2026-12-21: 신규 JIRA 이슈 없음. flaky가 아니다. strict flaky 판정은 PR #9246 run 49984865643 실패와 run 49595255380 통과의 쌍뿐이다. run 49984865643은 2026-12-15 빌드(엔진 a5aa0cf4ac)를 재사용해 바뀐 TC만 다시 돌렸고, 그 사이 들어온 TC 저장소 c815324d9(BLOB/CLOB을 BFILE/CFILE로 바꾼 답지)와 엔진이 맞지 않아 shell 137개가 함께 실패했다(2026-12-18 triage에서 같은 run의 다른 TC 44개를 collateral로 처리). 2026-12-17 이후 새 ERROR(러너 오류)는 모두 draft PoC PR #7837(CBRD-27430, CAS·SQL 컴파일러 서버 통합)의 run 50366898171에서 나왔다. 이 PR의 run은 shell TC를 한 번에 대량으로 실패시킨다(run 50366898171 336개, 50416850499 201개, 50432279881 136개, 50441452006 109개, 50468642537 48개). develop과 다른 PR에서는 2026-12-17 이후 실패가 없다. 조치: 없음(PR #7837 쪽 변경으로 생긴 실패).",
+ "tcr_ref": "run:50366898171"
+}

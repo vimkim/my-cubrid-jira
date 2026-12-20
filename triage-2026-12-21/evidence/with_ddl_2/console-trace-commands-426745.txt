@@ -1,0 +1,72 @@
+# run 50065232000 (PR 9329, shard 27) execution 426745: set -x command lines only (no timestamps in retained console)
+19: + echo '[INFO] TEST START (Thu Dec 17 23:14:13 KST 2026)'
+20: [INFO] TEST START (Thu Dec 17 23:14:13 KST 2026)
+23: + cd /home/cubrid-testcases-private-ex/shell/_35_cherry/issue_21654_server_side_loaddb/with_ddl_2/cases
+61: + cubrid service stop
+91: + cubrid deletedb db1
+94: + mkdir db1
+95: + cd db1
+96: + cubrid_createdb db1
+103: + cubrid_major=11
+106: + cubrid_minor=5
+114: + cubrid createdb db1 en_US
+119: + cd ..
+120: + cubrid server start db1
+130: + pid=88589
+131: + wait_loaddb_start
+134: + /home/CUBRID/bin/cubrid loaddb --no-user-specified-name -udba -C -s tdb_schema -d tdb_objects -i tdb_indexes db1
+135: + sleep 2
+141: + cnt=1
+144: + csql -u dba db1 -C -c 'alter table foo add column new_col timestamp'
+145: + wait 88589
+147: + csql -u dba db1
+148: + csql -u dba db1 -c 'select count(*) from foo'
+400: + cubrid service stop
+407: + cubrid deletedb db1
+409: + cubrid deletedb db1
+412: + mkdir db1
+413: + cd db1
+414: + cubrid_createdb db1
+421: + cubrid_major=11
+424: + cubrid_minor=5
+432: + cubrid createdb db1 en_US
+437: + cd ..
+438: + cubrid server start db1
+448: + pid=88873
+449: + wait_loaddb_start
+452: + sleep 2
+453: + /home/CUBRID/bin/cubrid loaddb --no-user-specified-name -udba -C -s tdb_schema -d tdb_objects -i tdb_indexes db1
+459: + cnt=1
+462: + csql -u dba db1 -C -c 'create index idx_foo_all on foo(id, name);'
+463: + wait 88873
+465: + csql -u dba db1
+466: + csql -u dba db1 -c 'select count(*) from foo'
+758: < ERROR: Your transaction (index ) has been unilaterally aborted by the system.
+761: > Execute OK. ( sec) 
+789: 							      |	Execute OK. ( sec) 
+792: ERROR: Your transaction (index ) has been unilaterally aborte <
+795: + cubrid service stop
+802: + cubrid deletedb db1
+804: + cubrid deletedb db1
+807: + mkdir db1
+808: + cd db1
+809: + cubrid_createdb db1
+816: + cubrid_major=11
+819: + cubrid_minor=5
+827: + cubrid createdb db1 en_US
+832: + cd ..
+833: + cubrid server start db1
+843: + pid=89178
+844: + wait_loaddb_start
+847: + sleep 2
+848: + /home/CUBRID/bin/cubrid loaddb --no-user-specified-name -udba -C -s tdb_schema -d tdb_objects -i tdb_indexes db1
+854: + cnt=1
+857: + csql -u dba db1 -C -c 'alter table foo drop primary key'
+858: + wait 89178
+860: + csql -u dba db1
+861: + csql -u dba db1 -c 'select count(*) from foo'
+1113: + cubrid service stop
+1120: + cubrid deletedb db1
+1127: + cubrid service stop
+1168: + echo '[INFO] TEST STOP (Thu Dec 17 23:14:43 KST 2026)'
+1169: [INFO] TEST STOP (Thu Dec 17 23:14:43 KST 2026)

@@ -1,0 +1,11 @@
+# restoredb --up-to-date stop condition (engine, develop checkout ee957d8b63)
+# src/transaction/log_recovery.c, log_rv_analysis_complete / commit_with_postpone: recovery stops only when the commit time is STRICTLY LATER than stop_at (second granularity, time_t)
+ 1656    donetime = (LOG_REC_DONETIME *) ((char *) log_page_p->area + log_lsa->offset);
+ 1657    last_at_time = (time_t) donetime->at_time;
+ 1658    if (stop_at != NULL && *stop_at != (time_t) (-1) && difftime (*stop_at, last_at_time) < 0)
+ 1659      {
+
+# src/transaction/log_manager.c:5120 -- commit record time
+ 5120    donetime->at_time = time (NULL);
+
+# => a commit whose time_t equals the --up-to-date second is replayed. TC takes backuptime_lv3 with 'date +%d-%m-%Y:%T' (1 s truncation) and starts 'java CUBRID913i 50001 60000' immediately; no sleep in between.

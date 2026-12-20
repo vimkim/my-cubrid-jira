@@ -1,0 +1,389 @@
+:<< END
+This scenario verified CBRD-25660, CBRD-25687, CBRD-25688, CBRD-25792 issue.
+The PL server must be dependent on and indispensably started along with the DB server.
+END
+
+# !/bin/bash
+. $init_path/init.sh
+init test
+
+set -x
+
+db=db25660_1
+db2=db25660_2
+rm -rf $db $db2
+mkdir $db $db2
+
+cd $db
+cubrid_createdb -r $db --db-volume-size=20M --log-volume-size=20M
+cd ..
+cd $db2
+cubrid_createdb -r $db2 --db-volume-size=20M --log-volume-size=20M
+cd ..
+
+
+function run_exit()
+{
+	cubrid server stop $db
+	cubrid deletedb $db
+	cubrid deletedb $db2
+	rm -rf $db $db2
+	finish
+	exit
+}
+
+function check_ps()
+{
+	pname=$1
+	dname=$2
+	if [ -z $dname ];then
+		dname=$db
+	fi
+
+	if [ "$OS" = "Windows_NT" ];then
+		if [ "$pname" = "cub_server" ];then
+			pid=$(cubrid server status|grep $dname|awk '{print $6}'|sed 's/)//g')
+		else
+			pid=$(cubrid pl status|grep $dname|awk '{print $6}'|sed 's/,//g')
+		fi
+		if [ -n "$pid" ];then
+			ps_pid=$(ps -W|grep " $pid "|awk '{print $1}')
+		fi
+	else
+		ps_pid=`ps uxf|grep "${pname} ${dname}"|grep -v grep|awk '{print $2}'`
+	fi
+
+	if [[ $ps_pid =~ ^[0-9]+$ ]];then
+		echo $ps_pid
+	else
+		echo ""
+	fi
+}
+
+# cub_pl and cub_server check each other once a second, so process changes show up late
+function wait_ps_gone()
+{
+	local proc=$1 proc_db=$2
+	wait_until -i 0.5 60 eval '[ -z "$(check_ps $proc $proc_db)" ]'
+}
+
+function wait_ps_changed()
+{
+	local proc=$1 proc_db=$2 old_pid=$3
+	wait_until -i 0.5 60 eval 'new_pid=$(check_ps $proc $proc_db); [ -n "$new_pid" -a "$new_pid" != "$old_pid" ]'
+}
+
+function run_func()
+{
+	dbname=$1
+	if [ -z $dbname ];then
+		dbname=$db
+	fi
+
+	return=0
+
+	csql -udba $dbname -c "select fntest('restart pl') result" > run_function.log 2>&1
+	return=`grep "fntest restart pl" run_function.log|wc -l`
+	echo $return
+}
+
+change_db_parameter "auto_restart_server=no"
+
+csql -udba -S $db <<EOF
+create or replace function fntest(a string) return string as
+begin
+	return 'fntest ' || a;
+end;
+EOF
+
+csql -udba -S $db2 <<EOF
+create or replace function fntest(a string) return string as
+begin
+	return 'fntest ' || a;
+end;
+EOF
+
+rm -rf $CUBRID/log/server/*
+
+cubrid server start $db
+pl_pid_a=$(check_ps 'cub_pl')
+
+# 1 ~ 3
+# restart cub_pl : The pid of cub_pl must be changed.
+cubrid pl restart
+result_func=$(run_func)
+pl_pid_b=$(check_ps 'cub_pl')
+if [ "$pl_pid_a" != "" -a "$pl_pid_b" != "" -a "$pl_pid_a" != "$pl_pid_b" -a $result_func -eq 1 ];then
+	write_ok
+else
+	write_nok
+	run_exit
+fi
+
+# kill cub_pl : The pid of cub_pl must be changed.
+xkill_pid $pl_pid_b
+wait_ps_changed cub_pl "" $pl_pid_b
+result_func=$(run_func)
+pl_pid_a=$(check_ps 'cub_pl')
+if [ "$pl_pid_a" != "" -a "$pl_pid_b" != "" -a "$pl_pid_a" != "$pl_pid_b" -a $result_func -eq 1 ];then
+	write_ok
+else
+	write_nok
+	run_exit
+fi
+
+# When the DB server is shut down, cub_pl is also shut down.
+cubrid server stop $db
+wait_ps_gone cub_pl
+pl_pid_a=$(check_ps 'cub_pl')
+if [ "$pl_pid_a" = "" ];then
+	write_ok
+else
+	write_nok
+	run_exit
+fi
+
+# 4
+# When the DB server is terminated abnormally, cub_pl is also terminated.
+cubrid server start $db
+pl_pid_a=$(check_ps 'cub_pl')
+xkill cub_server
+wait_ps_gone cub_pl
+pl_pid_b=$(check_ps 'cub_pl')
+if [ "$pl_pid_a" != "" -a "$pl_pid_b" = "" ];then
+	write_ok
+else
+	write_nok
+fi
+
+# 5
+# When the DB server is restarted, cub_pl is also restarted.
+cubrid server start $db
+pl_pid_a=$(check_ps 'cub_pl')
+cubrid server restart $db
+result_func=$(run_func)
+pl_pid_b=$(check_ps 'cub_pl')
+if [ "$pl_pid_b" != "" -a "$pl_pid_a" != "" -a "$pl_pid_b" != "$pl_pid_a" -a $result_func -eq 1 ];then
+	write_ok
+else
+	write_nok
+fi
+cubrid server stop $db
+
+# 6
+# When restarting only a specific DB in a multi-DB, that cub_pl will be restarted together and the rest will be maintained.
+cubrid server start $db
+cubrid server start $db2
+db_pl_pid_a=$(check_ps 'cub_pl' "$db")
+db2_pl_pid_a=$(check_ps 'cub_pl' "$db2")
+cubrid server restart $db2
+result_func=$(run_func "$db2")
+db_pl_pid_b=$(check_ps 'cub_pl' "$db")
+db2_pl_pid_b=$(check_ps 'cub_pl' "$db2")
+if [ "$db_pl_pid_a" != "" -a "$db2_pl_pid_a" != "" -a "$db_pl_pid_b" != "" -a "$db2_pl_pid_b" != "" \
+	-a "$db_pl_pid_a" = "$db_pl_pid_b" -a "$db2_pl_pid_a" != "$db2_pl_pid_b" -a $result_func -eq 1 ];then
+	write_ok
+else
+	write_nok
+fi
+cubrid server stop $db
+cubrid server stop $db2
+
+# 7
+# If you restart only a specific cub_pl in a multi-DB, the remaining cub_pl will be maintained.
+cubrid server start $db
+cubrid server start $db2
+db_pl_pid_a=$(check_ps 'cub_pl' "$db")
+db2_pl_pid_a=$(check_ps 'cub_pl' "$db2")
+cubrid pl restart $db2
+result_func=$(run_func "$db2")
+db_pl_pid_b=$(check_ps 'cub_pl' "$db")
+db2_pl_pid_b=$(check_ps 'cub_pl' "$db2")
+if [ "$db_pl_pid_a" != "" -a "$db2_pl_pid_a" != "" -a "$db_pl_pid_b" != "" -a "$db2_pl_pid_b" != "" \
+	-a "$db_pl_pid_a" = "$db_pl_pid_b" -a "$db2_pl_pid_a" != "$db2_pl_pid_b" -a $result_func -eq 1 ];then
+	write_ok
+else
+	write_nok
+fi
+cubrid server stop $db
+cubrid server stop $db2
+
+# 8
+# If you kill only a specific cub_pl in a multi-DB, that cub_pl will be restarted and the remaining cub_pl will be maintained.
+cubrid server start $db
+cubrid server start $db2
+db_pl_pid_a=$(check_ps 'cub_pl' "$db")
+db2_pl_pid_a=$(check_ps 'cub_pl' "$db2")
+xkill_pid $db2_pl_pid_a
+wait_ps_changed cub_pl "$db2" $db2_pl_pid_a
+result_func=$(run_func "$db2")
+db_pl_pid_b=$(check_ps 'cub_pl' "$db")
+db2_pl_pid_b=$(check_ps 'cub_pl' "$db2")
+if [ "$db_pl_pid_a" != "" -a "$db2_pl_pid_a" != "" -a "$db_pl_pid_b" != "" -a "$db2_pl_pid_b" != "" \
+	-a "$db_pl_pid_a" = "$db_pl_pid_b" -a "$db2_pl_pid_a" != "$db2_pl_pid_b" -a $result_func -eq 1 ];then
+	write_ok
+else
+	write_nok
+fi
+cubrid server stop $db
+cubrid server stop $db2
+
+# 9
+# When the server of a specific DB in a multi-DB is shut down, that cub_pl is also shut down and the rest are maintained.
+cubrid server start $db
+cubrid server start $db2
+db_pl_pid_a=$(check_ps 'cub_pl' "$db")
+db2_pl_pid_a=$(check_ps 'cub_pl' "$db2")
+cubrid server stop $db2
+wait_ps_gone cub_pl "$db2"
+db_pl_pid_b=$(check_ps 'cub_pl' "$db")
+db2_pl_pid_b=$(check_ps 'cub_pl' "$db2")
+if [ "$db_pl_pid_a" != "" -a "$db2_pl_pid_a" != "" -a "$db_pl_pid_b" != "" -a "$db2_pl_pid_b" = "" \
+	-a "$db_pl_pid_a" = "$db_pl_pid_b" ];then
+	write_ok
+else
+	write_nok
+fi
+cubrid server stop $db
+
+# 10
+# When the server of a specific DB in a multi-DB is terminated, that cub_pl is also terminated and the rest are maintained.
+cubrid server start $db
+cubrid server start $db2
+db_pl_pid_a=$(check_ps 'cub_pl' "$db")
+db2_pl_pid_a=$(check_ps 'cub_pl' "$db2")
+server_pid=$(check_ps 'cub_server' "$db2")
+xkill_pid $server_pid
+wait_ps_gone cub_pl "$db2"
+db_pl_pid_b=$(check_ps 'cub_pl' "$db")
+db2_pl_pid_b=$(check_ps 'cub_pl' "$db2")
+if [ "$db_pl_pid_a" != "" -a "$db2_pl_pid_a" != "" -a "$db_pl_pid_b" != "" -a "$db2_pl_pid_b" = "" \
+	-a "$db_pl_pid_a" = "$db_pl_pid_b" -a $result_func -eq 1 ];then
+	write_ok
+else
+	write_nok
+fi
+cubrid server stop $db
+
+# 11
+# If you restart all cub_pl in multi-DB, all cub_pl will be restarted and their pids will be different.
+cubrid server start $db
+cubrid server start $db2
+db_pl_pid_a=$(check_ps 'cub_pl' "$db")
+db2_pl_pid_a=$(check_ps 'cub_pl' "$db2")
+cubrid pl restart
+result_func=$(run_func "$db")
+result_func2=$(run_func "$db2")
+db_pl_pid_b=$(check_ps 'cub_pl' "$db")
+db2_pl_pid_b=$(check_ps 'cub_pl' "$db2")
+if [ "$db_pl_pid_a" != "" -a "$db2_pl_pid_a" != "" -a "$db_pl_pid_b" != "" -a "$db2_pl_pid_b" != "" \
+	-a "$db_pl_pid_a" != "$db_pl_pid_b" -a "$db2_pl_pid_a" != "$db2_pl_pid_b" -a $result_func -eq 1 -a $result_func2 -eq 1 ];then
+	write_ok
+else
+	write_nok
+fi
+cubrid server stop $db
+cubrid server stop $db2
+
+# 12
+# When you perform service stop on multiple DBs, all cub_pls are also terminated.
+cubrid server start $db
+cubrid server start $db2
+db_pl_pid_a=$(check_ps 'cub_pl' "$db")
+db2_pl_pid_a=$(check_ps 'cub_pl' "$db2")
+cubrid service stop
+wait_ps_gone cub_pl "$db"
+wait_ps_gone cub_pl "$db2"
+db_pl_pid_b=$(check_ps 'cub_pl' "$db")
+db2_pl_pid_b=$(check_ps 'cub_pl' "$db2")
+if [ "$db_pl_pid_a" != "" -a "$db2_pl_pid_a" != "" -a "$db_pl_pid_b" = "" -a "$db2_pl_pid_b" = "" ];then
+	write_ok
+else
+	write_nok
+fi
+
+# 13 - for CBRD-25687
+# When you execute pl restart while all DBs are started, the message 'cubrid pl ... is running','cubrid pl restart: success' are displayed.
+cubrid server start $db
+cubrid pl restart $db > pl_restart_start.log 2>&1
+stop_cnt=`grep "cubrid pl stop" pl_restart_start.log |wc -l`
+success_cnt=`grep "cubrid pl restart: success" pl_restart_start.log |wc -l`
+if [ $stop_cnt -eq 0 -a $success_cnt -eq 1 ];then
+	write_ok
+else
+	write_nok
+fi
+
+# 14 - for CBRD-25687
+# When you execute pl restart while all DBs are stopped, the message 'cubrid pl ... is not running','cubrid pl restart: fail' are displayed.
+cubrid server stop $db
+wait_ps_gone cub_server "$db"
+wait_ps_gone cub_pl "$db"
+cubrid pl restart $db > pl_restart_stop.log 2>&1
+stop_cnt=`grep "cubrid pl stop" pl_restart_stop.log |wc -l`
+run_cnt=`grep "cubrid server '${db}' is not running" pl_restart_stop.log |wc -l`
+fail_cnt=`grep "cubrid pl restart: fail" pl_restart_stop.log |wc -l`
+if [ $stop_cnt -eq 0 -a $run_cnt -eq 1 -a $fail_cnt -eq 1 ];then
+	write_ok
+else
+	write_nok
+fi
+
+# 15
+# When you execute pl status while all DBs are stopped, the message 'cubrid pl ... is not running' is displayed.
+cubrid pl status $db > pl_status.log 2>&1
+if [ `grep "cubrid server '${db}' is not running" pl_status.log |wc -l` -eq 1 ];then
+	write_ok
+else
+	write_nok
+fi
+
+# 16 - for CBRD-25687
+# When you execute the non-existent command pl start, error message is printed.
+cubrid pl start $db > pl_start.log 2>&1
+if [ `grep "'start' command is invalid." pl_start.log |wc -l` -eq 1 ];then 
+	write_ok
+else
+	write_nok
+fi
+
+# 17 - for CBRD-25687
+# When you execute the non-existent command pl stop, error message is printed.
+cubrid server start $db
+cubrid pl stop $db > pl_stop.log 2>&1
+if [ `grep "'stop' command is invalid." pl_stop.log |wc -l` -eq 1 ];then
+	write_ok
+else
+	write_nok
+fi
+cubrid server stop $db
+
+# 18 - for http://jira.cubrid.org/browse/CBRD-25660?focusedCommentId=4768499&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-4768499
+# Check whether restart is performed when 'cubrid server start; sleep 1; cubrid server restart'.
+cubrid server start $db
+sleep 1
+pl_pid_a=$(check_ps 'cub_pl')
+cubrid server restart $db
+result_func=$(run_func)
+pl_pid_b=$(check_ps 'cub_pl')
+if [ "$pl_pid_b" != "" -a "$pl_pid_a" != "" -a "$pl_pid_b" != "$pl_pid_a" -a $result_func -eq 1 ];then
+	write_ok
+else
+	write_nok
+fi
+cubrid server stop $db
+
+# 19 - for CBRD-25792
+# Check that 'Can't connect PL server: connect' is not recorded in the server .err log when running cub_pl.
+if [ `grep -i "Can't connect PL server: connect" $CUBRID/log/server/${db/_*/}_*.err|wc -l` -eq 0 ]; then
+	write_ok
+else
+	write_nok
+fi
+
+cubrid deletedb $db
+cubrid deletedb $db2
+rm -rf $db $db2
+rm -f csql.* *.log
+
+finish

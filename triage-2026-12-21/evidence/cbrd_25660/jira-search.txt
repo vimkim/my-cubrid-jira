@@ -1,0 +1,8 @@
+# JIRA searches 2026-12-21 (read-only)
+project = CUBRIDQA AND text ~ "cbrd_25660" -> 0 results
+project = CBRD     AND text ~ "cbrd_25660" -> 1: CBRD-25660 Sub-task Closed/Fixed 2024-11-01 "The PL server must be dependent on and indispensably started along with the DB server" (the feature the TC verifies; also CBRD-25687/25688/25792 per TC header)
+Related open issue found via CBRD-29147 search:
+  CBRD-29180 Correct Error Open 2026-12-18 [CI] CBRD-29147 이후 bug_bts_15330 이 강제 종료한 서버를 바로 다시 시작하지 못해 간헐 실패한다
+     (relates CBRD-29147, CBRD-28582; asks whether product or TC must wait when `cubrid server start` runs right after kill -9 of cub_server)
+  CBRD-29147 Improve Function/Performance Resolved/Fixed 2026-12-18 cubrid 유틸리티가 master·server 상태를 1초 간격으로 확인 -> 0.1초 (PR #9332, merged 2026-12-18T07:03:38Z, commit a875107fdf)
+  CBRD-28870 Sub-task Develop 2026-12-14 [TC][flaky] bug_bts_6279.sh: DB 이름으로 프로세스를 찾아 kill -9 할 때 ... (different TC, kill -9 pattern; not same)

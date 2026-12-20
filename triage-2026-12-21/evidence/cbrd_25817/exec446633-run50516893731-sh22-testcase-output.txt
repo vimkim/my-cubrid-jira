@@ -1,0 +1,288 @@
+TESTCASE {'classname': 'shell/_10_plcsql/cbrd_25817/cases', 'name': 'shell/_10_plcsql/cbrd_25817/cases/cbrd_25817.sh', 'file': 'cubrid-testcases-private-ex/shell/_10_plcsql/cbrd_25817/cases/cbrd_25817.sh', 'time': '28.966'}
+CHILD failure {'message': 'Test failed', 'type': 'TestFailure'}
+
+EnvIdentify: EnvId=local[parallel-22]
+Hostname: cubrid-arc-586zc-runner-6jcs9-workflow
+cbrd_25817-1 : NOK Timeout waiting for marker 'Result'
+02:58:17----/home/cubrid-testcases-private-ex/shell/_10_plcsql/cbrd_25817/cases--- time=28
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Sun Dec 20 02:57:49 KST 2026)'
+[INFO] TEST START (Sun Dec 20 02:57:49 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_10_plcsql/cbrd_25817/cases
++ cd /home/cubrid-testcases-private-ex/shell/_10_plcsql/cbrd_25817/cases
++ case_no=1
++ full_name=cbrd_25817.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1797703069
+++ echo 1797703069
++ begin_time=1797703069
+++ date +%Y-%m-%d
++ date_str=2026-12-20
+++ date +%H:%M:%S
++ time_str=02:57:49
++ echo 02:57:49----/home/cubrid-testcases-private-ex/shell/_10_plcsql/cbrd_25817/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_10_plcsql/cbrd_25817/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo cbrd_25817
++ case_name=cbrd_25817
++ result_file=cbrd_25817.result
++ '[' -f cbrd_25817.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f cbrd_25817.result ']'
++ rm cbrd_25817.result
++ touch cbrd_25817.result
++ export OS
++ db=db25817
++ rm -rf db25817
++ mkdir db25817
++ cd db25817
++ cubrid_createdb --db-volume-size=128M --log-volume-size=20M db25817
++ parse_build_version
+++ cubrid_rel
+++ grep CUBRID
+++ awk -F '(' '{print $2}'
+++ sed 's/)//g'
++ build_ver='11.5.0.3961-dd3d720 '
++ cubrid_major=11
+++ echo 11.5.0.3961-dd3d720
+++ awk -F . '{print $2}'
++ cubrid_minor=5
+++ cubrid_rel
+++ grep debug
+++ wc -l
++ isDebug=1
++ '[' 1 -eq 1 ']'
++ IGNORE_TEST_PERFORMANCE=TRUE
++ '[' 11 -ge 9 -a 5 -gt 1 ']'
++ cubrid createdb --db-volume-size=128M --log-volume-size=20M db25817 en_US
+Creating database with 128.0M size using locale en_US. The total amount of disk space needed is 168.0M.
+
+CUBRID 11.5.0 (11.5.0.3961) (64 optdebug build)
+
++ cd ..
++ cubrid server start db25817
+@ cubrid master start
+++ cubrid master start: success
+@ cubrid server start: db25817
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3961) (64 optdebug build)
+
+++ cubrid server start: success
++ run_test kill
++ local mode=kill
++ echo ------------------------------------------------------
+------------------------------------------------------
++ echo 'Running Test: Interruption mode -> kill'
+Running Test: Interruption mode -> kill
++ start_csql_session
++ '[' -p dba_in ']'
++ mkfifo dba_in
++ rm -f dba_out.log
++ csql_pid=95033
++ exec
++ setup_procedure
++ send_sql 'create or replace procedure session_test_1 as
+begin
+  dbms_output.put_line('\''aaaaaa'\'');
+end;
+'
++ local 'sql=create or replace procedure session_test_1 as
+begin
+  dbms_output.put_line('\''aaaaaa'\'');
+end;
+'
++ echo 'create or replace procedure session_test_1 as
+begin
+  dbms_output.put_line('\''aaaaaa'\'');
+end;
+
+  '
++ sleep 0.5
++ send_sql ';server-output on'
++ local 'sql=;server-output on'
++ echo ';server-output on
+  '
++ wait_for_marker 'SERVER OUTPUT IS ON'
++ local 'marker=SERVER OUTPUT IS ON'
++ local tries=100
++ echo 'Waiting for marker '\''SERVER OUTPUT IS ON'\'' in dba_out.log...'
+Waiting for marker 'SERVER OUTPUT IS ON' in dba_out.log...
++ set +x
+Marker 'SERVER OUTPUT IS ON' found.
++ '[' 98 -eq 0 ']'
++ sleep 1
++ simulate_interruption kill
++ local mode=kill
++ case "$mode" in
++ local pl_pid
+++ get_pl_pid
+++ '[' Linux == Windows_NT ']'
+++ ps ux
+++ grep cub_pl
+++ grep -v grep
+++ awk '{print $2}'
++ pl_pid=94917
++ echo 'Killing PL server process with PID: 94917'
+Killing PL server process with PID: 94917
++ '[' -z 94917 ']'
++ xkill_pid 94917
++ '[' Linux == Windows_NT ']'
++ kill -9 94917
++ '[' Linux == Windows_NT ']'
++ sleep 2
++ run_test_query
++ send_sql 'call session_test_1();'
++ local 'sql=call session_test_1();'
++ echo 'call session_test_1();
+  '
++ wait_for_marker Result
++ local marker=Result
++ local tries=100
++ echo 'Waiting for marker '\''Result'\'' in dba_out.log...'
+Waiting for marker 'Result' in dba_out.log...
++ set +x
++ '[' 0 -eq 0 ']'
++ write_nok 'Timeout waiting for marker '\''Result'\'''
++ '[' -z 'Timeout waiting for marker '\''Result'\''' ']'
++ '[' -f 'Timeout waiting for marker '\''Result'\''' ']'
++ echo '----------------- 1 : NOK' Timeout waiting for marker ''\''Result'\'''
+----------------- 1 : NOK Timeout waiting for marker 'Result'
++ echo 'cbrd_25817-1 : NOK' Timeout waiting for marker ''\''Result'\'''
++ let 'case_no = case_no + 1'
++ cleanup_and_exit 1
++ local exit_code=1
++ cubrid server stop db25817
+@ cubrid server stop: db25817
+
+Server db25817 notified of shutdown.
+This may take several minutes. Please wait.
+++ cubrid server stop: success
++ cubrid deletedb db25817
++ rm -rf db25817
++ rm -f dba_in
++ rm -f interrupt.exp
++ rm -f csql.err '*.sql'
++ rm -f dba_out.log
++ finish
++ rm -f 'userver.err.*'
++ rm -f 'uclient.err.*'
++ rm -f 'client.err.*'
++ rm -rf ./lob ./lobfile
++ cubrid service stop
+@ cubrid broker stop
+++ cubrid broker is not running.
+@ cubrid manager server stop
+++ cubrid manager server is not running.
+@ cubrid master stop
+++ cubrid master stop: success
++ pkill cub
++ '[' 1 -eq 1 ']'
++ count_time
+++ get_curr_second
++++ date +%s
+++ str=1797703097
+++ echo 1797703097
++ end_time=1797703097
++ duration=28
+++ date +%Y-%m-%d
++ date_str=2026-12-20
+++ date +%H:%M:%S
++ time_str=02:58:17
++ echo 02:58:17----/home/cubrid-testcases-private-ex/shell/_10_plcsql/cbrd_25817/cases--- time=28
++ '[' 28 -gt 7200 ']'
++ '[' 28 -gt 3600 ']'
++ '[' 28 -gt 1800 ']'
++ '[' 28 -gt 600 ']'
++ release_broker_sharedmemory
++ '[' Linux == Linux -o Linux == AIX ']'
+++ ipcs
+++ grep root
+++ awk '{print $2}'
++ broker_sid=
++ '[' -n '' ']'
++ delete_ini
++ '[' Linux = Windows_NT ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
+cp: cannot stat '/home/CUBRID/conf/cubrid.conf.org': No such file or directory
++ restore_all_conf
++ restore_db_conf
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ restore_broker_conf
++ '[' -f /home/CUBRID/conf/cubrid_broker.conf.org ']'
++ restore_gateway_conf
++ '[' -f /home/CUBRID/conf/cubrid_gateway.conf.org ']'
++ restore_ha_conf
++ '[' -f /home/CUBRID/conf/cubrid_ha.conf.org ']'
+++ date
++ echo '[INFO] TEST STOP (Sun Dec 20 02:58:17 KST 2026)'
+[INFO] TEST STOP (Sun Dec 20 02:58:17 KST 2026)
++ '[' 1 ']'
++ echo 'This test has ended prematurely due to errors. Exit code: 1'
+This test has ended prematurely due to errors. Exit code: 1
++ exit 1
+

@@ -1,0 +1,9 @@
+# JIRA searches 2026-12-21 (read-only)
+project = CUBRIDQA AND text ~ "with_ddl_2"  -> 0 results
+project = CBRD     AND text ~ "with_ddl_2"  -> 0 results
+project in (CBRD,CUBRIDQA) AND (text ~ "with_dml_2" OR "with_dml_1" OR "issue_21654_server_side_loaddb" OR "21654") -> 114 hits, relevant:
+  CBRD-29081  Sub-task  Open  2026-12-17  [TC][flaky] with_dml_2.sh: loaddb가 동시 DML보다 먼저 끝나면 기대한 트랜잭션 중단이 일어나지 않아 실패한다 (parent CBRD-28582, assignee Joon Min, Planned Version guava requested)
+  CBRD-28598  Sub-task  Resolved/Fixed  2026-12-03  [TC][flaky] tran_info.sh: loaddb 실행 중 트랜잭션 목록에 loaddb가 아닌 행이 섞여 판정이 실패한다 (engine fix PR #8926 merged 2026-12-14T10:00Z; changes only client-id assignment of loaddb worker transactions, not locking)
+  CBRD-28582  Task      Confirmed   EPIC 2026-12 develop CI TC health
+  CBRD-27228  Sub-task  Closed/Fixed 2026-08-12 issue_21654_server_side_loaddb 크래시 수정 (unrelated crash fix)
+No issue mentions with_ddl_2 or the create-index-not-aborted symptom.

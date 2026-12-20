@@ -1,0 +1,36 @@
+{
+ "id": "cbrd_25660",
+ "suite": "shell",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "path": "shell/_39_fig_cake/cbrd_25660/cases/cbrd_25660.sh",
+ "verdict": "existing",
+ "origin_issue": "CBRD-29147",
+ "flaky_label": false,
+ "summary": "",
+ "draft_file": null,
+ "comment_file": "comments/CBRD-29180-cbrd_25660-sibling.md",
+ "existing_issue": "CBRD-29180",
+ "failure_signature": "cbrd_25660-5 NOK only: after test 4 'kill -9 cub_server', 'cubrid server start db25660_1' prints \"cubrid server 'db25660_1' is running.\" and does not start; pl_pid_a is empty so the test-5 check '[ pl_pid_b != \"\" -a pl_pid_a != \"\" ... ]' fails. Only in post-CBRD-29147 (PR #9332) fast-regime runs (75-77 s vs 109 s).",
+ "relates_with": [
+  "bug_bts_15330"
+ ],
+ "dup_candidates": [
+  "CBRD-29180"
+ ],
+ "proposed_commands": [
+  "cubrid-tcr link shell/_39_fig_cake/cbrd_25660/cases/cbrd_25660.sh --suite shell --issue CBRD-29180 --relation tracks"
+ ],
+ "evidence": [
+  "triage-2026-12-21/evidence/cbrd_25660/console-test4-5-436729.txt",
+  "triage-2026-12-21/evidence/cbrd_25660/console-test4-5-441594.txt",
+  "triage-2026-12-21/evidence/cbrd_25660/console-test4-5-443511.txt",
+  "triage-2026-12-21/evidence/cbrd_25660/regime-analysis.txt",
+  "triage-2026-12-21/evidence/cbrd_25660/pr9332-and-util_service-excerpt.txt",
+  "triage-2026-12-21/evidence/cbrd_25660/jira-search.txt",
+  "triage-2026-12-21/evidence/cbrd_25660/tc-cbrd_25660.sh.txt",
+  "triage-2026-12-21/evidence/cbrd_25660/history-summary.json",
+  "triage-2026-12-21/evidence/cbrd_25660/history-fail.json"
+ ],
+ "notes": "CBRD-28582 triage 2026-12-21: 신규 JIRA 이슈 없음. 기존 이슈 CBRD-29180(CBRD-29147 이후 강제 종료한 서버를 바로 다시 시작하지 못함, Open, Correct Error)과 같은 계열이다. [빈도] triage 스냅샷 14일: 실패 4 / 통과 1289, PR 3개(9279, 9305, 9338) + PR 없는 develop dispatch run 1개. 인덱스(2026-10-21~12-20) 기준 CBRD-29147(PR #9332, 2026-12-18T07:03:38Z 머지) 이전 3136회 전부 통과, 이후 149회 중 실패 4(2.7%). 첫 실패는 머지 3시간 26분 뒤(2026-12-18T10:29Z)다. [strict flaky 1쌍] run 50464688503(PR #9338, f2350ee537, shard 48): 같은 run에서 실패(execution 443511, 75.0초)와 통과(execution 447731, 73.7초). [실패 run 확인] 50266339461(PR #9279, shard 24, 2026-12-18T10:29Z, 77.3초), 50325822668(PR 없음, workflow_dispatch 'dispatch all' on develop, 엔진 c31bc00bd0 = develop 커밋, #9332보다 3커밋 앞, shard 20, 2026-12-18T17:08Z, 76.6초 — develop 대상 run이다), 50464688503(PR #9338, 2026-12-19T09:02Z, 75.0초). run 50283846474(PR #9305, shard 37)는 failed.list만 보관돼 JUnit/console이 없어 세부 확인 불가(cubrid-tcc explain도 results_unavailable). [증상] 확인한 3건 모두 cbrd_25660-5만 NOK이고 1~4, 6~19는 OK다. 같은 set -x trace: 시나리오 4에서 'kill -9 <cub_server>' 후 wait_ps_gone cub_pl이 첫 확인에서 바로 반환하고(cub_pl이 서버와 함께 즉시 사라짐), 곧바로 시나리오 5가 'cubrid server start db25660_1'을 실행하는데 출력이 \"cubrid server 'db25660_1' is running.\"이다(서버가 시작되지 않음). 그래서 'pl_pid_a=' 가 비고 판정식 \"'[' 63723 '!=' '' -a '' '!=' '' -a 63723 '!=' '' -a 1 -eq 1 ']'\" 이 거짓이 되어 NOK이다. 이후 'cubrid server restart'는 정상 동작해(pl_pid_b=63723, result_func=1) cub_pl 재시작 기능은 정상이다. [메커니즘] 4번 시나리오는 'cubrid server start; pl_pid_a=check_ps cub_pl; xkill cub_server; wait_ps_gone cub_pl'로 서버를 SIGKILL한 뒤 cub_pl 종료만 기다리고, 5번 시나리오가 바로 'cubrid server start'를 부른다. 이때 master가 방금 죽은 서버를 아직 목록에서 빼지 않았으면 util_service.c의 is_server_running()이 true라 start를 건너뛴다(develop: is_server_running(..., 0)는 check_server 1회). 제품은 PR #9332에서 'cubrid server stop' 뒤에만 wait_server_unlisted()로 이 틈을 메웠고(cbrd_21565-3 수정), SIGKILL 경로는 대기가 없다. [CBRD-29147과의 관계] PR #9332는 cubrid 유틸리티 대기 간격을 1초에서 0.1초로 줄였다(server start 2.1~3.1초 -> 1.2~1.4초, stop 1.09 -> 0.37초). 이 TC의 통과 중앙값이 2026-12-17 109.2초 -> 2026-12-18 78.8초 -> 12-20 74.4초로 계단식으로 줄었고(머지 전 빠른 구간은 #9332·#9281 자기 PR run뿐), 실패는 모두 빠른 구간(75~77초)에서만 나왔다. 서버 시작이 끝나자마자 kill 하게 되어 1초짜리 완충이 사라진 것으로 추정하나, master가 죽은 서버를 늦게 빼는 정확한 원인(예: 서버가 부팅을 마치기 전에 kill)은 master 로그가 없어 확인하지 못했다. CBRD-29180(bug_bts_15330)도 같은 변경 이후 'kill -9 직후 cubrid server start'가 4번 중 1번 실패하는 같은 계열이다(증상은 start 실패 vs 이 TC의 'is running' 건너뜀으로 다름, 같은 계열). [판정] 직접 근거는 TC 스크립트와 trace에 있다(kill 직후 master 목록 정리를 기다리지 않음). 다만 CBRD-29180이 '제품이 기다려야 하는지, TC가 기다려야 하는지'를 정하는 이슈이므로 별도 TC 이슈를 만들지 않고 existing으로 둔다. CBRD-29180 결론이 'TC가 기다림'이면 cbrd_25660 시나리오 4 끝에 master가 서버를 목록에서 뺄 때까지 대기(예: wait_until로 'cubrid server status'에 db25660_1이 없음 확인)를 넣고, 시나리오 5의 'cubrid server start' 뒤 cub_pl 기동을 wait_until로 확인하도록 고친다. 반대로 별도 추적이 필요하다고 판단하면 tc_defect(CUBRIDQA Task)가 대안이며, 요약 후보: '[TC][flaky] cbrd_25660.sh: kill -9로 끈 서버를 master가 목록에서 빼기 전에 cubrid server start를 불러 시작이 건너뛰어지고 시나리오 5가 실패한다'. [TC 변경 이력] cbrd_25660.sh 마지막 변경은 5d551074de(2026-10-20, tw-kang, [CUBRIDQA-1136] Stabilize the time-dependent _25_unstable shell cases and move them back, #4427)로 이때 wait_until 기반으로 안정화돼 _39_fig_cake로 복귀했다. 2026-10-21부터 12-18 이전 3136회 무실패라 TC 변경이 원인이 아니다. [검색] CUBRIDQA/CBRD에서 'cbrd_25660' 텍스트 검색: CBRD-25660(Closed/Fixed, 기능 이슈)만 나오고 flaky 이슈는 없음. 조치: 없음(JIRA 쓰기 금지 단계). 권장: CBRD-29180에 cbrd_25660 영향 사례(시나리오 5, 'is running' 건너뜀)를 댓글로 추가."
+}

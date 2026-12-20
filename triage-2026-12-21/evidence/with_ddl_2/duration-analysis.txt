@@ -1,0 +1,45 @@
+# with_ddl_2 duration analysis (cubrid-tcc history since 2026-10-14, index 2026-10-14..2026-12-20)
+
+PASS n=3410 min=23.7s p5=33.9s p25=38.6s median=40.3s
+
+FAIL runs and their duration percentile among all PASS durations:
+  exec 425739 run 50032633658 PR9323 shard 42 2026-12-17T11:21:09Z 31.9s  pass-percentile=3.28%
+  exec 426745 run 50065232000 PR9329 shard 27 2026-12-17T14:16:47Z 30.9s  pass-percentile=2.58%
+  exec 435191 run 50253666752 PR9348 shard 43 2026-12-18T08:47:10Z 26.4s  pass-percentile=1.23%
+  exec 447372 run 50558910604 PR9127 shard 21 2026-12-20T01:01:44Z 23.7s  pass-percentile=0.06%
+  exec 448651 run 50637942818 PR9283 shard 23 2026-12-20T15:13:59Z 24.5s  pass-percentile=0.59%
+
+before 2026-12-17: {'PASS': 3104}; min PASS duration 29.2s
+since 2026-12-17: {'PASS': 306, 'FAIL': 5}
+runs with duration <= 31.9s: 117 {'PASS': 112, 'FAIL': 5}
+
+Strict pairs (same engine sha, same build mode debug): FAIL vs PASS durations
+  0331c02755 FAIL run 50065232000 exec 426745 2026-12-17T14:16:47Z dur=30944.0
+  388ce4d936 FAIL run 50253666752 exec 435191 2026-12-18T08:47:10Z dur=26363.0
+  388ce4d936 PASS run 50263412125 exec 435804 2026-12-18T09:14:09Z dur=26622.0
+  d233d22f7e FAIL run 50558910604 exec 447372 2026-12-20T01:01:44Z dur=23716.0
+  d233d22f7e PASS run 50564787289 exec 447350 2026-12-20T01:39:42Z dur=26632.0
+
+Daily PASS median duration (s), 2026-12-07 .. 2026-12-20:
+  2026-12-07 n=116 median=40.9 min=34.5
+  2026-12-08 n=116 median=40.8 min=34.3
+  2026-12-09 n=133 median=41.1 min=39.1
+  2026-12-10 n=127 median=41.1 min=38.6
+  2026-12-11 n=136 median=41.9 min=34.7
+  2026-12-12 n=47 median=41.2 min=33.3
+  2026-12-13 n=50 median=39.2 min=33.5
+  2026-12-14 n=119 median=39.4 min=34.2
+  2026-12-15 n=123 median=35.3 min=31.3
+  2026-12-16 n=112 median=36.6 min=29.2
+  2026-12-17 n=125 median=37.1 min=31.2
+  2026-12-18 n=114 median=32.7 min=23.8
+  2026-12-19 n=50 median=28.2 min=23.7
+  2026-12-20 n=17 median=26.2 min=23.7
+
+Note: strict pair 1 PASS side is the attempt-2 observation of run 50065232000 (exec 430596, no completed_at, dur=31116 ms) vs FAIL exec 426745 dur=30944 ms.
+Strict-pair durations are nearly equal (30.9 vs 31.1 s; 26.4 vs 26.6 s; 23.7 vs 26.6 s), so duration alone does not separate the two sides of a pair; it separates the population: 0 FAIL in 3104 runs before 2026-12-17, 5 FAIL / 311 since; 5 of 5 FAIL durations are in the lowest 3.3% of PASS durations.
+
+Sibling loaddb TCs, daily PASS median (s) and FAILs (cubrid-tcc history, since 2026-10-14):
+  with_dml_2: 12-12=30.2, 12-14=29.2, 12-15=26.2, 12-16=27.1, 12-17=27.8, 12-18=24.6, 12-19=22.3, 12-20=20.1 ; FAIL count=7
+  with_dml_1: 12-12=30.7, 12-14=28.8, 12-15=26.3, 12-16=27.1, 12-17=27.7, 12-18=25.1, 12-19=23.0, 12-20=19.4 ; FAIL count=8
+  with_ddl_1: 12-12=49.6, 12-14=47.0, 12-15=41.8, 12-16=43.5, 12-17=44.1, 12-18=38.4, 12-19=32.6, 12-20=35.5 ; FAIL count=0

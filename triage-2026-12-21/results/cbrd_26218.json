@@ -1,0 +1,34 @@
+{
+ "id": "cbrd_26218",
+ "suite": "shell",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "path": "shell/_40_guava/cbrd_26218/cases/cbrd_26218.sh",
+ "verdict": "pr_caused",
+ "origin_issue": "CBRD-26218",
+ "flaky_label": false,
+ "summary": "",
+ "draft_file": null,
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "Two different diffs, both explained by TC/engine version skew: (a) run 47744038774: 'next: fetch again: -21019' and 'prev: fetch again: -21019' vs answer 'error', 'same cas: no' vs 'yes' (CAS died, i.e. the pre-fix CBRD-26218 crash) on a stale PR branch; (b) run 50247680507: only 'cursor: fetch 5 rows after it: error' vs 'row', 'cursor: guard errors: 2' vs '1', 'guard errors in the CAS error log: 9' vs '8' = exactly the 3 answer lines changed by TC commit 48435cdf7",
+ "relates_with": [
+  "CBRD-28681",
+  "CBRD-28682",
+  "CBRD-28683"
+ ],
+ "dup_candidates": [],
+ "proposed_commands": [
+  "cubrid-tcr note shell/_40_guava/cbrd_26218/cases/cbrd_26218.sh --suite shell --body '<body>' --ref run:50247680507 --reason collateral"
+ ],
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-21/evidence/cbrd_26218/excerpt.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-21/evidence/cbrd_26218/tc-commit-48435cdf7-answer.diff",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-21/evidence/cbrd_26218/exec265856-run47744038774-sh34-testcase-output.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-21/evidence/cbrd_26218/exec264731-run47744038774-sh34-testcase-output.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-21/evidence/cbrd_26218/exec434206-run50247680507-sh00-testcase-output.txt"
+ ],
+ "notes": "Counts (14d window 2026-12-07..12-20): FAIL 2 runs (3 snapshots; exec 264731 and 265856 are the same run 47744038774 shard 34) / PASS 1294. NOT flaky: both failures are version skew. Failing run (a): 47744038774 (PR #8992 CBRD-27980 NATURAL JOIN, TC branch tc/pr-8992 testcase sha fa09936b2f, shard 34, exec 265856, engine head 3c3b907945 = build 11.5.0.2749, 2026-12-07T05:44Z). The PR head forks from develop 4781495f01 (2026-10-26) and does not contain engine PR #7922 (CBRD-26218 fix, merged 2026-11-06T10:11Z; GitHub compare 7eec6ed1db...3c3b907945 = diverged, ahead 2, behind 98), while the TC repo copy already holds the CBRD-26218 TC (a064b3d9d, 2026-11-06). The TC header documents the pre-fix behaviour: 'Before the fix the CAS dies ... and the connection moves to another CAS', which is exactly the log ('fetch again: -21019', 'same cas: no'). That run also failed many other TCs of the same PR (for example cbrd_23843_3 shard 44 and cbrd_25619 shard 49 in the same run 47744038774). PR #8992 was merged 2026-12-10. Failing run (b): 50247680507 (PR #9114 CBRD-28687, shard 00, exec 434206, engine 1f7e5605dd = build 11.5.0.3577, 2026-12-18T07:40Z, JUnit testsuite timestamp 07:27:13Z). It is the '/run rerun 50234055853' that the PR author posted at 2026-12-18T07:23:10Z: same engine bits as the 05:40Z run, but TCs checked out from develop at 07:23Z. Between them TC commit 48435cdf7 (cubrid-testcases-private-ex #5739, '[CBRD-28681] [TC] Restore the cursor's row number, page and buffer area...', merged 2026-12-18T06:30:49Z, 18 s after engine PR #9169 merged at 06:30:31Z) changed the cbrd_26218 answer to the post-fix values ('cursor: fetch 5 rows after it: row', 'cursor: guard errors: 1', 'guard errors in the CAS error log: 8'); the build under test lacks #9169, so it logs the old values (error / 2 / 9). The diff shows only those 3 lines. Strict pair is invalid: pass 50234055853 (PR #9114, same engine 1f7e5605dd, shard 09, exec 433662) has JUnit testsuite timestamp 2026-12-18T05:57:19Z (2265 s, completed 06:35:22Z), i.e. started 33 minutes before the TC merge and ran the old TC/answer. Same job (exec 434206 failed.list) also failed cbrd_28681, cbrd_28682, cbrd_27923, cbrd_28482, cbrd_28903, cbrd_20145_1 (7 of 10 shard-00 TCs). Both failures: engine PR/rerun lacked a fix that the TC at test time expects; no flake. TC last change: 48435cdf7 (2026-12-18T06:30:49Z, cubrid-tc-sync-bot for CBRD-28681/#9169); before it 9a1dc3536 (2026-12-09 CBRD-26218 TC extension, sjkimxxx). Existing issues: JQL text ~ cbrd_26218 -> CUBRIDQA 0; CBRD 3 hits, all Fixed engine/TC issues that explain the skew: CBRD-28681, CBRD-28682, CBRD-28683. Origin CBRD-26218 is Resolved/Fixed (cub_cas segfault). Recommendation: no new JIRA issue; no TCR flaky rule. After the engine #9169 landed, later runs on newer engines pass. Process note: '/run rerun' of an engine build older than a merged TC change re-checks out newer TCs and can fail until the PR is rebased.",
+ "tcr_note_body": "CBRD-28582 triage 2026-12-21: 신규 JIRA 이슈 없음. flaky가 아니다. 실패 2개 run 모두 엔진과 TC 버전이 맞지 않았다. (1) PR #8992 run 47744038774(2026-12-07): PR head 3c3b907945가 2026-10-26 develop에서 갈라져 CBRD-26218 수정(#7922, 2026-11-06)이 없는데 TC는 이미 수정 후 동작을 기대해 'fetch again: -21019', 'same cas: no'가 나왔다. (2) PR #9114 run 50247680507(2026-12-18): '/run rerun 50234055853'이 #9169(CBRD-28681)가 없는 이전 빌드를 재사용했는데, 그 사이 TC 커밋 48435cdf7(2026-12-18 06:30Z)이 답지를 #9169 이후 값으로 바꿔 3줄이 달라졌다. strict 쌍의 통과 run 50234055853은 TC 변경 전에 시작했다. 조치: 없음(PR을 develop 위로 rebase한 뒤 전체 재실행).",
+ "tcr_ref": "run:50247680507"
+}

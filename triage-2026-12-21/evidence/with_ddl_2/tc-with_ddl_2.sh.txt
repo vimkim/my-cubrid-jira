@@ -1,0 +1,127 @@
+#!/bin/sh
+. $init_path/init.sh
+init test
+#loaddb with -i option
+
+function wait_loaddb_start
+{
+  for ((i=0;i<10;i++))
+  do
+    sleep 2
+    if [ $OS == "Windows_NT" ]
+    then
+        cnt=`ps -W |grep 'cub_admin'|grep -v 'grep'|wc -l`
+    else
+        cnt=`ps ux |grep 'cubrid loaddb --no-user-specified-name -udba -C -s tdb_schema -d tdb_objects'|grep -v 'grep'|wc -l`
+    fi
+	
+    if [ $cnt -gt 0 ]
+    then
+        break
+    fi
+  done
+}
+
+set +x
+cp tdb_objects_org tdb_objects
+for ((i=1;i<1000001;i++))
+do
+    echo "$i 'abc$i'">>tdb_objects
+done
+set -x
+
+#scenario 1: add col
+cubrid deletedb db1
+rm -rf db1
+mkdir db1
+cd db1
+cubrid_createdb db1
+cd ..
+
+cubrid server start db1
+$CUBRID/bin/cubrid loaddb --no-user-specified-name -udba -C -s tdb_schema -d tdb_objects -i tdb_indexes db1 > load1.log 2>&1 &
+pid=$!
+wait_loaddb_start
+
+csql -u dba db1 -C -c "alter table foo add column new_col timestamp" > test1.log 2>&1
+wait $pid
+
+echo ";sc foo" | csql -u dba db1 > schema1.log 2>&1
+csql -u dba db1 -c "select count(*) from foo" > data1.log 2>&1
+
+compare_result_between_files schema1.answer schema1.log
+
+sed -i "s/(.* sec)/( sec)/g" data1.log
+sed -i "s/(.* sec)/( sec)/g" test1.log
+compare_result_between_files data.answer data1.log
+compare_result_between_files test.answer test1.log
+
+cubrid service stop
+cubrid deletedb db1
+rm -rf db1
+
+#scenario 2: create index
+cubrid deletedb db1
+rm -rf db1
+mkdir db1
+cd db1
+cubrid_createdb db1
+cd ..
+
+cubrid server start db1
+$CUBRID/bin/cubrid loaddb --no-user-specified-name -udba -C -s tdb_schema -d tdb_objects -i tdb_indexes db1 > load2.log 2>&1 &
+pid=$!
+wait_loaddb_start
+
+csql -u dba db1 -C -c "create index idx_foo_all on foo(id, name);" > test2.log 2>&1
+
+wait $pid
+
+echo ";sc foo" | csql -u dba db1 > schema2.log 2>&1
+csql -u dba db1 -c "select count(*) from foo" > data2.log 2>&1
+
+compare_result_between_files schema2.answer schema2.log
+
+sed -i "s/(.* sec)/( sec)/g" data2.log
+sed -i "s/(.* sec)/( sec)/g" test2.log
+sed -i "s/(index .*)/(index )/" test2.log
+compare_result_between_files data.answer data2.log
+compare_result_between_files test2.answer test2.log
+
+cubrid service stop
+cubrid deletedb db1
+rm -rf db1
+
+#scenario 3: drop pk
+cubrid deletedb db1
+rm -rf db1
+mkdir db1
+cd db1
+cubrid_createdb db1
+cd ..
+
+cubrid server start db1
+$CUBRID/bin/cubrid loaddb --no-user-specified-name -udba -C -s tdb_schema -d tdb_objects -i tdb_indexes db1 > load3.log 2>&1 &
+pid=$!
+wait_loaddb_start
+
+csql -u dba db1 -C -c "alter table foo drop primary key" > test3.log 2>&1
+
+wait $pid
+
+echo ";sc foo" | csql -u dba db1 > schema3.log 2>&1
+csql -u dba db1 -c "select count(*) from foo" > data3.log 2>&1
+
+compare_result_between_files schema3.answer schema3.log
+
+sed -i "s/(.* sec)/( sec)/g" data3.log
+sed -i "s/(.* sec)/( sec)/g" test3.log
+compare_result_between_files data.answer data3.log
+compare_result_between_files test.answer test3.log
+
+cubrid service stop
+cubrid deletedb db1
+rm -rf db1
+
+finish
+

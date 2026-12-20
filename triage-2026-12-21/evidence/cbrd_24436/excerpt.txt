@@ -1,0 +1,71 @@
+# cbrd_24436 failing-run excerpts (retained evidence: JUnit XML testcase output only; no server/CAS error logs retained)
+
+## cbrd_24436/exec293339-run48031600223-sh40-testcase-output.txt
+1:TESTCASE {'classname': 'shell/_38_fig/cbrd_24436/cases', 'name': 'shell/_38_fig/cbrd_24436/cases/cbrd_24436.sh', 'file': 'cubrid-testcases-private-ex/shell/_38_fig/cbrd_24436/cases/cbrd_24436.sh', 'time': '259.178'}
+3:EnvIdentify: EnvId=local[parallel-40]
+4:Hostname: cubrid-arc-586zc-runner-h95kp-workflow
+14:cbrd_24436-10 : OK
+15:cbrd_24436-11 : NOK
+16:DML prepare error: insert into m_cnt values (57816)
+17:02:37:26----/home/cubrid-testcases-private-ex/shell/_38_fig/cbrd_24436/cases--- time=258
+19:++ begin_time=0
+20:++ end_time=0
+21:++ need_count_time=1
+16:cbrd_24436-11 : NOK
+38:+ echo '[INFO] TEST START (Wed Dec  9 02:33:08 KST 2026)'
+39:[INFO] TEST START (Wed Dec  9 02:33:08 KST 2026)
+130:+ build_ver='11.5.0.3299-81a1adb '
+771:+ xgcc -o test_max test_max.c
+781:+ gcc_option='-o test_max test_max.c'
+782:++ echo -o test_max test_max.c
+784:+ gcc_option='-o test_max test_max.c'
+
+## cbrd_24436/exec336882-run48580278146-sh40-testcase-output.txt
+1:TESTCASE {'classname': 'shell/_38_fig/cbrd_24436/cases', 'name': 'shell/_38_fig/cbrd_24436/cases/cbrd_24436.sh', 'file': 'cubrid-testcases-private-ex/shell/_38_fig/cbrd_24436/cases/cbrd_24436.sh', 'time': '258.705'}
+3:EnvIdentify: EnvId=local[parallel-40]
+4:Hostname: cubrid-arc-586zc-runner-67gnm-workflow
+14:cbrd_24436-10 : OK
+15:cbrd_24436-11 : NOK
+16:DML prepare error: insert into m_cnt values (98122)
+17:07:38:15----/home/cubrid-testcases-private-ex/shell/_38_fig/cbrd_24436/cases--- time=258
+19:++ begin_time=0
+20:++ end_time=0
+21:++ need_count_time=1
+16:cbrd_24436-11 : NOK
+38:+ echo '[INFO] TEST START (Fri Dec 11 07:33:57 KST 2026)'
+39:[INFO] TEST START (Fri Dec 11 07:33:57 KST 2026)
+130:+ build_ver='11.5.0.3371-33b619a '
+771:+ xgcc -o test_max test_max.c
+781:+ gcc_option='-o test_max test_max.c'
+782:++ echo -o test_max test_max.c
+784:+ gcc_option='-o test_max test_max.c'
+
+## cbrd_24436/exec431480-run50206410289-sh42-testcase-output.txt
+1:TESTCASE {'classname': 'shell/_38_fig/cbrd_24436/cases', 'name': 'shell/_38_fig/cbrd_24436/cases/cbrd_24436.sh', 'file': 'cubrid-testcases-private-ex/shell/_38_fig/cbrd_24436/cases/cbrd_24436.sh', 'time': '260.312'}
+3:EnvIdentify: EnvId=local[parallel-42]
+4:Hostname: cubrid-arc-586zc-runner-jnwps-workflow
+14:cbrd_24436-10 : OK
+15:cbrd_24436-11 : NOK
+16:DML execute error: delete from m_cnt where m = 70910
+17:11:52:36----/home/cubrid-testcases-private-ex/shell/_38_fig/cbrd_24436/cases--- time=260
+19:++ begin_time=0
+20:++ end_time=0
+21:++ need_count_time=1
+16:cbrd_24436-11 : NOK
+38:+ echo '[INFO] TEST START (Fri Dec 18 11:48:16 KST 2026)'
+39:[INFO] TEST START (Fri Dec 18 11:48:16 KST 2026)
+130:+ build_ver='11.5.0.3564-0f7aeae '
+767:+ xgcc -o test_max test_max.c
+777:+ gcc_option='-o test_max test_max.c'
+779:++ echo -o test_max test_max.c
+780:+ gcc_option='-o test_max test_max.c'
+
+## test_max.c (TC develop, last change 5d551074de 2026-10-20) - DML thread prints only the statement, never error.err_code/err_msg:
+95:      s = rand () % 200000 + 10;
+113:  int con = 0, m = *(int *) arg;
+141:          printf ("DML prepare error: %s\n", sql);
+148:          printf ("DML execute error: %s\n", sql);
+155:      s = rand () % 200000 + 10;
+191:      m = i * 2000;
+192:      res = pthread_create (&id[i], NULL, &dml, &m);
+221:    pthread_join (id[i], NULL);

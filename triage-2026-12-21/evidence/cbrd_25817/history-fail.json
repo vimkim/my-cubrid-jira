@@ -1,0 +1,352 @@
+{
+  "schema_version": 2,
+  "identity": {
+    "id": 21301,
+    "repository": "CUBRID/cubrid-testcases-private-ex",
+    "suite": "shell",
+    "path": "shell/_10_plcsql/cbrd_25817/cases/cbrd_25817.sh",
+    "variant": null
+  },
+  "target": {
+    "id": 446633,
+    "snapshot_key": "a14f5bf2f67f738b6a17796db53552f8ea0deb27ee6e23d85ca6224b0937341e",
+    "parser_version": 4,
+    "repository": "CUBRID/cubrid",
+    "run_id": 50516893731,
+    "suite": "shell",
+    "shard": "22",
+    "engine_sha": "dd3d720d56f56f799769234bbec3b8eb773d7cb6",
+    "testcase_sha": null,
+    "testcase_branch": null,
+    "build_mode": "debug",
+    "completed_at": "2026-12-19T18:07:22Z",
+    "attempt": null,
+    "job_id": null,
+    "complete": 0,
+    "diagnostics": [
+      {
+        "detail": "tc.read.tc_sha: missing or invalid full SHA",
+        "reason": "provenance_unresolved"
+      },
+      {
+        "detail": "the test runner did not report successful completion",
+        "reason": "runner_error"
+      }
+    ],
+    "metadata": {
+      "attribution": "partial",
+      "candidate_job_id": 155875406712,
+      "completed_at": "2026-12-19T18:07:22Z",
+      "event": "issue_comment",
+      "fetch_consistency": "stable",
+      "github_metadata_digest": "465b9872314f0f3ccb7cf1b78029e330b575cd23f7827c382c111a633b3a85bd",
+      "ordering": "unique_job",
+      "repository": "CUBRID/cubrid",
+      "retrieved_at": "2026-12-19T19:01:36Z",
+      "run_attempts": 1,
+      "run_url": "https://github.com/CUBRID/cubrid/actions/runs/50516893731",
+      "workflow_branch": "develop",
+      "workflow_sha": "a09d6ee10603f118e93c8d8f4843948c3f64ed4f"
+    },
+    "manifest_digest": "03aad4eb2735c90e2646a9bbf3d8e51fde7224652f21698764a8984d21223772",
+    "first_seen": "2026-12-19T19:01:36Z",
+    "last_seen": "2026-12-20T21:01:16Z",
+    "active": 1,
+    "ordinal": 1,
+    "outcome": "FAIL",
+    "duration_ms": 28966.0,
+    "original": "shell/_10_plcsql/cbrd_25817/cases/cbrd_25817.sh",
+    "raw_verdict": "failure",
+    "evidence": "test-results/linux_shell_64bit_optdebug.xml",
+    "locator": "testcase[52]",
+    "pull_request": {
+      "association": "run_title",
+      "author": "xmilex-git",
+      "author_url": "https://github.com/xmilex-git",
+      "base_ref": "develop",
+      "checked_at": "2026-12-20T21:01:14Z",
+      "head_ref": "cas-merge",
+      "metadata_digest": "20cc31a964920e3a6bd2e38166429afe6810b8094805037101822c728087b3b8",
+      "number": 7837,
+      "title": "[CBRD-27430] [PoC] CAS\u00b7SQL \ucef4\ud30c\uc77c\ub7ec \uc11c\ubc84 \ud1b5\ud569 \ubc0f \ucd94\uac00 \ucd5c\uc801\ud654\uc758 \uc131\ub2a5 \uac1c\uc120 \uac80\uc99d",
+      "url": "https://github.com/CUBRID/cubrid/pull/7837"
+    },
+    "engine_branch": null,
+    "source": "http://192.168.1.48:30080/runs/50516893731/shell/shard/22/test-results/linux_shell_64bit_optdebug.xml",
+    "evidence_digest": "65b6aa95942b1d55e7af9db0558bf89862f1549e88c3dbaadce90de09ad4c5f0"
+  },
+  "history_result": "SEEN_BEFORE",
+  "prior_verified_executions": 1,
+  "prior_failures": [
+    436840
+  ],
+  "failed_commits": [
+    "cff9cd7cec8102c92156d24f753418fa45028560",
+    "dd3d720d56f56f799769234bbec3b8eb773d7cb6"
+  ],
+  "occurrences": [
+    {
+      "id": 436840,
+      "snapshot_key": "678a9a5cf1dd1a32ae76a98feb585a773e3740b40c95ec110ad2121ef26c5d6a",
+      "parser_version": 4,
+      "repository": "CUBRID/cubrid",
+      "run_id": 50264714557,
+      "suite": "shell",
+      "shard": "25",
+      "engine_sha": "cff9cd7cec8102c92156d24f753418fa45028560",
+      "testcase_sha": null,
+      "testcase_branch": null,
+      "build_mode": "debug",
+      "completed_at": "2026-12-18T10:42:14Z",
+      "attempt": null,
+      "job_id": null,
+      "complete": 0,
+      "diagnostics": [
+        {
+          "detail": "tc.read.tc_sha: missing or invalid full SHA",
+          "reason": "provenance_unresolved"
+        },
+        {
+          "detail": "the test runner did not report successful completion",
+          "reason": "runner_error"
+        }
+      ],
+      "metadata": {
+        "attribution": "partial",
+        "candidate_job_id": 155036324535,
+        "completed_at": "2026-12-18T10:42:14Z",
+        "event": "issue_comment",
+        "fetch_consistency": "stable",
+        "github_metadata_digest": "23512ccf35a8ca1d2328ae1e4dbc9c11c5aa18b517acef19c702c8b2170cdc4c",
+        "ordering": "unique_job",
+        "repository": "CUBRID/cubrid",
+        "retrieved_at": "2026-12-18T11:03:29Z",
+        "run_attempts": 1,
+        "run_url": "https://github.com/CUBRID/cubrid/actions/runs/50264714557",
+        "workflow_branch": "develop",
+        "workflow_sha": "e597a71123467a903f38cf39ead634d7fda579ae"
+      },
+      "manifest_digest": "8bb650e74fa89c37b052c469b9c33a03788353ae390036b4201eed40d5f3468e",
+      "first_seen": "2026-12-18T11:03:29Z",
+      "last_seen": "2026-12-18T11:03:29Z",
+      "active": 1,
+      "ordinal": 1,
+      "outcome": "FAIL",
+      "duration_ms": 29168.0,
+      "original": "shell/_10_plcsql/cbrd_25817/cases/cbrd_25817.sh",
+      "raw_verdict": "failure",
+      "evidence": "test-results/linux_shell_64bit_optdebug.xml",
+      "locator": "testcase[54]",
+      "pull_request": {
+        "association": "run_title",
+        "author": "vimkim",
+        "author_url": "https://github.com/vimkim",
+        "base_ref": "develop",
+        "checked_at": "2026-12-18T11:03:26Z",
+        "head_ref": "CBRD-28918",
+        "metadata_digest": "a353e928a0efc73856f57ae289b038a7d452710304d4c6973f99ea5a36f7d0c1",
+        "number": 9290,
+        "title": "[CBRD-28918] Lower max_connection_worker to the core count",
+        "url": "https://github.com/CUBRID/cubrid/pull/9290"
+      },
+      "engine_branch": null,
+      "source": "http://192.168.1.48:30080/runs/50264714557/shell/shard/25/test-results/linux_shell_64bit_optdebug.xml",
+      "evidence_digest": "5133e726adff073aaf8260a748093f47d0d067320268d3abdfbb23bd9586e81b"
+    },
+    {
+      "id": 446633,
+      "snapshot_key": "a14f5bf2f67f738b6a17796db53552f8ea0deb27ee6e23d85ca6224b0937341e",
+      "parser_version": 4,
+      "repository": "CUBRID/cubrid",
+      "run_id": 50516893731,
+      "suite": "shell",
+      "shard": "22",
+      "engine_sha": "dd3d720d56f56f799769234bbec3b8eb773d7cb6",
+      "testcase_sha": null,
+      "testcase_branch": null,
+      "build_mode": "debug",
+      "completed_at": "2026-12-19T18:07:22Z",
+      "attempt": null,
+      "job_id": null,
+      "complete": 0,
+      "diagnostics": [
+        {
+          "detail": "tc.read.tc_sha: missing or invalid full SHA",
+          "reason": "provenance_unresolved"
+        },
+        {
+          "detail": "the test runner did not report successful completion",
+          "reason": "runner_error"
+        }
+      ],
+      "metadata": {
+        "attribution": "partial",
+        "candidate_job_id": 155875406712,
+        "completed_at": "2026-12-19T18:07:22Z",
+        "event": "issue_comment",
+        "fetch_consistency": "stable",
+        "github_metadata_digest": "465b9872314f0f3ccb7cf1b78029e330b575cd23f7827c382c111a633b3a85bd",
+        "ordering": "unique_job",
+        "repository": "CUBRID/cubrid",
+        "retrieved_at": "2026-12-19T19:01:36Z",
+        "run_attempts": 1,
+        "run_url": "https://github.com/CUBRID/cubrid/actions/runs/50516893731",
+        "workflow_branch": "develop",
+        "workflow_sha": "a09d6ee10603f118e93c8d8f4843948c3f64ed4f"
+      },
+      "manifest_digest": "03aad4eb2735c90e2646a9bbf3d8e51fde7224652f21698764a8984d21223772",
+      "first_seen": "2026-12-19T19:01:36Z",
+      "last_seen": "2026-12-20T21:01:16Z",
+      "active": 1,
+      "ordinal": 1,
+      "outcome": "FAIL",
+      "duration_ms": 28966.0,
+      "original": "shell/_10_plcsql/cbrd_25817/cases/cbrd_25817.sh",
+      "raw_verdict": "failure",
+      "evidence": "test-results/linux_shell_64bit_optdebug.xml",
+      "locator": "testcase[52]",
+      "pull_request": {
+        "association": "run_title",
+        "author": "xmilex-git",
+        "author_url": "https://github.com/xmilex-git",
+        "base_ref": "develop",
+        "checked_at": "2026-12-20T21:01:14Z",
+        "head_ref": "cas-merge",
+        "metadata_digest": "20cc31a964920e3a6bd2e38166429afe6810b8094805037101822c728087b3b8",
+        "number": 7837,
+        "title": "[CBRD-27430] [PoC] CAS\u00b7SQL \ucef4\ud30c\uc77c\ub7ec \uc11c\ubc84 \ud1b5\ud569 \ubc0f \ucd94\uac00 \ucd5c\uc801\ud654\uc758 \uc131\ub2a5 \uac1c\uc120 \uac80\uc99d",
+        "url": "https://github.com/CUBRID/cubrid/pull/7837"
+      },
+      "engine_branch": null,
+      "source": "http://192.168.1.48:30080/runs/50516893731/shell/shard/22/test-results/linux_shell_64bit_optdebug.xml",
+      "evidence_digest": "65b6aa95942b1d55e7af9db0558bf89862f1549e88c3dbaadce90de09ad4c5f0"
+    }
+  ],
+  "coverage": {
+    "source": "gha-ci",
+    "repository": "CUBRID/cubrid",
+    "window": {
+      "since": "2026-12-07T00:00:00Z",
+      "until": "2026-12-20T22:00:04Z",
+      "basis": "run_creation_utc"
+    },
+    "discovery_complete": true,
+    "enumerated_runs": 5029,
+    "executions": 160731,
+    "complete_results": 44568,
+    "partial_results": 116163,
+    "unresolved_attempts": 160731,
+    "unresolved_revisions": 84911,
+    "unordered_executions": 84537,
+    "reasons": [
+      "access_denied_or_missing",
+      "attempt_unresolved",
+      "count_mismatch",
+      "counts_unavailable",
+      "execution_inventory_unknown",
+      "failure_list_only",
+      "incomplete_shard",
+      "invocation_unresolved",
+      "no_observations",
+      "not_indexed",
+      "ordering_unknown",
+      "parse_unsupported",
+      "provenance_conflict",
+      "provenance_unresolved",
+      "results_unavailable",
+      "runner_error",
+      "runs_in_progress",
+      "size_limit_exceeded",
+      "source_unreachable",
+      "verdict_conflict"
+    ],
+    "refreshable_reasons": [
+      "not_indexed",
+      "runs_in_progress",
+      "source_unreachable"
+    ],
+    "structural_reasons": [
+      "access_denied_or_missing",
+      "attempt_unresolved",
+      "count_mismatch",
+      "counts_unavailable",
+      "execution_inventory_unknown",
+      "failure_list_only",
+      "incomplete_shard",
+      "invocation_unresolved",
+      "no_observations",
+      "ordering_unknown",
+      "parse_unsupported",
+      "provenance_conflict",
+      "provenance_unresolved",
+      "results_unavailable",
+      "runner_error",
+      "size_limit_exceeded",
+      "verdict_conflict"
+    ],
+    "needs_refresh": true,
+    "suggested_sync": [
+      "cubrid-tcc",
+      "sync-data",
+      "--since",
+      "2026-12-11T06:35:27Z",
+      "--until",
+      "2026-12-20T21:29:12Z",
+      "--suite",
+      "shell",
+      "--revisit-limit",
+      "0"
+    ],
+    "complete": false,
+    "excluded_sources": [
+      "CircleCI",
+      "QA portal",
+      "unit tests"
+    ],
+    "upstream_limit": "Runs deleted before initial collection may be undetectable.",
+    "last_sync": "2026-12-20T22:03:50Z",
+    "generation": 5353303,
+    "earliest_retained_execution": "2026-12-07T00:56:13Z",
+    "gap_counts": {
+      "missing_runs": 0,
+      "stale_runs": 0,
+      "unverified_runs": 0,
+      "missing_shards": 0,
+      "gaps": 53098,
+      "in_progress_runs": 1
+    }
+  },
+  "comparison_groups": {
+    "ancestors": [],
+    "same_branch": [],
+    "other_or_unknown_branch": [
+      {
+        "execution_id": 436840,
+        "ancestry": null,
+        "context": {
+          "testcase_sha": "unknown",
+          "build_mode": "equal",
+          "ctp_sha": "unknown",
+          "platform": "unknown",
+          "configuration_digest": "unknown",
+          "execution_variant": "unknown"
+        }
+      }
+    ]
+  },
+  "inconsistent_observed_outcomes": [],
+  "scope": {
+    "branches": "all indexed branches",
+    "engine_sha": null,
+    "ancestor_of": null,
+    "outcome": "FAIL",
+    "pr": null
+  },
+  "reasons": [],
+  "target_run_indexed": null,
+  "suggested_sync": null,
+  "not_indexed_reason": null,
+  "suite_last_sync": null,
+  "suite_last_checked": null,
+  "target_selection": "latest_indexed_failure"
+}

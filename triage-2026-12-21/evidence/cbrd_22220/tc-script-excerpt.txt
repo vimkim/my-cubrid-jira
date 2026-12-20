@@ -1,0 +1,68 @@
+# cbrd_22220.sh (last change 5498498272 2018-08-16 [CBRD-22220]) -- check_item / check_result and call sites
+  16  function check_item() 
+  17  {
+  18  	fetch=`cat $1 |grep SELECT|grep fetch|awk '{print \$$2}'|uniq|wc -l`
+  19  	if [ $fetch -eq 1 ]
+  20          then
+  21                  write_ok
+  22  		return
+  23          fi
+  24  	
+  25  	cat $1 | grep "  SELECT (" > result 
+  26  	cat $1 | grep "  SELECT (" |sort -n -k $2 > result_sort
+  27  	diff -y result result_sort > /dev/null 2>&1
+  28  	if [ $? -ne 0 ]
+  29  	then
+  30  		write_ok
+  31  	else
+  32  		write_nok
+  33  	fi
+  34  }
+  35  
+  36  function check_result() 
+  37  {
+  38  	check_item $1 3
+  39  	check_item $1 5
+  40  }
+  41  
+  42  createdb
+  43  sh auto_trace_1.sh $db > auto_trace_1.log 2>&1
+  44  check_result auto_trace_1.log
+  45  
+  46  createdb
+  47  sh auto_trace_2.sh $db > auto_trace_2.log 2>&1
+  48  check_result auto_trace_2.log
+  49  
+  50  createdb
+  51  csql -u dba $db -i trace1.sql > trace1.log 2>&1
+  52  check_result trace1.log
+  53  
+  54  createdb
+  55  csql -u dba $db -i trace2.sql > trace2.log 2>&1
+  56  check_result trace2.log
+  57  
+  58  createdb
+  59  csql -u dba $db -c "DROP TABLE IF EXISTS T1; CREATE TABLE T1 (col1 int);
+  60  	INSERT INTO T1 (COL1) SELECT ROWNUM FROM db_class A, db_class b, db_class c;"
+  61  csql -u dba $db -i trace3.sql > trace3.log 2>&1
+  62  cubrid plandump -d $db -o plandump1.log
+  63  csql -u dba $db -i trace3.sql >> trace3.log 2>&1
+  64  cubrid plandump -d $db -o plandump2.log
+  65  csql -u dba $db -i trace3.sql >> trace3.log 2>&1
+  66  check_result trace3.log
+
+# trace1.sql head (SET TRACE ON; 30x select count(*) from t1; SHOW TRACE;), T1 = db_class^3 rows
+DROP TABLE IF EXISTS T1;
+CREATE TABLE T1 (
+    col1	int
+);
+INSERT INTO T1 (COL1)
+       SELECT ROWNUM
+         FROM db_class A, db_class b, db_class c
+;
+SET TRACE ON;
+
+select count(*) from t1;
+SHOW TRACE;
+select count(*) from t1;
+SHOW TRACE;

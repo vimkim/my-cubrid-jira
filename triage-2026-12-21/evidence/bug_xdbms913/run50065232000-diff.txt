@@ -1,0 +1,157 @@
+# bug_xdbms913 failing run 50065232000 (PR #9329), execution_id 426766
+# source: cubrid-tcc evidence --execution 426766 --file test-results/linux_shell_64bit_optdebug.xml
+# summary: ['bug_xdbms913-33 : NOK check data count error, line 551']
+# ['Hostname: cubrid-arc-586zc-runner-nsnbf-workflow']
+# excerpt = scenario that fails at TC line 551 (set -x console), from createdb to NOK
+
++ cubrid_createdb -r pdb
++ parse_build_version
+++ cubrid_rel
+++ grep CUBRID
+++ awk -F '(' '{print $2}'
+++ sed 's/)//g'
++ build_ver='11.5.0.3558-0331c02 '
++ cubrid_major=11
+++ echo 11.5.0.3558-0331c02
+++ awk -F . '{print $2}'
++ cubrid_minor=5
+++ cubrid_rel
+++ grep debug
+++ wc -l
++ isDebug=1
++ '[' 1 -eq 1 ']'
++ IGNORE_TEST_PERFORMANCE=TRUE
++ '[' 11 -ge 9 -a 5 -gt 1 ']'
++ cubrid createdb -r pdb en_US
+Creating database with 512.0M size using locale en_US. The total amount of disk space needed is 1.5G.
+
+CUBRID 11.5.0 (11.5.0.3558) (64 optdebug build)
+
++ cubrid server start pdb
+@ cubrid server start: pdb
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3558) (64 optdebug build)
+
+++ cubrid server start: success
++ cubrid broker restart
+@ cubrid broker stop
+++ cubrid broker stop: success
+@ cubrid broker start
+++ cubrid broker start: success
++ csql -u dba -c 'create class xoo ( a int, b char(100))' pdb
+Execute OK. (0.002017 sec) Committed. (0.000382 sec) 
++ java CUBRID913i 1 10000 pdb
+++ date +%d-%m-%Y:%T
++ backuptime_lv0=17-12-2026:22:46:27
++ sleep 3
++ cubrid backupdb -C pdb
+Backup Volume Label: Level: 0, Unit: 0, Database pdb, Backup Time: Thu Dec 17 22:46:30 2026
++ insert_data_with_background 10001 3000000 pdb
++ start=10001
++ end=3000000
++ dbname=pdb
++ java CUBRID913i 10001 3000000 pdb
+++ date +%d-%m-%Y:%T
++ backuptime_lv1=17-12-2026:22:46:31
++ cubrid backupdb -l 1 -C pdb
+Backup Volume Label: Level: 1, Unit: 0, Database pdb, Backup Time: Thu Dec 17 22:46:31 2026
++ xkill -f CUBRID913i
++ strkill=
++ fullCommand=0
++ '[' 2 -eq 1 ']'
++ '[' 2 -eq 2 ']'
++ '[' -f == -f ']'
++ strkill=CUBRID913i
++ fullCommand=1
++ '[' Linux == Windows_NT ']'
++ '[' 1 -eq 1 ']'
+++ ps -u root -o pid,command
+++ grep CUBRID913i
+++ grep -v grep
+++ awk '{print $1}'
++ pids=10077
++ for pid in $pids
++ kill -9 10077
++ insert_data_with_background 30001 5000000 pdb
++ start=30001
++ end=5000000
++ dbname=pdb
++ java CUBRID913i 30001 5000000 pdb
+++ date +%d-%m-%Y:%T
++ backuptime_lv2=17-12-2026:22:46:32
++ cubrid backupdb -l 2 -C pdb
+Backup Volume Label: Level: 2, Unit: 0, Database pdb, Backup Time: Thu Dec 17 22:46:32 2026
+bug_xdbms913.sh: line 526: 10077 Killed                  java CUBRID913i $start $end $dbname
++ xkill -f CUBRID913i
++ strkill=
++ fullCommand=0
++ '[' 2 -eq 1 ']'
++ '[' 2 -eq 2 ']'
++ '[' -f == -f ']'
++ strkill=CUBRID913i
++ fullCommand=1
++ '[' Linux == Windows_NT ']'
++ '[' 1 -eq 1 ']'
+++ grep CUBRID913i
+++ ps -u root -o pid,command
+++ grep -v grep
+++ awk '{print $1}'
++ pids=10118
++ for pid in $pids
++ kill -9 10118
+++ date +%d-%m-%Y:%T
++ backuptime_lv3=17-12-2026:22:46:34
++ insert_data 50001 60000 pdb
++ start=50001
++ end=60000
++ dbname=pdb
++ java CUBRID913i 50001 60000 pdb
+bug_xdbms913.sh: line 47: 10118 Killed                  java CUBRID913i $start $end $dbname
++ cubrid server stop pdb
+@ cubrid server stop: pdb
+
+Server pdb notified of shutdown.
+This may take several minutes. Please wait.
+++ cubrid server stop: success
++ rm -rf pdb
++ cubrid restoredb --up-to-date=17-12-2026:22:46:34 pdb
+
+CUBRID 11.5.0 (11.5.0.3558) (64 optdebug build)
+
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 32 : OK'
+----------------- 32 : OK
++ echo 'bug_xdbms913-32 : OK'
++ let 'case_no = case_no + 1'
++ cubrid server start pdb
+@ cubrid server start: pdb
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3558) (64 optdebug build)
+
+++ cubrid server start: success
++ cubrid broker restart
+@ cubrid broker stop
+++ cubrid broker stop: success
+@ cubrid broker start
+++ cubrid broker start: success
++ check_data_count 1 70000 pdb 10000 551
++ start=1
++ end=70000
++ dbname=pdb
++ answer_cnt=10000
+++ java CUBRID913s 1 70000 pdb
++ all=20000
++ '[' 20000 -eq 10000 ']'
++ echo NOK
+NOK
++ write_nok 'check data count error, line 551'
++ '[' -z 'check data count error, line 551' ']'
++ '[' -f 'check data count error, line 551' ']'
++ echo '----------------- 33 : NOK' check data count error, line 551
+----------------- 33 : NOK check data count error, line 551
++ echo 'bug_xdbms913-33 : NOK' check data count error, line 551

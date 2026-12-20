@@ -1,0 +1,104 @@
+commit 48435cdf7ea04392ab616031e088bffb92358e8e
+Author: cubrid-tc-sync-bot[bot] <267261356+cubrid-tc-sync-bot[bot]@users.noreply.github.com>
+Date:   Fri Dec 18 06:30:49 2026 +0000
+
+    [CBRD-28681] [TC] Restore the cursor's row number, page and buffer area when a FETCH fails on a list file page request (#5739)
+    
+    * chore: Initialize TC branch for PR #9169
+    
+    * [CBRD-28681] Add shell testcase for fetches again after a list file page request failed (cbrd_28681)
+    
+    After a fetch that moves in a result set fails with -4 on a list file page
+    request, a fetch again on the same result set returned the rows of another
+    position, or 0 rows and the end of the result where rows were left, without an
+    error (CBRD-28681), and a fetch again of a row of the last page read returned
+    another row (CBRD-28683). CUBRID/cubrid#9169 fixes both in the client cursor.
+    
+    The TC is a list TC of JDBC checks, run through the broker so that the fetches
+    go through the CAS cursor. KILL QUERY from another connection makes the next
+    page request of the CAS fail with -4, and the checks fetch again through the
+    UStatement under the result set, as cbrd_26218 does, since the driver closes a
+    result set whose fetch failed (APIS-1074).
+    
+    - _11 to _13 (16K pages): the cases forward and afterend of the issue, and the
+      last row case of CBRD-28683.
+    - _21 (4K pages): the case backfail of the issue.
+    - _14 and _22: the same fetches without KILL QUERY.
+    
+    * [CBRD-28681] Revise testcase for cbrd_28681: fetch again on rows of different lengths
+    
+    The rows of t and t_rpad all have one length, so the checks did not see that
+    the cursor put back in the middle of a page took the length of the first row
+    of the page. With rows of different lengths the next fetch forward from there
+    made the CAS die. Found in the review of CUBRID/cubrid#9169.
+    
+    - _15_row_length: the order of Jira (1) forward on the new table t_len, whose
+      rows differ in length.
+    - _14_no_kill: the same fetches without KILL QUERY.
+    
+    * [CBRD-28681] Revise testcase for cbrd_28681: fetch again the row the CAS is at
+    
+    After a failed fetch the CAS kept the position it had before, so a fetch of
+    that row did not move the cursor: it failed every time, or returned rows from
+    another position once a fetch of another row had brought the page back. Found
+    in the review of CUBRID/cubrid#9169.
+    
+    - _16_same_row: the row is fetched again at once, and after another row.
+    - _14_no_kill: the same fetches without KILL QUERY.
+    
+    * [CBRD-28681] Revise testcase for cbrd_26218: the second fetch of the cursor case returns the right rows
+    
+    CUBRID/cubrid#9169 makes the CAS seek on the fetch after a failed one, also for
+    the row it was on. In the cursor case the first fetch again now gets the page
+    of the cursor back, so the second one returns the right rows instead of a
+    second error, and one guard error less is logged.
+    
+    - Answer: "row" instead of "error", and the two counts of guard errors.
+    - Descriptions of the next and cursor cases.
+    
+    * [CBRD-28681] Revise testcase for cbrd_28682: fetch again the last row after a failed fetch of its overflow page
+    
+    CUBRID/cubrid#9169 forgets the buffer area of the cursor when a list file page request fails
+    (CBRD-28683), so a fetch after the failure gets the head page of a row other than the first from the
+    server again. Without CUBRID/cubrid#9190 that fetch makes the CAS loop, as _01 does for the first row.
+    _01 does not take this path: the head page of row 1 comes with the reply of the query. The review of
+    the TC of CUBRID/cubrid#9190 (#5764) left this check to the TC branch of CUBRID/cubrid#9169.
+    
+    - Setup: t_last, with five short rows and a sixth with the pad of t_ovf; the setup check counts it.
+    - _03_last_row: fetch row 6, KILL QUERY, row 6 fails with -4, row 6 again returns the row.
+      Without CUBRID/cubrid#9169 the last fetch fails with -4 again; with it and without
+      CUBRID/cubrid#9190 the CAS does not answer.
+    - _04_last_no_kill: control, the fetches of _03 without KILL QUERY.
+    - DESCRIPTION: the checks, and the row other than the first no longer in "Not covered".
+    
+    * [CBRD-28681] Revise testcase for cbrd_28681: point to cbrd_28682 for a row larger than a page
+    
+    The description said that a row larger than a page fetched again after the failure is not
+    covered because the CAS does not answer. CUBRID/cubrid#9190 (CBRD-28682) fixed that, and _03 of
+    cbrd_28682 now checks the case on this branch. Only the description changes.
+    
+    Co-authored-by: airnet73 <61675061+airnet73@users.noreply.github.com>
+
+diff --git a/shell/_40_guava/cbrd_26218/cases/cbrd_26218.answer b/shell/_40_guava/cbrd_26218/cases/cbrd_26218.answer
+index 6ae2fe4bb..1c081fb30 100644
+--- a/shell/_40_guava/cbrd_26218/cases/cbrd_26218.answer
++++ b/shell/_40_guava/cbrd_26218/cases/cbrd_26218.answer
+@@ -22,8 +22,8 @@ overflow: fetch again: error
+ overflow: guard errors: 1
+ cursor: fetch 300 rows back after kill query: -4
+ cursor: fetch the row the CAS cursor was on: error
+-cursor: fetch 5 rows after it: error
+-cursor: guard errors: 2
++cursor: fetch 5 rows after it: row
++cursor: guard errors: 1
+ control: fetch 300 rows back: row
+ control: fetch row 15: row
+ control: fetch row 11 of t_ovf: row
+@@ -37,6 +37,6 @@ same cas: yes
+ killtran: fetch after killtran: -111
+ killtran: fetch again: -224
+ killtran: CAS process alive: yes
+-guard errors in the CAS error log: 9
++guard errors in the CAS error log: 8
+ crash stacks: 0
+ core files: 0

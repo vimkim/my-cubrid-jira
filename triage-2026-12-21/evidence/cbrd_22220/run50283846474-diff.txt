@@ -1,0 +1,60 @@
+# cbrd_22220 failing run 50283846474 (PR #9305), execution_id 438078, shard/host cubrid-arc-586zc-runner-7f2v6-workflow, build 11.5.0.3590-a16e4cc, tc time 25.205s
+# source: cubrid-tcc evidence --execution 438078 --file test-results/linux_shell_64bit_optdebug.xml
+# NOTE: the trace*.log / auto_trace_*.log contents are NOT retained; only the set -x console is.
+# summary verdicts: 1:OK, 2:OK, 3:OK, 4:OK, 5:NOK, 6:NOK, 7:OK, 8:OK, 9:OK, 10:OK
+# per-check: file col(3=time,5=fetch) distinct_adjacent_stat_lines(fetch var) verdict
+#   auto_trace_1.log col3 distinct_lines=10 -> write_ok
+#   auto_trace_1.log col5 distinct_lines=10 -> write_ok
+#   auto_trace_2.log col3 distinct_lines=14 -> write_ok
+#   auto_trace_2.log col5 distinct_lines=14 -> write_ok
+#   trace1.log col3 distinct_lines=2 -> write_nok
+#   trace1.log col5 distinct_lines=2 -> write_nok
+#   trace2.log col3 distinct_lines=12 -> write_ok
+#   trace2.log col5 distinct_lines=12 -> write_ok
+#   trace3.log col3 distinct_lines=11 -> write_ok
+#   trace3.log col5 distinct_lines=11 -> write_ok
+
++ check_item trace1.log 3
+++ cat trace1.log
+++ grep SELECT
+++ grep fetch
+++ awk '{print $$2}'
+++ uniq
+++ wc -l
++ fetch=2
++ '[' 2 -eq 1 ']'
++ cat trace1.log
++ grep '  SELECT ('
++ cat trace1.log
++ grep '  SELECT ('
++ sort -n -k 3
++ diff -y result result_sort
++ '[' 0 -ne 0 ']'
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 5 : NOK'
+----------------- 5 : NOK
++ echo 'cbrd_22220-5 : NOK'
+
++ check_item trace1.log 5
+++ cat trace1.log
+++ grep SELECT
+++ grep fetch
+++ awk '{print $$2}'
+++ uniq
+++ wc -l
++ fetch=2
++ '[' 2 -eq 1 ']'
++ cat trace1.log
++ grep '  SELECT ('
++ cat trace1.log
++ grep '  SELECT ('
++ sort -n -k 5
++ diff -y result result_sort
++ '[' 0 -ne 0 ']'
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 6 : NOK'
+----------------- 6 : NOK
++ echo 'cbrd_22220-6 : NOK'
+

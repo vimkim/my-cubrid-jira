@@ -1,0 +1,64 @@
+# cbrd_25817 failing-run excerpts (retained evidence: JUnit XML testcase output only; dba_out.log is deleted by the TC cleanup and is not retained)
+
+## cbrd_25817/exec436840-run50264714557-sh25-testcase-output.txt
+TESTCASE {'classname': 'shell/_10_plcsql/cbrd_25817/cases', 'name': 'shell/_10_plcsql/cbrd_25817/cases/cbrd_25817.sh', 'file': 'cubrid-testcases-private-ex/shell/_10_plcsql/cbrd_25817/cases/cbrd_25817.sh', 'time': '29.168'}
+CHILD failure {'message': 'Test failed', 'type': 'TestFailure'}
+EnvIdentify: EnvId=local[parallel-25]
+Hostname: cubrid-arc-586zc-runner-jblbr-workflow
+cbrd_25817-1 : NOK Timeout waiting for marker 'Result'
+19:30:09----/home/cubrid-testcases-private-ex/shell/_10_plcsql/cbrd_25817/cases--- time=28
+============================= CONSOLE OUTPUT =============================
+27:+ echo '[INFO] TEST START (Fri Dec 18 19:29:41 KST 2026)'
+28:[INFO] TEST START (Fri Dec 18 19:29:41 KST 2026)
+108:+ build_ver='11.5.0.3581-cff9cd7 '
+140:+ echo 'Running Test: Interruption mode -> kill'
+141:Running Test: Interruption mode -> kill
+173:+ echo 'Waiting for marker '\''SERVER OUTPUT IS ON'\'' in dba_out.log...'
+174:Waiting for marker 'SERVER OUTPUT IS ON' in dba_out.log...
+176:Marker 'SERVER OUTPUT IS ON' found.
+190:+ echo 'Killing PL server process with PID: 52673'
+191:Killing PL server process with PID: 52673
+197:+ sleep 2
+199:+ send_sql 'call session_test_1();'
+200:+ local 'sql=call session_test_1();'
+201:+ echo 'call session_test_1();
+206:+ echo 'Waiting for marker '\''Result'\'' in dba_out.log...'
+207:Waiting for marker 'Result' in dba_out.log...
+210:+ write_nok 'Timeout waiting for marker '\''Result'\'''
+282:+ echo '[INFO] TEST STOP (Fri Dec 18 19:30:09 KST 2026)'
+283:[INFO] TEST STOP (Fri Dec 18 19:30:09 KST 2026)
+
+## cbrd_25817/exec446633-run50516893731-sh22-testcase-output.txt
+TESTCASE {'classname': 'shell/_10_plcsql/cbrd_25817/cases', 'name': 'shell/_10_plcsql/cbrd_25817/cases/cbrd_25817.sh', 'file': 'cubrid-testcases-private-ex/shell/_10_plcsql/cbrd_25817/cases/cbrd_25817.sh', 'time': '28.966'}
+CHILD failure {'message': 'Test failed', 'type': 'TestFailure'}
+EnvIdentify: EnvId=local[parallel-22]
+Hostname: cubrid-arc-586zc-runner-6jcs9-workflow
+cbrd_25817-1 : NOK Timeout waiting for marker 'Result'
+02:58:17----/home/cubrid-testcases-private-ex/shell/_10_plcsql/cbrd_25817/cases--- time=28
+============================= CONSOLE OUTPUT =============================
+27:+ echo '[INFO] TEST START (Sun Dec 20 02:57:49 KST 2026)'
+28:[INFO] TEST START (Sun Dec 20 02:57:49 KST 2026)
+108:+ build_ver='11.5.0.3961-dd3d720 '
+140:+ echo 'Running Test: Interruption mode -> kill'
+141:Running Test: Interruption mode -> kill
+173:+ echo 'Waiting for marker '\''SERVER OUTPUT IS ON'\'' in dba_out.log...'
+174:Waiting for marker 'SERVER OUTPUT IS ON' in dba_out.log...
+176:Marker 'SERVER OUTPUT IS ON' found.
+190:+ echo 'Killing PL server process with PID: 94917'
+191:Killing PL server process with PID: 94917
+197:+ sleep 2
+199:+ send_sql 'call session_test_1();'
+200:+ local 'sql=call session_test_1();'
+201:+ echo 'call session_test_1();
+206:+ echo 'Waiting for marker '\''Result'\'' in dba_out.log...'
+207:Waiting for marker 'Result' in dba_out.log...
+210:+ write_nok 'Timeout waiting for marker '\''Result'\'''
+282:+ echo '[INFO] TEST STOP (Sun Dec 20 02:58:17 KST 2026)'
+283:[INFO] TEST STOP (Sun Dec 20 02:58:17 KST 2026)
+
+## TC wait_for_marker (develop, last change 9f68cc393 2025-12-04): marker 'Result', tries=100 x sleep 0.2 (=20 s); on timeout write_nok + cleanup_and_exit 1, which removes dba_out.log (rm -f *.log)
+## simulate_interruption kill: xkill_pid <cub_pl pid>; then fixed 'sleep 2' (Linux) before run_test_query (send_sql 'call session_test_1();'; wait_for_marker Result)
+
+## Engine doc (CUBRID/cubrid develop src/sp/AGENTS.md): SERVER_MODE pl-monitor daemon checks cub_pl once per second and restarts it. Until the daemon sees the death, a new call fails at connect with ER_SP_NETWORK_ERROR or ER_SP_CANNOT_CONNECT_PL_SERVER. After that, a new call blocks in connection_pool::claim () until cub_pl is running again, with no timeout.
+
+## PR context: #9290 (CBRD-28918) changes only src/base/system_parameter.c (max_connection_worker upper bound) - unrelated to PL; #7837 is a draft PoC (CAS + SQL compiler server integration) touching src/broker, src/connection, src/method, src/executables

@@ -1,0 +1,26 @@
+# cbrd_25660 duration / failure regime vs CBRD-29147 (PR #9332, merged 2026-12-18T07:03:38Z)
+
+before merge: n=3136 {'PASS': 3136} PASS median=109.2s min=68.5s
+after merge: n=149 {'PASS': 145, 'FAIL': 4} PASS median=76.7s min=71.7s
+
+Fast-regime (<95s) PASS runs before the merge are only PR #9281 / #9332 (the speedup PRs themselves): 50084671162 (PR9281), 49770180007 (PR9281), 50214483990 (PR9332), 50225679769 (PR9332)
+
+Failures:
+  exec 436729 run 50266339461 PR9279 shard 24 2026-12-18T10:29:47Z engine c594d5fdf0 dur=77292.0
+  exec 438091 run 50283846474 PR9305 shard 37 2026-12-18T11:59:34Z engine a16e4cc041 dur=None
+  exec 441594 run 50325822668 PRNone shard 20 2026-12-18T17:08:45Z engine c31bc00bd0 dur=76556.0
+  exec 443511 run 50464688503 PR9338 shard 48 2026-12-19T09:02:25Z engine f2350ee537 dur=75037.0
+
+Daily PASS median duration (s):
+  2026-12-09 n=134 median=109.6
+  2026-12-10 n=126 median=109.6
+  2026-12-11 n=131 median=109.8
+  2026-12-12 n=48 median=109.4
+  2026-12-13 n=51 median=109.0
+  2026-12-14 n=116 median=108.7
+  2026-12-15 n=124 median=108.4
+  2026-12-16 n=116 median=109.0
+  2026-12-17 n=131 median=109.2
+  2026-12-18 n=109 median=78.8
+  2026-12-19 n=50 median=74.8
+  2026-12-20 n=19 median=74.4

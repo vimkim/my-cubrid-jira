@@ -1,0 +1,17 @@
+# Synthetic reproduction of the cbrd_22220.sh check_item logic with GNU sort (no CUBRID involved).
+# Purpose: show that when the 30 trace lines collapse to only two distinct adjacent lines (fetch=2 in the console),
+# the "sorted == original -> NOK" heuristic fires depending on tie-break/digit-length, not on accumulation.
+#
+# check_item (TC lines 16-34):
+#   fetch=`cat $1 |grep SELECT|grep fetch|awk '{print \$$2}'|uniq|wc -l`   # $$2 -> awk prints whole line ($0), so 'fetch' = number of distinct ADJACENT stat lines
+#   [ $fetch -eq 1 ] && write_ok                                            # all 30 lines identical -> OK
+#   result == (sort -n -k <col> result) -> write_nok else write_ok          # 'already ascending' -> NOK; ties fall back to whole-line byte order (no sort -s)
+#
+# Case A: first statement slower: 1x "time: 12" then 29x "time: 9"  (numerically descending, lexically ascending)
+#   col 3 (time)  : OK
+#   col 5 (fetch) : NOK   <- same shape as run 50359363207 (auto_trace_2.log: only case 4 NOK)
+# Case B: last statement slower: 29x "time: 9" then 1x "time: 10"   (numerically ascending)
+#   col 3 (time)  : NOK
+#   col 5 (fetch) : OK
+# Case C: step up with same digit count (e.g. 29x "time: 4", 1x "time: 5") -> NOK on both col 3 and col 5
+#   <- same shape as runs 50283846474 (trace1.log) and 50404922843 (trace3.log): cases N and N+1 both NOK

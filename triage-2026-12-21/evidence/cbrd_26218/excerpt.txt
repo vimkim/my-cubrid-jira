@@ -1,0 +1,33 @@
+# cbrd_26218: failing diffs (actual log on the left of '|', TC answer on the right)
+
+## run 47744038774 (PR 8992, shard 34, tc/pr-8992, engine head 3c3b907945, build 11.5.0.2749, 2026-12-07) - exec 264731 / 265856 (same snapshot twice)
+9:next: fetch again: -21019				      |	next: fetch again: error
+12:prev: fetch again: -21019				      |	prev: fetch again: error
+14:same cas: no						      |	same cas: yes
+Hostname: cubrid-arc-586zc-runner-j52fk-workflow
+cbrd_26218-1 : NOK
+diff cbrd_26218.log cbrd_26218.answer failed
+next: fetch after kill query: -4				next: fetch after kill query: -4
+next: fetch again: -21019				      |	next: fetch again: error
+prev: fetch after kill query: -4				prev: fetch after kill query: -4
+prev: move back 300 rows: 0					prev: move back 300 rows: 0
+prev: fetch again: -21019				      |	prev: fetch again: error
+count: 3000							count: 3000
+same cas: no						      |	same cas: yes
+14:43:49----/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26218/cases--- time=12
+
+## run 50247680507 (PR 9114, shard 00, engine 1f7e5605dd, build 11.5.0.3577, JUnit testsuite timestamp 2026-12-18T07:27:13Z) - exec 434206
+Hostname: cubrid-arc-light-kn6f7-runner-qgnjm-workflow
+cbrd_26218-1 : NOK
+32:cursor: fetch 5 rows after it: error			      |	cursor: fetch 5 rows after it: row
+33:cursor: guard errors: 2					      |	cursor: guard errors: 1
+47:guard errors in the CAS error log: 9			      |	guard errors in the CAS error log: 8
+290:< cursor: fetch 5 rows after it: error
+291:< cursor: guard errors: 2
+293:> cursor: fetch 5 rows after it: row
+
+## pass pair run 50234055853 (PR 9114, shard 09, same engine 1f7e5605dd / build 11.5.0.3577): JUnit testsuite timestamp 2026-12-18T05:57:19Z, 2265 s long, completed 06:35:22Z
+## TC commit 48435cdf7 (cubrid-testcases-private-ex #5739, CBRD-28681 TC for engine PR #9169) merged 2026-12-18T06:30:49Z changed the answer to the post-fix values; engine PR #9169 merged 2026-12-18T06:30:31Z
+## failed.list of exec 434206 (7 of 10 shard-00 TCs failed in this job; the job is the `/run rerun 50234055853` that PR 9114 author beyondykk9 posted at 2026-12-18T07:23:10Z, which reuses the 05:40Z engine build 1f7e5605dd but checks out the TC repo at that time): cbrd_20145_1, cbrd_27923, cbrd_28681, cbrd_28682, cbrd_26218, cbrd_28482, cbrd_28903 (cbrd_28681 is the new TC for engine PR #9169, cbrd_28682 for #9190)
+
+## engine PR #7922 (CBRD-26218 fix, merged 2026-11-06T10:11Z; merge commit 7eec6ed1db). PR 8992 head 3c3b907945 forks from develop 4781495f01 (2026-10-26) and does not contain it (GitHub compare 7eec6ed1db...3c3b907945: diverged, ahead 2, behind 98)

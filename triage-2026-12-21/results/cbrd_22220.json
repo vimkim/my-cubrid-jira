@@ -1,0 +1,31 @@
+{
+ "id": "cbrd_22220",
+ "suite": "shell",
+ "bucket": "flaky",
+ "triage_stage": "analyze",
+ "path": "shell/_06_issues/_18_2h/cbrd_22220/cases/cbrd_22220.sh",
+ "verdict": "tc_defect",
+ "origin_issue": "CBRD-22220",
+ "flaky_label": true,
+ "summary": "[TC][flaky] cbrd_22220.sh: trace 통계 줄이 두 종류로만 나뉘면 정렬 비교가 누적 증가로 잘못 판정해 실패한다",
+ "draft_file": "issues/flaky-qa-2026-12-cbrd_22220.md",
+ "comment_file": null,
+ "existing_issue": null,
+ "failure_signature": "cbrd_22220-N : NOK on check_item of trace1.log / auto_trace_2.log / trace3.log with only 2 distinct adjacent 'SELECT (time:, fetch:, ioread:)' lines (fetch=2); no Internal Error",
+ "relates_with": [],
+ "dup_candidates": [],
+ "proposed_commands": [],
+ "evidence": [
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-21/evidence/cbrd_22220/run50283846474-diff.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-21/evidence/cbrd_22220/run50359363207-diff.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-21/evidence/cbrd_22220/run50404922843-diff.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-21/evidence/cbrd_22220/tc-script-excerpt.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-21/evidence/cbrd_22220/sort-tiebreak-demo.txt",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-21/evidence/cbrd_22220/status.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-21/evidence/cbrd_22220/history-fail.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-21/evidence/cbrd_22220/history-summary.json",
+  "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-21/evidence/cbrd_22220/diagnose.json"
+ ],
+ "notes": "[분류] tc_defect (신뢰도: 중). 코어/크래시/Internal Error 없음(NOK 직후 server err grep internal_err=0). 판정 로직이 노이즈가 있는 시간/fetch 통계에 대한 휴리스틱이어서 통계가 두 덩어리로만 나뉠 때 오판한다. 단, trace*.log 본문(실제 통계 줄)은 보존되지 않아 합성 재현으로 확인했다.\n[통계] status.json(2026-12-07~): 1407 관측 = PASS 1403 / FAIL 4 (실패 run 3개, 0.28%); PR 3개(#9305 a16e4cc041 sh24 50283846474, #8983 94999e4ae7 sh17 50359363207, #9324 e64c1db657 sh23 50404922843). strict 쌍 2건: e64c1db657 (FAIL 50404922843 / PASS 50300141622), 94999e4ae7 (FAIL 50359363207 / PASS 50510082613). 실패 3건은 모두 12-18(UTC 12:00, 19:00, 23:30)이며 12-07~12-17의 PASS 약 1213회에는 실패가 없다. 마지막 TC 변경은 2018-08-16(5498498272, CBRD-22220)로 8년 넘게 그대로다.\n[TC 로직] check_item(line 16-34): `fetch=`cat $1|grep SELECT|grep fetch|awk '{print \\$$2}'|uniq|wc -l``. 백틱 안의 `\\$$2`가 `$$2`로 전달되어 awk는 $2(=\"(time:\" -> 0)번째 필드인 $0(줄 전체)를 출력하므로 fetch 변수는 '인접한 서로 다른 통계 줄의 수'가 된다. fetch==1(30줄 동일)이면 OK, 아니면 `sort -n -k <col>`(col 3=time, col 5=fetch) 결과가 원본과 같으면(=이미 오름차순) NOK로 본다. sort에 -s가 없어 키가 같으면 줄 전체 바이트 비교로 넘어간다.\n[로그 증거] 실패한 check는 3건 모두 fetch=2 (통계 줄이 정확히 두 덩어리). 같은 run의 통과 check는 fetch=4~14: 50283846474 trace1.log col3/col5 fetch=2 NOK (나머지 10,14,12,11 OK), 50359363207 auto_trace_2.log col5 fetch=2 NOK(col3는 OK; 나머지 4,8,7,7), 50404922843 trace3.log col3/col5 fetch=2 NOK (나머지 12,11,4,6 OK). 원래 버그(CBRD-22220: 반복 실행 시 time/fetch가 누적)가 재발했다면 30줄이 거의 모두 달라 fetch가 ~30이어야 하므로 엔진 누적 회귀는 아니다. 두 덩어리일 때는 어느 쪽이 먼저/크냐, 그리고 time 자릿수(12 vs 9는 숫자로는 내림차순, 바이트로는 오름차순)에 따라 NOK가 결정된다. sort-tiebreak-demo.txt: (A) 12 1줄 + 9 29줄 -> col3 OK, col5 NOK (50359363207과 같은 모양), (B) 9 29줄 + 10 1줄 -> col3 NOK, col5 OK, (C) 4 29줄 + 5 1줄 -> 둘 다 NOK (50283846474, 50404922843과 같은 모양).\n[속도 상관] 실패 3건의 TC 소요 25.2s/21.0s/22.3s는 PASS 분포의 하위 2.5~4.9% (PASS 중앙값 36.8s, 일별 중앙값 38.4s(12-09)->29.3s(12-18)->24.6s(12-19)). 실행이 빨라져 통계 값이 잘게 갈리지 않고 두 값으로 수렴할 때 오판이 늘어나는 것으로 보이나 확정 증거는 없다.\n[제안 수정] 정렬 비교 대신 의도(누적 여부)를 직접 검증: fetch 열(col 5)만 숫자로 읽어 '모든 줄이 직전 줄보다 엄격히 증가'일 때만 NOK로 하거나, 마지막 값이 첫 값의 N배 이상일 때만 NOK. time 열 비교는 제거하거나 ms 노이즈 허용 폭을 둔다. 최소 수정은 `awk '{print $5}'`로 값을 뽑고 `sort -s -n`으로 안정 정렬 후 '엄격 증가' 검사.\n[기존 이슈] CUBRIDQA/CBRD에서 'cbrd_22220'/'cbrd_22220.sh' 검색 0건, linkedIssues(CBRD-22220) 0건. CBRD-22220은 2018 Closed/Fixed의 원 엔진 버그이며 이 flaky를 덮지 않는다. 열린 flaky-tc는 CUBRIDQA-1807/1808(무관).\n[연관] bug_xdbms913과 원인 무관(그 TC는 restoredb 초 단위 경합). 공유 근거 없음: 50359363207에서 둘 다 실패했으나 shard/호스트가 다르고(sh17 runner-4wgqj vs sh47 runner-4mggn), e64c1db657에서는 서로 반대 run에서 실패했다. 두 TC 모두 12-15~18 이후 소요시간이 줄어든 구간에서 시작된 점만 공통(환경 변화 가능성, 미확인).",
+ "project": "CUBRIDQA"
+}

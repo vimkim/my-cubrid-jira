@@ -36,7 +36,7 @@
 
 ### 핵심 실측 결과
 
-![전체 실험 달성 성과 요약 (Track 1·2·3)](01-achievement-scorecard.png)
+![전체 실험 달성 성과 요약 (Track 1·2·3)](01-achievement-scorecard.png){width=600}
 
 1. **Track 1 (PR 리뷰 적중 성과)**
    - `go-glm-fast` (`glm-5.3-flash`): **PR #9217**(`296.0s`)에서 Greptile과 사람 리뷰어가 함께 지적한 `src/query/query_executor.c:14486` (`qexec_nl_batch_reset()`의 stale `batch->saved` 메모리 잔존) 결함을 파일·라인까지 정확히 일치시켰고, **PR #9171**(`115.5s`)에서도 후속 커밋에 반영된 `lockfree_transaction_reclaimable.hpp:98` 주석 불일치를 포착했다.
@@ -56,6 +56,6 @@
    - 전체 실험 완료 후 `omp usage` 기준 **5시간 `32.0%` · 주간 `12.0%` · 월간 `6.0%`**만 소모했다(Flash/Qwen/2-Stage 12건 배치는 월간 `1.0%p` 소모).
    - 공개 요금 기준 실효 건당 원가가 약 `$0.01~0.03` 수준이므로 Greptile(`$1+/PR`)·Claude CLI(Max `$100` / Ultra `$200`)를 대체하기보다 **반복 배치 및 PR 사전 점검 오프로드 계층**으로 활용하는 것이 가장 경제적이다.
 
-![OpenCode Go 누적 쿼터 소모 및 모델별 효율 비교](02-quota-burn.png)
+![OpenCode Go 누적 쿼터 소모 및 모델별 효율 비교](02-quota-burn.png){width=600}
 
-![기존 도구 대비 비용 및 역할 계층 비교](03-cost-comparison.png)
+![기존 도구 대비 비용 및 역할 계층 비교](03-cost-comparison.png){width=600}

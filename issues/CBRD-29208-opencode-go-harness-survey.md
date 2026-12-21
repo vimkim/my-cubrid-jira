@@ -4,7 +4,7 @@
 
 ## Issue Triage
 
-**이슈 수행 목적**: OpenCode Go 정액 구독에서 어떤 모델·하네스 조합이 CUBRID C/C++ 코드 리뷰 및 개발 자동화 오프로드 계층으로 실제 쓸 만한지 정량·정성 근거로 검증한다.
+**이슈 수행 목적**: OpenCode Go 정액 구독에서 어떤 모델·하네스 조합이 CUBRID `C/C++` 코드 리뷰 및 개발 자동화 오프로드 계층으로 실제 쓸 만한지 정량·정성 근거로 검증한다.
 
 **이슈 수행 이유**: Greptile 크레딧 비용(`$1+/PR`)과 Claude Code 상위 플랜 한도 부담을 낮추면서 PR 사전 점검, 에러 로그 재현, 문서-코드 위생 점검을 돌릴 수 있는 저비용 대안의 실전 한계와 적정 설정을 확인해야 한다.
 
@@ -15,6 +15,13 @@
 ---
 
 ## Description
+
+### 핵심 결론 요약 (TL;DR)
+
+- **최근 오픈·가성비 AI 모델의 성능 도약**: `glm-5.3-flash`, `qwen3.8-flash` 등 저비용 모델의 코드 분석 및 도구 활용 능력이 크게 올라와, **월 $10 정액 구독(OpenCode Go) + `omp` 하네스 조합만으로 CUBRID `C/C++` 코드 리뷰와 반복 개발 자동화에서 저비용·고효율**을 낼 수 있음을 실측으로 확인했다.
+- **실측 달성 성과**: 공개 CUBRID PR 5건 중 3건에서 실제 결함·후속 수정 사항을 포착(PR #9217 Greptile·사람 핵심 지적 `query_executor.c:14486` 일치, PR #9171 후속 커밋 2건 + `-z ','` 버그, PR #9208 UAF/mutex 누수)했고, Track 2(이슈 자동 재현, 100초)·Track 3(안전 위생 패치 + 테스트 통과, 115초)을 모두 완주했다.
+- **압도적 경제성 (오프로드 계층)**: 전체 20여 회 실험 후에도 **월간 구독 쿼터의 6%만 소모(잔여 94%)**했고 Flash/Qwen 배치 기준 실효 원가는 약 `$0.01~0.03/건`이다. Greptile(`$1+/PR`)과 Claude CLI(Max `$100` / Ultra `$200`)를 대체하기보다 **PR 사전 점검·반복 배치 오프로드 계층**으로 병행할 때 고가 쿼터 절감 효과가 가장 크다.
+- **최적 조합 및 튜닝**: 기본·자동화는 `go-glm-fast`, 심층 추적은 `go-qwen-fast`가 유리하며, `omp` 하드 턴 상한(`--max-turns`)과 `thinking` 조정으로 PR #9208을 541초 타임아웃에서 171초 완주로 개선했다(`deepseek-v4-pro`는 과탐색 및 약 21배 쿼터 소모로 비추천).
 
 ### 전체 보고서 및 차트
 - 상세 표, 3종 시각화 차트, PR별 비교 근거는 [my-cubrid-docs 보고서](https://github.com/vimkim/my-cubrid-docs/blob/main/cbrd-29207/opencode-go-experiment-report.md)에 정리했다.
@@ -28,6 +35,8 @@
   - **Track 3**: 개인 저장소 문서-코드 드리프트 자동 패치 및 문법/테스트 검증 (`go-glm-fast`)
 
 ### 핵심 실측 결과
+
+![전체 실험 달성 성과 요약 (Track 1·2·3)](01-achievement-scorecard.png)
 
 1. **Track 1 (PR 리뷰 적중 성과)**
    - `go-glm-fast` (`glm-5.3-flash`): **PR #9217**(`296.0s`)에서 Greptile과 사람 리뷰어가 함께 지적한 `src/query/query_executor.c:14486` (`qexec_nl_batch_reset()`의 stale `batch->saved` 메모리 잔존) 결함을 파일·라인까지 정확히 일치시켰고, **PR #9171**(`115.5s`)에서도 후속 커밋에 반영된 `lockfree_transaction_reclaimable.hpp:98` 주석 불일치를 포착했다.
@@ -46,3 +55,7 @@
 4. **구독 쿼터 및 경제성**
    - 전체 실험 완료 후 `omp usage` 기준 **5시간 `32.0%` · 주간 `12.0%` · 월간 `6.0%`**만 소모했다(Flash/Qwen/2-Stage 12건 배치는 월간 `1.0%p` 소모).
    - 공개 요금 기준 실효 건당 원가가 약 `$0.01~0.03` 수준이므로 Greptile(`$1+/PR`)·Claude CLI(Max `$100` / Ultra `$200`)를 대체하기보다 **반복 배치 및 PR 사전 점검 오프로드 계층**으로 활용하는 것이 가장 경제적이다.
+
+![OpenCode Go 누적 쿼터 소모 및 모델별 효율 비교](02-quota-burn.png)
+
+![기존 도구 대비 비용 및 역할 계층 비교](03-cost-comparison.png)

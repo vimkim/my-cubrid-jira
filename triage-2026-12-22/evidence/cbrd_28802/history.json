@@ -1,0 +1,578 @@
+{
+ "schema_version": 2,
+ "identity": {
+  "id": 23551,
+  "repository": "CUBRID/cubrid-testcases-private-ex",
+  "suite": "shell",
+  "path": "shell/_40_guava/cbrd_28802/cases/cbrd_28802.sh",
+  "variant": null
+ },
+ "target": {
+  "id": 454481,
+  "snapshot_key": "4aa813eb36f24fbc7731c291c981750df0ef5015a98daaf62a8a65ff269747b9",
+  "parser_version": 4,
+  "repository": "CUBRID/cubrid",
+  "run_id": 50764580477,
+  "suite": "shell",
+  "shard": "07",
+  "engine_sha": "8e4c0f01b04ba74947a253e2d4bb30368d6f1621",
+  "testcase_sha": null,
+  "testcase_branch": null,
+  "build_mode": "debug",
+  "completed_at": "2026-12-21T09:41:53Z",
+  "attempt": null,
+  "job_id": null,
+  "complete": 0,
+  "diagnostics": [
+   {
+    "detail": "tc.read.tc_sha: missing or invalid full SHA",
+    "reason": "provenance_unresolved"
+   },
+   {
+    "detail": "the test runner did not report successful completion",
+    "reason": "runner_error"
+   }
+  ],
+  "metadata": {
+   "attribution": "partial",
+   "candidate_job_id": 156657258493,
+   "completed_at": "2026-12-21T09:41:53Z",
+   "event": "issue_comment",
+   "fetch_consistency": "stable",
+   "github_metadata_digest": "7fcbea58d4efc17894a166aa34b1a89e5b4c8597393ba9181cff78cfe97bc7bc",
+   "ordering": "unique_job",
+   "repository": "CUBRID/cubrid",
+   "retrieved_at": "2026-12-21T10:02:01Z",
+   "run_attempts": 1,
+   "run_url": "https://github.com/CUBRID/cubrid/actions/runs/50764580477",
+   "workflow_branch": "develop",
+   "workflow_sha": "7decf9e9373692c00af6446ae7e123270b1962d4"
+  },
+  "manifest_digest": "21fac096d0e664316dc5ee08c9dab917fc6455082c598afe053f087104a8cd6a",
+  "first_seen": "2026-12-21T10:02:01Z",
+  "last_seen": "2026-12-21T10:02:01Z",
+  "active": 1,
+  "ordinal": 1,
+  "outcome": "FAIL",
+  "duration_ms": 74967.0,
+  "original": "shell/_40_guava/cbrd_28802/cases/cbrd_28802.sh",
+  "raw_verdict": "failure",
+  "evidence": "test-results/linux_shell_64bit_optdebug.xml",
+  "locator": "testcase[77]",
+  "pull_request": {
+   "association": "run_title",
+   "author": "lht1199",
+   "author_url": "https://github.com/lht1199",
+   "base_ref": "develop",
+   "checked_at": "2026-12-21T10:01:58Z",
+   "head_ref": "CBRD-28926",
+   "metadata_digest": "a1830d29e7003a8b39bd5d6594a67de576dbdb15864b6ff953f7afd83804b524",
+   "number": 9283,
+   "title": "[CBRD-28926] Remove the loaddb --no-logging-index option",
+   "url": "https://github.com/CUBRID/cubrid/pull/9283"
+  },
+  "engine_branch": null,
+  "source": "http://192.168.1.48:30080/runs/50764580477/shell/shard/07/test-results/linux_shell_64bit_optdebug.xml",
+  "evidence_digest": "848f6ee1010dcf128e3fcfcdbf5ef14be023862e68134ce5b297612ed382f45d"
+ },
+ "history_result": "SEEN_BEFORE",
+ "prior_verified_executions": 464,
+ "prior_failures": [
+  421039,
+  430971,
+  431659,
+  431876,
+  432454,
+  441891,
+  441991,
+  442252,
+  442363,
+  449124,
+  448744,
+  449289,
+  450018,
+  449958,
+  450798,
+  453589
+ ],
+ "failed_commits": [
+  "19e28b3da206d3bd74491bfaecb71c4f530e32d8",
+  "366949248e3921c55c4fedb3dc43e562242ab589",
+  "5e5b4d7a188cc1dc2dc111195620765e84a35f02",
+  "8aa0f5b941d4c049e4e6e743902df5dc0d088949",
+  "8e4c0f01b04ba74947a253e2d4bb30368d6f1621",
+  "9de0276a77e53f5dbef7feabcda42af584d13a02",
+  "a5aa0cf4ac83f360439644dbef0de793b4808d76",
+  "a779323a7e91d59a40b52142d589156edc14654d",
+  "c1cac5586bf8b8614f66bbd9ecc26ee75c074c98",
+  "d3d7c96eec5381f4d9c47d7d15d5ec0cd4bb1e7b",
+  "de91ad4270a5b64df3d8d4680ed96449c5322ba3",
+  "e2c6a07e34a2b3e92977d5b7fa5298b58d54f48f"
+ ],
+ "occurrences": [
+  {
+   "id": 421039,
+   "run_id": 49984865643,
+   "shard": "07",
+   "engine_sha": "a5aa0cf4ac83f360439644dbef0de793b4808d76",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-17T06:53:27Z",
+   "pr": 9246
+  },
+  {
+   "id": 430971,
+   "run_id": 50187381888,
+   "shard": "37",
+   "engine_sha": "a779323a7e91d59a40b52142d589156edc14654d",
+   "outcome": "ERROR",
+   "completed_at": "2026-12-18T00:41:50Z",
+   "pr": 9213
+  },
+  {
+   "id": 431659,
+   "run_id": 50205031257,
+   "shard": "38",
+   "engine_sha": "de91ad4270a5b64df3d8d4680ed96449c5322ba3",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-18T02:41:17Z",
+   "pr": 9306
+  },
+  {
+   "id": 431876,
+   "run_id": 50214483990,
+   "shard": "10",
+   "engine_sha": "19e28b3da206d3bd74491bfaecb71c4f530e32d8",
+   "outcome": "ERROR",
+   "completed_at": "2026-12-18T03:44:42Z",
+   "pr": 9332
+  },
+  {
+   "id": 432454,
+   "run_id": 50214483990,
+   "shard": "10",
+   "engine_sha": "19e28b3da206d3bd74491bfaecb71c4f530e32d8",
+   "outcome": "ERROR",
+   "completed_at": "2026-12-18T03:44:42Z",
+   "pr": 9332
+  },
+  {
+   "id": 441891,
+   "run_id": 50366898171,
+   "shard": "45",
+   "engine_sha": "c1cac5586bf8b8614f66bbd9ecc26ee75c074c98",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-18T19:42:10Z",
+   "pr": 7837
+  },
+  {
+   "id": 441991,
+   "run_id": 50366898171,
+   "shard": "45",
+   "engine_sha": "c1cac5586bf8b8614f66bbd9ecc26ee75c074c98",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-18T19:42:10Z",
+   "pr": 7837
+  },
+  {
+   "id": 442252,
+   "run_id": 50416850499,
+   "shard": "01",
+   "engine_sha": "e2c6a07e34a2b3e92977d5b7fa5298b58d54f48f",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-19T00:58:12Z",
+   "pr": 7837
+  },
+  {
+   "id": 442363,
+   "run_id": 50416850499,
+   "shard": "01",
+   "engine_sha": "e2c6a07e34a2b3e92977d5b7fa5298b58d54f48f",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-19T00:58:12Z",
+   "pr": 7837
+  },
+  {
+   "id": 449124,
+   "run_id": 50643487321,
+   "shard": "05",
+   "engine_sha": "366949248e3921c55c4fedb3dc43e562242ab589",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-20T16:12:21Z",
+   "pr": null
+  },
+  {
+   "id": 448744,
+   "run_id": 50646753952,
+   "shard": "05",
+   "engine_sha": "d3d7c96eec5381f4d9c47d7d15d5ec0cd4bb1e7b",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-20T16:43:33Z",
+   "pr": 9364
+  },
+  {
+   "id": 449289,
+   "run_id": 50666435232,
+   "shard": "08",
+   "engine_sha": "d3d7c96eec5381f4d9c47d7d15d5ec0cd4bb1e7b",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-20T19:33:58Z",
+   "pr": 9364
+  },
+  {
+   "id": 450018,
+   "run_id": 50702818757,
+   "shard": "32",
+   "engine_sha": "8aa0f5b941d4c049e4e6e743902df5dc0d088949",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-21T01:29:30Z",
+   "pr": 9334
+  },
+  {
+   "id": 449958,
+   "run_id": 50704487067,
+   "shard": "32",
+   "engine_sha": "9de0276a77e53f5dbef7feabcda42af584d13a02",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-21T01:40:44Z",
+   "pr": 9322
+  },
+  {
+   "id": 450798,
+   "run_id": 50714910687,
+   "shard": "02",
+   "engine_sha": "5e5b4d7a188cc1dc2dc111195620765e84a35f02",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-21T03:14:25Z",
+   "pr": 9363
+  },
+  {
+   "id": 453589,
+   "run_id": 50753329609,
+   "shard": "00",
+   "engine_sha": "5e5b4d7a188cc1dc2dc111195620765e84a35f02",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-21T07:54:57Z",
+   "pr": 9363
+  },
+  {
+   "id": 454481,
+   "run_id": 50764580477,
+   "shard": "07",
+   "engine_sha": "8e4c0f01b04ba74947a253e2d4bb30368d6f1621",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-21T09:41:53Z",
+   "pr": 9283
+  }
+ ],
+ "coverage": {
+  "source": "gha-ci",
+  "repository": "CUBRID/cubrid",
+  "window": {
+   "since": "2026-11-22T00:00:00Z",
+   "until": "2026-12-21T22:00:00Z",
+   "basis": "run_creation_utc"
+  },
+  "discovery_complete": true,
+  "enumerated_runs": 9153,
+  "executions": 291168,
+  "complete_results": 98427,
+  "partial_results": 192741,
+  "unresolved_attempts": 291168,
+  "unresolved_revisions": 129747,
+  "unordered_executions": 149318,
+  "reasons": [
+   "access_denied_or_missing",
+   "attempt_unresolved",
+   "count_mismatch",
+   "counts_unavailable",
+   "execution_inventory_unknown",
+   "failure_list_only",
+   "incomplete_shard",
+   "invocation_unresolved",
+   "no_observations",
+   "not_indexed",
+   "ordering_unknown",
+   "parse_unsupported",
+   "provenance_conflict",
+   "provenance_unresolved",
+   "results_unavailable",
+   "runner_error",
+   "runs_in_progress",
+   "size_limit_exceeded",
+   "source_unreachable",
+   "verdict_conflict"
+  ],
+  "refreshable_reasons": [
+   "not_indexed",
+   "runs_in_progress",
+   "source_unreachable"
+  ],
+  "structural_reasons": [
+   "access_denied_or_missing",
+   "attempt_unresolved",
+   "count_mismatch",
+   "counts_unavailable",
+   "execution_inventory_unknown",
+   "failure_list_only",
+   "incomplete_shard",
+   "invocation_unresolved",
+   "no_observations",
+   "ordering_unknown",
+   "parse_unsupported",
+   "provenance_conflict",
+   "provenance_unresolved",
+   "results_unavailable",
+   "runner_error",
+   "size_limit_exceeded",
+   "verdict_conflict"
+  ],
+  "needs_refresh": true,
+  "suggested_sync": [
+   "cubrid-tcc",
+   "sync-data",
+   "--missing",
+   "--since",
+   "2026-11-22T00:09:12Z",
+   "--until",
+   "2026-11-25T01:56:09Z",
+   "--suite",
+   "shell"
+  ],
+  "complete": false,
+  "excluded_sources": [
+   "CircleCI",
+   "QA portal",
+   "unit tests"
+  ],
+  "upstream_limit": "Runs deleted before initial collection may be undetectable.",
+  "last_sync": "2026-12-21T22:03:28Z",
+  "generation": 5400486,
+  "earliest_retained_execution": "2026-11-23T11:11:09Z",
+  "gap_counts": {
+   "missing_runs": 385,
+   "stale_runs": 0,
+   "unverified_runs": 0,
+   "missing_shards": 1055,
+   "gaps": 85535,
+   "in_progress_runs": 2
+  }
+ },
+ "comparison_groups": {
+  "ancestors": [],
+  "same_branch": [],
+  "other_or_unknown_branch": [
+   {
+    "execution_id": 421039,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 430971,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 431659,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 431876,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 432454,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 441891,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 441991,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 442252,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 442363,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 449124,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 448744,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 449289,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 450018,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 449958,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 450798,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 453589,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   }
+  ]
+ },
+ "inconsistent_observed_outcomes": [],
+ "scope": {
+  "branches": "all indexed branches",
+  "engine_sha": null,
+  "ancestor_of": null,
+  "outcome": null,
+  "pr": null
+ },
+ "reasons": [],
+ "target_run_indexed": null,
+ "suggested_sync": null,
+ "not_indexed_reason": null,
+ "suite_last_sync": null,
+ "suite_last_checked": null,
+ "target_selection": "latest_indexed_failure",
+ "occurrence_counts": {
+  "PASS": 493,
+  "FAIL": 14,
+  "ERROR": 3
+ }
+}

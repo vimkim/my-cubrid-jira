@@ -1,0 +1,24 @@
+{
+  "id": "cbrd_26923_forms",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/cbrd_26923_forms.sh",
+  "verdict": "pr_caused",
+  "origin_issue": "CBRD-26923",
+  "flaky_label": false,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "'dblink: multi-remote DML is not allowed' on PR engines lacking 48c8085da8 (CBRD-26923 #8323); one PR-only core in thread_prepare_suspension (DWB) on PR #9330",
+  "relates_with": [],
+  "dup_candidates": [],
+  "proposed_commands": [
+    "cubrid-tcr note shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/cbrd_26923_forms.sh --suite shell --reason collateral --body ... --ref run:48734396557 --ref run:50702627294"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-22/evidence/cbrd_26923_forms/"
+  ],
+  "notes": "4 FAIL (12-11..12-14) on PR engines (#9179,#9178,#8914) without engine fix 48c8085da8 merged 2026-12-11; TC added c003eb180 same day. 1 ERROR 12-21 PR #9330 (CBRD-28848 memory rework, open) core in thread_prepare_suspension/dwb_wait_for_block_completion; same engine 97b253d4e passed in another run; all subtests OK before core."
+}

@@ -1,0 +1,304 @@
+<testcase classname="shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases" name="shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/cbrd_26923_forms.sh" file="cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/cbrd_26923_forms.sh" time="20.450">
+      <failure message="Test failed" type="TestFailure"><![CDATA[
+EnvIdentify: EnvId=local[parallel-13]
+Hostname: cubrid-arc-586zc-runner-v9pnp-workflow
+_01_basic_both_clauses-1 : NOK
+diff _01_basic_both_clauses.log /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_01_basic_both_clauses.answer failed
+3 rows affected.						3 rows affected.
+							      |	3 rows affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  L ON (R.id = L.id)			      <
+    WHEN MATCHED THEN UPDATE SET R.c = L....'		      <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  local_rows            remote_rows         			  local_rows            remote_rows         
+============================================			============================================
+  '1:a1:1 2:s2:2 3:s3:3 5:s5:50'  '1:a1:1 2:a2:2 3:a3:3'      |	  '1:a1:1 2:s2:2 3:s3:3 5:s5:50'  '1:a1:1 2:s2:2 3:s3:3 5:s5:
+_02_one_clause_and_clause_order-2 : NOK
+diff _02_one_clause_and_clause_order.log /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_02_one_clause_and_clause_order.answer failed
+2 rows affected.						2 rows affected.
+							      |	2 rows affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  L ON (R.id = L.id) WHEN MATCHED THEN UPDATE  <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  local_rows            remote_rows         			  local_rows            remote_rows         
+============================================			============================================
+  '1:a1:1 2:m:2 3:m:3'  '1:a1:1 2:a2:2 3:a3:3'		      |	  '1:a1:1 2:m:2 3:m:3'  '1:a1:1 2:m:2 3:m:3'
+1 row affected.							1 row affected.
+							      |	1 row affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  L ON (R.id = L.id) WHEN NOT MATCHED THEN INS <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  local_rows            remote_rows         			  local_rows            remote_rows         
+============================================			============================================
+  '1:a1:1 2:m:2 3:m:3 5:s5:50'  '1:a1:1 2:a2:2 3:a3:3'	      |	  '1:a1:1 2:m:2 3:m:3 5:s5:50'  '1:a1:1 2:m:2 3:m:3 5:s5:50'
+3 rows affected.						3 rows affected.
+							      |	3 rows affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  L ON (R.id = L.id)			      <
+    WHEN NOT MATCHED THEN INSERT (id, c, ...'		      <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  local_rows            remote_rows         			  local_rows            remote_rows         
+============================================			============================================
+  '1:a1:1 2:m:3 3:m:4 5:s5:51'  '1:a1:1 2:a2:2 3:a3:3'	      |	  '1:a1:1 2:m:3 3:m:4 5:s5:51'  '1:a1:1 2:m:3 3:m:4 5:s5:51'
+_03_clause_where_refused-3 : NOK
+diff _03_clause_where_refused.log /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_03_clause_where_refused.answer failed
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+ERROR: before '  L ON (R.id = L.id)			      |	ERROR: before ' 
+    WHEN MATCHED THEN UPDATE SET R.c = L....'		      |	    WHEN NOT MATCHED THEN INSERT (id, c, n) VALUES (L.id, L..
+dblink: multi-remote DML is not allowed			      |	dblink: remote MERGE with a local source does not support a W
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+ERROR: before '  L ON (R.id = L.id)			      |	ERROR: before ' ; '
+    WHEN MATCHED THEN UPDATE SET R.c = L....'		      |	dblink: remote MERGE with a local source does not support a W
+dblink: multi-remote DML is not allowed			      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  remote_rows         						  remote_rows         
+======================						======================
+  '1:a1:1 2:a2:2 3:a3:3'					  '1:a1:1 2:a2:2 3:a3:3'
+_04_delete_where_refused-4 : NOK
+diff _04_delete_where_refused.log /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_04_delete_where_refused.answer failed
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+ERROR: before '  L ON (R.id = L.id)			      |	ERROR: before ' 
+    WHEN MATCHED THEN UPDATE SET R.c = 'd...'		      |	    WHEN NOT MATCHED THEN INSERT (id, c, n) VALUES (L.id, L..
+dblink: multi-remote DML is not allowed			      |	dblink: remote MERGE with a local source does not support a W
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  remote_rows         						  remote_rows         
+======================						======================
+  '1:a1:1 2:a2:2 3:a3:3'					  '1:a1:1 2:a2:2 3:a3:3'
+_05_set_expressions-5 : NOK
+diff _05_set_expressions.log /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_05_set_expressions.answer failed
+3 rows affected.						3 rows affected.
+							      |	3 rows affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  L ON (R.id = L.id)			      <
+    WHEN MATCHED THEN UPDATE SET R.n = R....'		      <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  local_rows            remote_rows         			  local_rows            remote_rows         
+============================================			============================================
+  '1:a1:1 2:lit:40 3:lit:60 5:s5:50'  '1:a1:1 2:a2:2 3:a3:3'  |	  '1:a1:1 2:lit:40 3:lit:60 5:s5:50'  '1:a1:1 2:lit:40 3:lit:
+_06_where_any_shape_refused-6 : NOK
+diff _06_where_any_shape_refused.log /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_06_where_any_shape_refused.answer failed
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+ERROR: before '  L ON (R.id = L.id)			      |	ERROR: before ' ; '
+    WHEN MATCHED THEN UPDATE SET R.c = 'w...'		      |	dblink: remote MERGE with a local source does not support a W
+dblink: multi-remote DML is not allowed			      <
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+ERROR: before '  L ON (R.id = L.id)			      |	ERROR: before ' ; '
+    WHEN NOT MATCHED THEN INSERT (id, c, ...'		      |	dblink: remote MERGE with a local source does not support a W
+dblink: multi-remote DML is not allowed			      <
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+ERROR: before '  L ON (R.id = L.id)			      |	ERROR: before ' ; '
+    WHEN MATCHED THEN UPDATE SET R.c = 'w...'		      |	dblink: remote MERGE with a local source does not support a W
+dblink: multi-remote DML is not allowed			      <
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+ERROR: before '  L ON (R.id = L.id)			      |	ERROR: before ' ; '
+    WHEN MATCHED THEN UPDATE SET R.c = 'w...'		      |	dblink: remote MERGE with a local source does not support a W
+dblink: multi-remote DML is not allowed			      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  remote_rows         						  remote_rows         
+======================						======================
+  '1:a1:1 2:a2:2 3:a3:3'					  '1:a1:1 2:a2:2 3:a3:3'
+_07_on_two_keys_and_target_condition_refused-7 : NOK
+diff _07_on_two_keys_and_target_condition_refused.log /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_07_on_two_keys_and_target_condition_refused.answer failed
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+ERROR: before '  L ON (R.id = L.id AND R.c = L.c AND R.id > 1 |	ERROR: before ' )
+    WHEN MATCH...'					      |	    WHEN MATCHED THEN UPDATE SET R.n = 99
+dblink: multi-remote DML is not allowed			      |	    WHEN NOT MATC...'
+							      >	dblink: remote MERGE with a local source supports only an ON 
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  remote_rows         						  remote_rows         
+======================						======================
+  '1:a1:1 2:a2:2 3:a3:3'					  '1:a1:1 2:a2:2 3:a3:3'
+3 rows affected.						3 rows affected.
+							      |	3 rows affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  L ON (R.id = L.id AND R.c = L.c)	      <
+    WHEN MATCHED THEN UPDAT...'				      <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  local_rows            remote_rows         			  local_rows            remote_rows         
+============================================			============================================
+  '1:a1:99 2:a2:99 3:a3:3 3:x:0'  '1:a1:1 2:a2:2 3:a3:3'      |	  '1:a1:99 2:a2:99 3:a3:3 3:x:0'  '1:a1:99 2:a2:99 3:a3:3 3:x
+_08_source_forms-8 : NOK
+diff _08_source_forms.log /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_08_source_forms.answer failed
+2 rows affected.						2 rows affected.
+							      |	2 rows affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  ON (R.id = L.id)			      <
+    WHEN MATCHED THEN UPDATE SET R.c = L.c,...'		      <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  local_rows            remote_rows         			  local_rows            remote_rows         
+============================================			============================================
+  '1:a1:1 2:a2:2 3:s3:30 5:s5:50'  '1:a1:1 2:a2:2 3:a3:3'     |	  '1:a1:1 2:a2:2 3:s3:30 5:s5:50'  '1:a1:1 2:a2:2 3:s3:30 5:s
+1 row affected.							1 row affected.
+							      |	1 row affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  ON (R.id = L.id)			      <
+    WHEN MATCHED THEN UPDATE SET R.c = L.c,...'		      <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  local_rows            remote_rows         			  local_rows            remote_rows         
+============================================			============================================
+  '1:a1:1 2:lbl2:20 3:s3:30 5:s5:50'  '1:a1:1 2:a2:2 3:a3:3'  |	  '1:a1:1 2:lbl2:20 3:s3:30 5:s5:50'  '1:a1:1 2:lbl2:20 3:s3:
+3 rows affected.						3 rows affected.
+							      |	3 rows affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  L ON (R.id = L.id)			      <
+    WHEN MATCHED THEN UPDATE SET R.c = L....'		      <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  local_rows            remote_rows         			  local_rows            remote_rows         
+============================================			============================================
+  '1:a1:1 2:s2v:20 3:s3v:30 5:s5v:50'  '1:a1:1 2:a2:2 3:a3:3' |	  '1:a1:1 2:s2v:20 3:s3v:30 5:s5v:50'  '1:a1:1 2:s2v:20 3:s3v
+1 row affected.							1 row affected.
+							      |	1 row affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  ON (R.id = L.id)			      <
+    WHEN MATCHED THEN UPDATE SET R.c = L.c,...'		      <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  local_rows            remote_rows         			  local_rows            remote_rows         
+============================================			============================================
+  '1:a1:1 2:d2:3 3:s3v:30 5:s5v:50'  '1:a1:1 2:a2:2 3:a3:3'   |	  '1:a1:1 2:d2:3 3:s3v:30 5:s5v:50'  '1:a1:1 2:d2:3 3:s3v:30 
+_09_source_without_alias-9 : NOK
+diff _09_source_without_alias.log /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_09_source_without_alias.answer failed
+3 rows affected.						3 rows affected.
+							      |	3 rows affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  ON (R.id = s_a.id)			      <
+    WHEN MATCHED THEN UPDATE SET R.c = s_...'		      <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  local_rows            remote_rows         			  local_rows            remote_rows         
+============================================			============================================
+  '1:a1:1 2:s2:2 3:s3:3 5:s5:50'  '1:a1:1 2:a2:2 3:a3:3'      |	  '1:a1:1 2:s2:2 3:s3:3 5:s5:50'  '1:a1:1 2:s2:2 3:s3:3 5:s5:
+3 rows affected.						3 rows affected.
+							      |	3 rows affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  ON (R.id = s_a.id) WHEN MATCHED THEN UPDATE  <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  local_rows            remote_rows         			  local_rows            remote_rows         
+============================================			============================================
+  '1:a1:1 2:s2:21 3:s3:31 5:s5:51'  '1:a1:1 2:a2:2 3:a3:3'    |	  '1:a1:1 2:s2:21 3:s3:31 5:s5:51'  '1:a1:1 2:s2:21 3:s3:31 5
+3 rows affected.						3 rows affected.
+							      |	3 rows affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  ON (R.id = v_a.id) WHEN MATCHED THEN UPDATE  <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  local_rows            remote_rows         			  local_rows            remote_rows         
+============================================			============================================
+  '1:a1:1 2:s2v:21 3:s3v:31 5:s5v:51'  '1:a1:1 2:a2:2 3:a3:3' |	  '1:a1:1 2:s2v:21 3:s3v:31 5:s5v:51'  '1:a1:1 2:s2v:21 3:s3v
+_10_empty_source-10 : NOK
+diff _10_empty_source.log /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_10_empty_source.answer failed
+0 row affected.							0 row affected.
+							      |	0 row affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  L ON (R.id = L.id)			      <
+    WHEN MATCHED THEN UPDATE SET R.c = L....'		      <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  local_rows            remote_rows         			  local_rows            remote_rows         
+============================================			============================================
+  '1:a1:1 2:a2:2 3:a3:3'  '1:a1:1 2:a2:2 3:a3:3'		  '1:a1:1 2:a2:2 3:a3:3'  '1:a1:1 2:a2:2 3:a3:3'
+_11_many_rows_affected_count-11 : NOK
+diff _11_many_rows_affected_count.log /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_11_many_rows_affected_count.answer failed
+40 rows affected.						40 rows affected.
+							      |	40 rows affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  L ON (R.id = L.id)			      <
+    WHEN MATCHED THEN UPDATE SET R.c = L....'		      <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+                   cnt        sum_n  min_c                 ma	                   cnt        sum_n  min_c                 ma
+=============================================================	=============================================================
+                    40         8146  'm1'                  'm	                    40         8146  'm1'                  'm
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+                   cnt        sum_n  min_c                 ma	                   cnt        sum_n  min_c                 ma
+=============================================================	=============================================================
+                     3            6  'a1'                  'a |	                    40         8146  'm1'                  'm
+_12_null_keys-12 : NOK
+diff _12_null_keys.log /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_12_null_keys.answer failed
+3 rows affected.						3 rows affected.
+							      |	3 rows affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  L ON (R.id = L.id)			      <
+    WHEN MATCHED THEN UPDATE SET R.c = L....'		      <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  local_rows            remote_rows         			  local_rows            remote_rows         
+============================================			============================================
+  '1:a1:1 2:s2:2 3:a3:3 null:z1:1 null:z2:2'  '1:a1:1 2:a2:2  |	  '1:a1:1 2:s2:2 3:a3:3 null:z1:1 null:z2:2'  '1:a1:1 2:s2:2 
+_13_trailing_space_keys-13 : NOK
+diff _13_trailing_space_keys.log /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_13_trailing_space_keys.answer failed
+2 rows affected.						2 rows affected.
+							      |	2 rows affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  L ON (R.c = L.k) WHEN MATCHED THEN UPDATE SE <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  local_rows            remote_rows         			  local_rows            remote_rows         
+============================================			============================================
+  '1:ab|:10 2:ab |:20'  '1:ab|:1 2:ab |:2'  		      |	  '1:ab|:10 2:ab |:20'  '1:ab|:10 2:ab |:20'
+_14_target_key_not_unique-14 : NOK
+diff _14_target_key_not_unique.log /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_14_target_key_not_unique.answer failed
+4 rows affected.						4 rows affected.
+							      |	4 rows affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  L ON (R.id = L.id)			      <
+    WHEN MATCHED THEN UPDATE SET R.c = L....'		      <
+dblink: multi-remote DML is not allowed			      <
+							      <
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  local_rows            remote_rows         			  local_rows            remote_rows         
+============================================			============================================
+  '2:s2:1 2:s2:2 3:s3:3 5:s5:50'  '2:x1:1 2:x2:2 3:a3:3'      |	  '2:s2:1 2:s2:2 3:s3:3 5:s5:50'  '2:s2:1 2:s2:2 3:s3:3 5:s5:
+_15_long_literal_unprepared-15 : NOK
+diff _15_long_literal_unprepared.log /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_15_long_literal_unprepared.answer failed
+3 rows affected.						3 rows affected.
+							      |	3 rows affected.
+In      line    ?,      column  ?,			      <
+							      <
+ERROR: before '  L ON (R.id = L.id)			      <
+    WHEN M

@@ -1,0 +1,427 @@
+<testcase classname="shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases" name="shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/cbrd_26923_forms.sh" file="cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/cbrd_26923_forms.sh" time="96.233">
+      <error message="core file or fatal error found" type="CoreDump"><![CDATA[
+EnvIdentify: EnvId=local[parallel-24]
+Hostname: cubrid-arc-586zc-runner-plccs-workflow
+_01_basic_both_clauses-1 : OK
+_02_one_clause_and_clause_order-2 : OK
+_03_clause_where_refused-3 : OK
+_04_delete_where_refused-4 : OK
+_05_set_expressions-5 : OK
+_06_where_any_shape_refused-6 : OK
+_07_on_two_keys_and_target_condition_refused-7 : OK
+_08_source_forms-8 : OK
+_09_source_without_alias-9 : OK
+_10_empty_source-10 : OK
+_11_many_rows_affected_count-11 : OK
+_12_null_keys-12 : OK
+_13_trailing_space_keys-13 : OK
+_14_target_key_not_unique-14 : OK
+_15_long_literal_unprepared-15 : OK
+_16_rollback_undoes_remote_merge-16 : OK
+_17_failing_row_undoes_the_statement-17 : OK
+_18_earlier_statement_kept_after_merge_fails-18 : OK
+_19_char_key_cast-19 : OK
+_20_numeric_keys_and_scale-20 : OK
+_21_untyped_null_value-21 : OK
+_22_duplicate_source_key_refused-22 : OK
+_23_key_kind_mismatch_refused-23 : OK
+_24_function_and_concat_refused-24 : OK
+_25_host_variable_outside_using_refused-25 : OK
+_26_on_shape_refused-26 : OK
+_27_qualifier_subquery_default_refused-27 : OK
+_28_same_name_refused-28 : OK
+_29_other_server_and_dblink_source_refused-29 : OK
+_30_on_key_not_kept_refused-30 : OK
+_31_method_call_refused-31 : OK
+_32_unqualified_target_columns-32 : OK
+_33_unqualified_name_on_both_sides-33 : OK
+_34_target_columns_named_like_using_columns-34 : OK
+_35_exposed_names_alike-35 : OK
+_36_insert_without_column_list-36 : OK
+_37_unqualified_source_column_refused-37 : OK
+_38_values_folded_by_type_checking-38 : OK
+_39_target_with_a_column_dblink_cannot_read-39 : OK
+_40_same_server_remote_in_source-40 : OK
+_41_multi_column_set_refused-41 : OK
+_42_enum_target_column-42 : OK
+_43_text_path_long_literal-43 : OK
+_44_invisible_column_insert_without_list-44 : OK
+ : NOK found core file on host 10.233.111.30(/home/ERROR_BACKUP/AUTO_11.5.0.3612-97b253d_20261221_102412)
+<!--HTMLESCAPESTART--><a class=SHELLCORE href="javascript:reportShellCoreIssue('/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/core.89209', 'AUTO_11.5.0.3612-97b253d_20261221_102412', '10.233.111.30', 'null', 'root', '11.5.0.3612-97b253d', ' SUMMARY : [Core dumped in thread_prepare_suspension at src/thread/thread_entry.cpp:701]' ) "><i><font color=red>REPORT ISSUE FOR BELOW CRASH</font></i></a><!--HTMLESCAPEEND-->
+=================================== CORE ANALYZER ===================================
+	CORE FILE   : [/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/core.89209]
+	HOME        : [/home]
+	JAVA_HOME   : [/usr/lib/jvm/java-1.8.0]
+	PROCESS NAME: [cub_server]
+	SUMMARY     : [Core dumped in thread_prepare_suspension at src/thread/thread_entry.cpp:701]
+	DETAIL STACK:
+--------------------------------------------------------
+#0  0x00007ff520d1956f in raise () from /lib64/libc.so.6
+#1  0x00007ff520d03ee5 in abort () from /lib64/libc.so.6
+#2  0x0000556f33dd7a6c in abort_handler (signo=6, siginfo=<optimized out>, 
+    dummyp=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:264
+#3  <signal handler called>
+#4  0x00007ff520d1956f in raise () from /lib64/libc.so.6
+#5  0x00007ff520d03ee5 in abort () from /lib64/libc.so.6
+#6  0x00007ff520d03db9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+#7  0x00007ff520d11c66 in __assert_fail () from /lib64/libc.so.6
+#8  0x00007ff522f2b5a9 in thread_prepare_suspension (
+    thread_p=<optimized out>, status=<optimized out>, 
+    suspended_reason=THREAD_DWB_QUEUE_SUSPENDED, start_time=..., 
+    holder=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/thread/thread_entry.cpp:701
+#9  0x00007ff522f2ba0d in thread_suspend_timeout_wakeup_and_unlock_entry (
+    thread_p=thread_p@entry=0x556f357b09b0, 
+    time_p=time_p@entry=0x7ffd7ab8b6f0, 
+    suspended_reason=suspended_reason@entry=THREAD_DWB_QUEUE_SUSPENDED)
+    at /__w/cubrid/cubrid/cubrid/src/thread/thread_entry.cpp:635
+#10 0x00007ff522df5b4d in dwb_wait_for_block_completion (
+    thread_p=0x556f357b09b0, block_no=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/storage/double_write_buffer.cpp:1613
+#11 0x00007ff522df6209 in dwb_acquire_next_slot (p_dwb_slot=0x7ffd7ab8b890, 
+    can_wait=true, thread_p=0x556f357b09b0)
+    at /__w/cubrid/cubrid/cubrid/src/storage/double_write_buffer.cpp:2554
+#12 dwb_set_data_on_next_slot (thread_p=0x556f357b09b0, 
+    io_page_p=0x7ffd7ab8b8a0, can_wait=true, ensure_metadata=<optimized out>, 
+    p_dwb_slot=0x7ffd7ab8b890)
+    at /__w/cubrid/cubrid/cubrid/src/storage/double_write_buffer.cpp:2702
+#13 0x00007ff522df9ceb in dwb_add_page (
+    thread_p=thread_p@entry=0x556f357b09b0, 
+    io_page_p=io_page_p@entry=0x7ffd7ab8b8a0, vpid=vpid@entry=0x7ff51e0ea84c, 
+    ensure_metadata=ensure_metadata@entry=false, 
+    p_dwb_slot=p_dwb_slot@entry=0x7ffd7ab8b890)
+    at /__w/cubrid/cubrid/cubrid/src/storage/double_write_buffer.cpp:2752
+#14 0x00007ff522edcaf2 in pgbuf_bcb_flush_with_wal (
+    thread_p=thread_p@entry=0x556f357b09b0, 
+    bufptr=bufptr@entry=0x7ff51e0ea820, 
+    is_page_flush_thread=is_page_flush_thread@entry=false, 
+    is_bcb_locked=is_bcb_locked@entry=0x7ffd7ab8f91f)
+    at /__w/cubrid/cubrid/cubrid/src/storage/page_buffer.c:11939
+#15 0x00007ff522edd4c0 in pgbuf_bcb_safe_flush_internal (
+    thread_p=thread_p@entry=0x556f357b09b0, 
+    bufptr=bufptr@entry=0x7ff51e0ea820, synchronous=synchronous@entry=true, 
+    locked=locked@entry=0x7ffd7ab8f91f)
+    at /__w/cubrid/cubrid/cubrid/src/storage/page_buffer.c:9832
+#16 0x00007ff522edf4f5 in pgbuf_bcb_safe_flush_force_unlock (
+    synchronous=true, bufptr=0x7ff51e0ea820, thread_p=0x556f357b09b0)
+    at /__w/cubrid/cubrid/cubrid/src/storage/page_buffer.c:9733
+#17 pgbuf_flush_all_helper (thread_p=thread_p@entry=0x556f357b09b0, 
+    volid=volid@entry=-1, is_unfixed_only=is_unfixed_only@entry=false, 
+    is_set_lsa_as_null=is_set_lsa_as_null@entry=false)
+    at /__w/cubrid/cubrid/cubrid/src/storage/page_buffer.c:4205
+#18 0x00007ff522edf67c in pgbuf_flush_all (
+    thread_p=thread_p@entry=0x556f357b09b0, volid=volid@entry=-1)
+    at /__w/cubrid/cubrid/cubrid/src/storage/page_buffer.c:4230
+#19 0x00007ff522fb1225 in log_final (thread_p=0x556f357b09b0)
+    at /__w/cubrid/cubrid/cubrid/src/transaction/log_manager.c:2047
+#20 0x00007ff522f36562 in xboot_shutdown_server (is_er_final=ER_THREAD_FINAL, 
+    thread_p=@0x7ffd7ab8fa08: 0x556f357b09b0)
+    at /__w/cubrid/cubrid/cubrid/src/transaction/boot_sr.c:3480
+#21 xboot_shutdown_server (thread_p=@0x7ffd7ab8fa08: 0x556f357b09b0, 
+    is_er_final=is_er_final@entry=ER_THREAD_FINAL)
+    at /__w/cubrid/cubrid/cubrid/src/transaction/boot_sr.c:3399
+#22 0x00007ff5229b2857 in net_server_start (server_name=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/communication/network_sr.c:1369
+#23 0x0000556f33dd7530 in main (argc=2, argv=0x7ffd7ab8fbe8)
+    at /__w/cubrid/cubrid/cubrid/src/executables/server.c:325
+--------------------------------------------------------
+	STACK DIGEST:
+#0	raise	<EXTERNAL LIBRARY>
+#1	abort	<EXTERNAL LIBRARY>
+#2	abort_handler	src/executables/server.c
+#3	<signal	<UNKNOWN>
+#4	raise	<EXTERNAL LIBRARY>
+#5	abort	<EXTERNAL LIBRARY>
+#6	__assert_fail_base.cold.0	<EXTERNAL LIBRARY>
+#7	__assert_fail	<EXTERNAL LIBRARY>
+#8	thread_prepare_suspension	src/thread/thread_entry.cpp
+#9	thread_suspend_timeout_wakeup_and_unlock_entry	src/thread/thread_entry.cpp
+#10	dwb_wait_for_block_completion	src/storage/double_write_buffer.cpp
+#11	dwb_acquire_next_slot	src/storage/double_write_buffer.cpp
+#12	dwb_set_data_on_next_slot	src/storage/double_write_buffer.cpp
+#13	dwb_add_page	src/storage/double_write_buffer.cpp
+#14	pgbuf_bcb_flush_with_wal	src/storage/page_buffer.c
+#15	pgbuf_bcb_safe_flush_internal	src/storage/page_buffer.c
+#16	pgbuf_bcb_safe_flush_force_unlock	src/storage/page_buffer.c
+#17	pgbuf_flush_all_helper	src/storage/page_buffer.c
+#18	pgbuf_flush_all	src/storage/page_buffer.c
+#19	log_final	src/transaction/log_manager.c
+#20	xboot_shutdown_server	src/transaction/boot_sr.c
+#21	xboot_shutdown_server	src/transaction/boot_sr.c
+#22	net_server_start	src/communication/network_sr.c
+#23	main	src/executables/server.c
+<END>
+==> Skip common properties initialization
+10:25:34----/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases--- time=95
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Mon Dec 21 10:23:59 KST 2026)'
+[INFO] TEST START (Mon Dec 21 10:23:59 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases
++ cd /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases
++ case_no=1
++ full_name=cbrd_26923_forms.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1797816239
+++ echo 1797816239
++ begin_time=1797816239
+++ date +%Y-%m-%d
++ date_str=2026-12-21
+++ date +%H:%M:%S
++ time_str=10:23:59
++ echo 10:23:59----/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/broker /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ grep -iw ON
+++ grep -v grep
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo cbrd_26923_forms
++ case_name=cbrd_26923_forms
++ result_file=cbrd_26923_forms.result
++ '[' -f cbrd_26923_forms.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f cbrd_26923_forms.result ']'
++ rm cbrd_26923_forms.result
++ touch cbrd_26923_forms.result
++ export OS
++ local_db=lcl26923fm
++ remote_db=rmt26923fm
+++ pwd
++ testdir=/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases
++ sqlfiledir=/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql
++ rm -rf lcl26923fm rmt26923fm
++ rm -f '*.log'
++ mkdir -p rmt26923fm
++ cd rmt26923fm
++ cubrid_createdb -r rmt26923fm --db-volume-size=20m --log-volume-size=20m
++ parse_build_version
+++ cubrid_rel
+++ grep CUBRID
+++ awk -F '(' '{print $2}'
+++ sed 's/)//g'
++ build_ver='11.5.0.3612-97b253d '
++ cubrid_major=11
+++ echo 11.5.0.3612-97b253d
+++ awk -F . '{print $2}'
++ cubrid_minor=5
+++ cubrid_rel
+++ grep debug
+++ wc -l
++ isDebug=1
++ '[' 1 -eq 1 ']'
++ IGNORE_TEST_PERFORMANCE=TRUE
++ '[' 11 -ge 9 -a 5 -gt 1 ']'
++ cubrid createdb -r rmt26923fm --db-volume-size=20m --log-volume-size=20m en_US
+Creating database with 128.0M size using locale en_US. The total amount of disk space needed is 168.0M.
+
+CUBRID 11.5.0 (11.5.0.3612) (64 optdebug build)
+
++ cd ..
++ mkdir -p lcl26923fm
++ cd lcl26923fm
++ cubrid_createdb -r lcl26923fm --db-volume-size=20m --log-volume-size=20m
++ parse_build_version
+++ grep CUBRID
+++ cubrid_rel
+++ awk -F '(' '{print $2}'
+++ sed 's/)//g'
++ build_ver='11.5.0.3612-97b253d '
++ cubrid_major=11
+++ echo 11.5.0.3612-97b253d
+++ awk -F . '{print $2}'
++ cubrid_minor=5
+++ cubrid_rel
+++ grep debug
+++ wc -l
++ isDebug=1
++ '[' 1 -eq 1 ']'
++ IGNORE_TEST_PERFORMANCE=TRUE
++ '[' 11 -ge 9 -a 5 -gt 1 ']'
++ cubrid createdb -r lcl26923fm --db-volume-size=20m --log-volume-size=20m en_US
+Creating database with 128.0M size using locale en_US. The total amount of disk space needed is 168.0M.
+
+CUBRID 11.5.0 (11.5.0.3612) (64 optdebug build)
+
++ cd ..
++ change_db_parameter dblink_auto_commit=no
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ cp /home/CUBRID/conf/cubrid.conf /home/CUBRID/conf/cubrid.conf.org
++ change_parameter /home/CUBRID/conf/cubrid.conf dblink_auto_commit=no
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=dblink_auto_commit=no
++ key=dblink_auto_commit
++ value=no
+++ echo dblink_auto_commit
+++ sed 's/^ *//g'
++ key=dblink_auto_commit
+++ echo dblink_auto_commit
+++ sed 's/ *$//g'
++ key=dblink_auto_commit
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' dblink_auto_commit '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^dblink_auto_commit *='
++ echo dblink_auto_commit=no
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ cubrid server start rmt26923fm
+@ cubrid master start
+++ cubrid master start: success
+@ cubrid server start: rmt26923fm
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3612) (64 optdebug build)
+
+++ cubrid server start: success
++ cubrid server start lcl26923fm
+@ cubrid server start: lcl26923fm
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3612) (64 optdebug build)
+
+++ cubrid server start: success
++ cubrid broker start
+@ cubrid broker start
+++ cubrid broker start: success
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -e s/PORT_NUM/13091/g -e s/DB_NAME/rmt26923fm/g /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/localdb_init.sql
++ csql -u dba rmt26923fm -i /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/remotedb_init.sql
++ csql -u dba lcl26923fm -i localdb_init.tmp.sql
++ case_list=(`ls $sqlfiledir | grep "^_[0-9][0-9]_.*\.sql$" | sed 's/\.sql$//'`)
+++ ls /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql
+++ grep '^_[0-9][0-9]_.*\.sql$'
+++ sed 's/\.sql$//'
++ for case_name in "${case_list[@]}"
++ '[' _01_basic_both_clauses == _16_rollback_undoes_remote_merge ']'
++ '[' _01_basic_both_clauses == _18_earlier_statement_kept_after_merge_fails ']'
++ run_sql _01_basic_both_clauses
++ csql -u dba lcl26923fm -i /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_01_basic_both_clauses.sql
++ format_compare_result _01_basic_both_clauses
++ sed -i 's/^\([0-9]* rows\? affected\.\) (.*$/\1/' _01_basic_both_clauses.log
++ format_csql_output _01_basic_both_clauses.log
++ '[' -n _01_basic_both_clauses.log ']'
++ sed -i '/SQL statement execution time/d' _01_basic_both_clauses.log
++ sed -i '/(.* sec)/d' _01_basic_both_clauses.log
++ sed -i /Committed./d _01_basic_both_clauses.log
++ sed -i 's/\[CAS INFO-[^]]*\]/[CAS INFO]/g' _01_basic_both_clauses.log
++ sed -i -e 's/(B+tree: [0-9|]*)/(B+tree)/g' -e 's/(CLASS_OID: [0-9|]*)/(CLASS_OID)/g' -e 's/(OID: [0-9|]*)/(OID)/g' _01_basic_both_clauses.log
++ compare_result_between_files _01_basic_both_clauses.log /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_01_basic_both_clauses.answer
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file _01_basic_both_clauses.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=_01_basic_both_clauses.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l '_01_basic_both_clauses.log*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access '_01_basic_both_clauses.log*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f _01_basic_both_clauses.log ']'
+++ newfilename=_01_basic_both_clauses.log
+++ echo _01_basic_both_clauses.log
+++ return 1
++ left=_01_basic_both_clauses.log
+++ get_best_compat_file /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_01_basic_both_clauses.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_01_basic_both_clauses.answer
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ grep -E '_D[0-9\.]+'
+++ ls -l '/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_01_basic_both_clauses.answer*_D*'
+++ awk -F _D '{print $NF}'
+ls: cannot access '/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_01_basic_both_clauses.answer*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_01_basic_both_clauses.answer ']'
+++ newfilename=/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_01_basic_both_clauses.answer
+++ echo /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_01_basic_both_clauses.answer
+++ return 1
++ right=/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_01_basic_both_clauses.answer
++ '[' _01_basic_both_clauses.log == '' ']'
++ '[' /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_01_basic_both_clauses.answer == '' ']'
++ dos2unix _01_basic_both_clauses.log
+dos2unix: converting file _01_basic_both_clauses.log to Unix format...
++ dos2unix /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_01_basic_both_clauses.answer
+dos2unix: converting file /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_01_basic_both_clauses.answer to Unix format...
++ echo 'start to compare files: diff _01_basic_both_clauses.log /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_26923/cbrd_26923_forms/cases/sql/_01_basic_both_clause

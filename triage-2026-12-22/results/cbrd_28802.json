@@ -1,0 +1,29 @@
+{
+  "id": "cbrd_28802",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_40_guava/cbrd_28802/cases/cbrd_28802.sh",
+  "verdict": "borderline",
+  "origin_issue": "CBRD-28802",
+  "flaky_label": true,
+  "summary": "[TC][flaky] cbrd_28802.sh: z0와 z1k serial의 부분 redo 레코드 최대 길이가 16과 24바이트로 엇갈려 간헐 실패한다",
+  "draft_file": "issues/flaky-2026-12-cbrd_28802.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "cbrd_28802-3: partial record max length z0 vs z1k 16/24 mismatch (both directions)",
+  "relates_with": [],
+  "dup_candidates": [
+    "CBRD-29186",
+    "CBRD-28395"
+  ],
+  "proposed_commands": [
+    "cubrid-jira create --project CBRD --type Task --priority Minor --field 'QA Scenario={\"value\":\"Not Required\"}' --label flaky-tc --summary ... --description-file issues/flaky-2026-12-cbrd_28802.md --yes",
+    "cubrid-jira link <NEW> --type Relates --to CBRD-28582 --yes",
+    "cubrid-tcr link shell/_40_guava/cbrd_28802/cases/cbrd_28802.sh --suite shell --issue <NEW> --relation tracks"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-22/evidence/cbrd_28802/"
+  ],
+  "notes": "9 failures of check 3 since TC add 2026-12-16 (6 PRs + 1 develop workflow_dispatch), 7x 16->24, 2x 24->16. Secondary: 2 vacuum_data::set_last_blockid cores in sa_crash (12-18), 2 crash_run checkpoint NOK on draft PR #7837, 1 stale-base run."
+}

@@ -1,0 +1,438 @@
+<testcase classname="shell/_40_guava/cbrd_28802/cases" name="shell/_40_guava/cbrd_28802/cases/cbrd_28802.sh" file="cubrid-testcases-private-ex/shell/_40_guava/cbrd_28802/cases/cbrd_28802.sh" time="118.867">
+      <error message="core file or fatal error found" type="CoreDump"><![CDATA[
+EnvIdentify: EnvId=local[parallel-10]
+Hostname: cubrid-arc-586zc-runner-sxtw9-workflow
+cbrd_28802-1 : OK
+cbrd_28802-2 : OK
+cbrd_28802-3 : OK
+cbrd_28802-4 : OK
+cbrd_28802-5 : OK
+cbrd_28802-6 : OK
+cbrd_28802-7 : OK
+cbrd_28802-8 : OK
+cbrd_28802-9 : OK
+cbrd_28802-10 : OK
+cbrd_28802-11 : OK
+cbrd_28802-12 : OK
+cbrd_28802-13 : OK
+cbrd_28802-14 : OK
+cbrd_28802-15 : OK
+cbrd_28802-16 : OK
+cbrd_28802-17 : NOK sa_crash: next value: not a number: ''
+ : NOK found core file on host 10.233.111.63(/home/ERROR_BACKUP/AUTO_11.5.0.3567-19e28b3_20261218_124327)
+<!--HTMLESCAPESTART--><a class=SHELLCORE href="javascript:reportShellCoreIssue('/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_28802/cases/core.172097', 'AUTO_11.5.0.3567-19e28b3_20261218_124327', '10.233.111.63', 'null', 'root', '11.5.0.3567-19e28b3', ' SUMMARY : [Core dumped in vacuum_data::set_last_blockid at src/query/vacuum.c:9421]' ) "><i><font color=red>REPORT ISSUE FOR BELOW CRASH</font></i></a><!--HTMLESCAPEEND-->
+=================================== CORE ANALYZER ===================================
+	CORE FILE   : [/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_28802/cases/core.172097]
+	HOME        : [/home]
+	JAVA_HOME   : [/usr/lib/jvm/java-1.8.0]
+	PROCESS NAME: [csql]
+	SUMMARY     : [Core dumped in vacuum_data::set_last_blockid at src/query/vacuum.c:9421]
+	DETAIL STACK:
+--------------------------------------------------------
+#0  0x00007f81b0d3956f in raise () from /lib64/libc.so.6
+#1  0x00007f81b0d23fae in abort () from /lib64/libc.so.6
+#2  0x00007f81b0d23db9 in __assert_fail_base.cold.0 () from /lib64/libc.so.6
+#3  0x00007f81b0d31c66 in __assert_fail () from /lib64/libc.so.6
+#4  0x00007f81afa24610 in vacuum_data::set_last_blockid (
+    this=0x7f81b0b80ec0 <vacuum_Data>, blockid=<optimized out>)
+    at /__w/cubrid/cubrid/cubrid/src/query/vacuum.c:9421
+#5  vacuum_data::set_last_blockid (this=0x7f81b0b80ec0 <vacuum_Data>, 
+    blockid=81) at /__w/cubrid/cubrid/cubrid/src/query/vacuum.c:9421
+#6  0x00007f81afa2ebd3 in vacuum_data_load_and_recover (
+    thread_p=thread_p@entry=0x557ad9b6c490)
+    at /__w/cubrid/cubrid/cubrid/src/query/vacuum.c:4851
+#7  0x00007f81afa2ef40 in vacuum_boot (thread_p=0x557ad9b6c490)
+    at /__w/cubrid/cubrid/cubrid/src/query/vacuum.c:1387
+#8  0x00007f81afbbb467 in boot_restart_server (thread_p=<optimized out>, 
+    print_restart=<optimized out>, db_name=<optimized out>, 
+    from_backup=<optimized out>, check_coll_and_timezone=0x7ffeffb0a9ae, 
+    r_args=0x0, skip_vacuum=false)
+    at /__w/cubrid/cubrid/cubrid/src/transaction/boot_sr.c:2507
+#9  0x00007f81afbbfee7 in xboot_register_client (thread_p=thread_p@entry=0x0, 
+    client_credential=client_credential@entry=0x7ffeffb0abb0, 
+    client_lock_wait=client_lock_wait@entry=-1, 
+    client_isolation=client_isolation@entry=TRAN_READ_COMMITTED, 
+    tran_state=tran_state@entry=0x7ffeffb0ab6c, 
+    server_credential=server_credential@entry=0x7f81b0abc0a0 <boot_Server_credential>) at /__w/cubrid/cubrid/cubrid/src/transaction/boot_sr.c:3427
+#10 0x00007f81af5f50a8 in boot_register_client (
+    client_credential=client_credential@entry=0x7ffeffb0abb0, 
+    client_lock_wait=client_lock_wait@entry=-1, 
+    client_isolation=client_isolation@entry=TRAN_READ_COMMITTED, 
+    tran_state=tran_state@entry=0x7ffeffb0ab6c, 
+    server_credential=server_credential@entry=0x7f81b0abc0a0 <boot_Server_credential>)
+    at /__w/cubrid/cubrid/cubrid/src/communication/network_interface_cl.c:4104
+#11 0x00007f81afbb826b in boot_register_and_init_client (is_sub_client=false, 
+    client_credential=0x7ffeffb0abb0)
+    at /__w/cubrid/cubrid/cubrid/src/transaction/boot_cl.c:1231
+#12 boot_restart_client (
+    client_credential=client_credential@entry=0x7ffeffb0abb0)
+    at /__w/cubrid/cubrid/cubrid/src/transaction/boot_cl.c:1486
+#13 0x00007f81af4d422d in db_restart (program=0x7ffeffb0d6ea "csql", 
+    print_version=<optimized out>, volume=0x7ffeffb0d72d "cbrd28802db")
+    at /__w/cubrid/cubrid/cubrid/src/compat/db_admin.c:1115
+#14 0x00007f81af490e7f in csql (argv0=0x7ffeffb0d6ea "csql", 
+    csql_arg=0x7ffeffb0b0b0)
+    at /__w/cubrid/cubrid/cubrid/src/executables/csql.c:3418
+#15 0x0000557ad8822a8f in main (argc=8, argv=0x7ffeffb0b5a8)
+    at /__w/cubrid/cubrid/cubrid/src/executables/csql_launcher.c:473
+--------------------------------------------------------
+	STACK DIGEST:
+#0	raise	<EXTERNAL LIBRARY>
+#1	abort	<EXTERNAL LIBRARY>
+#2	__assert_fail_base.cold.0	<EXTERNAL LIBRARY>
+#3	__assert_fail	<EXTERNAL LIBRARY>
+#4	vacuum_data::set_last_blockid	src/query/vacuum.c
+#5	vacuum_data::set_last_blockid	src/query/vacuum.c
+#6	vacuum_data_load_and_recover	src/query/vacuum.c
+#7	vacuum_boot	src/query/vacuum.c
+#8	boot_restart_server	src/transaction/boot_sr.c
+#9	xboot_register_client	src/transaction/boot_sr.c
+#10	boot_register_client	src/communication/network_interface_cl.c
+#11	boot_register_and_init_client	src/transaction/boot_cl.c
+#12	boot_restart_client	src/transaction/boot_cl.c
+#13	db_restart	src/compat/db_admin.c
+#14	csql	src/executables/csql.c
+#15	main	src/executables/csql_launcher.c
+<END>
+==> Skip common properties initialization
+12:44:23----/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_28802/cases--- time=118
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Fri Dec 18 12:42:25 KST 2026)'
+[INFO] TEST START (Fri Dec 18 12:42:25 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_28802/cases
++ cd /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_28802/cases
++ case_no=1
++ full_name=cbrd_28802.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1797565345
+++ echo 1797565345
++ begin_time=1797565345
+++ date +%Y-%m-%d
++ date_str=2026-12-18
+++ date +%H:%M:%S
++ time_str=12:42:25
++ echo 12:42:25----/home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_28802/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_40_guava/cbrd_28802/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo cbrd_28802
++ case_name=cbrd_28802
++ result_file=cbrd_28802.result
++ '[' -f cbrd_28802.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f cbrd_28802.result ']'
++ rm cbrd_28802.result
++ touch cbrd_28802.result
++ export OS
++ db=cbrd28802db
++ bg_pid=
++ change_db_parameter auto_restart_server=no
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ cp /home/CUBRID/conf/cubrid.conf /home/CUBRID/conf/cubrid.conf.org
++ change_parameter /home/CUBRID/conf/cubrid.conf auto_restart_server=no
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=auto_restart_server=no
++ key=auto_restart_server
++ value=no
+++ echo auto_restart_server
+++ sed 's/^ *//g'
++ key=auto_restart_server
+++ echo auto_restart_server
+++ sed 's/ *$//g'
++ key=auto_restart_server
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' auto_restart_server '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^auto_restart_server *='
++ echo auto_restart_server=no
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ change_db_parameter checkpoint_interval=60min
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf checkpoint_interval=60min
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=checkpoint_interval=60min
++ key=checkpoint_interval
++ value=60min
+++ echo checkpoint_interval
+++ sed 's/^ *//g'
++ key=checkpoint_interval
+++ echo checkpoint_interval
+++ sed 's/ *$//g'
++ key=checkpoint_interval
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' checkpoint_interval '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^checkpoint_interval *='
++ echo checkpoint_interval=60min
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ change_db_parameter checkpoint_every_size=1G
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf checkpoint_every_size=1G
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=checkpoint_every_size=1G
++ key=checkpoint_every_size
++ value=1G
+++ echo checkpoint_every_size
+++ sed 's/^ *//g'
++ key=checkpoint_every_size
+++ echo checkpoint_every_size
+++ sed 's/ *$//g'
++ key=checkpoint_every_size
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' checkpoint_every_size '!=' '' ']'
++ grep -v '^checkpoint_every_size *='
++ cat /home/CUBRID/conf/cubrid.conf
++ echo checkpoint_every_size=1G
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ rm -rf cbrd28802db
++ mkdir cbrd28802db
++ cd cbrd28802db
++ cubrid_createdb --db-volume-size=20M --log-volume-size=20M cbrd28802db
++ cd ..
++ csql -S -u dba cbrd28802db
+++ rows -S 'select count(*) from t20k'
+++ csql -S -u dba --plain-output -c 'select count(*) from t20k' cbrd28802db
+++ sed 's/[[:space:]]*$//'
+++ tail -n +2
+++ grep -v '^$'
+++ tr '\t' ' '
+++ rows -S 'select count(*) from t1000'
+++ csql -S -u dba --plain-output -c 'select count(*) from t1000' cbrd28802db
+++ tail -n +2
+++ grep -v '^$'
+++ sed 's/[[:space:]]*$//'
+++ tr '\t' ' '
+++ rows -S 'select count(*) from db_serial'
+++ csql -S -u dba --plain-output -c 'select count(*) from db_serial' cbrd28802db
+++ tail -n +2
+++ sed 's/[[:space:]]*$//'
+++ grep -v '^$'
+++ tr '\t' ' '
++ setup='20000 1000 17'
++ '[' '20000 1000 17' = '20000 1000 17' ']'
+++ window -S 'select max(z0.next_value) from t1000;'
+++ local b a
++++ field -S Current_append
++++ csql -S -u dba -l -c 'SHOW LOG HEADER' cbrd28802db
++++ awk -F: -v k=Current_append '$1 ~ "^[[:space:]]*" k "[[:space:]]*$" { gsub(/[ \047()]/, "", $2); split($2, p, "|"); print p[1], p[2]; exit }'
+++ b='290 16000'
+++ csql -S -u dba -c 'select max(z0.next_value) from t1000;' cbrd28802db
++++ field -S Current_append
++++ csql -S -u dba -l -c 'SHOW LOG HEADER' cbrd28802db
++++ awk -F: -v k=Current_append '$1 ~ "^[[:space:]]*" k "[[:space:]]*$" { gsub(/[ \047()]/, "", $2); split($2, p, "|"); print p[1], p[2]; exit }'
+++ a='294 14968'
+++ echo 290 16000 294 14968
++ w='290 16000 294 14968'
+++ log_counts 290 16000 294 14968
+++ timeout 300 cubrid diagdb -d 8 -o logdump.out cbrd28802db
+++ head -c 65536
+++ printf '1\n%s\n%s\n-1\ny\n' 290 6
+++ '[' 0 -eq 0 ']'
+++ awk -v fp=290 -v fo=16000 -v tp=294 -v to=14968 '
+        /^LSA = / { s = $0; sub(/^LSA = */, "", s); split(s, a, /[|,]/); p = a[1] + 0; o = a[2] + 0; partial = 0
+                    in_range = (p > fp || (p == fp && o >= fo)) && (p < tp || (p == tp && o < to)) }
+        in_range && /Type = LOG_SYSOP_END/ { e++ }
+        in_range && /Recv_index = RVHF_SERIAL_UPDATE_PARTIAL,/ { r++; partial = 1 }
+        in_range && /Recv_index = RVHF_UPDATE,/ { u++ }
+        in_range && partial && /Redo \(After\) length = / { n = $0; sub(/.*length = /, "", n); n += 0; if (n > len) len = n; partial = 0 }
+        END { print r + 0, u + 0, e + 0, len + 0 }' logdump.out
++ c='1000 0 0 24'
++ read -r f0 f1 f2 f3
++ check 'log: z0, 1000 NEXT VALUE' '1000 0 0' '1000 0 0'
++ '[' '1000 0 0' = '1000 0 0' ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 1 : OK'
+----------------- 1 : OK
++ echo 'cbrd_28802-1 : OK'
++ let 'case_no = case_no + 1'
++ len0=24
+++ window -S 'select max(z1k.next_value) from t1000;'
+++ local b a
++++ field -S Current_append
++++ csql -S -u dba -l -c 'SHOW LOG HEADER' cbrd28802db
++++ awk -F: -v k=Current_append '$1 ~ "^[[:space:]]*" k "[[:space:]]*$" { gsub(/[ \047()]/, "", $2); split($2, p, "|"); print p[1], p[2]; exit }'
+++ b='294 15304'
+++ csql -S -u dba -c 'select max(z1k.next_value) from t1000;' cbrd28802db
++++ field -S Current_append
++++ csql -S -u dba -l -c 'SHOW LOG HEADER' cbrd28802db
++++ awk -F: -v k=Current_append '$1 ~ "^[[:space:]]*" k "[[:space:]]*$" { gsub(/[ \047()]/, "", $2); split($2, p, "|"); print p[1], p[2]; exit }'
+++ a='298 14264'
+++ echo 294 15304 298 14264
++ w='294 15304 298 14264'
+++ log_counts 294 15304 298 14264
+++ printf '1\n%s\n%s\n-1\ny\n' 294 6
+++ timeout 300 cubrid diagdb -d 8 -o logdump.out cbrd28802db
+++ head -c 65536
+++ '[' 0 -eq 0 ']'
+++ awk -v fp=294 -v fo=15304 -v tp=298 -v to=14264 '
+        /^LSA = / { s = $0; sub(/^LSA = */, "", s); split(s, a, /[|,]/); p = a[1] + 0; o = a[2] + 0; partial = 0
+                    in_range = (p > fp || (p == fp && o >= fo)) && (p < tp || (p == tp && o < to)) }
+        in_range && /Type = LOG_SYSOP_END/ { e++ }
+        in_range && /Recv_index = RVHF_SERIAL_UPDATE_PARTIAL,/ { r++; partial = 1 }
+        in_range && /Recv_index = RVHF_UPDATE,/ { u++ }
+        in_range && partial && /Redo \(After\) length = / { n = $0; sub(/.*length = /, "", n); n += 0; if (n > len) len = n; partial = 0 }
+        END { print r + 0, u + 0, e + 0, len + 0 }' logdump.out
++ c='1000 0 0 24'
++ read -r f0 f1 f2 f3
++ check 'log: z1k, 1000 NEXT VALUE' '1000 0 0' '1000 0 0'
++ '[' '1000 0 0' = '1000 0 0' ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 2 : OK'
+----------------- 2 : OK
++ echo 'cbrd_28802-2 : OK'
++ let 'case_no = case_no + 1'
++ check 'log: the partial record of z1k is as long as that of z0' 24 24
++ '[' 24 = 24 ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 3 : OK'
+----------------- 3 : OK
++ echo 'cbrd_28802-3 : OK'
++ let 'case_no = case_no + 1'
+++ window -S 'select max(zc.next_value) from t1000;'
+++ local b a
++++ field -S Current_append
++++ csql -S -u dba -l -c 'SHOW LOG HEADER' cbrd28802db
++++ awk -F: -v k=Current_append '$1 ~ "^[[:space:]]*" k "[[:space:]]*$" { gsub(/[ \047()]/, "", $2); split($2, p, "|"); print p[1], p[2]; exit }'
+++ b='298 14600'
+++ csql -S -u dba -c 'select max(zc.next_value) from t1000;' cbrd28802db
++++ field -S Current_append
++++ awk -F: -v k=Current_append '$1 ~ "^[[:space:]]*" k "[[:space:]]*$" { gsub(/[ \047()]/, "", $2); split($2, p, "|"); print p[1], p[2]; exit }'
++++ csql -S -u dba -l -c 'SHOW LOG HEADER' cbrd28802db
+++ a='299 1888'
+++ echo 298 14600 299 1888
++ w='298 14600 299 1888'
+++ log_counts 298 14600 299 1888
+++ printf '1\n%s\n%s\n-1\ny\n' 298 3
+++ timeout 300 cubrid diagdb -d 8 -o logdump.out cbrd28802db
+++ head -c 65536
+++ '[' 0 -eq 0 ']'
+++ awk -v fp=298 -v fo=14600 -v tp=299 -v to=1888 '
+        /^LSA = / { s = $0; sub(/^LSA = */, "", s); split(s, a, /[|,]/); p = a[1] + 0; o = a[2] + 0; partial = 0
+                    in_range = (p > fp || (p == fp && o >= fo)) && (p < tp || (p == tp && o < to)) }
+        in_range && /Type = LOG_SYSOP_END/ { e++ }
+        in_range && /Recv_index = RVHF_SERIAL_UPDATE_PARTIAL,/ { r++; partial = 1 }
+        in_range && /Recv_index = RVHF_UPDATE,/ { u++ }
+        in_range && partial && /Redo \(After\) length = / { n = $0; sub(/.*length = /, "", n); n += 0; if (n > len) len = n; partial = 0 }
+        END { print r + 0, u + 0, e + 0, len + 0 }' logdump.out
++ c='50 0 0 40'
++ read -r f0 f1 f2 f3
++ check 'log: zc, 1000 values of a CACHE 20 serial: 50 block reservations, also the one that moves current_val past 100' '50 0 0' '50 0 0'
++ '[' '50 0 0' = '50 0 0' ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 4 : OK'
+----------------- 4 : OK
++ echo 'cbrd_28802-4 : OK'
++ let 'case_no = case_no + 1'
+++ window -S 'select max(zg.next_value) from t1000 where i <= 9;'
+++ local b a
++++ field -S Current_append
++++ awk -F: -v k=Current_append '$1 ~ "^[[:space:]]*" k "[[:space:]]*$" { gsub(/[ \047()]/, "", $2); split($2, p, "|"); print p[1], p[2]; exit }'
++++ csql -S -u dba -l -c 'SHOW LOG HEADER' cbrd28802db
+++ b='299 2224'
+++ csql -S -u dba -c 'select max(zg.next_value) from t1000 where i <= 9;' cbrd28802db
++++ field -S Current_append
++++ awk -F: -v k=Current_append '$1 ~ "^[[:space:]]*" k "[[:space:]]*$" { gsub(/[ \047()]/, "", $2); split($2, p, "|"); print p[1], p[2]; exit }'
++++ csql -S -u dba -l -c 'SHOW LOG HEADER' cbrd28802db
+++ a='299 3192'
+++ echo 299 2224 299 3192
++ w='299 2224 299 3192'
+++ log_counts 299 2224 299 3192
+++ printf '1\n%s\n%s\n-1\ny\n' 299 2
+++ timeout 300 cubrid diagdb -d 8 -o logdump.out cbrd28802db
+++ head -c 65536
+++ '[' 0 -eq 0 ']'
+++ awk -v fp=299 -v fo=2224 -v tp=299 -v to=3192 '
+        /^LSA = / { s = $0; sub(/^LSA = */, "", s); split(s, a, /[|,]/); p = a[1] + 0; o = a[2] + 0; partial = 0
+                    in_range = (p > fp || (p == fp && o >= fo)) && (p < tp || (p == tp && o < to)) }
+        in_range && /Type = LOG_SYSOP_END/ { e++ }
+        in_range && /Recv_index = RVHF_SERIAL_UPDATE_PARTIAL,/ { r++; partial = 1 }
+        in_range && /Recv_index = RVHF_UPDATE,/ { u++ }
+        in_range && partial && /Redo \(After\) length = / { n = $0; sub(/.*length = /, "", n); n += 0; if (n > len) len = n; partial = 0 }
+        END { print r + 0, u + 0, e + 0, len + 0 }' logdump.out
++ c='9 0 0 24'
++ read -r f0 f1 f2 f3
++ check 'log: zg, 95 .. 103, also the write of 100' '9 0 0' '9 0 0'
++ '[' '9 0 0' = '9 0 0' ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 5 : OK'
+----------------- 5 : OK
++ echo 'cbrd_28802-5 : OK'
++ let 'case_no = case_no + 1'
+++ window -S 'select min(zd.next_value) from t1000 where i <= 9;'
+++ local b a
++++ field -S Current_append
++++ csql -S -u dba -l -c 'SHOW LOG HEADER' cbrd28802db
++++ awk -F: -v k=Current_append '$1 ~ "^[[:space:]]*" k "[[:space:]]*$" { gsub(/[ \047()]/, "", $2); split($2, p, "|"); print p[1],

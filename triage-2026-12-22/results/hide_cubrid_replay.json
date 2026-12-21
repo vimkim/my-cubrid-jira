@@ -1,0 +1,29 @@
+{
+  "id": "hide_cubrid_replay",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_17_1h/cbrd_20759/hide_cubrid_replay/cases/hide_cubrid_replay.sh",
+  "verdict": "existing",
+  "origin_issue": "CBRD-20759",
+  "flaky_label": false,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": "CUBRIDQA-1136",
+  "failure_signature": "ps capture keeps unmasked password (test1/cubrid) when cubrid_replay exits before a masked sample is seen",
+  "relates_with": [],
+  "dup_candidates": [
+    "CUBRIDQA-1136",
+    "CUBRIDQA-1617"
+  ],
+  "proposed_commands": [
+    "cubrid-jira link CUBRIDQA-1136 --type Relates --to CBRD-28582 --yes",
+    "cubrid-tcr link shell/_06_issues/_17_1h/cbrd_20759/hide_cubrid_replay/cases/hide_cubrid_replay.sh --suite shell --issue CUBRIDQA-1136 --relation tracks",
+    "cubrid-tcr note ... (TC race detail)"
+  ],
+  "evidence": [
+    "/home/vimkim/gh/my-cubrid-jira-triage-2026-12/triage-2026-12-22/evidence/hide_cubrid_replay/"
+  ],
+  "notes": "TC-side race (tc_defect cause). Open CUBRIDQA-1136 'Fix the unstable test case' owns this TC: commits 519de4f71 (2024), a72b396e6 and 5d551074d (#4427, 2026-10-20) added the current wait loop. 5 FAIL since 11-26 (3 in 14d vs 1370 PASS); strict pair PR #9330 engine 6c99e72873."
+}

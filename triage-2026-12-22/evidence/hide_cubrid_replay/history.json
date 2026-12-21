@@ -1,0 +1,307 @@
+{
+ "schema_version": 2,
+ "identity": {
+  "id": 21931,
+  "repository": "CUBRID/cubrid-testcases-private-ex",
+  "suite": "shell",
+  "path": "shell/_06_issues/_17_1h/cbrd_20759/hide_cubrid_replay/cases/hide_cubrid_replay.sh",
+  "variant": null
+ },
+ "target": {
+  "id": 453976,
+  "snapshot_key": "7e72e42a144a460b944ec43790077d1b427e958be570f12b81a1966c6f73242a",
+  "parser_version": 4,
+  "repository": "CUBRID/cubrid",
+  "run_id": 50749827320,
+  "suite": "shell",
+  "shard": "43",
+  "engine_sha": "5451c354d99c7c99ed0146ee562fcae216c589e7",
+  "testcase_sha": null,
+  "testcase_branch": null,
+  "build_mode": "debug",
+  "completed_at": "2026-12-21T08:08:32Z",
+  "attempt": null,
+  "job_id": null,
+  "complete": 0,
+  "diagnostics": [
+   {
+    "detail": "tc.read.tc_sha: missing or invalid full SHA",
+    "reason": "provenance_unresolved"
+   },
+   {
+    "detail": "the test runner did not report successful completion",
+    "reason": "runner_error"
+   }
+  ],
+  "metadata": {
+   "attribution": "partial",
+   "candidate_job_id": 156606518306,
+   "completed_at": "2026-12-21T08:08:32Z",
+   "event": "issue_comment",
+   "fetch_consistency": "stable",
+   "github_metadata_digest": "0f4ae0b430f49546685d1033da9c8293599ad65308f595c088ac87da839d4440",
+   "ordering": "unique_job",
+   "repository": "CUBRID/cubrid",
+   "retrieved_at": "2026-12-21T09:03:59Z",
+   "run_attempts": 1,
+   "run_url": "https://github.com/CUBRID/cubrid/actions/runs/50749827320",
+   "workflow_branch": "develop",
+   "workflow_sha": "a06e9f5af550cb0b2c9dcd0d049ddb0deb0a54b5"
+  },
+  "manifest_digest": "da046b67e9e0ac3f7b5d2bbf912515315ec8342e427c71fc33761a1e144c5be7",
+  "first_seen": "2026-12-21T09:03:59Z",
+  "last_seen": "2026-12-21T22:02:54Z",
+  "active": 1,
+  "ordinal": 1,
+  "outcome": "FAIL",
+  "duration_ms": 89437.0,
+  "original": "shell/_06_issues/_17_1h/cbrd_20759/hide_cubrid_replay/cases/hide_cubrid_replay.sh",
+  "raw_verdict": "failure",
+  "evidence": "test-results/linux_shell_64bit_optdebug.xml",
+  "locator": "testcase[44]",
+  "pull_request": {
+   "association": "run_title",
+   "author": "vimkim",
+   "author_url": "https://github.com/vimkim",
+   "base_ref": "develop",
+   "checked_at": "2026-12-21T22:02:52Z",
+   "head_ref": "CBRD-28918",
+   "metadata_digest": "faf1c907a953ac85cddc7a654b019653040a1b3f402a86b2fab25b734ad0b7a4",
+   "number": 9290,
+   "title": "[CBRD-28918] Lower max_connection_worker to the core count",
+   "url": "https://github.com/CUBRID/cubrid/pull/9290"
+  },
+  "engine_branch": null,
+  "source": "http://192.168.1.48:30080/runs/50749827320/shell/shard/43/test-results/linux_shell_64bit_optdebug.xml",
+  "evidence_digest": "aec9eee23b9fe5657b2de87fdb3d4e873a833c15b86cf029f01b2cfd999124e3"
+ },
+ "history_result": "SEEN_BEFORE",
+ "prior_verified_executions": 2528,
+ "prior_failures": [
+  86701,
+  215963,
+  298389,
+  445935
+ ],
+ "failed_commits": [
+  "5451c354d99c7c99ed0146ee562fcae216c589e7",
+  "64ac0e4031a6280cf35d60a5ffcb643917e3e1e7",
+  "6c99e72873fcb7140382b9abcc6c9427166f24c6",
+  "aeca2712b364e972b336a076d73a25eb12293c04",
+  "e9f2231d1fbd1a7eed5a2e3f9fcd4f329e3674a4"
+ ],
+ "occurrences": [
+  {
+   "id": 86701,
+   "run_id": 45905507107,
+   "shard": "42",
+   "engine_sha": "64ac0e4031a6280cf35d60a5ffcb643917e3e1e7",
+   "outcome": "FAIL",
+   "completed_at": "2026-11-26T23:14:00Z",
+   "pr": 8786
+  },
+  {
+   "id": 215963,
+   "run_id": 47021613433,
+   "shard": "48",
+   "engine_sha": "e9f2231d1fbd1a7eed5a2e3f9fcd4f329e3674a4",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-03T03:28:02Z",
+   "pr": 7566
+  },
+  {
+   "id": 298389,
+   "run_id": 48093271409,
+   "shard": "30",
+   "engine_sha": "aeca2712b364e972b336a076d73a25eb12293c04",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-09T01:09:50Z",
+   "pr": null
+  },
+  {
+   "id": 445935,
+   "run_id": 50513602123,
+   "shard": "28",
+   "engine_sha": "6c99e72873fcb7140382b9abcc6c9427166f24c6",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-19T17:34:14Z",
+   "pr": 9330
+  },
+  {
+   "id": 453976,
+   "run_id": 50749827320,
+   "shard": "43",
+   "engine_sha": "5451c354d99c7c99ed0146ee562fcae216c589e7",
+   "outcome": "FAIL",
+   "completed_at": "2026-12-21T08:08:32Z",
+   "pr": 9290
+  }
+ ],
+ "coverage": {
+  "source": "gha-ci",
+  "repository": "CUBRID/cubrid",
+  "window": {
+   "since": "2026-11-22T00:00:00Z",
+   "until": "2026-12-21T22:00:00Z",
+   "basis": "run_creation_utc"
+  },
+  "discovery_complete": true,
+  "enumerated_runs": 9153,
+  "executions": 291168,
+  "complete_results": 98427,
+  "partial_results": 192741,
+  "unresolved_attempts": 291168,
+  "unresolved_revisions": 129747,
+  "unordered_executions": 149318,
+  "reasons": [
+   "access_denied_or_missing",
+   "attempt_unresolved",
+   "count_mismatch",
+   "counts_unavailable",
+   "execution_inventory_unknown",
+   "failure_list_only",
+   "incomplete_shard",
+   "invocation_unresolved",
+   "no_observations",
+   "not_indexed",
+   "ordering_unknown",
+   "parse_unsupported",
+   "provenance_conflict",
+   "provenance_unresolved",
+   "results_unavailable",
+   "runner_error",
+   "runs_in_progress",
+   "size_limit_exceeded",
+   "source_unreachable",
+   "verdict_conflict"
+  ],
+  "refreshable_reasons": [
+   "not_indexed",
+   "runs_in_progress",
+   "source_unreachable"
+  ],
+  "structural_reasons": [
+   "access_denied_or_missing",
+   "attempt_unresolved",
+   "count_mismatch",
+   "counts_unavailable",
+   "execution_inventory_unknown",
+   "failure_list_only",
+   "incomplete_shard",
+   "invocation_unresolved",
+   "no_observations",
+   "ordering_unknown",
+   "parse_unsupported",
+   "provenance_conflict",
+   "provenance_unresolved",
+   "results_unavailable",
+   "runner_error",
+   "size_limit_exceeded",
+   "verdict_conflict"
+  ],
+  "needs_refresh": true,
+  "suggested_sync": [
+   "cubrid-tcc",
+   "sync-data",
+   "--missing",
+   "--since",
+   "2026-11-22T00:09:12Z",
+   "--until",
+   "2026-11-25T01:56:09Z",
+   "--suite",
+   "shell"
+  ],
+  "complete": false,
+  "excluded_sources": [
+   "CircleCI",
+   "QA portal",
+   "unit tests"
+  ],
+  "upstream_limit": "Runs deleted before initial collection may be undetectable.",
+  "last_sync": "2026-12-21T22:03:28Z",
+  "generation": 5400486,
+  "earliest_retained_execution": "2026-11-23T11:11:09Z",
+  "gap_counts": {
+   "missing_runs": 385,
+   "stale_runs": 0,
+   "unverified_runs": 0,
+   "missing_shards": 1055,
+   "gaps": 85535,
+   "in_progress_runs": 2
+  }
+ },
+ "comparison_groups": {
+  "ancestors": [],
+  "same_branch": [],
+  "other_or_unknown_branch": [
+   {
+    "execution_id": 86701,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 215963,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 298389,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   },
+   {
+    "execution_id": 445935,
+    "ancestry": null,
+    "context": {
+     "testcase_sha": "unknown",
+     "build_mode": "equal",
+     "ctp_sha": "unknown",
+     "platform": "unknown",
+     "configuration_digest": "unknown",
+     "execution_variant": "unknown"
+    }
+   }
+  ]
+ },
+ "inconsistent_observed_outcomes": [],
+ "scope": {
+  "branches": "all indexed branches",
+  "engine_sha": null,
+  "ancestor_of": null,
+  "outcome": null,
+  "pr": null
+ },
+ "reasons": [],
+ "target_run_indexed": null,
+ "suggested_sync": null,
+ "not_indexed_reason": null,
+ "suite_last_sync": null,
+ "suite_last_checked": null,
+ "target_selection": "latest_indexed_failure",
+ "occurrence_counts": {
+  "PASS": 2628,
+  "FAIL": 5,
+  "ERROR": 0
+ }
+}

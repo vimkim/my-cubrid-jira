@@ -19,7 +19,7 @@
 
 ## 자동 승인됨
 
-1. CUBRIDQA Task 5건 생성(`--priority Minor --label flaky-tc`): `issues/flaky-qa-2026-12-{bug_bts_825,_06_partition_extend,cbrd_27509,cbrd_27019,cbrd_29180}.md`. 다섯 건 모두 실패 실행 2개 이상, 중복 없음, 링크·본문 검사 0건, dry-run 성공.
+1. CUBRIDQA Task 5건 생성(`--priority Minor --label flaky-tc`): `issues/CUBRIDQA-1820`~`1824` (bug_bts_825, _06_partition_extend, cbrd_27509, cbrd_27019, cbrd_29180). 다섯 건 모두 실패 실행 2개 이상, 중복 없음, 링크·본문 검사 0건, dry-run 성공.
 2. 새 이슈 5건을 각각 CBRD-28582와 `Relates`로 연결.
 3. EPIC 본문에 새 이슈 5건, 기존 이슈 1건, 뺀 TC 11개를 기록해 갱신.
 4. `cubrid-tcr link` 6건(`tracks` 5, `fixed_by` 1), `cubrid-tcr note --reason collateral` 11건.
@@ -27,3 +27,9 @@
 ## 보류
 
 - 없음
+
+## 실행 결과
+
+- 생성: CUBRIDQA-1820 (`bug_bts_825`), CUBRIDQA-1821 (`_06_partition_extend`), CUBRIDQA-1822 (`cbrd_27509`), CUBRIDQA-1823 (`cbrd_27019`), CUBRIDQA-1824 (`cbrd_29180`)
+- 추가 `Relates`: 1822 -> CBRD-27509, 1823 -> CBRD-27019, 1824 -> CBRD-29180
+- EPIC CBRD-28582 본문 갱신

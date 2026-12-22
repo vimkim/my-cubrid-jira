@@ -7,7 +7,7 @@
   "origin_issue": "CBRD-27019",
   "flaky_label": true,
   "summary": "[TC][flaky] cbrd_27019.sh: 값 추출이 빨리 끝나면 그동안 완료된 ALTER가 3회에 그쳐 하한 4회에 못 미쳐 실패한다",
-  "draft_file": "issues/flaky-qa-2026-12-cbrd_27019.md",
+  "draft_file": "issues/CUBRIDQA-1823-flaky-cbrd_27019.md",
   "comment_file": null,
   "existing_issue": null,
   "relates_with": [],
@@ -20,7 +20,8 @@
   "failure_signature": "시나리오 2(s_desc)에서 추출 중 끝난 ALTER가 3회로 하한 4회 미만",
   "proposed_commands": [
     "cubrid-jira create --project CUBRIDQA --type Task --priority Minor --label flaky-tc ...",
-    "cubrid-jira link <NEW> --type Relates --to CBRD-28582 --yes",
-    "cubrid-tcr link shell/_06_issues/_26_2h/cbrd_27019/cases/cbrd_27019.sh --suite shell --issue <NEW> --relation tracks"
-  ]
+    "cubrid-jira link CUBRIDQA-1823 --type Relates --to CBRD-28582 --yes",
+    "cubrid-tcr link shell/_06_issues/_26_2h/cbrd_27019/cases/cbrd_27019.sh --suite shell --issue CUBRIDQA-1823 --relation tracks"
+  ],
+  "jira_key": "CUBRIDQA-1823"
 }

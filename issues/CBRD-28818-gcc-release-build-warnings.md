@@ -1,33 +1,53 @@
-# [BUILD] or_pack_hfid 호출부의 -Wmaybe-uninitialized 경고와 OOS 단위 테스트의 -Wsign-compare 경고 때문에 Release 빌드가 실패한다
+# [BUILD] GCC 8, 11, 14에서 `-Werror` 경고 때문에 Release 빌드가 실패한다
 
-**한 줄 요약**: develop을 GCC 11.5로 빌드하면 두 가지 경고가 나고, `-Werror`가 켜지는 Release 빌드에서는 둘 다 컴파일 오류가 된다. 하나는 `or_pack_hfid()`가 출력 버퍼를 `const char *`로 받아서 `network_interface_cl.c`의 호출부에서 나는 `-Wmaybe-uninitialized`이다. 다른 하나는 OOS 단위 테스트 `test_oos_sql_visible_version.cpp`의 부호 비교에서 나는 `-Wsign-compare`이다. 이 이슈는 두 경고를 없애는 것을 다룬다.
+**한 줄 요약**: develop의 Release 빌드는 경고를 오류로 처리(`-Werror`)하는데, GCC 11.5와 14.2에서는 엔진과 단위 테스트의 여러 경고 때문에 빌드가 멈추고 GCC 8.5에서는 OOS 단위 테스트 3개가 컴파일되지 않는다. 처음에는 `or_pack_hfid()` 와 OOS 단위 테스트의 경고 두 가지만 다뤘으나, 전체 빌드에서 확인한 실패를 모두 고치도록 범위를 넓힌다.
 
 ## Issue Triage
 
-**이슈 수행 목적**: develop을 GCC 11 이상으로 빌드할 때 아래 두 경고가 나지 않게 한다. 그러면 Debug 빌드 출력에서 이 경고들이 사라지고, Release(`-Werror`) 빌드가 이 경고들 때문에 실패하지 않는다.
-
-- `network_interface_cl.c`의 `or_pack_hfid()` 호출부에서 나는 `-Wmaybe-uninitialized` 경고
-- `unit_tests/oos/sql/test_oos_sql_visible_version.cpp:567`에서 나는 `-Wsign-compare` 경고
+**이슈 수행 목적**: GCC 11.5와 14.2에서 단위 테스트를 포함한 전체 Release 빌드가 경고 없이 끝나고, GCC 8.5에서 OOS 단위 테스트가 컴파일되게 한다.
 
 **이슈 수행 이유**:
 
-- `or_pack_hfid()`는 버퍼에 HFID를 기록하는 함수인데 첫 인자를 `const char *ptr`로 선언한다. GCC 11부터는 초기화되지 않은 메모리를 const 포인터 인자로 넘기면 함수가 그 메모리를 읽는다고 보고 경고한다. 그래서 스택에 잡은 요청 버퍼를 처음 채우는 호출마다 경고가 난다. 이 경고는 오탐이다. 초기화되지 않은 값을 실제로 읽지는 않는다.
-- OOS 단위 테스트는 `DB_ALIGN (length, MAX_ALIGNMENT)`의 결과(`unsigned long`)를 `const int target`과 비교한다. 이 코드는 CBRD-28550(PR #8889, 2026-12-09 반영)에서 추가되었다.
+- develop `ef1c2b9b92` 를 GCC 11.5로 전체 Release 빌드하면(`UNIT_TESTS=ON`) 오브젝트 43개가 컴파일에 실패한다. 처음 보고한 두 파일만 고쳐서는 빌드가 끝나지 않는다.
+- 대부분은 오탐이지만 실제 결함도 섞여 있다. 유효한 호스트가 없을 때 버퍼 앞을 읽는 코드, 2048바이트 버퍼에 최대 4095바이트 이름을 쓰는 코드가 있다.
 
-**영향**: GCC 11.5에서 develop(`6d83da97f7`)을 빌드하면 Debug(`-O0`)에서 `or_pack_hfid` 경고 6건과 단위 테스트 경고 1건이 나온다. CMake는 `Release`/`RelWithDebInfo` 빌드 타입에 `-Werror`를 붙인다. 따라서 Release 빌드에서는 `network_interface_cl.c`(`-O2`에서는 9건)와 단위 테스트 파일이 모두 컴파일 오류로 멈춘다. 영향 범위는 경고마다 다르다.
+**영향**: GCC 11 이상이 기본인 RHEL 9 계열에서 개발자가 Release 빌드를 만들지 못한다. gha-ci 빌드 단계는 단위 테스트를 컴파일하지 않으므로 GCC 8의 단위 테스트 실패는 공식 CI에 드러나지 않는다. CBRD-28798이 반영되면 드러날 수 있다.
 
-- `or_pack_hfid` 경고: GCC 11 이상에서만 난다. CircleCI와 Jenkins 설정이 쓰는 `devtoolset-8`(GCC 8)에서는 나지 않을 것으로 추정한다. CBRD-28068에서도 GCC 8.5는 Release 플래그로 통과하고 GCC 11 이상은 실패한 사례를 확인했다.
-- 단위 테스트 경고: C++의 `-Wall`은 GCC 8에서도 `-Wsign-compare`를 켠다. 그래서 GCC 8에서도 `UNIT_TEST_OOS` 또는 `UNIT_TESTS`를 켜고 Release로 빌드하면 실패할 것으로 추정한다. GCC 8 빌드는 실행하지 않았다. 지금은 gha-ci 빌드 단계가 단위 테스트를 컴파일하지 않으므로 공식 CI는 이 경고로 실패하지 않는다. 다만 CBRD-28798(gha-ci 빌드 단계에서 unit_tests 함께 컴파일)이 반영되면 영향을 받을 수 있다.
-
-두 경고 모두 서버나 클라이언트의 실행 동작에는 영향이 없다.
-
-**이슈 수행 방안**: TBD - ANALYSIS 단계에서 해결 방안과 구현 범위를 결정한다.
+**이슈 수행 방안**: 확인된 실패를 모두 고친다(2026-12-22 담당자 결정). 경고 억제 플래그를 추가하지 않고 코드를 고친다. 억제 플래그 제거와 GCC 16, Clang 대응은 CBRD-29049에서 다룬다.
 
 ---
 
-## AI-Generated Context
-
 ## Description
+
+### 컴파일러별 빌드 실패
+
+기준 커밋은 develop `ef1c2b9b92` 이고, `RelWithDebInfo` 와 `UNIT_TESTS=ON` 을 썼다.
+
+| 컴파일러 | 확인 방법 | 실패 |
+|---|---|---|
+| GCC 11.5 | 전체 빌드 | 오브젝트 43개. 처음 보고한 파일 외에 엔진 소스 13개와 Catch2 기반 단위 테스트 |
+| GCC 14.2 | 전체 빌드 | GCC 11.5의 실패에 더해 `calloc()` 인자 순서, enum과 int 불일치 등 |
+| GCC 8.5 | OOS 단위 테스트 오브젝트 48개 컴파일 | `test_oos_sql_visible_version.cpp`, `test_oos_sql_ownership.cpp`, `test_oos_vacuum_retry_schedule.cpp` |
+
+GCC 14.2에만 있는 실패는 GCC 11.5의 실패를 고치던 중에 확인했다.
+
+### 실제 결함
+
+| 위치 | 문제 |
+|---|---|
+| `src/base/databases_file.c` `cfg_create_host_list()` | 유효한 호스트가 없으면 버퍼 바로 앞 1바이트를 읽는다 |
+| `src/broker/broker_admin_pub.c` `admin_getid_cmd()` | 2048바이트 버퍼에 최대 4095바이트 이름을 쓴다 |
+| `src/executables/util_service.c` `process_pl()` | 메모리 할당 실패를 확인하지 않고 복사한다 |
+| `src/storage/heap_file.c` 삽입, 삭제, 갱신 | 함수가 끝난 뒤에도 context에 지역 변수 주소가 남는다. 이후에 읽는 코드는 없다 |
+| `unit_tests/memory_alloc/test_extensible_array.cpp` | `new[]` 로 잡은 메모리를 `delete` 로 해제한다 |
+
+이 결함은 컴파일러 경고와 코드로 확인했으며, 실행 중 오류로 재현하지는 않았다.
+
+### 오탐과 컴파일러 한계
+
+- `src/base/porting.h` 의 `strncpy_bufsize`, `strncpy_size`: 끝에 0을 쓰는데도 GCC 11 이상이 `-Wstringop-truncation` 을 낸다. 두 매크로는 116곳에서 쓰인다.
+- Catch2 2.11.3: glibc 2.34 이상에서 `SIGSTKSZ` 가 상수가 아니어서 신호 처리 코드가 컴파일되지 않는다.
+- 그 밖에 초기화 여부, 버퍼 크기, 배열 크기를 컴파일러가 알 수 없어 나는 경고가 있다.
 
 ### 경고 1: or_pack_hfid 호출부의 -Wmaybe-uninitialized
 
@@ -100,12 +120,7 @@ cmake --preset debug -DUNIT_TEST_OOS=ON
 cmake --build --preset debug 2>&1 | grep -E -A3 "may be used uninitialized|Wsign-compare"
 ```
 
-`-O2 -Werror` 결과는 Debug 빌드의 `compile_commands.json`에 있는 해당 파일의 컴파일 명령에서 `-O0`만 `-O2 -DNDEBUG -Werror`로 바꾸어 얻었다. 전체 Release 빌드(`./build.sh -m release build`)는 실행하지 않았다. 그래서 같은 빌드에서 다른 파일이 먼저 실패하는지는 확인하지 않았다.
-
-### ANALYSIS 확인 사항
-
-- `or_pack_hfid` 경고를 없애는 방법은 ANALYSIS에서 정한다. 후보로는 함수 시그니처에서 const를 빼는 방법, 호출부 버퍼를 초기화하는 방법, 경고를 억제하는 방법이 있다. 시그니처를 바꾸면 C 호출부와 C++ 호출부에 미치는 영향도 함께 확인한다.
-- 단위 테스트 경고를 고칠 때 비교의 의미(정렬된 길이가 `target`과 같은지)가 바뀌지 않아야 한다.
+`-O2 -Werror` 결과는 Debug 빌드의 `compile_commands.json`에 있는 해당 파일의 컴파일 명령에서 `-O0`만 `-O2 -DNDEBUG -Werror`로 바꾸어 얻었다. 이 두 경고는 이슈를 등록할 때 이 방법으로 확인했고, 전체 빌드 결과는 위 "컴파일러별 빌드 실패"에 있다.
 
 ## Related Issues
 
@@ -113,8 +128,18 @@ cmake --build --preset debug 2>&1 | grep -E -A3 "may be used uninitialized|Wsign
 - CBRD-28550: OOS 단위 테스트 `test_oos_sql_visible_version.cpp`의 경고 코드를 추가한 이슈다.
 - CBRD-28798: gha-ci 빌드 단계에서 unit_tests를 함께 컴파일하자는 제안 이슈. 반영되면 단위 테스트 경고가 공식 CI에도 영향을 줄 수 있다.
 
+- CBRD-29049: 불필요한 경고 억제 제거와 최신 GCC, Clang 빌드 정비. 고신호 경고 정리 범위가 이 이슈와 겹친다. 상위 이슈 CBRD-28961의 PoC(CUBRID/cubrid PR #9266)는 이 이슈가 먼저 반영되면 rebase해야 한다.
+
+- CBRD-29089: 단위 테스트 `test_oos_vacuum_server` 의 실패를 다룬다. 이 이슈의 범위가 아니다.
+
 ## Acceptance Criteria
 
-- GCC 11 이상으로 develop을 Debug 빌드할 때 위 두 종류의 경고가 나지 않는다(단위 테스트는 `UNIT_TEST_OOS`를 켠 빌드 기준).
-- GCC 11 이상으로 `-O2 -DNDEBUG -Werror`를 적용해 `network_interface_cl.c`와 `test_oos_sql_visible_version.cpp`를 컴파일할 때 오류가 나지 않는다.
-- 클라이언트-서버 요청 패킷의 내용과 해당 단위 테스트의 검증 의미는 바뀌지 않는다.
+- GCC 11.5와 14.2에서 `UNIT_TESTS=ON` 으로 전체 Release 빌드를 하면 오류와 경고 없이 끝난다.
+
+- GCC 8.5의 Release 플래그로 OOS 단위 테스트가 모두 컴파일된다.
+
+- 경고 억제 플래그를 새로 추가하지 않는다.
+
+- 디스크, 로그, 클라이언트-서버 통신 형식과 기존 단위 테스트의 검증 의미는 바뀌지 않는다.
+
+- 이 변경 때문에 새로 실패하는 단위 테스트와 회귀 테스트가 없다.

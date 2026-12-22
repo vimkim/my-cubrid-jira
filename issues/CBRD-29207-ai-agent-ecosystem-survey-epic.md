@@ -8,7 +8,7 @@
 
 **이슈 수행 이유**: 고비용 단일 구독(Claude Max/Ultra)이나 종량제 리뷰 크레딧(Greptile)만으로는 PR 사전 점검, 에러 로그 자동 재현, 야간 저장소 위생 점검 같은 반복 자동화를 마음껏 돌리기 어렵고, 모델·하네스 변화 속도도 빨라 정량 비교 기반이 필요하다.
 
-**영향**: 1~3차 실측 결과 OpenCode Go($10/월) + `pi`(`1.11.0`) 조합이 고가 도구(Greptile·Claude 5.5)를 완전 대체하지는 못하지만, 1/10 비용으로 PR 사전 점검·반복 배치·공개 CBRD 중복 판별(1,000건당 `$0.29`, F1 `0.692`)을 흡수하는 계층형 오프로드 실효성을 정량 입증했다. (단, 본 EPIC 범위의 외부 API 실험은 공개 `CUBRID/cubrid` 코드·공개 `jira.cubrid.org` CBRD·개인 저장소로 한정해 사내 비공개 자산 유출을 차단한다.)
+**영향**: 1~3차 및 Claude 5.6 추가 실측 결과 최신 `Claude Sonnet 5.6`(`5.0/6`, `$0.899/PR`)·`Opus 5.6`(`4.0/6`, `$1.551/PR`)은 Greptile(`6.0/6`)에 근접하는 리뷰 정밀도를 입증했고, OpenCode Go($10/월) + `pi`(`1.11.0`) 조합(`pi + Union` `4.5/6` `$0.176/PR`, `pi + flash` `3.5/6` `$0.011/PR`)은 5~84배 낮은 비용으로 PR 사전 점검과 공개 CBRD 중복 판별(1,000건당 `$0.29`, F1 `0.692` — Claude 5.5/5.6 대비 73~145배 저렴)을 흡수하는 계층형 오프로드 실효성을 정량 입증했다. (단, 본 EPIC 범위의 외부 API 실험은 공개 `CUBRID/cubrid` 코드·공개 `jira.cubrid.org` CBRD·개인 저장소로 한정해 사내 비공개 자산 유출을 차단한다.)
 
 **이슈 수행 방안**: 하위 Sub-task([CBRD-29208](https://jira.cubrid.org/browse/CBRD-29208)·[CBRD-29210](https://jira.cubrid.org/browse/CBRD-29210)·[CBRD-29225](https://jira.cubrid.org/browse/CBRD-29225)) 실측과 CTO 요약서([cto-brief-opencode-go-roi.md](https://github.com/vimkim/my-cubrid-docs/blob/main/cbrd-29207/cto-brief-opencode-go-roi.md))를 기준으로 표준 오프로드 구성을 `pi` + `glm-5.3-flash`로 고정하고 핵심 리뷰어 3~5인 공개 저장소 파일럿부터 단계적 도입을 권고한다.
 
@@ -19,9 +19,11 @@
 ### 최종 서베이 결론 요약 (CTO 보고 기준, 2026-12-22)
 
 1. **4-하네스 선택 결론 (`pi` > `omp` > `opencode` clean > `codex`)**: 동일 `glm-5.3-flash` · `thinking=low` · `max_turns=10` 기준 공개 PR 5건 매트릭스에서 **`pi`(`1.11.0`)가 5/5 완주, 평균 100.3초(중앙 87.2초), 1턴 1,496토큰, 의미 Greptile 적중 3.5/6(`$0.011/PR`)**으로 1위를 기록했다. `omp`는 `--output-schema`가 필수인 CI 배치 전용이며, `codex`는 OpenCode Go에서 `--output-schema` 적용 시 1턴 도구 미호출 비호환이 확인됐다.
-2. **Greptile · Claude Code 5.5 대비 성능**: 단일 실행으로 Greptile(6/6)을 100% 대체하지는 못한다(`#9179` 일반파일 `realpath`, `#9205` `partial` 함수는 전 모델 미탐). 그러나 동일 5개 PR 의미 감사에서 **`Claude Opus 5.5`(`$0.731/PR`) 1.0/6 · `Claude Sonnet 5.5`(`$0.109/PR`) 0.5/6** 대비 **`pi + glm-5.3-flash`가 3.5/6**, **`pi + Union(glm-5.3-flash + glm-5.4)`(`$0.176/PR`)가 4.5/6**을 포착했다.
-3. **회사 비용 지불 가치 (TCO · ROI)**: 고가 도구 대체가 아닌 **1인당 월 $10 계층형 오프로드**로 투자 가치가 높다(10인 팀 기준 월 +$100/연 +$1,200 추가 시 Greptile 재리뷰 절감 및 Ultra 업그레이드 억제만으로 비용 중립~절감). 단, 모델별 데이터 보존 정책(`opencode.ai/docs/go/#privacy`) 확인 전까지 공개 `CUBRID/cubrid`·공개 CBRD에만 적용한다.
-4. **JIRA 중복 판별 등 간단 작업 가성비**: 공개 CBRD 30건 실측에서 **`glm-5.3-flash`가 F1 0.692 · 텍스트 판별 가능 9/9(100%) · 중앙 2.67초 · 1,000건당 `$0.29`**로 `claude-sonnet-5-5`(F1 0.609, `$21.09/1k`)보다 F1이 높고 약 73배 저렴했다(`glm-5.4`는 오탐 0건 Precision 1.000). 대량 비코딩 배치는 Go 약관 준수를 위해 종량 API(`$0.29/1k`)로 분리 운영을 권장한다.
+2. **Greptile · Claude Code (5.5 vs 5.6) 대비 성능**:
+   - **Claude 5.5 → 5.6 도약**: 동일 5개 PR 의미 감사(6대 결함)에서 `Claude Opus 5.5`(`$0.731/PR`) `1.0/6` · `Claude Sonnet 5.5`(`$0.109/PR`) `0.5/6`에 그쳤으나, 심층 탐색(`144~195턴`)을 수행한 **`Claude Sonnet 5.6`(`$0.899/PR`)이 `5.0/6`**, **`Claude Opus 5.6`(`$1.551/PR`)이 `4.0/6`**으로 Greptile(`6.0/6`)에 바짝 근접했다(`#9179`·`#9205` 정밀 적중 및 `#9217` Human 지적 포착).
+   - **OpenCode Go 역할**: **`pi + Union(glm-5.3-flash + glm-5.4)`(`$0.176/PR` 리스트 / Go `$0`)가 `4.5/6`**(Opus 5.6과 대등), **`pi + glm-5.3-flash`(`$0.011/PR` 리스트 / Go `$0`)가 `3.5/6`**을 포착하며 Claude 5.6이 놓친 `#9217` `saved` 누수까지 잡아내 상호 보완성을 보였다.
+3. **회사 비용 지불 가치 (TCO · ROI)**: 고가 도구 대체가 아닌 **1인당 월 $10 계층형 오프로드**로 투자 가치가 높다(10인 팀 기준 월 $100 / 연 $1,200 추가 시 Greptile 재리뷰·고가 Claude 턴 절감으로 손익분기 달성). 단, 모델별 데이터 보존 정책(`opencode.ai/docs/go/#privacy`) 확인 전까지 공개 `CUBRID/cubrid`·공개 CBRD에만 적용한다.
+4. **JIRA 중복 판별 등 간단 작업 가성비**: 공개 CBRD 30건 실측에서 **`glm-5.3-flash`가 F1 0.692 · 본문 판별 가능 9/9(100%) · 중앙 2.67초 · 1,000건당 `$0.29`**를 기록해 `claude-opus-5-6`(F1 `0.696`, 7/9+사후P01, `$42.18/1k`) · `claude-sonnet-5-6`(F1 `0.636`, 7/9, `$25.60/1k`) · `claude-sonnet-5-5`(F1 `0.609`, 7/9, `$21.09/1k`) 대비 **73~145배 저렴하면서 F1 동급·우위**를 유지했다(`glm-5.4`는 오탐 0건 Precision `1.000`, F1 `0.696`, `$8.36/1k`). 대량 비코딩 배치는 Go 약관 준수를 위해 종량 API(`$0.29/1k`)로 분리 운영을 권장한다.
 
 ### 하위 Sub-task 및 보고서 내비게이션
 
@@ -29,7 +31,7 @@
 |---|---|---|
 | [CBRD-29208](https://jira.cubrid.org/browse/CBRD-29208) | 1차: OpenCode Go($10/월) 모델 평가 · Track 1~3 · 턴 상한 튜닝 (재측정 불필요) | [opencode-go-experiment-report.md](https://github.com/vimkim/my-cubrid-docs/blob/main/cbrd-29207/opencode-go-experiment-report.md) |
 | [CBRD-29210](https://jira.cubrid.org/browse/CBRD-29210) | 2차: `opencode` v2.5.1 clean vs `omp` v19.7.0 공정 1:1 대결 (clean 5승 1패) | [opencode-vs-omp-survey.md](https://github.com/vimkim/my-cubrid-docs/blob/main/cbrd-29207/opencode-vs-omp-survey.md) |
-| [CBRD-29225](https://jira.cubrid.org/browse/CBRD-29225) | 3차: 4-하네스 매트릭스(`pi` 1위) · Greptile/Claude 5.5 비교 · JIRA 중복 30건 · CTO ROI | [harness-matrix-and-greptile-parity.md](https://github.com/vimkim/my-cubrid-docs/blob/main/cbrd-29207/harness-matrix-and-greptile-parity.md) |
+| [CBRD-29225](https://jira.cubrid.org/browse/CBRD-29225) | 3차: 4-하네스 매트릭스(`pi` 1위) · Greptile/Claude(5.5·5.6) 비교 · JIRA 중복 30건 · CTO ROI | [harness-matrix-and-greptile-parity.md](https://github.com/vimkim/my-cubrid-docs/blob/main/cbrd-29207/harness-matrix-and-greptile-parity.md) |
 | CTO 요약 · 후보 | CTO 의사결정 요약서 & 차기 하네스 후보(`codex`/`pi`/`goose`/`FreeHand`) | [cto-brief-opencode-go-roi.md](https://github.com/vimkim/my-cubrid-docs/blob/main/cbrd-29207/cto-brief-opencode-go-roi.md) · [opencode-go-harness-candidates.md](https://github.com/vimkim/my-cubrid-docs/blob/main/cbrd-29207/opencode-go-harness-candidates.md) |
 
 ### 배경 및 문제

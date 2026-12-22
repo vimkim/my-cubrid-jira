@@ -10,7 +10,7 @@
 
 **영향**: `go-glm-fast` (`glm-5.3-flash`)와 `go-qwen-fast` (`qwen3.8-flash`)가 공개 CUBRID PR에서 실제 사람·Greptile 핵심 지적과 후속 커밋 수정 사항을 포착했고, 전체 실험 후에도 월간 쿼터의 6%만 소모해 저비용 오프로드 계층 도입 타당성을 확보했다.
 
-**이슈 수행 방안**: 본 Sub-task의 실험 결과 보고서([opencode-go-experiment-report.md](https://github.com/vimkim/my-cubrid-docs/blob/main/cbrd-29207/opencode-go-experiment-report.md))를 기준으로 실무 적용 시 `omp` + `--max-turns 8~10` / `thinking` 튜닝 기준을 유지한다.
+**이슈 수행 방안**: 본 Sub-task의 모델 순위·경제성·Track 2/3 결론은 유효하므로 전면 재측정 없이 유지하고, 4-1절의 초기 `opencode` 타임아웃 건은 [CBRD-29210](https://jira.cubrid.org/browse/CBRD-29210)에서 교정 완료했으며, 최종 표준 하네스(`pi` + `glm-5.3-flash`) 및 CTO ROI 평가는 [CBRD-29225](https://jira.cubrid.org/browse/CBRD-29225)를 따른다.
 
 ---
 
@@ -22,6 +22,12 @@
 - **실측 달성 성과**: 공개 CUBRID PR 5건 중 3건에서 실제 결함·후속 수정 사항을 포착(PR #9217 Greptile·사람 핵심 지적 `query_executor.c:14486` 일치, PR #9171 후속 커밋 2건 + `-z ','` 버그, PR #9208 UAF/mutex 누수)했고, Track 2(이슈 자동 재현, 100초)·Track 3(안전 위생 패치 + 테스트 통과, 115초)을 모두 완주했다.
 - **압도적 경제성 (오프로드 계층)**: 전체 20여 회 실험 후에도 **월간 구독 쿼터의 6%만 소모(잔여 94%)**했고 Flash/Qwen 배치 기준 실효 원가는 약 `$0.01~0.03/건`이다. Greptile(`$1+/PR`)과 Claude CLI(Max `$100` / Ultra `$200`)를 대체하기보다 **PR 사전 점검·반복 배치 오프로드 계층**으로 병행할 때 고가 쿼터 절감 효과가 가장 크다.
 - **최적 조합 및 튜닝**: 기본·자동화는 `go-glm-fast`, 심층 추적은 `go-qwen-fast`가 유리하며, `omp` 하드 턴 상한(`--max-turns`)과 `thinking` 조정으로 PR #9208을 541초 타임아웃에서 171초 완주로 개선했다(`deepseek-v4-pro`는 과탐색 및 약 21배 쿼터 소모로 비추천).
+
+### 후속 검증·교정 및 재측정 판단 (2026-12-22)
+
+- **전면 재측정은 불필요하다**: 본 이슈의 핵심 결론(모델 순위 `go-glm-fast` > `go-qwen-fast` >> `deepseek-v4-pro`/`v4.1-flash`, 월 $10 구독 경제성, Track 2·3 실효성, `omp` 턴 상한 튜닝)은 동일 `omp` 환경 실측이므로 그대로 유효하다.
+- **4-1절 `opencode` 비교 교정 완료 ([CBRD-29210](https://jira.cubrid.org/browse/CBRD-29210))**: 4-1절에서 `opencode`가 PR #9217에서 570.1초 타임아웃됐던 원인은 하네스 결함이 아니라 `oh-my-opencode` 플러그인(+18.7K 토큰) 미격리와 프로바이더 라우팅 오류였으며, Clean 격리 후 재측정에서는 187.13초 만에 완주했다.
+- **4-하네스 확장 및 최종 표준 ([CBRD-29225](https://jira.cubrid.org/browse/CBRD-29225))**: 후속 4-하네스(`codex`·`pi`·`omp`·`opencode`) 및 Claude 5.5·Greptile 비교 결과, 실무 표준 하네스는 `omp`보다 가볍고 빠른 `pi`(`1.11.0`)로 갱신됐다. 상세 판단은 [opencode-go-harness-candidates.md](https://github.com/vimkim/my-cubrid-docs/blob/main/cbrd-29207/opencode-go-harness-candidates.md)에 정리했다.
 
 ### 전체 보고서 및 차트
 - 상세 표, 3종 시각화 차트, PR별 비교 근거는 [my-cubrid-docs 보고서](https://github.com/vimkim/my-cubrid-docs/blob/main/cbrd-29207/opencode-go-experiment-report.md)에 정리했다.

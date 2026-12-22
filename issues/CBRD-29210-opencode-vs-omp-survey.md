@@ -10,13 +10,20 @@
 
 **영향**: `opencode`의 전역 플러그인을 격리(`plugin: []`)하고 `opencode-go/` 구독 레인과 네이티브 `agent.steps`를 적용하자 1턴 입력이 20,803토큰에서 2,105토큰(9.9배 감소)으로 줄고 공정 비교 10/10건(100%)을 완주했으며, 두 하네스의 상호 보완적 역할 분리 기준을 확보했다.
 
-**이슈 수행 방안**: 본 Sub-task의 상세 서베이 보고서([opencode-vs-omp-survey.md](https://github.com/vimkim/my-cubrid-docs/blob/main/cbrd-29207/opencode-vs-omp-survey.md))를 기준으로 무인 CI·스키마 강제 배치에는 `omp`를, 상주 데몬·대화형·경량 스텝 자동화에는 격리된 `opencode`를 조합해 적용한다.
+**이슈 수행 방안**: 순수 실행 효율(속도·토큰·스텝 종료)은 격리된 `opencode`가 `omp`보다 우세하므로 무인 스키마 강제(`--output-schema`)나 `omp usage`가 최우선인 CI 배치만 `omp`를 쓰고, 그 외 경량·대화형·상주 자동화는 Clean 격리 `opencode`를 우선 선택한다. (단, 이후 `codex`·`pi`까지 포함한 4-하네스 확장 비교 [CBRD-29225](https://jira.cubrid.org/browse/CBRD-29225)에서는 `omp` 업스트림인 `pi`가 종합 1위를 기록했다.)
 
 ---
 
 ## Description
 
-### 핵심 결론 요약 (TL;DR)
+### 최종 판정: 그래서 `opencode` vs `omp` 뭐가 더 좋은가?
+
+- **순수 에이전트 실행 효율은 `opencode` (Clean 격리 모드)의 명확한 우세다.** 공정 비교 6개 쌍 중 **5개 쌍에서 `opencode` clean이 `omp`보다 빨랐고**(PR #9217 `-34%`, Track 2 `-54%`, Track 3 `-21%`), 2-파일 프로브는 **6.59s vs 28.77s(4.4배)**, 1턴 프롬프트는 **2,105 vs 4,939토큰(2.3배 경량)**, 바이너리 부팅은 **102.9ms vs 1,087.0ms(10.6배)**였으며 네이티브 `agent.steps`로 에러 턴 없이 정확히 종료한다.
+- **`omp`를 써야 하는 이유는 딱 3가지 CI 가드레일·유틸리티가 최우선일 때뿐이다.** (1) `--output-schema` 기반 런타임 JSON 강제(`yield`), (2) `--no-extensions --max-time --max-cost` 1줄 CLI 격리·예산 상한, (3) `omp usage` 실시간 쿼터 조회 및 내장 `ast_edit`·DAP `debug`·`security_scan`.
+- **주의 (`opencode` 격리 필수)**: `opencode`를 기본 설정 그대로 실행하면 `oh-my-opencode` 플러그인이 +18.7K 토큰(9.9배)을 추가해 참패하므로 헤드리스 자동화에서는 반드시 Clean 래퍼(`XDG_CONFIG_HOME` 분리 + `"plugin": []`)가 필요하다.
+- **후속 4-하네스 확장 ([CBRD-29225](https://jira.cubrid.org/browse/CBRD-29225))**: `omp`의 4,961토큰·1.6초 부팅 오버헤드는 `pi` 코어가 아니라 `omp` 확장 계층 탓임이 확인됐고, 후속 4-하네스 비교에서는 **`pi` (`1.11.0`)가 1턴 1,496토큰·평균 100.3초·의미 적중 3.5/6으로 종합 1위**를 기록했다.
+
+### 상세 근거 요약 (TL;DR)
 
 - **1차 실험 타임아웃 원인 규명 및 교정**: 기존 `opencode` 실행이 느리고 PR #9217(570.1초)에서 타임아웃됐던 원인은 하네스 자체 결함이 아니라 (1) 기본 로드된 `oh-my-opencode` 플러그인의 **+18.7K 토큰 오버헤드**(2,105 vs 20,803토큰), (2) `opencode-go/` 대신 `opencode/` 종량 경로로의 잘못된 치환, (3) 에이전트 `steps` 상한 미설정 때문이었다.
 - **격리 후 공정 1:1 대결 (`10/10` 100% 완주)**: `XDG_CONFIG_HOME` 분리 + `"plugin": []` + `agent.steps: 10` + 읽기/쓰기 `permission` 화이트리스트를 적용해 동일 모델(`glm-5.3-flash`, `qwen3.8-flash`)·동일 `thinking`·동일 10턴 상한으로 비교한 결과, **6개 공정 비교 쌍 중 5개 쌍에서 `opencode` clean 모드가 `omp`보다 빠르게 완주**했다(PR #9217 -34%, Track 2 이슈 재현 -54%, Track 3 위생 패치 -21%).

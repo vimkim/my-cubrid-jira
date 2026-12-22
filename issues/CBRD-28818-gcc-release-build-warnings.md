@@ -4,7 +4,7 @@
 
 ## Issue Triage
 
-**이슈 수행 목적**: GCC 11.5와 14.2에서 단위 테스트를 포함한 전체 Release 빌드가 경고 없이 끝나고, GCC 8.5에서 OOS 단위 테스트가 컴파일되게 한다.
+**이슈 수행 목적**: GCC 11.5와 14.2에서 단위 테스트를 포함한 전체 Release 빌드가 끝까지 통과하고, GCC 8.5에서 OOS 단위 테스트가 컴파일되게 한다.
 
 **이슈 수행 이유**:
 
@@ -13,7 +13,7 @@
 
 **영향**: GCC 11 이상이 기본인 RHEL 9 계열에서 개발자가 Release 빌드를 만들지 못한다. gha-ci 빌드 단계는 단위 테스트를 컴파일하지 않으므로 GCC 8의 단위 테스트 실패는 공식 CI에 드러나지 않는다. CBRD-28798이 반영되면 드러날 수 있다.
 
-**이슈 수행 방안**: 확인된 실패를 모두 고친다(2026-12-22 담당자 결정). 경고 억제 플래그를 추가하지 않고 코드를 고친다. 억제 플래그 제거와 GCC 16, Clang 대응은 CBRD-29049에서 다룬다.
+**이슈 수행 방안**: 확인된 실패를 모두 고친다(2026-12-22 담당자 결정). 엔진과 단위 테스트는 경고 억제 플래그를 추가하지 않고 코드를 고친다. 번들 oneTBB는 자체 `-Werror` 를 끈다. 억제 플래그 제거와 GCC 16, Clang 대응은 CBRD-29049에서 다룬다.
 
 ---
 
@@ -26,7 +26,7 @@
 | 컴파일러 | 확인 방법 | 실패 |
 |---|---|---|
 | GCC 11.5 | 전체 빌드 | 오브젝트 43개. 처음 보고한 파일 외에 엔진 소스 13개와 Catch2 기반 단위 테스트 |
-| GCC 14.2 | 전체 빌드 | GCC 11.5의 실패에 더해 `calloc()` 인자 순서, enum과 int 불일치 등 |
+| GCC 14.2 | 전체 빌드 | GCC 11.5의 실패에 더해 `calloc()` 인자 순서, enum과 int 불일치 등. 번들 oneTBB도 GCC 14.2로 빌드하면 파일 4개가 `-Wstringop-overflow` 오류로 실패한다 |
 | GCC 8.5 | OOS 단위 테스트 오브젝트 48개 컴파일 | `test_oos_sql_visible_version.cpp`, `test_oos_sql_ownership.cpp`, `test_oos_vacuum_retry_schedule.cpp` |
 
 GCC 14.2에만 있는 실패는 GCC 11.5의 실패를 고치던 중에 확인했다.
@@ -47,6 +47,7 @@ GCC 14.2에만 있는 실패는 GCC 11.5의 실패를 고치던 중에 확인했
 
 - `src/base/porting.h` 의 `strncpy_bufsize`, `strncpy_size`: 끝에 0을 쓰는데도 GCC 11 이상이 `-Wstringop-truncation` 을 낸다. 두 매크로는 116곳에서 쓰인다.
 - Catch2 2.11.3: glibc 2.34 이상에서 `SIGSTKSZ` 가 상수가 아니어서 신호 처리 코드가 컴파일되지 않는다.
+- 번들 oneTBB v2021.11.0: `TBB_STRICT` 기본값이 `-Werror` 를 붙여, GCC 13 이상의 오탐 하나로 빌드가 멈춘다. CBRD-25839에 등록된 문제다.
 - 그 밖에 초기화 여부, 버퍼 크기, 배열 크기를 컴파일러가 알 수 없어 나는 경고가 있다.
 
 ### 경고 1: or_pack_hfid 호출부의 -Wmaybe-uninitialized
@@ -128,17 +129,19 @@ cmake --build --preset debug 2>&1 | grep -E -A3 "may be used uninitialized|Wsign
 - CBRD-28550: OOS 단위 테스트 `test_oos_sql_visible_version.cpp`의 경고 코드를 추가한 이슈다.
 - CBRD-28798: gha-ci 빌드 단계에서 unit_tests를 함께 컴파일하자는 제안 이슈. 반영되면 단위 테스트 경고가 공식 CI에도 영향을 줄 수 있다.
 
+- CBRD-25839: GCC 13 이상에서 번들 oneTBB 빌드가 실패하는 문제. 이 이슈에서 `TBB_STRICT` 를 끄면 함께 해결된다.
+
 - CBRD-29049: 불필요한 경고 억제 제거와 최신 GCC, Clang 빌드 정비. 고신호 경고 정리 범위가 이 이슈와 겹친다. 상위 이슈 CBRD-28961의 PoC(CUBRID/cubrid PR #9266)는 이 이슈가 먼저 반영되면 rebase해야 한다.
 
 - CBRD-29089: 단위 테스트 `test_oos_vacuum_server` 의 실패를 다룬다. 이 이슈의 범위가 아니다.
 
 ## Acceptance Criteria
 
-- GCC 11.5와 14.2에서 `UNIT_TESTS=ON` 으로 전체 Release 빌드를 하면 오류와 경고 없이 끝난다.
+- GCC 11.5와 14.2에서 `UNIT_TESTS=ON` 으로 번들 라이브러리까지 전체 Release 빌드를 하면 오류 없이 끝나고, 엔진과 단위 테스트에서 컴파일 경고가 나지 않는다.
 
 - GCC 8.5의 Release 플래그로 OOS 단위 테스트가 모두 컴파일된다.
 
-- 경고 억제 플래그를 새로 추가하지 않는다.
+- 엔진과 단위 테스트에 경고 억제 플래그를 새로 추가하지 않는다.
 
 - 디스크, 로그, 클라이언트-서버 통신 형식과 기존 단위 테스트의 검증 의미는 바뀌지 않는다.
 

@@ -1,0 +1,26 @@
+{
+  "id": "cbrd_29180",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_26_2h/cbrd_29180/cases/cbrd_29180.sh",
+  "origin_issue": "CBRD-29180",
+  "flaky_label": true,
+  "summary": "[TC][flaky] cbrd_29180.sh: 강제 종료한 서버가 csql -S 시작 전에 잠금을 놓으면 경로를 검증하지 못했다며 실패한다",
+  "draft_file": "issues/flaky-qa-2026-12-cbrd_29180.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "relates_with": [],
+  "dup_candidates": [],
+  "evidence": [
+    "triage-2026-12-23/evidence/cbrd_29180/"
+  ],
+  "notes": "",
+  "verdict": "tc_defect",
+  "failure_signature": "강제 종료한 cub_server가 csql -S 시작 뒤에도 잠금을 쥔 회차가 0회라 'bug path not reached' NOK",
+  "proposed_commands": [
+    "cubrid-jira create --project CUBRIDQA --type Task --priority Minor --label flaky-tc ...",
+    "cubrid-jira link <NEW> --type Relates --to CBRD-28582 --yes",
+    "cubrid-tcr link shell/_06_issues/_26_2h/cbrd_29180/cases/cbrd_29180.sh --suite shell --issue <NEW> --relation tracks"
+  ]
+}

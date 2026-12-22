@@ -1,0 +1,124 @@
+
+EnvIdentify: EnvId=local[parallel-35]
+Hostname: cubrid-arc-586zc-runner-wmp7g-workflow
+bug_bts_15529-1 : NOK
+diff test.output testdebug.answer failed
+=== Get Param Input ===						=== Get Param Input ===
+er_log_debug=y							er_log_debug=y
+=== Get Param Input ===						=== Get Param Input ===
+er_log_debug=y							er_log_debug=y
+=== Get Param Input ===						=== Get Param Input ===
+er_log_debug=y							er_log_debug=y
+=== Get Param Input ===						=== Get Param Input ===
+er_btree_debug=0						er_btree_debug=0
+=== Get Param Input ===						=== Get Param Input ===
+er_btree_debug=156						er_btree_debug=156
+fault_injection_test=0						fault_injection_test=0
+=== Get Param Input ===						=== Get Param Input ===
+fault_injection_test=0						fault_injection_test=0
+bug_bts_15529-2 : NOK
+diff error.output error.answer failed
+In the command from line ?,					In the command from line ?,
+ERROR: Cannot change system parameter "temp_file_memory_size_	ERROR: Cannot change system parameter "temp_file_memory_size_
+In the command from line ?,					In the command from line ?,
+ERROR: Cannot change system parameter "temp_file_memory_size_	ERROR: Cannot change system parameter "temp_file_memory_size_
+In the command from line ?,					In the command from line ?,
+ERROR: "optimizer_reserve_03=true": Unknown system parameter  <
+							      <
+							      <
+In the command from line ?,				      <
+							      <
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff test.output_temp_diff testdebug.answer_temp_diff -b
+1669c1669
+< error: get optimizer_reserve_03
+---
+> optimizer_reserve_03=n
+1674c1674
+< error: get optimizer_reserve_03
+---
+> optimizer_reserve_03=y
+1679c1679
+< error: get optimizer_reserve_03
+---
+> optimizer_reserve_05=n
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 1 : NOK'
+----------------- 1 : NOK
++ echo 'bug_bts_15529-1 : NOK'
+++ grep 'Internal Error' /home/CUBRID/log/server/db15529_20261222_1930.err /home/CUBRID/log/server/db15529_latest.err
+++ wc -l
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ echo 'diff test.output testdebug.answer failed'
++ diff_ignore_lineno test.output testdebug.answer -y
++ local f1=test.output
++ local f2=testdebug.answer
++ local op=-y
++ local tmp1=test.output_temp_diff
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff test.output_temp_diff testdebug.answer_temp_diff -y
+
+=== Get Param Input ===						=== Get Param Input ===
+
+er_log_debug=y							er_log_debug=y
+
+
+=== Get Param Input ===						=== Get Param Input ===
+
+er_log_debug=y							er_log_debug=y
+
+
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff error.output_temp_diff error.answer_temp_diff -b
+14,43d13
+< ERROR: "optimizer_reserve_03=true": Unknown system parameter or bad value.
+< 
+< 
+< In the command from line ?,
+< 
+< ERROR: "optimizer_reserve_03=DeFault": Unknown system parameter or bad value.
+< 
+< 
+< In the command from line ?,
+< 
+< 
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 2 : NOK'
+----------------- 2 : NOK
++ echo 'bug_bts_15529-2 : NOK'
+++ grep 'Internal Error' /home/CUBRID/log/server/db15529_20261222_1930.err /home/CUBRID/log/server/db15529_latest.err
+++ wc -l
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ echo 'diff error.output error.answer failed'
++ diff_ignore_lineno error.output error.answer -y
++ local f1=error.output
++ local f2=error.answer
++ local op=-y
++ local tmp1=error.output_temp_diff
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff error.output_temp_diff error.answer_temp_diff -y
+
+In the command from line ?,					In the command from line ?,
+
+ERROR: Cannot change system parameter "temp_file_memory_size_	ERROR: Cannot change system parameter "temp_file_memory_size_
+
+
+In the command from line ?,					In the command from line ?,
+
+ERROR: Cannot change system parameter "temp_file_memory_size_	ERROR: Cannot change system parameter "temp_file_memory_size_
+
+

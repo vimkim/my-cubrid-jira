@@ -1,0 +1,33 @@
+{
+  "id": "cbrd_20149_cache_clones",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_17_1h/cbrd_20149_cache_clones/cases/cbrd_20149_cache_clones.sh",
+  "origin_issue": null,
+  "flaky_label": false,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "relates_with": [
+    "cbrd_20149_xasl",
+    "cbrd_20149_ddl",
+    "cbrd_20149_cache_work",
+    "cbrd_20149_filter",
+    "cbrd_20149_recompile",
+    "cbrd_20510",
+    "cbrd_23708",
+    "cbrd_24180"
+  ],
+  "dup_candidates": [],
+  "evidence": [
+    "triage-2026-12-23/evidence/cbrd_20149_cache_clones/"
+  ],
+  "notes": "",
+  "verdict": "pr_caused",
+  "failure_signature": "CBRD-27743(엔진 94c609481a, TC 027be7b44, 2026-12-09 머지) 전후로 엔진과 TC 브랜치의 기준이 어긋난 PR 실행에서 Total Memory 자릿수(0.00/00.00)가 답지와 달랐다. PR #8525는 자기 변경(CBRD-28060)에 맞춘 답지 갱신 전 실행이다. PR #7837(CAS 통합 PoC, draft)의 실패는 이 PR에서만 바뀌는 plan cache 해시 문자열 때문이다. PR #9330(CBRD-28848, 런타임 메모리 변경, 열림)의 run 51028811342 실패는 이 PR이 바꾼 plan cache 메모리 크기 출력 때문이며, TC 브랜치 답지를 고친 뒤(5ecedebe7) 같은 엔진의 run 51042151800에서 통과했다.",
+  "proposed_commands": [
+    "cubrid-tcr note shell/_06_issues/_17_1h/cbrd_20149_cache_clones/cases/cbrd_20149_cache_clones.sh --suite shell --reason collateral --ref run:51028811342 --body ..."
+  ]
+}

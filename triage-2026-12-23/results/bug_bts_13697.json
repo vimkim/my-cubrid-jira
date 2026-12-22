@@ -1,0 +1,26 @@
+{
+  "id": "bug_bts_13697",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_13_issues/_14_1h/cases/bug_bts_13697.sql",
+  "origin_issue": null,
+  "flaky_label": false,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "relates_with": [
+    "bug_bts_15529"
+  ],
+  "dup_candidates": [],
+  "evidence": [
+    "triage-2026-12-23/evidence/bug_bts_13697/"
+  ],
+  "notes": "",
+  "verdict": "pr_caused",
+  "failure_signature": "draft PR #9409, #9410(CBRD-29193, CBRD-29194)의 index skip scan 변경으로 left outer join 계획이 바뀌어 실패했고, TC 브랜치 답지 수정(977cd5f8b) 뒤 같은 엔진에서 통과했다. develop 실패는 없다.",
+  "proposed_commands": [
+    "cubrid-tcr note sql/_13_issues/_14_1h/cases/bug_bts_13697.sql --suite sql --reason collateral --ref run:51028848921 --body ..."
+  ]
+}

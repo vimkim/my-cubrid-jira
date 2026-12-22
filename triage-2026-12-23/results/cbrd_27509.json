@@ -1,0 +1,26 @@
+{
+  "id": "cbrd_27509",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_13_issues/_26_2h/cases/cbrd_27509.sql",
+  "origin_issue": "CBRD-27509",
+  "flaky_label": true,
+  "summary": "[TC][flaky] cbrd_27509.sql: ORDER BY 없는 LIMIT 1이 항상 처음 넣은 행을 돌려준다고 기대해 실패한다",
+  "draft_file": "issues/flaky-qa-2026-12-cbrd_27509.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "relates_with": [],
+  "dup_candidates": [],
+  "evidence": [
+    "triage-2026-12-23/evidence/cbrd_27509/"
+  ],
+  "notes": "",
+  "verdict": "tc_defect",
+  "failure_signature": "Case 10의 ORDER BY 없는 LIMIT 1이 '0 1' 대신 '3 0', '4 0', '6 0'을 돌려줌",
+  "proposed_commands": [
+    "cubrid-jira create --project CUBRIDQA --type Task --priority Minor --label flaky-tc ...",
+    "cubrid-jira link <NEW> --type Relates --to CBRD-28582 --yes",
+    "cubrid-tcr link sql/_13_issues/_26_2h/cases/cbrd_27509.sql --suite sql --issue <NEW> --relation tracks"
+  ]
+}

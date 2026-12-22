@@ -1,0 +1,84 @@
+
+EnvIdentify: EnvId=local[parallel-00]
+Hostname: cubrid-arc-light-kn6f7-runner-wdz5w-workflow
+cbrd_20149_cache_clones-1 : NOK
+diff test1.log test1.answer failed
+XASL cache							XASL cache
+Stats: 								Stats: 
+Current entry count:        1					Current entry count:        1
+Lookups:                    9					Lookups:                    9
+Hits:                       7					Hits:                       7
+Miss:                       2					Miss:                       2
+Inserts:                    1					Inserts:                    1
+Found at insert:            0					Found at insert:            0
+Recompiles:                 0					Recompiles:                 0
+Failed recompiles:          0					Failed recompiles:          0
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff test1.log_temp_diff test1.answer_temp_diff -b
+22c22
+<   Total Memory:                0.00 KB
+---
+>   Total Memory:                00.00 KB
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 1 : NOK'
+----------------- 1 : NOK
++ echo 'cbrd_20149_cache_clones-1 : NOK'
+++ grep 'Internal Error' /home/CUBRID/log/server/db20149_20261210_1627.err /home/CUBRID/log/server/db20149_latest.err
+++ wc -l
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ echo 'diff test1.log test1.answer failed'
++ diff_ignore_lineno test1.log test1.answer -y
++ local f1=test1.log
++ local f2=test1.answer
++ local op=-y
++ local tmp1=test1.log_temp_diff
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff test1.log_temp_diff test1.answer_temp_diff -y
+
+XASL cache							XASL cache
+Stats: 								Stats: 
+Current entry count:        1					Current entry count:        1
+Lookups:                    9					Lookups:                    9
+Hits:                       7					Hits:                       7
+Miss:                       2					Miss:                       2
+Inserts:                    1					Inserts:                    1
+Found at insert:            0					Found at insert:            0
+Recompiles:                 0					Recompiles:                 0
+Failed recompiles:          0					Failed recompiles:          0
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff test2.log_temp_diff test2.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 2 : OK'
+----------------- 2 : OK
++ echo 'cbrd_20149_cache_clones-2 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ compare_result_between_files test3.log test3.answer
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff test3.log_temp_diff test3.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 3 : OK'
+----------------- 3 : OK
++ echo 'cbrd_20149_cache_clones-3 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ cubrid service stop
+@ cubrid broker stop
+++ cubrid broker stop: success
+@ cubrid manager server stop

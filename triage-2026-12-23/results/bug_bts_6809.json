@@ -1,0 +1,24 @@
+{
+  "id": "bug_bts_6809",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_12_2h/bug_bts_6809/cases/bug_bts_6809.sh",
+  "origin_issue": "CBRD-29180",
+  "flaky_label": false,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": "CBRD-29180",
+  "relates_with": [],
+  "dup_candidates": [],
+  "evidence": [
+    "triage-2026-12-23/evidence/bug_bts_6809/"
+  ],
+  "notes": "CBRD-29147(2026-12-18) 전 1,055회 통과 / 실패 0회, 그 뒤 313회 통과 / 7회 실패. develop 실패 3건(af60dc63b5, 1281bf66c3, e38b91f48e)은 수정 ec98e94c48(#9392)이 없는 커밋이다.",
+  "verdict": "existing",
+  "failure_signature": "pkill 직후 cubrid server start가 'Unable to mount disk volume ... is in use by ... process <종료한 PID>'로 실패",
+  "proposed_commands": [
+    "cubrid-tcr link shell/_06_issues/_12_2h/bug_bts_6809/cases/bug_bts_6809.sh --suite shell --issue CBRD-29180 --relation fixed_by"
+  ]
+}

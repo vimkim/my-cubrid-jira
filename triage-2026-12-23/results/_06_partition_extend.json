@@ -1,0 +1,26 @@
+{
+  "id": "_06_partition_extend",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_32_features_930/issue_12506_show_heap_header/_06_partition_extend/cases/_06_partition_extend.sh",
+  "origin_issue": null,
+  "flaky_label": true,
+  "summary": "[TC][flaky] _06_partition_extend.sh: vacuum 진행에 따라 달라지는 Avg_rec_len을 고정값 24와 비교해 실패한다",
+  "draft_file": "issues/flaky-qa-2026-12-_06_partition_extend.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "relates_with": [],
+  "dup_candidates": [],
+  "evidence": [
+    "triage-2026-12-23/evidence/_06_partition_extend/"
+  ],
+  "notes": "",
+  "verdict": "tc_defect",
+  "failure_signature": "promote 뒤 SHOW HEAP CAPACITY의 Avg_rec_len이 vacuum 진행에 따라 16~24로 달라짐 (답지 24)",
+  "proposed_commands": [
+    "cubrid-jira create --project CUBRIDQA --type Task --priority Minor --label flaky-tc ...",
+    "cubrid-jira link <NEW> --type Relates --to CBRD-28582 --yes",
+    "cubrid-tcr link shell/_32_features_930/issue_12506_show_heap_header/_06_partition_extend/cases/_06_partition_extend.sh --suite shell --issue <NEW> --relation tracks"
+  ]
+}

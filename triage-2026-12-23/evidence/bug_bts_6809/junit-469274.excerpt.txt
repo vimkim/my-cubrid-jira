@@ -1,0 +1,61 @@
+
+EnvIdentify: EnvId=local[parallel-12]
+Hostname: cubrid-arc-586zc-runner-6mqw9-workflow
+bug_bts_6809-1 : NOK
+bug_bts_6809-2 : NOK
+bug_bts_6809-3 : OK
+00:42:14----/home/cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_6809/cases--- time=31
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+@ cubrid server start: bug6809
+
+This may take a long time depending on the amount of recovery works to do.
+++ cubrid server start: fail
+Unable to restart/initialize the database server. Unable to mount disk volume "/home/cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_6809/cases/bug6809/bug6809_lgat". The database "/home/cubrid-testcases-private-ex/shell/_06_issues/_12_2h/bug_bts_6809/cases/bug6809/bug6809", to which the
++ csql -u dba -c 'select count(*) from t1;' bug6809
++ csql -u dba -c 'drop t1;' bug6809
++ csql -u dba -i init.sql bug6809
+
+ERROR: Failed to connect to database server, 'bug6809', on the following host(s): localhost
+
+++ cat result.log
+++ wc -l
+++ grep 200000
++ '[' 0 -eq 1 ']'
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 1 : NOK'
+----------------- 1 : NOK
++ echo 'bug_bts_6809-1 : NOK'
+++ grep 'Internal Error' /home/CUBRID/log/server/bug6809_20261223_0041.err /home/CUBRID/log/server/bug6809_20261223_0042.err /home/CUBRID/log/server/bug6809_latest.err
+++ wc -l
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
+++ cat result1.log
+++ grep 'sec)'
+++ wc -l
++ '[' 0 -eq 1 ']'
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 2 : NOK'
+----------------- 2 : NOK
++ echo 'bug_bts_6809-2 : NOK'
+++ wc -l
+++ grep 'Internal Error' /home/CUBRID/log/server/bug6809_20261223_0041.err /home/CUBRID/log/server/bug6809_20261223_0042.err /home/CUBRID/log/server/bug6809_latest.err
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
+++ cat result2.log
+++ grep Error
+++ wc -l
++ '[' 0 -eq 0 ']'
++ write_ok
++ '[' -z '' ']'

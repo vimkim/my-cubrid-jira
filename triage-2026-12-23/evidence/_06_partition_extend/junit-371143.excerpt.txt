@@ -1,0 +1,54 @@
+
+EnvIdentify: EnvId=local[parallel-19]
+Hostname: cubrid-arc-586zc-runner-rclmb-workflow
+_06_partition_extend-1 : NOK
+diff result.log answer failed
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+<00001> Table_name    : 'dba.x1'				<00001> Table_name    : 'dba.x1'
+        Class_oid     : '(?)'					        Class_oid     : '(?)'
+        Volume_id     : 0					        Volume_id     : 0
+        File_id       : ?					        File_id       : ?
+        Header_page_id: ?					        Header_page_id: ?
+        Overflow_vfid : '(-1|-1)'				        Overflow_vfid : '(-1|-1)'
+        Next_vpid     : '(-1|-1)'				        Next_vpid     : '(-1|-1)'
+        Last_vpid     : '(?)'					        Last_vpid     : '(?)'
+        Unfill_space  : ?					        Unfill_space  : ?
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff result.log_temp_diff answer_temp_diff -b
+221c221
+<         Avg_rec_len                             : 21
+---
+>         Avg_rec_len                             : 24
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 1 : NOK'
+----------------- 1 : NOK
++ echo '_06_partition_extend-1 : NOK'
+++ grep 'Internal Error' /home/CUBRID/log/server/db12506_20261214_1125.err /home/CUBRID/log/server/db12506_latest.err
+++ wc -l
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ echo 'diff result.log answer failed'
++ diff_ignore_lineno result.log answer -y
++ local f1=result.log
++ local f2=answer
++ local op=-y
++ local tmp1=result.log_temp_diff
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff result.log_temp_diff answer_temp_diff -y
+
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+
+<00001> Table_name    : 'dba.x1'				<00001> Table_name    : 'dba.x1'
+        Class_oid     : '(?)'					        Class_oid     : '(?)'
+        Volume_id     : 0					        Volume_id     : 0
+        File_id       : ?					        File_id       : ?
+        Header_page_id: ?					        Header_page_id: ?
+        Overflow_vfid : '(-1|-1)'				        Overflow_vfid : '(-1|-1)'
+        Next_vpid     : '(-1|-1)'				        Next_vpid     : '(-1|-1)'
+        Last_vpid     : '(?)'					        Last_vpid     : '(?)'

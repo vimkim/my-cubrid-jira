@@ -1,0 +1,14 @@
+** Testcase : sql/_13_issues/_26_2h/cases/cbrd_27509.sql - https://github.com/CUBRID/cubrid-testcases/blob/cb9cea567c8c9420a03597226bdec57f699e0283/sql/_13_issues/_26_2h/cases/cbrd_27509.sql
+** Expected : sql/_13_issues/_26_2h/answers/cbrd_27509.answer - https://github.com/CUBRID/cubrid-testcases/blob/cb9cea567c8c9420a03597226bdec57f699e0283/sql/_13_issues/_26_2h/answers/cbrd_27509.answer
+
+[Query]
+select /*+ parallel(0) */ grp, flag from tf limit 1;
+
+[Diff]
+--- answer
++++ actual
+@@ -1,3 +1,3 @@
+ grp    flag    
+-0     1     
++6     0     
+ 

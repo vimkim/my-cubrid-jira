@@ -1,0 +1,73 @@
+
+EnvIdentify: EnvId=local[parallel-26]
+Hostname: cubrid-arc-586zc-runner-tzwzc-workflow
+bug_bts_15529-1 : NOK
+diff test.output testdebug.answer failed
+=== Get Param Input ===						=== Get Param Input ===
+er_log_debug=y							er_log_debug=y
+=== Get Param Input ===						=== Get Param Input ===
+er_log_debug=y							er_log_debug=y
+=== Get Param Input ===						=== Get Param Input ===
+er_log_debug=y							er_log_debug=y
+=== Get Param Input ===						=== Get Param Input ===
+er_btree_debug=0						er_btree_debug=0
+=== Get Param Input ===						=== Get Param Input ===
+er_btree_debug=156						er_btree_debug=156
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff test.output_temp_diff testdebug.answer_temp_diff -b
+1654c1654
+< optimizer_enable_merge_join=y
+---
+> optimizer_enable_merge_join=n
+1664c1664
+< optimizer_enable_merge_join=y
+---
+> optimizer_enable_merge_join=n
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 1 : NOK'
+----------------- 1 : NOK
++ echo 'bug_bts_15529-1 : NOK'
+++ grep 'Internal Error' /home/CUBRID/log/server/db15529_20261211_0005.err /home/CUBRID/log/server/db15529_latest.err
+++ wc -l
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ echo 'diff test.output testdebug.answer failed'
++ diff_ignore_lineno test.output testdebug.answer -y
++ tee -a /home/cubrid-testcases-private-ex/shell/_06_issues/_14_2h/bug_bts_15529/cases/bug_bts_15529.result
++ local f1=test.output
++ local f2=testdebug.answer
++ local op=-y
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff test.output_temp_diff testdebug.answer_temp_diff -y
+
+=== Get Param Input ===						=== Get Param Input ===
+
+er_log_debug=y							er_log_debug=y
+
+
+=== Get Param Input ===						=== Get Param Input ===
+
+er_log_debug=y							er_log_debug=y
+
+
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff error.output_temp_diff error.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 2 : OK'
+----------------- 2 : OK
++ echo 'bug_bts_15529-2 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ cubrid service stop
+@ cubrid broker stop
+++ cubrid broker is not running.
+@ cubrid manager server stop

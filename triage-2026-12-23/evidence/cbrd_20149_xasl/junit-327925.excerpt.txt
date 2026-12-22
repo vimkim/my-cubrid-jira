@@ -1,0 +1,160 @@
+cbrd_20149_xasl-5 : OK
+cbrd_20149_xasl-6 : OK
+cbrd_20149_xasl-7 : OK
+cbrd_20149_xasl-8 : NOK
+diff ./bug_bts_16067.sql.log ./bug_bts_16067.sql.answer failed
+XASL cache							XASL cache
+Stats: 								Stats: 
+Current entry count:        5					Current entry count:        5
+Lookups:                    23					Lookups:                    23
+Hits:                       13					Hits:                       13
+Miss:                       10					Miss:                       10
+Inserts:                    5					Inserts:                    5
+Found at insert:            0					Found at insert:            0
+Recompiles:                 0					Recompiles:                 0
+Failed recompiles:          0					Failed recompiles:          0
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff ./bts_6871_01.sql.log_temp_diff ./bts_6871_01.sql.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 1 : OK'
+----------------- 1 : OK
++ echo 'cbrd_20149_xasl-1 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ read line
++ drop_table xasldb01
++ db=xasldb01
++ csql -u dba xasldb01 -l -c 'show tables;'
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff ./bug_2062.sql.log_temp_diff ./bug_2062.sql.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 2 : OK'
+----------------- 2 : OK
++ echo 'cbrd_20149_xasl-2 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ read line
++ drop_table xasldb01
++ db=xasldb01
++ csql -u dba xasldb01 -l -c 'show tables;'
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff ./bug_2149.sql.log_temp_diff ./bug_2149.sql.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 3 : OK'
+----------------- 3 : OK
++ echo 'cbrd_20149_xasl-3 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ read line
++ drop_table xasldb01
++ db=xasldb01
++ csql -u dba xasldb01 -l -c 'show tables;'
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff ./bug_2737.sql.log_temp_diff ./bug_2737.sql.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 4 : OK'
+----------------- 4 : OK
++ echo 'cbrd_20149_xasl-4 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ read line
++ drop_table xasldb01
++ db=xasldb01
++ csql -u dba xasldb01 -l -c 'show tables;'
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff ./bug_bts_11350.sql.log_temp_diff ./bug_bts_11350.sql.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 5 : OK'
+----------------- 5 : OK
++ echo 'cbrd_20149_xasl-5 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ read line
++ drop_table xasldb01
++ db=xasldb01
++ csql -u dba xasldb01 -l -c 'show tables;'
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff ./bug_bts_12782.sql.log_temp_diff ./bug_bts_12782.sql.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 6 : OK'
+----------------- 6 : OK
++ echo 'cbrd_20149_xasl-6 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ read line
++ drop_table xasldb01
++ db=xasldb01
++ csql -u dba xasldb01 -l -c 'show tables;'
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff ./bug_bts_14236.sql.log_temp_diff ./bug_bts_14236.sql.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 7 : OK'
+----------------- 7 : OK
++ echo 'cbrd_20149_xasl-7 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ read line
++ drop_table xasldb01
++ db=xasldb01
++ csql -u dba xasldb01 -l -c 'show tables;'
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff ./bug_bts_16067.sql.log_temp_diff ./bug_bts_16067.sql.answer_temp_diff -b
+66c66
+<               sha1 = { 08a86316 3511d368 30d5cccd 1ec33b9b 6adb83d5 }, 
+---
+>               sha1 = { e0f3cdc2 19364388 c06acd3d 68708028 f1167451 }, 
+74,77c74,78
+<     SQL_ID = e553d1a6ca89b 
+<     sql user text = insert into q(col1) values(19), (9) on duplicate key update col1 = 5 
+<     sql hash text = insert into [dba.q] [dba.q] ([dba.q].[col1]) values ( ?:1:1 ), ( ?:2:1 ) on duplicate key update [dba.q].[col1]= ?:0:1 ?193="en_US";194="en_US";249="Asia/Seoul";user=0|833|1;bind_var_cnt=3 
+<     sql plan text = (NONE) 
+---
+>     SQL_ID = b51d5f610c445 
+>     sql plan text = (NONE) 
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 8 : NOK'
+----------------- 8 : NOK
++ echo 'cbrd_20149_xasl-8 : NOK'
+++ wc -l
+++ grep 'Internal Error' /home/CUBRID/log/server/xasldb01_20261210_1914.err /home/CUBRID/log/server/xasldb01_latest.err
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ echo 'diff ./bug_bts_16067.sql.log ./bug_bts_16067.sql.answer failed'
++ diff_ignore_lineno ./bug_bts_16067.sql.log ./bug_bts_16067.sql.answer -y
++ local f1=./bug_bts_16067.sql.log
++ local f2=./bug_bts_16067.sql.answer
++ local op=-y
++ tee -a /home/cubrid-testcases-private-ex/shell/_06_issues/_17_1h/cbrd_20149_xasl/cases/cbrd_20149_xasl.result
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff ./bug_bts_16067.sql.log_temp_diff ./bug_bts_16067.sql.answer_temp_diff -y
+
+XASL cache							XASL cache
+Stats: 								Stats: 
+Current entry count:        5					Current entry count:        5

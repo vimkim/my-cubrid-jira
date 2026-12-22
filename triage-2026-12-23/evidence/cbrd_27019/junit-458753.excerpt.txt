@@ -1,0 +1,110 @@
+
+EnvIdentify: EnvId=local[parallel-25]
+Hostname: cubrid-arc-586zc-runner-k6bn9-workflow
+cbrd_27019-1 : OK  1. s_asc: 27 ALTERs returned while sessions drew
+cbrd_27019-2 : OK  1. s_asc: no ALTER failed
+cbrd_27019-3 : OK  1. s_asc: the 16 sessions drew at the same time
+cbrd_27019-4 : OK  1. s_asc: no draw failed
+cbrd_27019-5 : OK  1. s_asc: 2960000 values, each once
+cbrd_27019-6 : OK  1. s_asc: values 1 .. 2960000, none missing
+cbrd_27019-7 : NOK 2. s_desc: only 3 ALTERs returned while sessions drew, expected at least 4
+cbrd_27019-8 : OK  2. s_desc: no ALTER failed
+cbrd_27019-9 : OK  2. s_desc: the 16 sessions drew at the same time
+cbrd_27019-10 : OK  2. s_desc: no draw failed
+cbrd_27019-11 : OK  2. s_desc: 2960000 values, each once
+cbrd_27019-12 : OK  2. s_desc: values 0 .. -8879997, none missing
+cbrd_27019-13 : OK  3. s_cyc: 46 ALTERs returned while sessions drew
+cbrd_27019-14 : OK  3. s_cyc: no ALTER failed
+cbrd_27019-15 : OK  3. s_cyc: the 16 sessions drew at the same time
+cbrd_27019-16 : OK  3. s_cyc: no draw failed
+cbrd_27019-17 : OK  3. s_cyc: 2960000 values, each once
+cbrd_27019-18 : OK  3. s_cyc: values 1 .. 2960000, none missing
+cbrd_27019-19 : OK  4. s_noc: 15 ALTERs returned while sessions drew
+cbrd_27019-20 : OK  4. s_noc: no ALTER failed
+cbrd_27019-21 : OK  4. s_noc: the 16 sessions drew at the same time
+cbrd_27019-22 : OK  4. s_noc: no draw failed
+cbrd_27019-23 : OK  4. s_noc: 1480000 values, each once
+cbrd_27019-24 : OK  5. s_end: the 16 sessions drew at the same time
+cbrd_27019-25 : OK  5. s_end: range errors: 4000
+cbrd_27019-26 : OK  5. s_end: no other error:
+cbrd_27019-27 : OK  5. s_end: 20000 values, each once
+cbrd_27019-28 : OK  5. s_end: values 1 .. 20000, none missing
+cbrd_27019-29 : OK  5. s_end: CURRENT_VALUE: 20000
+cbrd_27019-30 : OK  5. s_end: the next value after MAXVALUE 20100: 20001
++ kill -0 44938
++ return 1
++ '[' 27 -ge 4 ']'
++ write_ok '1. s_asc: 27 ALTERs returned while sessions drew'
++ '[' -z '1. s_asc: 27 ALTERs returned while sessions drew' ']'
++ echo '----------------- 1 : OK ' 1. s_asc: 27 ALTERs returned while sessions drew
+----------------- 1 : OK  1. s_asc: 27 ALTERs returned while sessions drew
++ echo 'cbrd_27019-1 : OK ' 1. s_asc: 27 ALTERs returned while sessions drew
++ let 'case_no = case_no + 1'
++ '[' -s s_asc_alter.err ']'
++ write_ok '1. s_asc: no ALTER failed'
++ '[' -z '1. s_asc: no ALTER failed' ']'
++ echo '----------------- 2 : OK ' 1. s_asc: no ALTER failed
+----------------- 2 : OK  1. s_asc: no ALTER failed
++ echo 'cbrd_27019-2 : OK ' 1. s_asc: no ALTER failed
++ let 'case_no = case_no + 1'
++ wait_draws '1. s_asc'
++ local p
++ wait_until 600 none_alive
++ kill -0 45185
++ return 1
++ '[' 3 -ge 4 ']'
++ write_nok '2. s_desc: only 3 ALTERs returned while sessions drew, expected at least 4'
++ '[' -z '2. s_desc: only 3 ALTERs returned while sessions drew, expected at least 4' ']'
++ '[' -f '2. s_desc: only 3 ALTERs returned while sessions drew, expected at least 4' ']'
++ echo '----------------- 7 : NOK' 2. s_desc: only 3 ALTERs returned while sessions drew, expected at least 4
+----------------- 7 : NOK 2. s_desc: only 3 ALTERs returned while sessions drew, expected at least 4
++ echo 'cbrd_27019-7 : NOK' 2. s_desc: only 3 ALTERs returned while sessions drew, expected at least 4
++ let 'case_no = case_no + 1'
++ '[' -s s_desc_alter.err ']'
++ write_ok '2. s_desc: no ALTER failed'
++ '[' -z '2. s_desc: no ALTER failed' ']'
++ echo '----------------- 8 : OK ' 2. s_desc: no ALTER failed
+----------------- 8 : OK  2. s_desc: no ALTER failed
++ echo 'cbrd_27019-8 : OK ' 2. s_desc: no ALTER failed
++ let 'case_no = case_no + 1'
++ wait_draws '2. s_desc'
++ local p
++ wait_until 600 none_alive
++ kill -0 45294
++ return 1
++ '[' 46 -ge 4 ']'
++ write_ok '3. s_cyc: 46 ALTERs returned while sessions drew'
++ '[' -z '3. s_cyc: 46 ALTERs returned while sessions drew' ']'
++ echo '----------------- 13 : OK ' 3. s_cyc: 46 ALTERs returned while sessions drew
+----------------- 13 : OK  3. s_cyc: 46 ALTERs returned while sessions drew
++ echo 'cbrd_27019-13 : OK ' 3. s_cyc: 46 ALTERs returned while sessions drew
++ let 'case_no = case_no + 1'
++ '[' -s s_cyc_alter.err ']'
++ write_ok '3. s_cyc: no ALTER failed'
++ '[' -z '3. s_cyc: no ALTER failed' ']'
++ echo '----------------- 14 : OK ' 3. s_cyc: no ALTER failed
+----------------- 14 : OK  3. s_cyc: no ALTER failed
++ echo 'cbrd_27019-14 : OK ' 3. s_cyc: no ALTER failed
++ let 'case_no = case_no + 1'
++ wait_draws '3. s_cyc'
++ local p
++ wait_until 600 none_alive
++ kill -0 45661
++ return 1
++ '[' 15 -ge 4 ']'
++ write_ok '4. s_noc: 15 ALTERs returned while sessions drew'
++ '[' -z '4. s_noc: 15 ALTERs returned while sessions drew' ']'
++ echo '----------------- 19 : OK ' 4. s_noc: 15 ALTERs returned while sessions drew
+----------------- 19 : OK  4. s_noc: 15 ALTERs returned while sessions drew
++ echo 'cbrd_27019-19 : OK ' 4. s_noc: 15 ALTERs returned while sessions drew
++ let 'case_no = case_no + 1'
++ '[' -s s_noc_alter.err ']'
++ write_ok '4. s_noc: no ALTER failed'
++ '[' -z '4. s_noc: no ALTER failed' ']'
++ echo '----------------- 20 : OK ' 4. s_noc: no ALTER failed
+----------------- 20 : OK  4. s_noc: no ALTER failed
++ echo 'cbrd_27019-20 : OK ' 4. s_noc: no ALTER failed
++ let 'case_no = case_no + 1'
++ wait_draws '4. s_noc'
++ local p
++ wait_until 600 none_alive

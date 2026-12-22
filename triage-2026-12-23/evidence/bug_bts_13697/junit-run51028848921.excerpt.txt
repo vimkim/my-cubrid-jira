@@ -1,0 +1,33 @@
+** Testcase : sql/_13_issues/_14_1h/cases/bug_bts_13697.sql - https://github.com/CUBRID/cubrid-testcases/blob/209649a8b29cb57d9ba6cf41a78eeaa872c7c3b2/sql/_13_issues/_14_1h/cases/bug_bts_13697.sql
+** Expected : sql/_13_issues/_14_1h/answers/bug_bts_13697.answer - https://github.com/CUBRID/cubrid-testcases/blob/209649a8b29cb57d9ba6cf41a78eeaa872c7c3b2/sql/_13_issues/_14_1h/answers/bug_bts_13697.answer
+
+[Query]
+select /*+ recompile INDEX_SS(t1,x1) */ * from t1 left join t1 x1 on t1.c=x1.c and x1.c<5 and t1.c<5 where t1.c<5 limit 1;
+
+[Diff]
+--- answer
++++ actual
+@@ -2,8 +2,7 @@
+ 1     1     1     1     1     1     1     1     
+ 
+ Query plan:
+-nl-join (left outer join)
+-    edge:  term[?]
++idx-join (left outer join)
+     outer: iscan
+                class: t? node[?]
+                index: i_ac term[?] (index skip scan)
+@@ -12,10 +11,10 @@
+     inner: iscan
+                class: x? node[?]
+                index: i_ac term[?] (index skip scan)
+-               sargs: term[?] AND term[?]
++               filtr: term[?]
++               sargs: term[?]
+                cost:  ? card ?
+-    during:term[?]
+-    sargs: term[?]
++    sargs: term[?] AND term[?]
+     cost:  ? card ?
+ Query stmt:
+ select /*+ INDEX_SS(t?, x?) */ t?.id, t?.a, t?.b, t?.c, x?.id, x?.a, x?.b, x?.c from t? t? left outer join t? x? on (t?.c< ?:? ) and (x?.c< ?:? ) and t?.c=x?.c where (t?.c< ?:? ) and (inst_num()<= ?:? )

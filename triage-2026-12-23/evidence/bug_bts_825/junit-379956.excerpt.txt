@@ -1,0 +1,52 @@
+
+EnvIdentify: EnvId=local[parallel-39]
+Hostname: cubrid-arc-586zc-runner-b6jh8-workflow
+bug_bts_825-1 : NOK
+diff bug_825_result bug_825_answer failed
+Join graph segments (f indicates final):			Join graph segments (f indicates final):
+seg[0]: [0]							seg[0]: [0]
+seg[1]: a[0] (f)						seg[1]: a[0] (f)
+Join graph nodes:						Join graph nodes:
+node[0]: dba.foo dba.foo(0/1) (sargs 0) (loc 0)			node[0]: dba.foo dba.foo(0/1) (sargs 0) (loc 0)
+Join graph terms:						Join graph terms:
+term[0]: [dba.foo].a range ( bit_length( lpad( to_char( ?:0 )	term[0]: [dba.foo].a range ( bit_length( lpad( to_char( ?:0 )
+Query plan:							Query plan:
+sscan								sscan
+    class: foo node[0]						    class: foo node[0]
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff bug_825_result_temp_diff bug_825_answer_temp_diff -b
+28d27
+< ;exit
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 1 : NOK'
+----------------- 1 : NOK
++ echo 'bug_bts_825-1 : NOK'
+++ grep 'Internal Error' /home/CUBRID/log/server/bug_825_20261214_1908.err /home/CUBRID/log/server/bug_825_latest.err
+++ wc -l
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ echo 'diff bug_825_result bug_825_answer failed'
++ diff_ignore_lineno bug_825_result bug_825_answer -y
++ local f1=bug_825_result
++ local f2=bug_825_answer
++ local op=-y
++ local tmp1=bug_825_result_temp_diff
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff bug_825_result_temp_diff bug_825_answer_temp_diff -y
+Join graph segments (f indicates final):			Join graph segments (f indicates final):
+seg[0]: [0]							seg[0]: [0]
+seg[1]: a[0] (f)						seg[1]: a[0] (f)
+Join graph nodes:						Join graph nodes:
+node[0]: dba.foo dba.foo(0/1) (sargs 0) (loc 0)			node[0]: dba.foo dba.foo(0/1) (sargs 0) (loc 0)
+Join graph terms:						Join graph terms:
+term[0]: [dba.foo].a range ( bit_length( lpad( to_char( ?:0 )	term[0]: [dba.foo].a range ( bit_length( lpad( to_char( ?:0 )
+
+Query plan:							Query plan:
+
+sscan								sscan

@@ -1,0 +1,26 @@
+{
+  "id": "bug_bts_15529",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_14_2h/bug_bts_15529/cases/bug_bts_15529.sh",
+  "origin_issue": null,
+  "flaky_label": false,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "relates_with": [
+    "bug_bts_13697"
+  ],
+  "dup_candidates": [],
+  "evidence": [
+    "triage-2026-12-23/evidence/bug_bts_15529/"
+  ],
+  "notes": "",
+  "verdict": "pr_caused",
+  "failure_signature": "draft PR #9409, #9410(CBRD-29193, CBRD-29194)이 optimizer_reserve_03~05 파라미터를 다른 용도로 바꿔 실패했고, TC 브랜치 수정(68309e902) 뒤 같은 엔진에서 통과했다. 2026-12-10 실패는 merge join 기본값을 켠 실험용 커밋 749cf28b9d의 수동 실행이다.",
+  "proposed_commands": [
+    "cubrid-tcr note shell/_06_issues/_14_2h/bug_bts_15529/cases/bug_bts_15529.sh --suite shell --reason collateral --ref run:51028848921 --body ..."
+  ]
+}

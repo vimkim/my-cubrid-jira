@@ -1,0 +1,26 @@
+{
+  "id": "bug_bts_825",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_11_1h/bug_bts_825/cases/bug_bts_825.sh",
+  "origin_issue": null,
+  "flaky_label": true,
+  "summary": "[TC][flaky] bug_bts_825.sh: csql이 앞 명령을 처리하는 동안 보낸 ;exit가 출력에 한 줄 더 찍혀 실패한다",
+  "draft_file": "issues/flaky-qa-2026-12-bug_bts_825.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "relates_with": [],
+  "dup_candidates": [],
+  "evidence": [
+    "triage-2026-12-23/evidence/bug_bts_825/"
+  ],
+  "notes": "",
+  "verdict": "tc_defect",
+  "failure_signature": "PrintInfo.exp가 앞 프롬프트에 맞아 ;exit를 일찍 보내 결과에 ';exit' 한 줄이 더 남음",
+  "proposed_commands": [
+    "cubrid-jira create --project CUBRIDQA --type Task --priority Minor --label flaky-tc ...",
+    "cubrid-jira link <NEW> --type Relates --to CBRD-28582 --yes",
+    "cubrid-tcr link shell/_06_issues/_11_1h/bug_bts_825/cases/bug_bts_825.sh --suite shell --issue <NEW> --relation tracks"
+  ]
+}

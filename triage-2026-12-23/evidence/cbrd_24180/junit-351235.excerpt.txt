@@ -1,0 +1,62 @@
+
+EnvIdentify: EnvId=local[parallel-46]
+Hostname: cubrid-arc-586zc-runner-xmp26-workflow
+cbrd_24180-1 : NOK
+diff answer db24180_schema failed
+CREATE CLASS [dba].[b_tbl] REUSE_OID, COLLATE iso88591_bin;   <
+							      <
+CREATE CLASS [dba].[a_tbl] REUSE_OID, COLLATE iso88591_bin;	CREATE CLASS [dba].[a_tbl] REUSE_OID, COLLATE iso88591_bin;
+ALTER CLASS [dba].[b_tbl] ADD ATTRIBUTE			      |	CREATE CLASS [dba].[b_tbl] REUSE_OID, COLLATE iso88591_bin;
+       [id] integer;					      <
+ALTER CLASS [dba].[a_tbl] ADD ATTRIBUTE				ALTER CLASS [dba].[a_tbl] ADD ATTRIBUTE
+       [id] integer NOT NULL,					       [id] integer NOT NULL,
+       [name] numeric(15,0),					       [name] numeric(15,0),
+       [dt] date,						       [dt] date,
+       [dtt] datetime,						       [dtt] datetime,
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff answer_temp_diff db24180_schema_temp_diff -b
+2,3d1
+< CREATE CLASS [dba].[b_tbl] REUSE_OID, COLLATE iso88591_bin;
+< 
+6,7c4
+< ALTER CLASS [dba].[b_tbl] ADD ATTRIBUTE
+<        [id] integer;
+---
+> CREATE CLASS [dba].[b_tbl] REUSE_OID, COLLATE iso88591_bin;
+20a18,20
+> 
+> ALTER CLASS [dba].[b_tbl] ADD ATTRIBUTE
+>        [id] integer;
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 1 : NOK'
+----------------- 1 : NOK
++ echo 'cbrd_24180-1 : NOK'
+++ grep 'Internal Error' '/home/CUBRID/log/server/*.err'
+++ wc -l
+grep: /home/CUBRID/log/server/*.err: No such file or directory
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ echo 'diff answer db24180_schema failed'
++ diff_ignore_lineno answer db24180_schema -y
++ local f1=answer
++ local f2=db24180_schema
++ tee -a /home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_24180/cases/cbrd_24180.result
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff answer_temp_diff db24180_schema_temp_diff -y
+
+CREATE CLASS [dba].[b_tbl] REUSE_OID, COLLATE iso88591_bin;   <
+							      <
+CREATE CLASS [dba].[a_tbl] REUSE_OID, COLLATE iso88591_bin;	CREATE CLASS [dba].[a_tbl] REUSE_OID, COLLATE iso88591_bin;
+
+ALTER CLASS [dba].[b_tbl] ADD ATTRIBUTE			      |	CREATE CLASS [dba].[b_tbl] REUSE_OID, COLLATE iso88591_bin;
+       [id] integer;					      <
+
+ALTER CLASS [dba].[a_tbl] ADD ATTRIBUTE				ALTER CLASS [dba].[a_tbl] ADD ATTRIBUTE
+       [id] integer NOT NULL,					       [id] integer NOT NULL,
+       [name] numeric(15,0),					       [name] numeric(15,0),

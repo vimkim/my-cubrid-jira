@@ -1,0 +1,139 @@
+
+EnvIdentify: EnvId=local[parallel-09]
+Hostname: cubrid-arc-586zc-runner-gbvpm-workflow
+cbrd_20510-1 : NOK
+diff plandump1.log plandump1.answer failed
+XASL cache							XASL cache
+Stats: 								Stats: 
+Current entry count:        2					Current entry count:        2
+Lookups:                    6					Lookups:                    6
+Hits:                       2					Hits:                       2
+Miss:                       4					Miss:                       4
+Inserts:                    2					Inserts:                    2
+Found at insert:            0					Found at insert:            0
+Recompiles:                 0					Recompiles:                 0
+Failed recompiles:          0					Failed recompiles:          0
+Cleanups:                   0					Cleanups:                   0
+Cleaned entries:            0					Cleaned entries:            0
+Entries:							Entries:
+cbrd_20510-2 : NOK
+diff plandump2.log plandump2.answer failed
+XASL cache							XASL cache
+Stats: 								Stats: 
+Current entry count:        2					Current entry count:        2
+Lookups:                    6					Lookups:                    6
+Hits:                       2					Hits:                       2
+Miss:                       4					Miss:                       4
+Inserts:                    2					Inserts:                    2
+Found at insert:            0					Found at insert:            0
+Recompiles:                 0					Recompiles:                 0
+Failed recompiles:          0					Failed recompiles:          0
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff plandump1.log_temp_diff plandump1.answer_temp_diff -b
+31c31
+<               sha1 = { c35dc3c2 af39574c bf3c8669 5afe59d0 d47c1c3f }, 
+---
+>               sha1 = { c19204df bdbecc5f f41717cc 06fdcc20 926bc94d }, 
+40,42c40,42
+<     SQL_ID = 15f3b251e9b24 
+<     sql user text = insert into pk values (1) 
+<     sql hash text = insert into [dba.pk] [dba.pk] ([dba.pk].[id]) values ( ?:0:1 )?92=y;95=n;193="en_US";194="en_US";249="Asia/Seoul";403=n;user=0|833|1;bind_var_cnt=1 
+---
+>     SQL_ID = 5e89d7716fa7a 
+>     sql user text = insert into fk values (1), (1), (1) 
+>     sql hash text = insert into [dba.pk] [dba.pk] ([dba.pk].[id]) values ( ?:0:1 )?193="en_US";194="en_US";249="Asia/Seoul";user=0|833|1;bind_var_cnt=1 
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 1 : NOK'
+----------------- 1 : NOK
++ echo 'cbrd_20510-1 : NOK'
+++ wc -l
+++ grep 'Internal Error' /home/CUBRID/log/server/db20510_20261219_0420.err /home/CUBRID/log/server/db20510_latest.err
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ echo 'diff plandump1.log plandump1.answer failed'
++ diff_ignore_lineno plandump1.log plandump1.answer -y
++ tee -a /home/cubrid-testcases-private-ex/shell/_06_issues/_16_2h/cbrd_20510/cases/cbrd_20510.result
++ local f1=plandump1.log
++ local f2=plandump1.answer
++ local op=-y
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff plandump1.log_temp_diff plandump1.answer_temp_diff -y
+
+XASL cache							XASL cache
+Stats: 								Stats: 
+Current entry count:        2					Current entry count:        2
+Lookups:                    6					Lookups:                    6
+Hits:                       2					Hits:                       2
+Miss:                       4					Miss:                       4
+Inserts:                    2					Inserts:                    2
+Found at insert:            0					Found at insert:            0
+Recompiles:                 0					Recompiles:                 0
+Failed recompiles:          0					Failed recompiles:          0
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff plandump2.log_temp_diff plandump2.answer_temp_diff -b
+31c31
+<               sha1 = { c35dc3c2 af39574c bf3c8669 5afe59d0 d47c1c3f }, 
+---
+>               sha1 = { c19204df bdbecc5f f41717cc 06fdcc20 926bc94d }, 
+40,42c40,42
+<     SQL_ID = 15f3b251e9b24 
+<     sql user text = insert into pk values (1) 
+<     sql hash text = insert into [dba.pk] [dba.pk] ([dba.pk].[id]) values ( ?:0:1 )?92=y;95=n;193="en_US";194="en_US";249="Asia/Seoul";403=n;user=0|833|1;bind_var_cnt=1 
+---
+>     SQL_ID = 5e89d7716fa7a 
+>     sql user text = insert into fk values (1), (1), (1) 
+>     sql hash text = insert into [dba.pk] [dba.pk] ([dba.pk].[id]) values ( ?:0:1 )?193="en_US";194="en_US";249="Asia/Seoul";user=0|833|1;bind_var_cnt=1 
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 2 : NOK'
+----------------- 2 : NOK
++ echo 'cbrd_20510-2 : NOK'
+++ grep 'Internal Error' /home/CUBRID/log/server/db20510_20261219_0420.err /home/CUBRID/log/server/db20510_latest.err
+++ wc -l
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ echo 'diff plandump2.log plandump2.answer failed'
++ diff_ignore_lineno plandump2.log plandump2.answer -y
++ local f1=plandump2.log
++ local f2=plandump2.answer
++ local op=-y
++ local tmp1=plandump2.log_temp_diff
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff plandump2.log_temp_diff plandump2.answer_temp_diff -y
+
+XASL cache							XASL cache
+Stats: 								Stats: 
+Current entry count:        2					Current entry count:        2
+Lookups:                    6					Lookups:                    6
+Hits:                       2					Hits:                       2
+Miss:                       4					Miss:                       4
+Inserts:                    2					Inserts:                    2
+Found at insert:            0					Found at insert:            0
+Recompiles:                 0					Recompiles:                 0
+Failed recompiles:          0					Failed recompiles:          0
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff plandump3.log_temp_diff plandump3.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 3 : OK'
+----------------- 3 : OK
++ echo 'cbrd_20510-3 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ cubrid server stop db20510
+@ cubrid server stop: db20510
+
+Server db20510 notified of shutdown.

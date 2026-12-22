@@ -1,0 +1,160 @@
+
+EnvIdentify: EnvId=local[parallel-26]
+Hostname: cubrid-arc-586zc-runner-tpjgh-workflow
+cbrd_20149_cache_clones-1 : NOK
+diff test1.log test1.answer failed
+XASL cache							XASL cache
+Stats: 								Stats: 
+Current entry count:        1					Current entry count:        1
+Lookups:                    9					Lookups:                    9
+Hits:                       7					Hits:                       7
+Miss:                       2					Miss:                       2
+Inserts:                    1					Inserts:                    1
+Found at insert:            0					Found at insert:            0
+Recompiles:                 0					Recompiles:                 0
+Failed recompiles:          0					Failed recompiles:          0
+Cleanups:                   0					Cleanups:                   0
+Cleaned entries:            0					Cleaned entries:            0
+Entries:							Entries:
+cbrd_20149_cache_clones-2 : NOK
+diff test2.log test2.answer failed
+XASL cache							XASL cache
+Stats: 								Stats: 
+Current entry count:        3					Current entry count:        3
+Lookups:                    15					Lookups:                    15
+Hits:                       9					Hits:                       9
+Miss:                       6					Miss:                       6
+Inserts:                    3					Inserts:                    3
+Found at insert:            0					Found at insert:            0
+Recompiles:                 0					Recompiles:                 0
+Failed recompiles:          0					Failed recompiles:          0
+Cleanups:                   0					Cleanups:                   0
+Cleaned entries:            0					Cleaned entries:            0
+Entries:							Entries:
+cbrd_20149_cache_clones-3 : NOK
+diff test3.log test3.answer failed
+XASL cache							XASL cache
+Stats: 								Stats: 
+Current entry count:        4					Current entry count:        4
+Lookups:                    24					Lookups:                    24
+Hits:                       16					Hits:                       16
+Miss:                       8					Miss:                       8
+Inserts:                    4					Inserts:                    4
+Found at insert:            0					Found at insert:            0
+Recompiles:                 0					Recompiles:                 0
+Failed recompiles:          0					Failed recompiles:          0
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff test1.log_temp_diff test1.answer_temp_diff -b
+31c31
+<               sha1 = { 2b0301a6 2420f5fa 88c9fbf7 03358983 8fb8b27e }, 
+---
+>               sha1 = { 389c25ff 710bc4d9 203b7727 1ecb79c2 0359de0b }, 
+40c40
+<     SQL_ID = f4ad9d3d79a55 
+---
+>     SQL_ID = 8157b9dc999e6 
+42c42
+<     sql hash text = insert into [dba.tx] [dba.tx] ([dba.tx].[col1], [dba.tx].[col2], [dba.tx].[col3], [dba.tx].[col4]) values ( ?:0:1 ,  ?:1:1 ,  ?:2:1 ,  ?:3:1 )?92=y;95=n;193="en_US";194="en_US";249="Asia/Seoul";403=n;user=0|833|1;bind_var_cnt=4 
+---
+>     sql hash text = insert into [dba.tx] [dba.tx] ([dba.tx].[col1], [dba.tx].[col2], [dba.tx].[col3], [dba.tx].[col4]) values ( ?:0:1 ,  ?:1:1 ,  ?:2:1 ,  ?:3:1 )?193="en_US";194="en_US";249="Asia/Seoul";user=0|833|1;bind_var_cnt=4 
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 1 : NOK'
+----------------- 1 : NOK
++ echo 'cbrd_20149_cache_clones-1 : NOK'
+++ grep 'Internal Error' /home/CUBRID/log/server/db20149_20261219_0939.err /home/CUBRID/log/server/db20149_latest.err
+++ wc -l
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ echo 'diff test1.log test1.answer failed'
++ diff_ignore_lineno test1.log test1.answer -y
++ local f1=test1.log
++ local f2=test1.answer
++ local op=-y
++ local tmp1=test1.log_temp_diff
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff test1.log_temp_diff test1.answer_temp_diff -y
+
+XASL cache							XASL cache
+Stats: 								Stats: 
+Current entry count:        1					Current entry count:        1
+Lookups:                    9					Lookups:                    9
+Hits:                       7					Hits:                       7
+Miss:                       2					Miss:                       2
+Inserts:                    1					Inserts:                    1
+Found at insert:            0					Found at insert:            0
+Recompiles:                 0					Recompiles:                 0
+Failed recompiles:          0					Failed recompiles:          0
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff test2.log_temp_diff test2.answer_temp_diff -b
+31c31
+<               sha1 = { cbeffa76 8e087ccf 345344ea c587ea61 f59b10c3 }, 
+---
+>               sha1 = { 6cb0be86 6b4cc7f8 fd0929e3 331c9d07 f55f47d5 }, 
+40c40
+<     SQL_ID = 44aaeab4ad5b2 
+---
+>     SQL_ID = 40d5405fcaa5f 
+42c42
+<     sql hash text = update [dba.tx] [dba.tx] set [dba.tx].[col1]= ?:1:1  where [dba.tx].[col2]= ?:0:1 ?92=y;95=n;193="en_US";194="en_US";249="Asia/Seoul";403=n;user=0|833|1;bind_var_cnt=2 
+---
+>     sql hash text = update [dba.tx] [dba.tx] set [dba.tx].[col1]= ?:1:1  where [dba.tx].[col3]= ?:0:1 ?193="en_US";194="en_US";249="Asia/Seoul";user=0|833|1;bind_var_cnt=2 
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 2 : NOK'
+----------------- 2 : NOK
++ echo 'cbrd_20149_cache_clones-2 : NOK'
+++ grep 'Internal Error' /home/CUBRID/log/server/db20149_20261219_0939.err /home/CUBRID/log/server/db20149_latest.err
+++ wc -l
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ echo 'diff test2.log test2.answer failed'
++ diff_ignore_lineno test2.log test2.answer -y
++ local f1=test2.log
++ local f2=test2.answer
++ local op=-y
++ local tmp1=test2.log_temp_diff
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff test2.log_temp_diff test2.answer_temp_diff -y
+
+XASL cache							XASL cache
+Stats: 								Stats: 
+Current entry count:        3					Current entry count:        3
+Lookups:                    15					Lookups:                    15
+Hits:                       9					Hits:                       9
+Miss:                       6					Miss:                       6
+Inserts:                    3					Inserts:                    3
+Found at insert:            0					Found at insert:            0
+Recompiles:                 0					Recompiles:                 0
+Failed recompiles:          0					Failed recompiles:          0
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[
++ diff test3.log_temp_diff test3.answer_temp_diff -b
+31c31
+<               sha1 = { cbeffa76 8e087ccf 345344ea c587ea61 f59b10c3 }, 
+---
+>               sha1 = { 5538a81b a55c0ca8 10322af4 fca8bc70 280e0b52 }, 
+37c37
+<   reference count = 2 
+---
+>   reference count = 8 
+40,42c40,42
+<     SQL_ID = 44aaeab4ad5b2 
+<     sql user text = update tx set col1=2 where col2=2 
+>  Sequential scan(dba.tx dba.tx) 
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 3 : NOK'
+----------------- 3 : NOK
++ echo 'cbrd_20149_cache_clones-3 : NOK'

@@ -1,0 +1,67 @@
+cbrd_29180-4 : OK
+cbrd_29180-5 : OK
+cbrd_29180-6 : OK
+cbrd_29180-7 : NOK bug path not reached: the killed cub_server never held the lock of db29180/db29180_lgat after csql -S started, in 3 standalone and 2 concurrent rounds
+cbrd_29180-8 : OK
+cbrd_29180-9 : OK
+cbrd_29180-10 : OK
+23:07:14----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_29180/cases--- time=148
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
++ echo 'cbrd_29180-5 : OK'
++ let 'case_no = case_no + 1'
++ echo 'standalone: the killed cub_server still held the lock after csql -S started in 0 of 3 rounds'
+standalone: the killed cub_server still held the lock after csql -S started in 0 of 3 rounds
++ conc_overlap=0
++ :
+++ seq 1 2
++ for i in $(seq 1 $conc_rounds)
++ start_load
++ rm -f stop_load
++ load_pid=61595
++ sleep 10
+++ get_pid cub_server db29180
+++ local pid exe bin
++++ readlink -f /home/CUBRID/bin/cub_server
++ echo 'cbrd_29180-6 : OK'
++ let 'case_no = case_no + 1'
++ echo 'concurrent: the killed cub_server still held the lock after both csql -S started in 0 of 2 rounds'
+concurrent: the killed cub_server still held the lock after both csql -S started in 0 of 2 rounds
++ '[' 0 -ge 1 ']'
++ write_nok 'bug path not reached: the killed cub_server never held the lock of db29180/db29180_lgat after csql -S started, in 3 standalone and 2 concurrent rounds'
++ '[' -z 'bug path not reached: the killed cub_server never held the lock of db29180/db29180_lgat after csql -S started, in 3 standalone and 2 concurrent rounds' ']'
++ '[' -f 'bug path not reached: the killed cub_server never held the lock of db29180/db29180_lgat after csql -S started, in 3 standalone and 2 concurrent rounds' ']'
++ echo '----------------- 7 : NOK' bug path not reached: the killed cub_server never held the lock of db29180/db29180_lgat after csql -S started, in 3 standalone and 2 concurrent rounds
+----------------- 7 : NOK bug path not reached: the killed cub_server never held the lock of db29180/db29180_lgat after csql -S started, in 3 standalone and 2 concurrent rounds
++ echo 'cbrd_29180-7 : NOK' bug path not reached: the killed cub_server never held the lock of db29180/db29180_lgat after csql -S started, in 3 standalone and 2 concurrent rounds
++ let 'case_no = case_no + 1'
++ start_overlap=0
++ :
+++ seq 1 4
++ for i in $(seq 1 $start_rounds)
++ start_load
++ rm -f stop_load
++ load_pid=62027
++ sleep 10
+++ get_pid cub_server db29180
+++ local pid exe bin
++ echo 'cbrd_29180-8 : OK'
++ let 'case_no = case_no + 1'
++ echo 'server start: the new cub_server ran while the killed one still held the lock in 0 of 4 rounds'
+server start: the new cub_server ran while the killed one still held the lock in 0 of 4 rounds
++ csql -u dba db29180 -c 'select '\''ROWS='\'' || count(*) from t where a <= 100000 and b in (repeat('\''x'\'', 180), repeat('\''y'\'', 180))'
++ csql -u dba db29180 -c 'select '\''UPDATED='\'' || count(*) from t where a <= 100000 and b = repeat('\''y'\'', 180)'
++ has_setup_rows check.log
++ grep -qE '^[[:space:]]*'\''ROWS=100000'\''[[:space:]]*$' check.log
++ grep -q 'UPDATED=[1-9]' check.log
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 9 : OK'
+----------------- 9 : OK
++ echo 'cbrd_29180-9 : OK'
++ let 'case_no = case_no + 1'

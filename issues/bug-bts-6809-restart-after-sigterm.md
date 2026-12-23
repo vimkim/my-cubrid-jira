@@ -18,6 +18,8 @@
 
 ## Description
 
+[AI 작성] 이 설명은 AI(Claude)가 CI 기록, 소스 코드, 로컬 시험 결과로 작성했다.
+
 ### 증상
 
 TC는 `pkill cub*`로 `cub_server`와 `cub_master`를 끄고, 기다리지 않고 `cubrid server start`를 부른다. 이 시작이 실패해 뒤따르는 질의가 서버에 접속하지 못했고, 판정 1과 2가 NOK가 되었다.
@@ -83,11 +85,11 @@ State=R SigPnd=0000000000000000 ShdPnd=0000000000004000
 ## Test Build
 
 - CI에서 실패한 빌드: 11.5.0.3711-69a7b0c debug (develop `d408232a97`에 PR #9439를 합친 커밋). 이 PR은 `fileio_lock ()`과 `fileio_is_exiting_process ()`를 바꾸지 않는다.
-- 로컬 시험: develop `683b9d6af7` debug (11.5.0.3694, CBRD-29180 포함), Linux 5.14.0-570.30.1.el9_6.x86_64
+- 로컬 시험: develop `683b9d6af7` debug (11.5.0.3694, CBRD-29180 포함), Linux 5.14.0-570.30.1.el9_6.x86_64. TC와 달리 파티션 100개 테이블에 입력하는 중에 신호를 보냈고, `stored_procedure=no`로 PL 서버를 껐다.
 
 ## Repro
 
-CI에서 간헐적으로 실패한 TC의 순서다. 로컬에서는 이 순서로 실패를 재현하지 못했다.
+CI에서 간헐적으로 실패한 TC의 순서다. 로컬에서 이 순서를 그대로 실행하지는 않았다.
 
 ```bash
 cubrid server start bug6809

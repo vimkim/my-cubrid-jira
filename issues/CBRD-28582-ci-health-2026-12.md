@@ -84,7 +84,7 @@
 | CBRD-29080 | flaky | 경계 | `bug_bts_13355.sh` | 동시 삽입·삭제 부하가 쓴 PERMANENT DATA 페이지 수(`used_page`)가 15,936~16,128로 판정 기준 13,376을 넘어 간헐적으로 NOK가 된다(현재 판정 로직에서 2회, 같은 엔진에서 PASS/FAIL 혼재). 페이지 재사용 타이밍 편차인지 엔진 동작인지 미확인 |
 | CBRD-29081 | flaky | TC 수정 | `with_dml_2.sh` | 서버측 loaddb가 동시 DML보다 먼저 끝난 빠른 실행(약 22초, 통과 중앙값 30초)에서 scenario 2의 `delete`가 기대한 대로 중단되지 않고 성공해 행 수가 answer와 달라진다(2026-12-15부터 2회) |
 
-## 개발팀 분석·수정 이슈 (CBRD 3건)
+## 개발팀 분석·수정 이슈 (CBRD 4건)
 
 엔진 의심(`Correct Error`, `QA Scenario: Required`) 및 경계(`Task`, `QA Scenario: Not Required`) 건을 독립 `CBRD` 이슈로 등록해 이 이슈와 `Relates`로 연결했다(2026-12-10 합의 이후 독립 이슈 방식). 위 `하위 이슈 (Sub-task 43건)` 표는 그대로 둔다.
 

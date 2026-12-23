@@ -24,3 +24,10 @@
 ## 보류
 
 - 없음
+
+## 실행 결과
+
+- 생성: CUBRIDQA-1827 (`_enhance_b2`), CUBRIDQA-1828 (`bug_bts_5933`), CBRD-29366 (`bug_bts_10041`)
+- `Relates`: 위 3건과 CBRD-29297 -> CBRD-28582, CUBRIDQA-1827 -> CBRD-27951
+- EPIC CBRD-28582 본문 갱신
+- TC 레지스트리: link 4건, note 11건

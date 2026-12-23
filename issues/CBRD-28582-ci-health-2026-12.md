@@ -84,7 +84,7 @@
 | CBRD-29080 | flaky | 경계 | `bug_bts_13355.sh` | 동시 삽입·삭제 부하가 쓴 PERMANENT DATA 페이지 수(`used_page`)가 15,936~16,128로 판정 기준 13,376을 넘어 간헐적으로 NOK가 된다(현재 판정 로직에서 2회, 같은 엔진에서 PASS/FAIL 혼재). 페이지 재사용 타이밍 편차인지 엔진 동작인지 미확인 |
 | CBRD-29081 | flaky | TC 수정 | `with_dml_2.sh` | 서버측 loaddb가 동시 DML보다 먼저 끝난 빠른 실행(약 22초, 통과 중앙값 30초)에서 scenario 2의 `delete`가 기대한 대로 중단되지 않고 성공해 행 수가 answer와 달라진다(2026-12-15부터 2회) |
 
-## 개발팀 분석·수정 이슈 (CBRD 4건)
+## 개발팀 분석·수정 이슈 (CBRD 5건)
 
 엔진 의심(`Correct Error`, `QA Scenario: Required`) 및 경계(`Task`, `QA Scenario: Not Required`) 건을 독립 `CBRD` 이슈로 등록해 이 이슈와 `Relates`로 연결했다(2026-12-10 합의 이후 독립 이슈 방식). 위 `하위 이슈 (Sub-task 43건)` 표는 그대로 둔다.
 
@@ -94,8 +94,9 @@
 | CBRD-29187 | flaky | 경계 | `cbrd_25817.sh` | `cub_pl`을 `kill -9`로 끄고 고정 2초 뒤 보낸 `call session_test_1();`의 `Result`가 20초 안에 나오지 않는다(2회, 같은 엔진에서 통과·실패 혼재 2건). 실패 시 csql 출력이 지워져 재시작 전 호출 오류인지 응답 지연인지 미확인 |
 | CBRD-29211 | flaky | 경계 | `cbrd_28802.sh` | 판정 3에서 serial `z0`와 `z1k`의 `RVHF_SERIAL_UPDATE_PARTIAL` 최대 redo 길이가 16/24바이트로 엇갈려 NOK가 된다(2026-12-16 TC 추가 뒤 9회, PR 6개와 develop 수동 실행 1회, 양방향). 로그 구간에 다른 레코드가 들어온 TC 문제인지 같은 쓰기의 부분 redo 길이가 달라지는 엔진 동작인지 미확인 |
 | CBRD-29295 | flaky | 경계 | `cbrd_28270.sh` | S1 판정 6에서 `11 10 10 10`으로 붙은 busy 세션 중 하나가 질의 시작 10~30초 뒤 다른 connection worker로 옮겨져 NOK가 된다(2026-12-09 ~ 2026-12-23 실패 실행 141개 / 통과 실행 1,035개, PR 100개). worker마다 통계 전송 간격이 달라 load 차이가 잠시 2 이상이 된다는 가설이 있으나, TC 조건이 엄격한 것인지 엔진이 막아야 할 이동인지 미확인 |
+| CBRD-29366 | flaky | 경계 | `bug_bts_10041.sh` | SHARD 브로커의 1초 제한에 걸리지 않아야 할 짧은 질의 연결 20개 중 하나가 함께 중단되어 NOK가 된다(2026-11-26 이후 6회, PR 6개, 매번 정확히 하나. PR #9443은 같은 엔진에서 통과·실패 혼재). 로그가 남지 않아 CI 부하로 1초를 넘긴 것인지 엔진이 다른 질의를 중단한 것인지 미확인 |
 
-## 검증팀 요청 이슈 (CUBRIDQA 10건)
+## 검증팀 요청 이슈 (CUBRIDQA 12건)
 
 TC 결함이 분명한 건을 `CUBRIDQA` `Task`로 등록하고 이 이슈와 `Relates`로 연결했다(2026-12-10 합의 이후 독립 이슈 방식).
 
@@ -111,8 +112,10 @@ TC 결함이 분명한 건을 `CUBRIDQA` `Task`로 등록하고 이 이슈와 `R
 | CUBRIDQA-1823 | flaky | TC 결함 | `cbrd_27019.sh` | 시나리오 2에서 값 추출 중에 끝난 `ALTER SERIAL`이 3회에 그쳐 하한 4회에 못 미친다(2026-12-08 이후 2회 실패 / 1,360회 통과). 값의 중복·누락 검사는 모두 통과 |
 | CUBRIDQA-1824 | flaky | TC 결함 | `cbrd_29180.sh` | 강제 종료한 `cub_server`가 `csql -S` 시작 전에 볼륨 잠금을 놓으면 "bug path not reached" NOK를 낸다(2026-12-22 TC 추가 후 2회 실패 / 17회 통과). 복구·checkdb 검사는 모두 통과 |
 | CUBRIDQA-1825 | flaky | TC 결함 | `width_bucket_numeric_err.sql` | `ORDER BY` 없는 63~84줄 `SELECT`들이 heap scan 순서 변동으로 19·20번째 행 또는 15번째 행 순서가 뒤바뀌어 간헐 실패한다(PR #9305 동일 head에서 1실패·1통과, 누적 2실패 / 4,272통과 및 `test_sql_by_cci` PR #8837 사례) |
+| CUBRIDQA-1827 | flaky | TC 결함 | `_enhance_b2.sh` | 실행 시간 순으로 정렬되는 `broker_log_top -t` 출력에서 같은 `DROP TABLE` 두 개를 나온 순서대로 비교해, 실행 시간이 뒤바뀌면 NOK가 된다(14일 10회 실패 / 1,357회 통과, PR 10개, 2026-12-23에만 5회). 2026-12-08 CBRD-27951의 답지 변경으로 두 문장의 번호가 달라지면서 드러났다 |
+| CUBRIDQA-1828 | flaky | TC 결함 | `bug_bts_5933.sh` | `ulimit -v`를 건 셸에서 java로 된 코어 분석 도구를 실행해, 노드의 여유 메모리가 적으면 분석이 실패하고 의도한 코어를 지우지 못해 NOK가 된다(2026-12-23 2회 실패, develop 실행 1회 포함 / 14일 1,374회 통과). TC의 판정 자체는 OK |
 
-## 기존 이슈로 대응 중인 TC (38건)
+## 기존 이슈로 대응 중인 TC (39건)
 
 Sub-task를 만들지 않고 TC 레지스트리에 기존 이슈를 연결했다. CBRD-28380, CBRD-27773, CBRD-28578, CBRD-27240, CBRD-28782는 이 이슈와 `relates`로 연결했다. CBRD-28579는 처음에 기존 이슈로 연결했으나 2026-12-04에 이 이슈의 Sub-task로 옮겼다.
 
@@ -137,8 +140,9 @@ Sub-task를 만들지 않고 TC 레지스트리에 기존 이슈를 연결했다
 | CBRD-29180 | flaky | `cbrd_25660.sh` | CBRD-29147(#9332) 머지 뒤 149회 중 4회(develop 수동 실행 1회 포함) `cub_server`를 `kill -9`로 끈 직후 `cubrid server start`가 "is running"을 출력하고 시작하지 않았다. 머지 전 3,136회는 모두 통과. 2026-12-21 TC 레지스트리 연결(CBRD-29180은 이 이슈와 `Relates`) |
 | CUBRIDQA-1136 | flaky | `hide_cubrid_replay.sh` | `cubrid_replay`가 비밀번호를 가린 `ps` 출력을 한 번도 잡기 전에 끝나면, 가려지기 전 출력(`test1`, `cubrid`)이 그대로 판정에 쓰여 NOK가 된다(2026-11-26 이후 5회, 14일 실패 3회 / 통과 1,370회, 같은 엔진 통과·실패 혼재 1건). 이 TC의 대기 반복을 넣은 열린 CUBRIDQA-1136(cubrid-testcases-private-ex #4427)에 연결. 2026-12-22 TC 레지스트리 연결(CUBRIDQA-1136은 이 이슈와 `Relates`) |
 | CBRD-29180 | flaky | `bug_bts_6809.sh` | `cbrd_25660.sh`와 같은 원인. `pkill`로 서버를 끈 직후의 시작이 종료한 프로세스가 아직 쥔 볼륨 잠금 때문에 `Unable to mount disk volume`으로 실패했다. CBRD-29147 머지(2026-12-18) 전 1,055회는 모두 통과했고, 그 뒤 7회 실패 / 313회 통과다. CBRD-29180 수정(#9392, `ec98e94c48`)이 2026-12-22에 머지됐고, develop 실패 3회는 모두 이 수정이 없는 커밋이다. 2026-12-23 TC 레지스트리에 `fixed_by`로 연결 |
+| CBRD-29297 | flaky | `cbrd_28286.sh` | 오류 로그가 초 경계 직후의 시각을 약 1초 이르게 찍어, 판정 2가 vacuum master가 checkpoint보다 1.007초 먼저 멈춘 것으로 계산했다(PR #9107 run 51262920354, PR #7837 run 50635924789. 두 번 모두 마지막 vacuum 줄이 `.001`초). CBRD-28286 수정(`d3a6f5d8d1`)을 포함한 엔진의 실패이며, 2026-12-14 이전 실패는 이 수정이 없는 엔진에서 났다. 2026-12-24 TC 레지스트리 연결(CBRD-29297은 이 이슈와 `Relates`) |
 
-## 추적 대상에서 뺀 TC (242건)
+## 추적 대상에서 뺀 TC (247건)
 
 `_016_insert.sql`, `_017_md5.sql`, `_018_space.sql`, `_019_elt.sql`: PR 기준 커밋이 오래되어, 새로 추가된 회귀 TC(`sql/_13_issues/_26_2h`)가 그 엔진 수정이 없는 PR 빌드에서 cub_server를 중단시켰고, 같은 shard의 이 TC들이 함께 실패했다. 해당 PR을 develop에 rebase하면 해소된다. 2026-12-03의 `_016_insert.sql` 실패(PR #8886)도 같은 방식으로, CBRD-28500 수정(#8872)이 없는 엔진에서 `cbrd_28500.sql`이 cub_server를 중단시킨 뒤 함께 실패했다.
 
@@ -179,3 +183,10 @@ Sub-task를 만들지 않고 TC 레지스트리에 기존 이슈를 연결했다
 - 위 3개와 `cbrd_20149_cache_work.sh`, `cbrd_20149_filter.sh`, `cbrd_20149_recompile.sh`, `cbrd_20510.sh`: draft PoC PR #7837과 열린 PR #9330(CBRD-28848)이 plan cache 출력을 바꿔 실패했다. PR #9330은 TC 브랜치를 고친 뒤 같은 엔진의 재실행 51042151800에서 통과했다.
 - `cbrd_23708.sh`, `cbrd_24180.sh`: `unloaddb` 스키마의 클래스 출력 순서를 바꾸는 PR에서만 실패했다. PR #8052는 2026-12-17에 답지 갱신과 함께 머지됐고, PR #9330은 위 재실행에서 통과했다. `cbrd_23708.sh`는 PR #7566(feature/package)에서도 실패했다.
 - `bug_bts_15529.sh`, `bug_bts_13697.sql`: draft PR #9409, #9410의 파라미터·index skip scan 변경 때문이며, TC 브랜치를 고친 뒤 재실행에서 통과했다. `bug_bts_15529.sh`의 2026-12-10 실패는 merge join 기본값을 켠 실험용 커밋 `749cf28b9d`의 실행이다.
+
+**2026-12-24 판정 (TC 11개, 새로 뺀 TC 5개)**: 모두 PR 고유 실패다.
+
+- `11087_1.sql`, `11087_3.sql`, `cbrd_27819.sql`, `cbrd_28289.sql`, `cbrd_28247_derived_table.sql`, `cbrd_27993.sql`: draft PR #9465(CBRD-29312)의 run 51322077065가 sql TC 166개를 함께 실패시켰고, 커밋을 추가한 뒤 run 51338114524에서 통과했다. `cbrd_27993.sql`은 PR #7566(feature/package)에서도 실패했으나, 답지를 고친 뒤 같은 엔진의 재실행 51275285284에서 통과했다.
+- `cbrd_20696.sh`, `cbrd_23708.sh`: PR #7566이 추가한 시스템 클래스 때문에 DB 크기와 `unloaddb` 출력 순서가 달라졌다. 위 재실행에서 통과했다.
+- `cbrd_24409.sh`: draft PR #9490(CBRD-29358)이 파티션 테이블의 통계 수집 방식을 바꿔 distinct 값이 달라졌다. 답지를 고친 뒤 같은 엔진의 재실행 51420327120에서 통과했다.
+- `cbrd_26796_cubrid.sh`, `cbrd_23843_3.sh`: draft PR #9083(CBRD-27360)의 run 51283616229에서 다른 DBLink TC를 포함해 shell TC 13개가 함께 실패했다. 이 PR의 재실행 결과는 아직 없다.

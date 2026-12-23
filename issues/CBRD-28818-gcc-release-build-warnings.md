@@ -13,7 +13,7 @@
 
 **영향**: GCC 11 이상이 기본인 RHEL 9 계열에서 개발자가 Release 빌드를 만들지 못한다. gha-ci 빌드 단계는 단위 테스트를 컴파일하지 않으므로 GCC 8의 단위 테스트 실패는 공식 CI에 드러나지 않는다. CBRD-28798이 반영되면 드러날 수 있다.
 
-**이슈 수행 방안**: 확인된 실패를 모두 고친다(2026-12-22 담당자 결정). 엔진과 단위 테스트는 경고 억제 플래그를 추가하지 않고 코드를 고친다. 번들 oneTBB는 자체 `-Werror` 를 끈다. 억제 플래그 제거와 GCC 16, Clang 대응은 CBRD-29049에서 다룬다.
+**이슈 수행 방안**: 확인된 실패를 모두 고친다(2026-12-22 담당자 결정). 엔진과 단위 테스트는 경고 억제 플래그를 추가하지 않고 코드를 고친다. 번들 oneTBB는 자체 `-Werror` 를 끈다. 억제 플래그 제거와 GCC 16, Clang 대응은 CBRD-29049에서 다룬다. GCC 11 Release 빌드는 bison 3.0.5를 기준으로 하고, bison 3.7.4에서 나는 실패는 후속 작업으로 남긴다(2026-12-23 담당자 결정).
 
 ---
 
@@ -30,6 +30,25 @@
 | GCC 8.5 | OOS 단위 테스트 오브젝트 48개 컴파일 | `test_oos_sql_visible_version.cpp`, `test_oos_sql_ownership.cpp`, `test_oos_vacuum_retry_schedule.cpp` |
 
 GCC 14.2에만 있는 실패는 GCC 11.5의 실패를 고치던 중에 확인했다.
+
+### bison 버전 조건과 제외 범위
+
+GCC 11.5 Release 빌드에는 bison 3.0.5가 필요하다. `docs/install_build_requirements.md` 가 안내하는 버전이다. CMake는 3.0.0 이상이면 모두 받아들이므로 다른 버전을 써도 미리 알려 주지 않는다.
+
+RHEL 9 기본 bison 3.7.4를 쓰면 생성된 `csql_grammar.c` 의 `yyresolveLocations()` 에서 빌드가 멈춘다. 배열을 채운 뒤에 읽으므로 오탐이다.
+
+```text
+csql_grammar.c:441:53: error: 'yyrhsloc' may be used uninitialized [-Werror=maybe-uninitialized]
+```
+
+develop `637375a93c` 와 PR #9436의 head `f7e87e51d0` 에서 `csql_grammar.c` 만 Release 플래그로 컴파일한 결과는 같다.
+
+| bison | GCC 11.5 | GCC 14.2 |
+|---|---|---|
+| 3.0.5 | 통과 | 통과 |
+| 3.7.4 | 실패 | 통과 |
+
+이 실패는 이 이슈에서 고치지 않고 후속 작업으로 남긴다. CBRD-29049의 완료 조건에 RHEL 9 기본 컴파일러인 GCC 11.5의 `-Werror` Release 빌드 통과가 있어 그 범위에 해당한다. 다만 그 이슈에는 bison이나 `csql_grammar.c` 가 적혀 있지 않으므로, 범위에 넣을지 확인해야 한다.
 
 ### 실제 결함
 
@@ -131,13 +150,13 @@ cmake --build --preset debug 2>&1 | grep -E -A3 "may be used uninitialized|Wsign
 
 - CBRD-25839: GCC 13 이상에서 번들 oneTBB 빌드가 실패하는 문제. 이 이슈에서 `TBB_STRICT` 를 끄면 함께 해결된다.
 
-- CBRD-29049: 불필요한 경고 억제 제거와 최신 GCC, Clang 빌드 정비. 고신호 경고 정리 범위가 이 이슈와 겹친다. 상위 이슈 CBRD-28961의 PoC(CUBRID/cubrid PR #9266)는 이 이슈가 먼저 반영되면 rebase해야 한다.
+- CBRD-29049: 불필요한 경고 억제 제거와 최신 GCC, Clang 빌드 정비. 고신호 경고 정리 범위가 이 이슈와 겹친다. bison 3.7.4와 GCC 11.5 조합의 실패를 넘길 후속 이슈 후보다. 상위 이슈 CBRD-28961의 PoC(CUBRID/cubrid PR #9266)는 이 이슈가 먼저 반영되면 rebase해야 한다.
 
 - CBRD-29089: 단위 테스트 `test_oos_vacuum_server` 의 실패를 다룬다. 이 이슈의 범위가 아니다.
 
 ## Acceptance Criteria
 
-- GCC 11.5와 14.2에서 `UNIT_TESTS=ON` 으로 번들 라이브러리까지 전체 Release 빌드를 하면 오류 없이 끝나고, 엔진과 단위 테스트에서 컴파일 경고가 나지 않는다.
+- bison 3.0.5를 쓰고 GCC 11.5와 14.2에서 `UNIT_TESTS=ON` 으로 번들 라이브러리까지 전체 Release 빌드를 하면 오류 없이 끝나고, 엔진과 단위 테스트에서 컴파일 경고가 나지 않는다.
 
 - GCC 8.5의 Release 플래그로 OOS 단위 테스트가 모두 컴파일된다.
 

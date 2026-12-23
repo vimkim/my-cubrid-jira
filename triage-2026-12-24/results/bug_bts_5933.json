@@ -1,0 +1,23 @@
+{
+  "id": "bug_bts_5933",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_12_1h/bug_bts_5933/cases/bug_bts_5933.sh",
+  "verdict": "tc_defect",
+  "origin_issue": null,
+  "flaky_label": true,
+  "summary": "[TC][flaky] bug_bts_5933.sh: ulimit -v 제한 안에서 코어 분석 도구(java)가 실행되지 못하면 의도한 코어가 남아 실패한다",
+  "draft_file": "issues/flaky-qa-2026-12-bug_bts_5933.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "ulimit -v 5GB에서 analyzer.sh의 java가 UnsatisfiedLinkError로 죽어 의도한 코어가 남음",
+  "relates_with": [],
+  "dup_candidates": [],
+  "proposed_commands": [],
+  "evidence": [
+    "triage-2026-12-24/evidence/bug_bts_5933/"
+  ],
+  "notes": "",
+  "ref": null
+}

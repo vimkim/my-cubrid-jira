@@ -1,0 +1,276 @@
+execution 346622 run 48692348985 shard 48 engine a2ffdee1d6b0f75a56962e3ecd95cafe27a59b98 bad_in_shard 2
+shell/_08_shard/_50_cubridsus/bug_bts_10041/cases/bug_bts_10041.sh
+Test failed
+
+EnvIdentify: EnvId=local[parallel-48]
+Hostname: cubrid-arc-586zc-runner-2ss6w-workflow
+bug_bts_10041-1 : NOK
+16:00:56----/home/cubrid-testcases-private-ex/shell/_08_shard/_50_cubridsus/bug_bts_10041/cases--- time=15
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Fri Dec 11 16:00:41 KST 2026)'
+[INFO] TEST START (Fri Dec 11 16:00:41 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_08_shard/_50_cubridsus/bug_bts_10041/cases
++ cd /home/cubrid-testcases-private-ex/shell/_08_shard/_50_cubridsus/bug_bts_10041/cases
++ case_no=1
++ full_name=bug_bts_10041.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1796972441
+++ echo 1796972441
++ begin_time=1796972441
+++ date +%Y-%m-%d
++ date_str=2026-12-11
+++ date +%H:%M:%S
++ time_str=16:00:41
++ echo 16:00:41----/home/cubrid-testcases-private-ex/shell/_08_shard/_50_cubridsus/bug_bts_10041/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_08_shard/_50_cubridsus/bug_bts_10041/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/broker /home/CUBRID/log/manager
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo bug_bts_10041
++ case_name=bug_bts_10041
++ result_file=bug_bts_10041.result
++ '[' -f bug_bts_10041.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f bug_bts_10041.result ']'
++ rm bug_bts_10041.result
++ touch bug_bts_10041.result
++ export OS
++ set -x
++ WINDOWS_NOT_SUPPORTED
++ return
++ cp shard_template.txt shard_template.txt.org
+++ cubrid_rel
+++ grep -w debug
+++ wc -l
++ isDebug=0
++ '[' 0 = 1 ']'
++ db_name=db10041
+++ get_broker_port_from_shell_config
++++ awk '/<port>/' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
+++ port='  <port>13091</port>'
+++ port='13091</port>'
+++ port=13091
+++ echo 13091
++ broker_port=13091
+++ expr 13091 + 1000
++ shard_port=14091
+++ expr 14091 + 100
++ proxy_shm_id=14191
++ rm -rf db10041
++ mkdir db10041
++ cd db10041
++ cubrid_createdb -r db10041 --db-volume-size=20M --log-volume-size=20M
++ parse_build_version
+++ cubrid_rel
+++ grep CUBRID
+++ awk -F '(' '{print $2}'
+++ sed 's/)//g'
++ build_ver='11.5.0.3384-a2ffdee '
++ cubrid_major=11
+++ echo 11.5.0.3384-a2ffdee
+++ awk -F . '{print $2}'
++ cubrid_minor=5
+++ cubrid_rel
+++ grep debug
+++ wc -l
++ isDebug=1
++ '[' 1 -eq 1 ']'
++ IGNORE_TEST_PERFORMANCE=TRUE
++ '[' 11 -ge 9 -a 5 -gt 1 ']'
++ cubrid createdb -r db10041 --db-volume-size=20M --log-volume-size=20M en_US
+Creating database with 128.0M size using locale en_US. The total amount of disk space needed is 168.0M.
+
+CUBRID 11.5.0 (11.5.0.3384) (64 optdebug build)
+
++ cd ..
++ set_shard_parameter
++ sed -i 's/BROKER_PORT.*=*/BROKER_PORT=14091/g' shard_template.txt
++ sed -i s/db_name/db10041/g shard_template.txt
++ sed -i 's/APPL_SERVER_SHM_ID.*=*/APPL_SERVER_SHM_ID=14091/g' shard_template.txt
++ sed -i 's/SHARD_PROXY_SHM_ID.*=*/SHARD_PROXY_SHM_ID=14191/g' shard_template.txt
++ cp /home/CUBRID/conf/cubrid_broker.conf ./cubrid_broker.conf.org
++ cat shard_template.txt
++ cp /home/CUBRID/conf/shard_key.txt ./shard_key.txt.org
++ cp /home/CUBRID/conf/shard_connection.txt ./shard_connection.txt.org
++ echo '
+[%student_no]
+#min	max	shard_id
+0	31	0   
+'
++ echo '
+0 db10041 localhost
+'
++ rm '/home/CUBRID/log/broker/sql_log/shard*.log'
+rm: cannot remove '/home/CUBRID/log/broker/sql_log/shard*.log': No such file or directory
++ cubrid server start db10041
+@ cubrid master start
+++ cubrid master start: success
+@ cubrid server start: db10041
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3384) (64 optdebug build)
+
+++ cubrid server start: success
++ cubrid broker start
+@ cubrid broker start
+++ cubrid broker start: success
++ csql -u public db10041
+Execute OK. (0.077672 sec) Committed. (0.001424 sec) 
+Execute OK. (0.056859 sec) Committed. (0.001262 sec) 
++ javac TestInsert.java
++ java_pid1=43081
++ java_pid2=43082
++ java TestInsert 14091 db10041 1
++ java TestInsert 14091 db10041 10
++ java_pid3=43083
++ wait 43081
++ java TestInsert 14091 db10041 10
++ wait 43082
++ wait 43083
+++ grep -c 'Has been interrupted' test1.log
++ cnt1=1
+++ grep -c 'Has been interrupted' test2.log
++ cnt2=1
+++ grep -c 'Has been interrupted' test3.log
++ cnt3=0
+++ grep -c complete test1.log
++ cnt4=9
+++ grep -c complete test3.log
++ cnt5=10
++ '[' 1 -eq 0 ']'
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 1 : NOK'
+----------------- 1 : NOK
++ echo 'bug_bts_10041-1 : NOK'
+++ grep 'Internal Error' /home/CUBRID/log/server/db10041_20261211_1600.err /home/CUBRID/log/server/db10041_latest.err
+++ wc -l
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ cp shard_template.txt.org shard_template.txt
++ cubrid service stop
+@ cubrid broker stop
+++ cubrid broker stop: success
+@ cubrid manager server stop
+++ cubrid manager server is not running.
+@ cubrid master stop
+++ cubrid master stop: success
++ cubrid deletedb db10041
++ revert_shard_parameter
++ mv ./cubrid_broker.conf.org /home/CUBRID/conf/cubrid_broker.conf
++ mv ./shard_key.txt.org /home/CUBRID/conf/shard_key.txt
++ mv ./shard_connection.txt.org /home/CUBRID/conf/shard_connection.txt
++ rm -rf db10041
++ rm -f listdrv csql.err '*_diff' 'TestInsert$myThread.class' TestInsert.class shard_template.txt.org test1.log test2.log test3.log
++ finish
++ rm -f 'userver.err.*'
++ rm -f 'uclient.err.*'
++ rm -f 'client.err.*'
++ rm -rf ./lob
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ '[' 1 -eq 1 ']'
++ count_time
+++ get_curr_second
++++ date +%s
+++ str=1796972456
+++ echo 1796972456
++ end_time=1796972456
++ duration=15
+++ date +%Y-%m-%d
++ date_str=2026-12-11
+++ date +%H:%M:%S
++ time_str=16:00:56
++ echo 16:00:56----/home/cubrid-testcases-private-ex/shell/_08_shard/_50_cubridsus/bug_bts_10041/cases--- time=15
++ '[' 15 -gt 7200 ']'
++ '[' 15 -gt 3600 ']'
++ '[' 15 -gt 1800 ']'
++ '[' 15 -gt 600 ']'
++ release_broker_sharedmemory
++ '[' Linux == Linux -o Linux == AIX ']'
+++ ipcs
+++ grep root
+++ awk '{print $2}'
++ broker_sid=
++ '[' -n '' ']'
++ delete_ini
++ '[' Linux = Windows_NT ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
+cp: cannot stat '/home/CUBRID/conf/cubrid.conf.org': No such file or directory
++ restore_all_conf
++ restore_db_conf
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ restore_broker_conf
++ '[' -f /home/CUBRID/conf/cubrid_broker.conf.org ']'
++ restore_gateway_conf
++ '[' -f /home/CUBRID/conf/cubrid_gateway.conf.org ']'
++ restore_ha_conf
++ '[' -f /home/CUBRID/conf/cubrid_ha.conf.org ']'
+++ date
++ echo '[INFO] TEST STOP (Fri Dec 11 16:00:56 KST 2026)'
+[INFO] TEST STOP (Fri Dec 11 16:00:56 KST 2026)
+

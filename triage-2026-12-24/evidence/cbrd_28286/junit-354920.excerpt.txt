@@ -1,0 +1,371 @@
+execution 354920 run 48736608393 shard 23 engine d86fef67d26b987d2e8990031585d6d576a48ede bad_in_shard 1
+shell/_06_issues/_26_2h/cbrd_28286/cases/cbrd_28286.sh
+Test failed
+
+EnvIdentify: EnvId=local[parallel-23]
+Hostname: cubrid-arc-586zc-runner-wzb22-workflow
+cbrd_28286-1 : OK  check 1: the server stops while a checkpoint runs
+cbrd_28286-2 : NOK check 2: the vacuum master stopped before the checkpoint ended: last vacuum master line at 1797007041.669, checkpoint finished at 1797007051.804 (/home/CUBRID/log/server/db28286_20261212_0137.err)
+cbrd_28286-3 : OK  check 3: the server restarts, t holds 40000 rows, and checkdb finds no error
+01:37:37----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28286/cases--- time=22
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Sat Dec 12 01:37:15 KST 2026)'
+[INFO] TEST START (Sat Dec 12 01:37:15 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28286/cases
++ cd /home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28286/cases
++ case_no=1
++ full_name=cbrd_28286.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1797007035
+++ echo 1797007035
++ begin_time=1797007035
+++ date +%Y-%m-%d
++ date_str=2026-12-12
+++ date +%H:%M:%S
++ time_str=01:37:15
++ echo 01:37:15----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28286/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28286/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo cbrd_28286
++ case_name=cbrd_28286
++ result_file=cbrd_28286.result
++ '[' -f cbrd_28286.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f cbrd_28286.result ']'
++ rm cbrd_28286.result
++ touch cbrd_28286.result
++ export OS
++ db=db28286
++ fi_hold=500002
++ rows_left=40000
+++ cubrid_rel
+++ grep -c debug
++ is_debug=1
++ rm -rf db28286
++ mkdir db28286
++ cd db28286
++ cubrid_createdb --db-volume-size=64M --log-volume-size=64M db28286
++ rc=0
++ cd ..
++ '[' 0 -eq 0 ']'
++ change_db_parameter auto_restart_server=no
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ cp /home/CUBRID/conf/cubrid.conf /home/CUBRID/conf/cubrid.conf.org
++ change_parameter /home/CUBRID/conf/cubrid.conf auto_restart_server=no
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=auto_restart_server=no
++ key=auto_restart_server
++ value=no
+++ echo auto_restart_server
+++ sed 's/^ *//g'
++ key=auto_restart_server
+++ echo auto_restart_server
+++ sed 's/ *$//g'
++ key=auto_restart_server
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' auto_restart_server '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^auto_restart_server *='
++ echo auto_restart_server=no
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ change_db_parameter checkpoint_interval=6h
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf checkpoint_interval=6h
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=checkpoint_interval=6h
++ key=checkpoint_interval
++ value=6h
+++ echo checkpoint_interval
+++ sed 's/^ *//g'
++ key=checkpoint_interval
+++ echo checkpoint_interval
+++ sed 's/ *$//g'
++ key=checkpoint_interval
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' checkpoint_interval '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^checkpoint_interval *='
++ echo checkpoint_interval=6h
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ change_db_parameter checkpoint_every_size=100G
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf checkpoint_every_size=100G
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=checkpoint_every_size=100G
++ key=checkpoint_every_size
++ value=100G
+++ echo checkpoint_every_size
+++ sed 's/^ *//g'
++ key=checkpoint_every_size
+++ echo checkpoint_every_size
+++ sed 's/ *$//g'
++ key=checkpoint_every_size
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' checkpoint_every_size '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^checkpoint_every_size *='
++ echo checkpoint_every_size=100G
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ change_db_parameter er_log_vacuum=256
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf er_log_vacuum=256
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=er_log_vacuum=256
++ key=er_log_vacuum
++ value=256
+++ echo er_log_vacuum
+++ sed 's/^ *//g'
++ key=er_log_vacuum
+++ echo er_log_vacuum
+++ sed 's/ *$//g'
++ key=er_log_vacuum
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' er_log_vacuum '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^er_log_vacuum *='
++ echo er_log_vacuum=256
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ cubrid server start db28286
+++ server_pid
++++ id -u
+++ pgrep -u 0 -f '^cub_server db28286$'
++ pid=44080
++ '[' -n 44080 ']'
+++ readlink -f /home/CUBRID/log/server/db28286_latest.err
++ errlog_file=/home/CUBRID/log/server/db28286_20261212_0137.err
++ '[' -f /home/CUBRID/log/server/db28286_20261212_0137.err ']'
++ csql -u dba db28286
++ grep -q '^ERROR:' dml.log
++ '[' 1 -ne 0 ']'
++ csql -u dba -c 'set system parameters '\''fault_injection_ids=500002'\''' db28286
+++ n_started
+++ errlog
+++ cat /home/CUBRID/log/server/db28286_20261212_0137.err.bak /home/CUBRID/log/server/db28286_20261212_0137.err
+++ grep -c 'Checkpoint started'
++ before=0
++ echo ';checkpoint'
++ csql -u dba --sysadm -i checkpoint.txt db28286
++ wait_until -i 0.1 60 eval '[ $(n_started) -gt $before ]'
++ local _wu_interval=1
++ '[' -i = -i ']'
++ _wu_interval=0.1
++ shift 2
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=66
++ shift
++ eval '[ $(n_started) -gt $before ]'
++++ n_started
++++ errlog
++++ cat /home/CUBRID/log/server/db28286_20261212_0137.err.bak /home/CUBRID/log/server/db28286_20261212_0137.err
++++ grep -c 'Checkpoint started'
+++ '[' 1 -gt 0 ']'
++ return 0
++ timeout 90 cubrid server stop db28286
++ rc=0
++ '[' 0 -eq 0 ']'
++ wait_until 30 eval '! kill -0 $pid 2> /dev/null'
++ local _wu_interval=1
++ '[' 30 = -i ']'
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=47
++ shift
++ eval '! kill -0 $pid 2> /dev/null'
+++ kill -0 44080
++ return 0
++ write_ok 'check 1: the server stops while a checkpoint runs'
++ '[' -z 'check 1: the server stops while a checkpoint runs' ']'
++ echo '----------------- 1 : OK ' check 1: the server stops while a checkpoint runs
+----------------- 1 : OK  check 1: the server stops while a checkpoint runs
++ echo 'cbrd_28286-1 : OK ' check 1: the server stops while a checkpoint runs
++ let 'case_no = case_no + 1'
++ '[' 1 -ne 0 ']'
+++ last_time 'Checkpoint finished'
+++ errlog
+++ cat /home/CUBRID/log/server/db28286_20261212_0137.err.bak /home/CUBRID/log/server/db28286_20261212_0137.err
+++ grep -B1 'Checkpoint finished'
+++ sed -n 's/^Time: \([0-9]*\)\/\([0-9]*\)\/\([0-9]*\) \([0-9:]*\)\(\.[0-9]*\) .*/20\3-\1-\2 \4 \5/p'
+++ tail -1
+++ read day clock ms
++++ date -d '2026-12-12 01:37:31' +%s
+++ echo 1797007051.804
+++ read day clock ms
++ t_finished=1797007051.804
+++ last_time 'Interrupt iteration: shutdown'
+++ errlog
+++ cat /home/CUBRID/log/server/db28286_20261212_0137.err.bak /home/CUBRID/log/server/db28286_20261212_0137.err
+++ grep -B1 'Interrupt iteration: shutdown'
+++ sed -n 's/^Time: \([0-9]*\)\/\([0-9]*\)\/\([0-9]*\) \([0-9:]*\)\(\.[0-9]*\) .*/20\3-\1-\2 \4 \5/p'
+++ tail -1
+++ read day clock ms
++++ date -d '2026-12-12 01:37:21' +%s
+++ echo 1797007041.669
+++ read day clock ms
++ t_master=1797007041.669
++ '[' -n 1797007051.804 ']'
++ '[' -n 1797007041.669 ']'
++ awk -v m=1797007041.669 -v c=1797007051.804 'BEGIN { exit !(m >= c - 1) }'
++ write_nok 'check 2: the vacuum master stopped before the checkpoint ended: last vacuum master line at 1797007041.669, checkpoint finished at 1797007051.804 (/home/CUBRID/log/server/db28286_20261212_0137.err)'
++ '[' -z 'check 2: the vacuum master stopped before the checkpoint ended: last vacuum master line at 1797007041.669, checkpoint finished at 1797007051.804 (/home/CUBRID/log/server/db28286_20261212_0137.err)' ']'
++ '[' -f 'check 2: the vacuum master stopped before the checkpoint ended: last vacuum master line at 1797007041.669, checkpoint finished at 1797007051.804 (/home/CUBRID/log/server/db28286_20261212_0137.err)' ']'
++ echo '----------------- 2 : NOK' check 2: the vacuum master stopped before the checkpoint ended: last vacuum master line at 1797007041.669, checkpoint finished at 1797007051.804 '(/home/CUBRID/log/server/db28286_20261212_0137.err)'
+----------------- 2 : NOK check 2: the vacuum master stopped before the checkpoint ended: last vacuum master line at 1797007041.669, checkpoint finished at 1797007051.804 (/home/CUBRID/log/server/db28286_20261212_0137.err)
++ echo 'cbrd_28286-2 : NOK' check 2: the vacuum master stopped before the checkpoint ended: last vacuum master line at 1797007041.669, checkpoint finished at 1797007051.804 '(/home/CUBRID/log/server/db28286_20261212_0137.err)'
++ let 'case_no = case_no + 1'
++ wait_until 60 eval '! cubrid server status 2> /dev/null | grep -q "Server $db "'
++ local _wu_interval=1
++ '[' 60 = -i ']'
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=77
++ shift
++ eval '! cubrid server status 2> /dev/null | grep -q "Server $db "'
+++ cubrid server status
+++ grep -q 'Server db28286 '
++ return 0
++ cubrid server start db28286
++ rc=0
+++ sql_value 'select count(*) from t'
+++ csql -u dba -l -c 'select count(*) from t' db28286
+++ sed -n 's/^<00001> [^:]*: *//p'
++ rows=40000
++ cubrid server stop db28286
++ cubrid checkdb -S db28286
++ checkdb_rc=0
++ '[' 0 -eq 0 ']'
++ '[' 40000 -eq 40000 ']'
++ '[' 0 -eq 0 ']'
++ write_ok 'check 3: the server restarts, t holds 40000 rows, and checkdb finds no error'
++ '[' -z 'check 3: the server restarts, t holds 40000 rows, and checkdb finds no error' ']'
++ echo '----------------- 3 : OK ' check 3: the server restarts, t holds 40000 rows, and checkdb finds no error
+----------------- 3 : OK  check 3: the server restarts, t holds 40000 rows, and checkdb finds no error
++ echo 'cbrd_28286-3 : OK ' check 3: the server restarts, t holds 40000 rows, and checkdb finds no error
++ let 'case_no = case_no + 1'
++ do_cleanup
++ cubrid server stop db28286
++ cubrid deletedb db28286
++ rm -rf db28286
++ rm -f checkdb.log checkpoint.log createdb.log dml.log fault_on.log server_restart.log server_start.log server_stop2.log server_stop.log csql.err checkpoint.txt
++ finish
++ rm -f 'userver.err.*'
++ rm -f 'uclient.err.*'
++ rm -f 'client.err.*'
++ rm -rf ./lob
++ cubrid service stop
+@ cubrid broker stop
+++ cubrid broker is not running.
+@ cubrid manager server stop
+++ cubrid manager server is not running.
+@ cubrid master stop
+++ cubrid master stop: success
++ pkill cub
++ '[' 1 -eq 1 ']'
++ count_time
+++ get_curr_second
++++ date +%s
+++ str=1797007057
+++ echo 1797007057
++ end_time=1797007057
++ duration=22
+++ date +%Y-%m-%d
++ date_str=2026-12-12
+++ date +%H:%M:%S
++ time_str=01:37:37
++ echo 01:37:37----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_2h/cbrd_28286/cases--- time=22
++ '[' 22 -gt 7200 ']'
++ '[' 22 -gt 3600 ']'
++ '[' 22 -gt 1800 ']'
++ '[' 22 -gt 600 ']'
++ release_broker_sharedmemory
++ '[' Linux == Linux -o Linux == AIX ']'
+++ ipcs
+++ grep root
+++ awk '{print $2}'
++ broker_sid=
++ '[' -n '' ']'
++ delete_ini
++ '[' Linux = Windows_NT ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
++ restore_all_conf
++ restore_db_conf
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
++ restore_broker_conf
++ '[' -f /home/CUBRID/conf/cubrid_broker.conf.org ']'
++ restore_gateway_conf
++ '[' -f /home/CUBRID/conf/cubrid_gateway.conf.org ']'
++ restore_ha_conf
++ '[' -f /home/CUBRID/conf/cubrid_ha.conf.org ']'
+++ date
++ echo '[INFO] TEST STOP (Sat Dec 12 01:37:37 KST 2026)'
+[INFO] TEST STOP (Sat Dec 12 01:37:37 KST 2026)
+

@@ -1,0 +1,23 @@
+{
+  "id": "cbrd_23708",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_20_2h/cbrd_23708/cases/cbrd_23708.sh",
+  "verdict": "pr_caused",
+  "origin_issue": null,
+  "flaky_label": false,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "",
+  "relates_with": [],
+  "dup_candidates": [],
+  "proposed_commands": [],
+  "evidence": [
+    "triage-2026-12-24/evidence/cbrd_23708/"
+  ],
+  "notes": "자동 triage: PR 고유 실패로 판정. 2026-12-23 노트와 같은 원인(unloaddb 스키마의 클래스 출력 순서를 바꾸는 PR)이다. 새 실패는 PR #7566(feature/package)의 run 51243714337이며, TC 브랜치를 고친 뒤(475905593) 같은 엔진의 run 51275285284에서 통과했다. develop 실행에서는 실패가 없다.",
+  "ref": "run:51243714337"
+}

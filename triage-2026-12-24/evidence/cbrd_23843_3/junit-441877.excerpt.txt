@@ -1,0 +1,962 @@
+execution 441877 run 50366898171 shard 31 engine c1cac5586bf8b8614f66bbd9ecc26ee75c074c98 bad_in_shard 9
+shell/_37_elderberry/cbrd_23843_dblink/cbrd_23843_3/cases/cbrd_23843_3.sh
+core file or fatal error found
+
+EnvIdentify: EnvId=local[parallel-31]
+Hostname: cubrid-arc-586zc-runner-nq5fs-workflow
+_01_syntax-1 : OK
+_02_data_type-2 : OK
+_03_select_1-3 : NOK
+diff _03_select_1.log _03_select_1.answer failed
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+         col1  col2                                  col3	         col1  col2                                  col3
+=========================================================	=========================================================
+            1  'ABC'                      123456789012345	            1  'ABC'                      123456789012345
+            2  'BCD'                      234567890123456	            2  'BCD'                      234567890123456
+            3  'CDE'                      345678901234567	            3  'CDE'                      345678901234567
+            4  'EFG'                      456789012345678	            4  'EFG'                      456789012345678
+            5  'FGH'                      567890123456789	            5  'FGH'                      567890123456789
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+         col1   substring(r.col2 from 1 for 2)               	         col1   substring(r.col2 from 1 for 2)               
+=========================================================	=========================================================
+            1  'AB'                       123456789012345	            1  'AB'                       123456789012345
+            2  'BC'                       234567890123456	            2  'BC'                       234567890123456
+            3  'CD'                       345678901234567	            3  'CD'                       345678901234567
+            4  'EF'                       456789012345678	            4  'EF'                       456789012345678
+            5  'FG'                       567890123456789	            5  'FG'                       567890123456789
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+         col1   substring(r.col2 from 1 for 2)               	         col1   substring(r.col2 from 1 for 2)               
+=========================================================	=========================================================
+            1  'AB'                       123456789012345	            1  'AB'                       123456789012345
+            2  'BC'                       234567890123456	            2  'BC'                       234567890123456
+            3  'CD'                       345678901234567	            3  'CD'                       345678901234567
+            4  'EF'                       456789012345678	            4  'EF'                       456789012345678
+            5  'FG'                       567890123456789	            5  'FG'                       567890123456789
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+         col1  col2                                  col3	         col1  col2                                  col3
+=========================================================	=========================================================
+            1  'ABC'                      123456789012345	            1  'ABC'                      123456789012345
+ERROR: Server no longer responding.			      |	=== <Result of SELECT Command in Line ?> ===
+							      >	         col1  col2                
+							      >	===================================
+							      >	            1  'ABC       '        
+							      >	            2  'BCD       '        
+							      >	            3  'CDE       '        
+							      >	            4  'EFG       '        
+							      >	            5  'FGH       '        
+ERROR: Your transaction has been aborted by the system due to <
+Exiting ...						      |	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1  col2                
+							      >	===================================
+							      >	            1  'ABC'               
+							      >	            2  'BCD'               
+							      >	            3  'CDE'               
+							      >	            4  'EFG'               
+							      >	            5  'FGH'               
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  col2                                  col3
+							      >	============================================
+							      >	  'ABC'                      123456789012345
+							      >	  'BCD'                      123456789012345
+							      >	  'CDE'                      123456789012345
+							      >	  'EFG'                      123456789012345
+							      >	  'FGH'                      123456789012345
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1
+							      >	=============
+							      >	            5
+							      >	            5
+							      >	            5
+							      >	            5
+							      >	            5
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1                  col3
+							      >	===================================
+							      >	            1       123456789012345
+							      >	            2       234567890123456
+							      >	            3       345678901234567
+							      >	            4       456789012345678
+							      >	            5       567890123456789
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1  col2                
+							      >	===================================
+							      >	            1  'ABC'               
+							      >	            2  'BCD'               
+							      >	            3  'CDE'               
+							      >	            4  'EFG'               
+							      >	            5  'FGH'               
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	           id  name                  job                     
+							      >	=============================================================
+							      >	            1  'Kim'                 'Partner'               
+							      >	            2  'Moy'                 'Partner'               
+							      >	            3  'Jonas'               'Developer'             
+							      >	            4  'Smith'               'Developer'             
+							      >	            5  'Verma'               'Sales Exec.'           
+							      >	            6  'Foster'              'Sales Exec.'           
+							      >	            7  'Brown'               'Assistant'             
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  j                     jt                  
+							      >	============================================
+							      >	  {"a":1}               'json'              
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1  col2                                  col3
+							      >	=========================================================
+							      >	            1  'ABC'                      123456789012345
+							      >	            3  'CDE'                      345678901234567
+							      >	            4  'EFG'                      456789012345678
+							      >	            5  'FGH'                      567890123456789
+							      >
+_03_select_2-4 : NOK
+diff _03_select_2.log _03_select_2.answer failed
+ERROR: Failed to connect to database server, 'cbrd23843', on  |	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  col8                         col1
+							      >	===================================
+							      >	  'made in CUBRID'                1
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  col8                
+							      >	======================
+							      >	  NULL                
+							      >	  NULL                
+							      >	  NULL                
+							      >	  NULL                
+							      >	  NULL                
+							      >	  'made in CUBRID'    
+							      >	  'made in CUBRID'    
+							      >	  'made in CUBRID'    
+							      >	  'made in CUBRID'    
+							      >	  'made in CUBRID'    
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  col8                
+							      >	======================
+							      >	  NULL                
+							      >	  NULL                
+							      >	  NULL                
+							      >	  NULL                
+							      >	  NULL                
+							      >	  'made in CUBRID'    
+							      >	  'made in CUBRID'    
+							      >	  'made in CUBRID'    
+							      >	  'made in CUBRID'    
+							      >	  'made in CUBRID'    
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1  col_list            
+							      >	===================================
+							      >	            0  {}                  
+							      >	            1  {'1', 'ABC', 'made in CUBRID'}
+							      >	            2  {'1', 'ABC', 'made in CUBRID', '2', 'BCD', 'ma
+							      >	            3  {'1', 'ABC', 'made in CUBRID', '2', 'BCD', 'ma
+							      >	            4  {'1', 'ABC', 'made in CUBRID', '2', 'BCD', 'ma
+							      >	            5  {'1', 'ABC', 'made in CUBRID', '2', 'BCD', 'ma
+							      >	            6  {'1', 'ABC', 'made in CUBRID', '2', 'BCD', 'ma
+							      >	            7  {'1', 'ABC', 'made in CUBRID', '2', 'BCD', 'ma
+							      >	            8  {'1', 'ABC', 'made in CUBRID', '2', 'BCD', 'ma
+							      >	            9  {'1', 'ABC', 'made in CUBRID', '2', 'BCD', 'ma
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1
+							      >	=============
+							      >	            0
+							      >	            1
+							      >	            2
+							      >	            3
+							      >	            4
+							      >	            5
+							      >	            6
+							      >	            7
+							      >	            8
+							      >	            9
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1
+							      >	=============
+							      >	            5
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1  col8                
+							      >	===================================
+							      >	            1  'made in CUBRID'    
+							      >	            2  'made in CUBRID'    
+							      >	            3  'made in CUBRID'    
+							      >	            4  'made in CUBRID'    
+							      >	            5  'made in CUBRID'    
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1
+							      >	=============
+							      >	            0
+							      >	            1
+							      >	            2
+							      >	            3
+							      >	            4
+							      >	            5
+							      >	            6
+							      >	            7
+							      >	            8
+							      >	            9
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1
+							      >	=============
+							      >	            0
+							      >	            6
+							      >	            7
+							      >	            8
+							      >	            9
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1
+							      >	=============
+							      >	            1
+							      >	            2
+							      >	            3
+							      >	            4
+							      >	            5
+_03_select_3-5 : NOK
+diff _03_select_3.log _03_select_3.answer failed
+ERROR: Failed to connect to database server, 'cbrd23843', on  |	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1         col1
+							      >	==========================
+							      >	            1            1
+							      >	            2            2
+							      >	            3            3
+							      >	            4            4
+							      >	            5            5
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1         col1
+							      >	==========================
+							      >	            0         NULL
+							      >	            1            1
+							      >	            2            2
+							      >	            3            3
+							      >	            4            4
+							      >	            5            5
+							      >	            6         NULL
+							      >	            7         NULL
+							      >	            8         NULL
+							      >	            9         NULL
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1         col1
+							      >	==========================
+							      >	            0            1
+							      >	            0            2
+							      >	            0            3
+							      >	            0            4
+							      >	            0            5
+							      >	            1            1
+							      >	            1            2
+							      >	            1            3
+							      >	            1            4
+							      >	            1            5
+							      >	            2            1
+							      >	            2            2
+							      >	            2            3
+							      >	            2            4
+							      >	            2            5
+							      >	            3            1
+							      >	            3            2
+							      >	            3            3
+							      >	            3            4
+							      >	            3            5
+							      >	            4            1
+							      >	            4            2
+							      >	            4            3
+							      >	            4            4
+							      >	            4            5
+							      >	            5            1
+							      >	            5            2
+							      >	            5            3
+							      >	            5            4
+							      >	            5            5
+							      >	            6            1
+							      >	            6            2
+							      >	            6            3
+							      >	            6            4
+							      >	            6            5
+							      >	            7            1
+							      >	            7            2
+							      >	            7            3
+							      >	            7            4
+							      >	            7            5
+							      >	            8            1
+							      >	            8            2
+							      >	            8            3
+							      >	            8            4
+							      >	            8            5
+							      >	            9            1
+							      >	            9            2
+							      >	            9            3
+							      >	            9            4
+							      >	            9            5
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1
+							      >	=============
+							      >	            1
+							      >	            2
+							      >	            3
+							      >	            4
+							      >	            5
+_04_dml-6 : NOK
+diff _04_dml.log _04_dml.answer failed
+ERROR: Failed to connect to database server, 'cbrd23843', on  |	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1  col2                                  col3    
+							      >	=============================================================
+							      >	            1  'ABC'                      123456789012345   1
+							      >	            2  'BCD'                      234567890123456   2
+							      >	            3  'CDE'                      345678901234567   2
+							      >	            4  'EFG'                      456789012345678   2
+							      >	            5  'FGH'                      567890123456789   2
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1  col2                                  col3
+							      >	=========================================================
+							      >	            1  'upd'                      123456789012345
+							      >	            2  'upd'                      234567890123456
+							      >	            3  'CDE'                      345678901234567
+							      >	            4  'EFG'                      456789012345678
+							      >	            5  'FGH'                      567890123456789
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1  col2                                  col3
+							      >	=========================================================
+							      >	            1  'upd'                      123456789012345
+							      >	            2  'upd'                      234567890123456
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1  col2                                  col3
+							      >	=========================================================
+							      >	            1  'mat'                      123456789012345
+							      >	            2  'mat'                      234567890123456
+							      >	            3  'CDE'                      345678901234567
+							      >	            4  'EFG'                      456789012345678
+							      >	            5  'FGH'                      567890123456789
+_05_push_down-7 : NOK
+diff _05_push_down.log _05_push_down.answer failed
+ERROR: Failed to connect to database server, 'cbrd23843', on  |	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1  col2                                  col3
+							      >	=========================================================
+							      >	            1  'ABC'                      123456789012345
+							      >	            2  'BCD'                      234567890123456
+							      >	            3  'CDE'                      345678901234567
+							      >	            4  'EFG'                      456789012345678
+							      >	            5  'FGH'                      567890123456789
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  trace               
+							      >	======================
+							      >	  '
+							      >	Query Plan:
+							      >	  TABLE SCAN (_dbl)
+							      >
+							      >	  rewritten query: (select [_dbl].col1, [_dbl].col2, [_dbl].c
+							      >
+							      >	  TABLE SCAN (r)
+							      >
+							      >	  rewritten query: select r.col1, r.col2, r.col3 from (select
+							      >
+							      >
+							      >	Trace Statistics:
+							      >	  SELECT (time:?, fetch:?, fetch_time:?, ioread:?)
+							      >	    SCAN (temp time:?, fetch:?, ioread:?, readrows: 5, rows: 
+							      >	    SUBQUERY (uncorrelated)
+							      >	      SELECT (time:?, fetch:?, fetch_time:?, ioread:?)
+							      >	        SCAN (dblink time:?, fetch:?, ioread:?)
+							      >	'
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1   substring(r.col2 from 1 for 2)               
+							      >	=========================================================
+							      >	            1  'AB'                       123456789012345
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  trace               
+							      >	======================
+							      >	  '
+							      >	Query Plan:
+							      >	  TABLE SCAN (_dbl)
+							      >
+							      >	  rewritten query: (select [_dbl].col1, [_dbl].col2, [_dbl].c
+							      >
+							      >	  NESTED LOOPS (cross join)
+							      >	    TABLE SCAN (loc)
+							      >	    TABLE SCAN (r)
+							      >
+							      >	  rewritten query: select loc.col1,  substring(r.col2 from 1 
+							      >
+							      >
+							      >	Trace Statistics:
+							      >	  SELECT (time:?, fetch:?, fetch_time:?, ioread:?)
+							      >	    SCAN (table: dba.local_t), (heap time:?, fetch:?, ioread:
+							      >	      SCAN (temp time:?, fetch:?, ioread:?, readrows: 1, rows
+							      >	    SUBQUERY (uncorrelated)
+							      >	      SELECT (time:?, fetch:?, fetch_time:?, ioread:?)
+							      >	        SCAN (dblink time:?, fetch:?, ioread:?)
+							      >	'
+_06_host_variable-8 : NOK
+diff _06_host_variable.log _06_host_variable.answer failed
+ERROR: Failed to connect to database server, 'cbrd23843', on  |	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	         col1   substring(r.col2 from 1 for 2)               
+							      >	=========================================================
+							      >	            1  'AB'                       123456789012345
+							      >
+							      >
+							      >	In the command from line ?,
+							      >
+							      >	ERROR: Incorrect number of values given. 2 values were given 
+_07_server_check-9 : NOK
+diff _07_server_check.log _07_server_check.answer failed
+ERROR: Failed to connect to database server, 'cbrd23843', on  |	=== <Result of SELECT Command in Line ?> ===
+							      >	  link_name             host                         port  db
+							      >	=============================================================
+							      >	  'testsrv'             'HOST_NAME'               PORT_NUM  '
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             host                         port  db
+							      >	=============================================================
+							      >	  'testsrv'             'HOST_NAME'               PORT_NUM  '
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             host                         port  db
+							      >	=============================================================
+							      >	  'testsrv'             'HOST_NAME'               PORT_NUM  '
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             host                         port  db
+							      >	=============================================================
+							      >	  'testsrv'             'HOST_NAME'               PORT_NUM  '
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             host                         port  db
+							      >	=============================================================
+							      >	  'testsrv'             'HOST_NAME'               PORT_NUM  '
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             host                         port  db
+							      >	=============================================================
+							      >	  'testsrv'             'HOST_NAME'               PORT_NUM  '
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: dblink - Required information is missing.
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: dblink - Required information is missing.
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: dblink - Required information is missing.
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: dblink - Required information is missing.
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: before '  (HOST='HOST_
+...[truncated]...
+e ?,
+							      >
+							      >	ERROR: dblink - server "[dba].[srvx]" not found.
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: before ' ;  -- error case '
+							      >	User Ux is not in the database.
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: before ' ; -- error case '
+							      >	User ux is not in the database.
+							      >
+							      >
+							      >	In the command from line ?,
+							      >
+							      >	ERROR: dblink - server "[g1].[srv]" not found.
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             owner               
+							      >	============================================
+							      >	  'srv'                 'U4'                
+							      >
+							      >
+							      >	=== <Result of CALL Command in Line ?> ===
+							      >
+							      >	  Result              
+							      >	======================
+							      >	  NULL                
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: before ' ;  -- g2.srv '
+							      >	DBA, members of DBA group, and owner can perform ALTER SERVER
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: before ' ; -- error case '
+							      >	DBA, members of DBA group, and owner can perform ALTER SERVER
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             owner               
+							      >	============================================
+							      >	  'srv'                 'G1'                
+							      >
+							      >
+							      >	=== <Result of CALL Command in Line ?> ===
+							      >
+							      >	  Result              
+							      >	======================
+							      >	  NULL                
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             owner               
+							      >	============================================
+							      >	  'srv'                 'U4'                
+							      >	  'srv'                 'G1'                
+							      >
+							      >
+							      >	=== <Result of CALL Command in Line ?> ===
+							      >
+							      >	  Result              
+							      >	======================
+							      >	  NULL                
+							      >
+							      >
+							      >	In the command from line ?,
+							      >
+							      >	ERROR: dblink - server "[u2].[srv]" not found.
+							      >
+							      >
+							      >	In the command from line ?,
+							      >
+							      >	ERROR: dblink - server "[u2].[srv1]" not found.
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             owner               
+							      >	============================================
+							      >	  'srv_g'               'G2'                
+							      >
+							      >
+							      >	=== <Result of CALL Command in Line ?> ===
+							      >
+							      >	  Result              
+							      >	======================
+							      >	  NULL                
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             owner               
+							      >	============================================
+							      >	  'srv'                 'U4'                
+							      >	  'srv'                 'G1'                
+							      >
+							      >
+							      >	=== <Result of CALL Command in Line ?> ===
+							      >
+							      >	  Result              
+							      >	======================
+							      >	  NULL                
+							      >
+							      >
+							      >	In the command from line ?,
+							      >
+							      >	ERROR: dblink - server "[g1].[srv]" already exists.
+							      >
+							      >
+							      >	In the command from line ?,
+							      >
+							      >	ERROR: dblink - server "[g1].[srv]" already exists.
+							      >
+							      >
+							      >	In the command from line ?,
+							      >
+							      >	ERROR: dblink - server "srv" already exists.
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             owner               
+							      >	============================================
+							      >	  'srv'                 'G1'                
+							      >	  'srv'                 'U3'                
+							      >
+							      >
+							      >	=== <Result of CALL Command in Line ?> ===
+							      >
+							      >	  Result              
+							      >	======================
+							      >	  NULL                
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             owner               
+							      >	============================================
+							      >	  'srv'                 'U4'                
+							      >	  'srv'                 'G1'                
+							      >	  'srv'                 'U3'                
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: dblink - server "[dba].[srv]" not found.
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: dblink - server "[dba].[srvxxx]" not found.
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	          cnt
+							      >	=============
+							      >	            5
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	          cnt
+							      >	=============
+							      >	            5
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	          cnt
+							      >	=============
+							      >	            5
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: dblink - server "[g2].[srv1]" not found.
+							      >
+							      >
+							      >	=== <Result of CALL Command in Line ?> ===
+							      >
+							      >	  Result              
+							      >	======================
+							      >	  NULL                
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	          cnt
+							      >	=============
+							      >	            5
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	          cnt
+							      >	=============
+							      >	            5
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: dblink - server "[u3].[srv]" not found.
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: dblink - server "[g1].[srv]" not found.
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: dblink - server "[g2].[srv1]" not found.
+							      >
+							      >
+							      >	=== <Result of CALL Command in Line ?> ===
+							      >
+							      >	  Result              
+							      >	======================
+							      >	  NULL                
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	          cnt
+							      >	=============
+							      >	            5
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: dblink - server "[u4].[srv]" not found.
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	          cnt
+							      >	=============
+							      >	            5
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	          cnt
+							      >	=============
+							      >	            5
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: dblink - server "[g2].[srv1]" not found.
+							      >
+							      >
+							      >	=== <Result of CALL Command in Line ?> ===
+							      >
+							      >	  Result              
+							      >	======================
+							      >	  NULL                
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             host                         port  db
+							      >	=============================================================
+							      >	  'srv'                 'HOST_NAME'             PORT_NUM  're
+							      >	  'srv'                 'HOST_NAME'             PORT_NUM  're
+							      >	  'srv'                 'HOST_NAME'             PORT_NUM  're
+							      >
+							      >
+							      >	=== <Result of CALL Command in Line ?> ===
+							      >
+							      >	  Result              
+							      >	======================
+							      >	  NULL                
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             host                         port  db
+							      >	=============================================================
+							      >	  'srv'                 'HOST_NAME'             PORT_NUM  're
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: before ' ; -- error case '
+							      >	DBA, members of DBA group, and owner can perform ALTER SERVER
+							      >
+							      >
+							      >	=== <Result of CALL Command in Line ?> ===
+							      >
+							      >	  Result              
+							      >	======================
+							      >	  NULL                
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             host                         port  db
+							      >	=============================================================
+							      >	  'srv'                 'HOST_NAME'             PORT_NUM  're
+							      >	  'srv'                 'HOST_NAME'             PORT_NUM  're
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             host                         port  db
+							      >	=============================================================
+							      >	  'srv'                 'HOST_NAME'             PORT_NUM  're
+							      >	  'srv'                 'HOST_NAME'             PORT_NUM  're
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             host                         port  db
+							      >	=============================================================
+							      >	  'srvg1'               'HOST_NAME'             PORT_NUM  're
+							      >	  'srvg1'               'HOST_NAME'             PORT_NUM  're
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             host                         port  db
+							      >	=============================================================
+							      >	  'srvxx'               'HOST_NAME'             PORT_NUM  're
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             owner               
+							      >	============================================
+							      >	  'srvg1'               'G1'                
+							      >	  'srv'                 'U3'                
+							      >
+							      >
+							      >	In the command from line ?,
+							      >
+							      >	ERROR: dblink - server "[g1].[srv]" not found.
+							      >
+							      >
+							      >	In      line    ?,      column  ?,
+							      >
+							      >	ERROR: before ' ;  -- error case '
+							      >	DBA, members of DBA group, and owner can perform DROP SERVER.
+							      >
+							      >
+							      >	In the command from line ?,
+							      >
+							      >	ERROR: dblink - server "[u3].[srv]" not found.
+							      >
+							      >
+							      >	In the command from line ?,
+							      >
+							      >	ERROR: dblink - server "[u3].[srv]" not found.
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	There are no results.
+							      >
+							      >	=== <Result of CALL Command in Line ?> ===
+							      >
+							      >	  Result              
+							      >	======================
+							      >	  NULL                
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  link_name             owner               
+							      >	============================================
+							      >	  'srv'                 'U4'                
+							      >
+							      >
+							      >	In the command from line ?,
+							      >
+							      >	ERROR: dblink - server "[dba].[srv]" not found.
+							      >
+							      >
+							      >	In the command from line ?,
+							      >
+							      >	ERROR: dblink - server "[g2].[srv1]" not found.
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	There are no results.
+_09_scalar_subquery-11 : NOK
+diff _09_scalar_subquery.log _09_scalar_subquery.answer failed
+ERROR: Failed to connect to database server, 'cbrd23843', on  |	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  col8                         col1
+							      >	===================================
+							      >	  NULL                            0
+							      >	  NULL                            1
+							      >	  'made in CUBRID'                2
+							      >	  'made in CUBRID'                3
+							      >	  'made in CUBRID'                4
+							      >	  'made in CUBRID'                5
+							      >	  NULL                            6
+							      >	  NULL                            7
+							      >	  NULL                            8
+							      >	  NULL                            9
+							      >
+							      >
+							      >	=== <Result of SELECT Command in Line ?> ===
+							      >
+							      >	  trace               
+							      >	=====

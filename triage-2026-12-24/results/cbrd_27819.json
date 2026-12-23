@@ -1,0 +1,23 @@
+{
+  "id": "cbrd_27819",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_36_guava/cbrd_27819/cases/cbrd_27819.sql",
+  "verdict": "pr_caused",
+  "origin_issue": null,
+  "flaky_label": false,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "",
+  "relates_with": [],
+  "dup_candidates": [],
+  "proposed_commands": [],
+  "evidence": [
+    "triage-2026-12-24/evidence/cbrd_27819/"
+  ],
+  "notes": "자동 triage: PR 고유 실패로 판정. 새 실패는 draft PR #9465(CBRD-29312)의 run 51322077065 하나뿐이다. 이 run은 sql TC 166개를 함께 실패시켰고, 커밋을 추가한 뒤 같은 PR의 run 51338114524에서 모두 통과했다. develop 실행에서는 실패가 없다.",
+  "ref": "run:51322077065"
+}

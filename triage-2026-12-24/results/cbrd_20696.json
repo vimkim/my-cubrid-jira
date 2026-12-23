@@ -1,0 +1,23 @@
+{
+  "id": "cbrd_20696",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_06_issues/_17_1h/cbrd_20696/cases/cbrd_20696.sh",
+  "verdict": "pr_caused",
+  "origin_issue": null,
+  "flaky_label": false,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "",
+  "relates_with": [],
+  "dup_candidates": [],
+  "proposed_commands": [],
+  "evidence": [
+    "triage-2026-12-24/evidence/cbrd_20696/"
+  ],
+  "notes": "자동 triage: PR 고유 실패로 판정. DB 디렉터리 크기를 바꾸는 PR에서만 실패했다. PR #7566(feature/package, 시스템 클래스 8개 추가)의 run 51243714337에서 151M 대신 152M가 나왔고, TC 브랜치를 고친 뒤(475905593) 같은 엔진의 run 51275285284에서 통과했다. PR #8052의 2026-12-11 실패도 그 뒤 같은 PR의 실행에서 모두 통과했다. develop 실행에서는 실패가 없다.",
+  "ref": "run:51243714337"
+}

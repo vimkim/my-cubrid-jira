@@ -1,0 +1,152 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "shell/_06_issues/_17_1h/cbrd_20696/cases/cbrd_20696.sh",
+  "commit": null,
+  "id": "shell:shell/_06_issues/_17_1h/cbrd_20696/cases/cbrd_20696.sh",
+  "repository": "CUBRID/cubrid-testcases-private-ex",
+  "suite": "shell",
+  "path": "shell/_06_issues/_17_1h/cbrd_20696/cases/cbrd_20696.sh",
+  "short_name": "cbrd_20696",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_06_issues/_17_1h/cbrd_20696/cases/cbrd_20696.sh",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases-private-ex",
+    "path": "shell/_06_issues/_17_1h/cbrd_20696/cases/cbrd_20696.sh",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_06_issues/_17_1h/cbrd_20696/cases/cbrd_20696.sh",
+    "source": "github_graphql",
+    "commit_sha": "ee55643a826edb3e58abeecde367f81e5eb355ae",
+    "commit_short_sha": "ee55643a82",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/commit/ee55643a826edb3e58abeecde367f81e5eb355ae",
+    "commit_title": "[CBRD-24777] Add a test case for the first volume floor of createdb a…",
+    "date": "2026-11-27T02:54:10Z",
+    "author_login": "hornetmj",
+    "author_name": "joonmin83",
+    "author_url": "https://github.com/hornetmj",
+    "via_bot": null,
+    "pr": {
+      "number": 5208,
+      "title": "[CBRD-24777] Add a test case for the first volume floor of createdb and revise the answers it changes",
+      "url": "https://github.com/CUBRID/cubrid-testcases-private-ex/pull/5208",
+      "state": "merged",
+      "merged_at": "2026-11-27T02:54:11Z",
+      "head_ref": "tc/pr-8538"
+    },
+    "engine_pr": {
+      "number": 8538,
+      "repository": "CUBRID/cubrid",
+      "url": "https://github.com/CUBRID/cubrid/pull/8538"
+    }
+  },
+  "classification": "flaky",
+  "recommended_action": "RERUN",
+  "is_flaky": true,
+  "flaky_type": "strict",
+  "pr_unrelated": true,
+  "force_merge_eligible": true,
+  "force_merge_reason": "flaky",
+  "other_pr_runs": [
+    "https://github.com/CUBRID/cubrid/actions/runs/51243714337",
+    "https://github.com/CUBRID/cubrid/actions/runs/48723970059",
+    "https://github.com/CUBRID/cubrid/actions/runs/48583768219"
+  ],
+  "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Strict Flaky TC입니다 (최근 14일 혼재 1건, 실패 3회 / 통과 1369회, 실패율 0.2%, 2개 PR).",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [],
+    "issue_links": [],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 3,
+    "passes": 1369,
+    "fail_rate": 0.0022,
+    "recent_fails": 1,
+    "recent_passes": 361,
+    "recent_fail_rate": 0.0028,
+    "runs": 3,
+    "pr_count": 2,
+    "prs": [
+      {
+        "number": 8052,
+        "author": "youngjun9072",
+        "head_ref": "feature/CBRD-27508-parallel-applylogdb-writeset",
+        "url": "https://github.com/CUBRID/cubrid/pull/8052"
+      },
+      {
+        "number": 7566,
+        "author": "hyunikn",
+        "head_ref": "feature/package",
+        "url": "https://github.com/CUBRID/cubrid/pull/7566"
+      }
+    ],
+    "flaky_groups": 1,
+    "pass_runs_on_fail_sha": 1,
+    "first_seen": "2026-12-11T02:46:42Z",
+    "last_seen": "2026-12-23T04:53:58Z",
+    "sample_runs": [
+      {
+        "run_id": 51243714337,
+        "suite": "shell",
+        "shard": "14",
+        "completed_at": "2026-12-23T04:53:58Z",
+        "engine_sha": "1c747f1c79",
+        "pr_number": 7566,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/51243714337"
+      },
+      {
+        "run_id": 48723970059,
+        "suite": "shell",
+        "shard": "30",
+        "completed_at": "2026-12-11T12:39:28Z",
+        "engine_sha": "cbe827e486",
+        "pr_number": 8052,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/48723970059"
+      },
+      {
+        "run_id": 48583768219,
+        "suite": "shell",
+        "shard": "01",
+        "completed_at": "2026-12-11T02:46:42Z",
+        "engine_sha": "c9fc452e18",
+        "pr_number": 7566,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/48583768219"
+      }
+    ],
+    "direct_shas": []
+  },
+  "meta": {
+    "generated_at": "2026-12-23T22:27:22Z",
+    "duration_ms": 123802,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-23T21:57:50Z",
+    "tcc_mtime": "2026-12-23T22:04:41Z",
+    "tcr_mtime": "2026-12-23T17:25:03Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-23T17:24:55Z",
+    "cubridqa_index_synced_at": "2026-12-23T22:27:24Z",
+    "cubridqa_issue_count": 445,
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 100,
+    "tc_history_total": 700,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 700
+  }
+}

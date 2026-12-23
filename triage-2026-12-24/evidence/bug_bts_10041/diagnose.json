@@ -1,0 +1,181 @@
+{
+  "found": true,
+  "ambiguous": false,
+  "query": "shell/_08_shard/_50_cubridsus/bug_bts_10041/cases/bug_bts_10041.sh",
+  "commit": null,
+  "id": "shell:shell/_08_shard/_50_cubridsus/bug_bts_10041/cases/bug_bts_10041.sh",
+  "repository": "CUBRID/cubrid-testcases-private-ex",
+  "suite": "shell",
+  "path": "shell/_08_shard/_50_cubridsus/bug_bts_10041/cases/bug_bts_10041.sh",
+  "short_name": "bug_bts_10041",
+  "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_08_shard/_50_cubridsus/bug_bts_10041/cases/bug_bts_10041.sh",
+  "tc_history": {
+    "repository": "CUBRID/cubrid-testcases-private-ex",
+    "path": "shell/_08_shard/_50_cubridsus/bug_bts_10041/cases/bug_bts_10041.sh",
+    "file_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/blob/develop/shell/_08_shard/_50_cubridsus/bug_bts_10041/cases/bug_bts_10041.sh",
+    "source": "github_graphql",
+    "commit_sha": "732f2aad9f8ce1d3968aa8ed2a0b8b797a563a1e",
+    "commit_short_sha": "732f2aad9f",
+    "commit_url": "https://github.com/CUBRID/cubrid-testcases-private-ex/commit/732f2aad9f8ce1d3968aa8ed2a0b8b797a563a1e",
+    "commit_title": "[CUBRIDQA-1136] Stabilize bug_bts_10041 for optdebug build (#3670)",
+    "date": "2026-07-16T07:37:44Z",
+    "author_login": "tw-kang",
+    "author_name": "tw-kang",
+    "author_url": "https://github.com/tw-kang",
+    "via_bot": null,
+    "pr": {
+      "number": 3670,
+      "title": "[CUBRIDQA-1136] Stabilize bug_bts_10041 for optdebug build",
+      "url": "https://github.com/CUBRID/cubrid-testcases-private-ex/pull/3670",
+      "state": "merged",
+      "merged_at": "2026-07-16T07:37:45Z",
+      "head_ref": "cubridqa-1136"
+    },
+    "engine_pr": null
+  },
+  "classification": "flaky",
+  "recommended_action": "RERUN",
+  "is_flaky": true,
+  "flaky_type": "strict",
+  "pr_unrelated": true,
+  "force_merge_eligible": true,
+  "force_merge_reason": "flaky",
+  "other_pr_runs": [
+    "https://github.com/CUBRID/cubrid/actions/runs/51283000793",
+    "https://github.com/CUBRID/cubrid/actions/runs/49767577347",
+    "https://github.com/CUBRID/cubrid/actions/runs/48703685051"
+  ],
+  "summary": "동일 커밋과 설정에서 PASS와 FAIL이 함께 관측된 Strict Flaky TC입니다 (최근 14일 혼재 1건, 실패 4회 / 통과 1361회, 실패율 0.3%, 4개 PR).",
+  "what": {
+    "origin": "unknown",
+    "blocker_id": null,
+    "signatures": [],
+    "rules": [],
+    "culprit": null,
+    "jira": null,
+    "tracking_issues": [],
+    "notes": [
+      {
+        "id": 20,
+        "testcase_id": 15,
+        "body": "Run 45769127982 (PR #8734, shard 02): NOK, no core, no Internal Error; test3.log 'complete' count 9 vs expected. Flaky: 4 fails / 705 passes in 60d across #7157, #7928, #8734.",
+        "refs": [
+          "run:45769127982"
+        ],
+        "actor": "claude-w2S6",
+        "created_at": "2026-11-27T04:33:58Z",
+        "reason": null
+      }
+    ],
+    "issue_links": [],
+    "rebase_hint": null
+  },
+  "when_fixed": {
+    "readiness": "UNTRIAGED",
+    "unblock_action": "RERUN",
+    "all_required_merged": false,
+    "fix_commit_sha": null,
+    "fix_merged_at": null,
+    "fix_prs": []
+  },
+  "evidence": {
+    "fails": 4,
+    "passes": 1361,
+    "fail_rate": 0.0029,
+    "recent_fails": 1,
+    "recent_passes": 361,
+    "recent_fail_rate": 0.0028,
+    "runs": 4,
+    "pr_count": 4,
+    "prs": [
+      {
+        "number": 9443,
+        "author": "xmilex-git",
+        "head_ref": "cbrd-29254",
+        "url": "https://github.com/CUBRID/cubrid/pull/9443"
+      },
+      {
+        "number": 9245,
+        "author": "jihyekim-0",
+        "head_ref": "CBRD-28661",
+        "url": "https://github.com/CUBRID/cubrid/pull/9245"
+      },
+      {
+        "number": 9138,
+        "author": "soheejung-cs",
+        "head_ref": "CBRD-28822",
+        "url": "https://github.com/CUBRID/cubrid/pull/9138"
+      },
+      {
+        "number": 8921,
+        "author": "youngjinj",
+        "head_ref": "CBRD-28635",
+        "url": "https://github.com/CUBRID/cubrid/pull/8921"
+      }
+    ],
+    "flaky_groups": 1,
+    "pass_runs_on_fail_sha": 1,
+    "first_seen": "2026-12-11T07:12:36Z",
+    "last_seen": "2026-12-23T09:44:03Z",
+    "sample_runs": [
+      {
+        "run_id": 51283000793,
+        "suite": "shell",
+        "shard": "13",
+        "completed_at": "2026-12-23T09:44:03Z",
+        "engine_sha": "70d2020665",
+        "pr_number": 9443,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/51283000793"
+      },
+      {
+        "run_id": 49767577347,
+        "suite": "shell",
+        "shard": "03",
+        "completed_at": "2026-12-16T10:31:47Z",
+        "engine_sha": "c093506998",
+        "pr_number": 9245,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/49767577347"
+      },
+      {
+        "run_id": 48703685051,
+        "suite": "shell",
+        "shard": "49",
+        "completed_at": "2026-12-11T09:41:04Z",
+        "engine_sha": "cde5ef6915",
+        "pr_number": 9138,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/48703685051"
+      },
+      {
+        "run_id": 48692348985,
+        "suite": "shell",
+        "shard": "48",
+        "completed_at": "2026-12-11T07:12:36Z",
+        "engine_sha": "a2ffdee1d6",
+        "pr_number": 8921,
+        "url": "https://github.com/CUBRID/cubrid/actions/runs/48692348985"
+      }
+    ],
+    "direct_shas": []
+  },
+  "meta": {
+    "generated_at": "2026-12-23T22:27:22Z",
+    "duration_ms": 123802,
+    "window_days": 14,
+    "tcc_latest_at": "2026-12-23T21:57:50Z",
+    "tcc_mtime": "2026-12-23T22:04:41Z",
+    "tcr_mtime": "2026-12-23T17:25:03Z",
+    "commit_source": "github",
+    "tcr_source": "cli+sqlite",
+    "tcc_available": true,
+    "collecting": false,
+    "warnings": [],
+    "jira_index_mtime": "2026-12-23T17:24:55Z",
+    "cubridqa_index_synced_at": "2026-12-23T22:27:24Z",
+    "cubridqa_issue_count": 445,
+    "jira_hydration_source": "jql+index",
+    "tracking_issue_keys": 100,
+    "tc_history_total": 700,
+    "tc_history_fetched": 0,
+    "tc_history_cached": 700
+  }
+}

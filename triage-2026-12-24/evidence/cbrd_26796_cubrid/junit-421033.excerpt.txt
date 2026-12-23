@@ -1,0 +1,307 @@
+execution 421033 run 49984865643 shard 01 engine a5aa0cf4ac83f360439644dbef0de793b4808d76 bad_in_shard 8
+shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases/cbrd_26796_cubrid.sh
+Test failed
+
+EnvIdentify: EnvId=local[parallel-01]
+Hostname: cubrid-arc-586zc-runner-x9l8m-workflow
+cbrd_26796_cubrid-1 : NOK setup of rmt26796_1 failed: ERROR: before ' CFILE); ' | ERROR: before ' BFILE); ' | 2 rows affected. (0.001126 sec) Committed. (0.000005 sec) | 1 row affected. (0.000693 sec) Committed. (0.000004 sec) | 1 row affected. (0.000653 sec) Committed. (0.000003 sec) | 1 row affected. (0.000481 sec) Committed. (0.000002 sec)
+15:25:10----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases--- time=17
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Thu Dec 17 15:24:53 KST 2026)'
+[INFO] TEST START (Thu Dec 17 15:24:53 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases
++ cd /home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases
++ case_no=1
++ full_name=cbrd_26796_cubrid.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1797488693
+++ echo 1797488693
++ begin_time=1797488693
+++ date +%Y-%m-%d
++ date_str=2026-12-17
+++ date +%H:%M:%S
++ time_str=15:24:53
++ echo 15:24:53----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/broker /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo cbrd_26796_cubrid
++ case_name=cbrd_26796_cubrid
++ result_file=cbrd_26796_cubrid.result
++ '[' -f cbrd_26796_cubrid.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f cbrd_26796_cubrid.result ']'
++ rm cbrd_26796_cubrid.result
++ touch cbrd_26796_cubrid.result
++ export OS
++ set -x
++ local_db=lcl26796
++ remote_db1=rmt26796_1
++ remote_db2=rmt26796_2
+++ pwd
++ path=/home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases
++ dblink_unique_re='dblink - Operation would have caused one or more unique constraint violations'
++ dblink_block_msg='dblink: remote INSERT with local data supports only a source that mixes local tables with a remote table on the insert target'\''s own server'
++ order_reject_msg='Syntax error: unexpected '\''ORDER'\'''
++ dblink_abort_msg='DBLINK Transaction ABORTED'
++ crash_re='server failure|Assertion|communication error|Failed to connect'
++ count_error_re='number of attributes\([0-9]+\) and select columns\([0-9]+\) are not equal|column count mismatch'
++ stop_all
++ cubrid broker stop
++ cubrid server stop lcl26796
++ cubrid server stop rmt26796_1
++ cubrid server stop rmt26796_2
++ rm -rf lcl26796 rmt26796_1 rmt26796_2
++ change_db_parameter lock_timeout=5s
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ cp /home/CUBRID/conf/cubrid.conf /home/CUBRID/conf/cubrid.conf.org
++ change_parameter /home/CUBRID/conf/cubrid.conf lock_timeout=5s
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=lock_timeout=5s
++ key=lock_timeout
++ value=5s
+++ echo lock_timeout
+++ sed 's/^ *//g'
++ key=lock_timeout
+++ echo lock_timeout
+++ sed 's/ *$//g'
++ key=lock_timeout
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' lock_timeout '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^lock_timeout *='
++ echo lock_timeout=5s
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ change_db_parameter auto_restart_server=no
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf auto_restart_server=no
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=auto_restart_server=no
++ key=auto_restart_server
++ value=no
+++ echo auto_restart_server
+++ sed 's/^ *//g'
++ key=auto_restart_server
+++ echo auto_restart_server
+++ sed 's/ *$//g'
++ key=auto_restart_server
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' auto_restart_server '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^auto_restart_server *='
++ echo auto_restart_server=no
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ mkdir -p rmt26796_1
++ cd rmt26796_1
++ cubrid_createdb -r rmt26796_1 --db-volume-size=20m --log-volume-size=20m
++ cd /home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases
++ mkdir -p rmt26796_2
++ cd rmt26796_2
++ cubrid_createdb -r rmt26796_2 --db-volume-size=20m --log-volume-size=20m
++ cd /home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases
++ mkdir -p lcl26796
++ cd lcl26796
++ cubrid_createdb -r lcl26796 --db-volume-size=20m --log-volume-size=20m
++ cd /home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases
++ start_db rmt26796_1
++ local db=rmt26796_1
++ cubrid server start rmt26796_1
++ wait_until 60 eval 'cubrid server status 2>/dev/null | grep -qw rmt26796_1'
++ local _wu_interval=1
++ '[' 60 = -i ']'
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=65
++ shift
++ eval 'cubrid server status 2>/dev/null | grep -qw rmt26796_1'
+++ cubrid server status
+++ grep -qw rmt26796_1
++ return 0
++ start_db rmt26796_2
++ local db=rmt26796_2
++ cubrid server start rmt26796_2
++ wait_until 60 eval 'cubrid server status 2>/dev/null | grep -qw rmt26796_2'
++ local _wu_interval=1
++ '[' 60 = -i ']'
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=67
++ shift
++ eval 'cubrid server status 2>/dev/null | grep -qw rmt26796_2'
+++ cubrid server status
+++ grep -qw rmt26796_2
++ return 0
++ start_db lcl26796
++ local db=lcl26796
++ cubrid server start lcl26796
++ wait_until 60 eval 'cubrid server status 2>/dev/null | grep -qw lcl26796'
++ local _wu_interval=1
++ '[' 60 = -i ']'
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=69
++ shift
++ eval 'cubrid server status 2>/dev/null | grep -qw lcl26796'
+++ cubrid server status
+++ grep -qw lcl26796
++ return 0
++ cubrid broker start
++ wait_until 60 eval 'cubrid broker status -b 2>/dev/null | grep -qE "^\*[[:space:]]+broker1[[:space:]]+[0-9]+"'
++ local _wu_interval=1
++ '[' 60 = -i ']'
++ '[' 3 -ge 2 ']'
++ local _wu_deadline=70
++ shift
++ eval 'cubrid broker status -b 2>/dev/null | grep -qE "^\*[[:space:]]+broker1[[:space:]]+[0-9]+"'
+++ cubrid broker status -b
+++ grep -qE '^\*[[:space:]]+broker1[[:space:]]+[0-9]+'
++ return 0
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ csql -C -udba rmt26796_1
++ grep -q ERROR setup_remote1.log
+++ log_excerpt setup_remote1.log
+++ local x
++++ sed 's/^[[:space:]]*//'
++++ awk '{ printf "%s%s", sep, $0; sep = " | " }'
++++ cut -c1-400
+++ x='ERROR: before '\''  CFILE); '\'' | ERROR: before '\''  BFILE); '\'' | 2 rows affected. (0.001126 sec) Committed. (0.000005 sec)  | 1 row affected. (0.000693 sec) Committed. (0.000004 sec)  | 1 row affected. (0.000653 sec) Committed. (0.000003 sec)  | 1 row affected. (0.000481 sec) Committed. (0.000002 sec) '
+++ echo 'ERROR: before '\''  CFILE); '\'' | ERROR: before '\''  BFILE); '\'' | 2 rows affected. (0.001126 sec) Committed. (0.000005 sec)  | 1 row affected. (0.000693 sec) Committed. (0.000004 sec)  | 1 row affected. (0.000653 sec) Committed. (0.000003 sec)  | 1 row affected. (0.000481 sec) Committed. (0.000002 sec) '
++ abort_tc 'setup of rmt26796_1 failed: ERROR: before '\''  CFILE); '\'' | ERROR: before '\''  BFILE); '\'' | 2 rows affected. (0.001126 sec) Committed. (0.000005 sec)  | 1 row affected. (0.000693 sec) Committed. (0.000004 sec)  | 1 row affected. (0.000653 sec) Committed. (0.000003 sec)  | 1 row affected. (0.000481 sec) Committed. (0.000002 sec) '
++ write_nok 'setup of rmt26796_1 failed: ERROR: before '\''  CFILE); '\'' | ERROR: before '\''  BFILE); '\'' | 2 rows affected. (0.001126 sec) Committed. (0.000005 sec)  | 1 row affected. (0.000693 sec) Committed. (0.000004 sec)  | 1 row affected. (0.000653 sec) Committed. (0.000003 sec)  | 1 row affected. (0.000481 sec) Committed. (0.000002 sec) '
++ '[' -z 'setup of rmt26796_1 failed: ERROR: before '\''  CFILE); '\'' | ERROR: before '\''  BFILE); '\'' | 2 rows affected. (0.001126 sec) Committed. (0.000005 sec)  | 1 row affected. (0.000693 sec) Committed. (0.000004 sec)  | 1 row affected. (0.000653 sec) Committed. (0.000003 sec)  | 1 row affected. (0.000481 sec) Committed. (0.000002 sec) ' ']'
++ '[' -f 'setup of rmt26796_1 failed: ERROR: before '\''  CFILE); '\'' | ERROR: before '\''  BFILE); '\'' | 2 rows affected. (0.001126 sec) Committed. (0.000005 sec)  | 1 row affected. (0.000693 sec) Committed. (0.000004 sec)  | 1 row affected. (0.000653 sec) Committed. (0.000003 sec)  | 1 row affected. (0.000481 sec) Committed. (0.000002 sec) ' ']'
++ echo '----------------- 1 : NOK' setup of rmt26796_1 failed: ERROR: before \' 'CFILE);' \' '|' ERROR: before \' 'BFILE);' \' '|' 2 rows affected. '(0.001126' 'sec)' Committed. '(0.000005' 'sec)' '|' 1 row affected. '(0.000693' 'sec)' Committed. '(0.000004' 'sec)' '|' 1 row affected. '(0.000653' 'sec)' Committed. '(0.000003' 'sec)' '|' 1 row affected. '(0.000481' 'sec)' Committed. '(0.000002' 'sec)'
+----------------- 1 : NOK setup of rmt26796_1 failed: ERROR: before ' CFILE); ' | ERROR: before ' BFILE); ' | 2 rows affected. (0.001126 sec) Committed. (0.000005 sec) | 1 row affected. (0.000693 sec) Committed. (0.000004 sec) | 1 row affected. (0.000653 sec) Committed. (0.000003 sec) | 1 row affected. (0.000481 sec) Committed. (0.000002 sec)
++ echo 'cbrd_26796_cubrid-1 : NOK' setup of rmt26796_1 failed: ERROR: before \' 'CFILE);' \' '|' ERROR: before \' 'BFILE);' \' '|' 2 rows affected. '(0.001126' 'sec)' Committed. '(0.000005' 'sec)' '|' 1 row affected. '(0.000693' 'sec)' Committed. '(0.000004' 'sec)' '|' 1 row affected. '(0.000653' 'sec)' Committed. '(0.000003' 'sec)' '|' 1 row affected. '(0.000481' 'sec)' Committed. '(0.000002' 'sec)'
++ let 'case_no = case_no + 1'
++ cleanup
++ stop_all
++ cubrid broker stop
++ cubrid server stop lcl26796
++ cubrid server stop rmt26796_1
++ cubrid server stop rmt26796_2
++ cubrid deletedb lcl26796
++ cubrid deletedb rmt26796_1
++ cubrid deletedb rmt26796_2
++ cd /home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases
++ rm -rf lcl26796 rmt26796_1 rmt26796_2
++ rm -f 'case*.log' setup_remote1.log csql.err
++ finish
++ rm -f 'userver.err.*'
++ rm -f 'uclient.err.*'
++ rm -f 'client.err.*'
++ rm -rf ./lob ./lobfile
++ cubrid service stop
+@ cubrid broker stop
+++ cubrid broker is not running.
+@ cubrid manager server stop
+++ cubrid manager server is not running.
+@ cubrid master stop
+++ cubrid master stop: success
++ pkill cub
++ '[' 1 -eq 1 ']'
++ count_time
+++ get_curr_second
++++ date +%s
+++ str=1797488710
+++ echo 1797488710
++ end_time=1797488710
++ duration=17
+++ date +%Y-%m-%d
++ date_str=2026-12-17
+++ date +%H:%M:%S
++ time_str=15:25:10
++ echo 15:25:10----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases--- time=17
++ '[' 17 -gt 7200 ']'
++ '[' 17 -gt 3600 ']'
++ '[' 17 -gt 1800 ']'
++ '[' 17 -gt 600 ']'
++ release_broker_sharedmemory
++ '[' Linux == Linux -o Linux == AIX ']'
+++ ipcs
+++ grep root
+++ awk '{print $2}'
++ broker_sid=
++ '[' -n '' ']'
++ delete_ini
++ '[' Linux = Windows_NT ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
++ restore_all_conf
++ restore_db_conf
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
++ restore_broker_conf
++ '[' -f /home/CUBRID/conf/cubrid_broker.conf.org ']'
++ restore_gateway_conf
++ '[' -f /home/CUBRID/conf/cubrid_gateway.conf.org ']'
++ restore_ha_conf
++ '[' -f /home/CUBRID/conf/cubrid_ha.conf.org ']'
+++ date
++ echo '[INFO] TEST STOP (Thu Dec 17 15:25:10 KST 2026)'
+[INFO] TEST STOP (Thu Dec 17 15:25:10 KST 2026)
++ exit 1
+

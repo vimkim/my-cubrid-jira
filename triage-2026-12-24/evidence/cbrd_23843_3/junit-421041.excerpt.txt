@@ -1,0 +1,616 @@
+execution 421041 run 49984865643 shard 09 engine a5aa0cf4ac83f360439644dbef0de793b4808d76 bad_in_shard 17
+shell/_37_elderberry/cbrd_23843_dblink/cbrd_23843_3/cases/cbrd_23843_3.sh
+Test failed
+
+EnvIdentify: EnvId=local[parallel-09]
+Hostname: cubrid-arc-586zc-runner-4qvm9-workflow
+_01_syntax-1 : OK
+_02_data_type-2 : NOK
+diff _02_data_type.log _02_data_type.answer failed
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+         col4         col5         col6         col7		         col4         col5         col6         col7
+====================================================		====================================================
+        12345        12345            1            1		        12345        12345            1            1
+        23456        23456            2            2		        23456        23456            2            2
+        23456        34567            3            3		        23456        34567            3            3
+        23456        45678            5            5		        23456        45678            5            5
+        23456        56790            6            6		        23456        56790            6            6
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  col1                  col3                  col4           	  col1                  col3                  col4           
+=============================================================	=============================================================
+  '1                                                 '  '1234	  '1                                                 '  '1234
+  '2                                                 '  '2345	  '2                                                 '  '2345
+  '3                                                 '  '3456	  '3                                                 '  '3456
+  '4                                                 '  '4567	  '4                                                 '  '4567
+  '5                                                 '  '5678	  '5                                                 '  '5678
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+                  col1                  col4                 	                  col1                  col4                 
+=============================================================	=============================================================
+                     1                 12345                 	                     1                 12345                 
+                     2                 23456                 	                     2                 23456                 
+                     3                 23456                 	                     3                 23456                 
+                     4                 23456                 	                     4                 23456                 
+                     5                 23456                 	                     5                 23456                 
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+    col1							    col1
+========							========
+       1							       1
+       2							       2
+       3							       3
+       4							       4
+       5							       5
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  col1                  col3                  col4           	  col1                  col3                  col4           
+=============================================================	=============================================================
+  1                     123456789012345       12345          	  1                     123456789012345       12345          
+  2                     234567890123456       23456          	  2                     234567890123456       23456          
+  3                     345678901234567       23456          	  3                     345678901234567       23456          
+  4                     456789012345678       23456          	  4                     456789012345678       23456          
+  5                     567890123456789       23456          	  5                     567890123456789       23456          
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+           col1           col3           col4           col5 	           col1           col3           col4           col5 
+=============================================================	=============================================================
+   1.000000e+00   1.234568e+14   1.234500e+04   1.234512e+04 	   1.000000e+00   1.234568e+14   1.234500e+04   1.234512e+04 
+   2.000000e+00   2.345679e+14   2.345600e+04   2.345623e+04 	   2.000000e+00   2.345679e+14   2.345600e+04   2.345623e+04 
+   3.000000e+00   3.456789e+14   2.345600e+04   3.456734e+04 	   3.000000e+00   3.456789e+14   2.345600e+04   3.456734e+04 
+   4.000000e+00   4.567890e+14   2.345600e+04   4.567846e+04 	   4.000000e+00   4.567890e+14   2.345600e+04   4.567846e+04 
+   5.000000e+00   5.678901e+14   2.345600e+04   5.678957e+04 	   5.000000e+00   5.678901e+14   2.345600e+04   5.678957e+04 
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+                      col1                      col3         	                      col1                      col3         
+=============================================================	=============================================================
+     1.000000000000000e+00     1.234567890123450e+14     1.23	     1.000000000000000e+00     1.234567890123450e+14     1.23
+     2.000000000000000e+00     2.345678901234560e+14     2.34	     2.000000000000000e+00     2.345678901234560e+14     2.34
+     3.000000000000000e+00     3.456789012345670e+14     2.34	     3.000000000000000e+00     3.456789012345670e+14     2.34
+     4.000000000000000e+00     4.567890123456780e+14     2.34	     4.000000000000000e+00     4.567890123456780e+14     2.34
+     5.000000000000000e+00     5.678901234567890e+14     2.34	     5.000000000000000e+00     5.678901234567890e+14     2.34
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  col1                  col2                  col3           	  col1                  col2                  col3           
+=============================================================	=============================================================
+  '1'                   'ABC'                 '12345678901234	  '1'                   'ABC'                 '12345678901234
+  '2'                   'BCD'                 '23456789012345	  '2'                   'BCD'                 '23456789012345
+  '3'                   'CDE'                 '34567890123456	  '3'                   'CDE'                 '34567890123456
+  '4'                   'EFG'                 '45678901234567	  '4'                   'EFG'                 '45678901234567
+  '5'                   'FGH'                 '56789012345678	  '5'                   'FGH'                 '56789012345678
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  col1         col3         col4         col6         col7   	  col1         col3         col4         col6         col7   
+=============================================================	=============================================================
+  12:00:01 AM  11:25:45 PM  03:25:45 AM  12:00:01 AM  12:00:0	  12:00:01 AM  11:25:45 PM  03:25:45 AM  12:00:01 AM  12:00:0
+  12:00:02 AM  04:30:56 PM  06:30:56 AM  12:00:02 AM  12:00:0	  12:00:02 AM  04:30:56 PM  06:30:56 AM  12:00:02 AM  12:00:0
+  12:00:03 AM  05:36:07 PM  06:30:56 AM  12:00:03 AM  12:00:0	  12:00:03 AM  05:36:07 PM  06:30:56 AM  12:00:03 AM  12:00:0
+  12:00:04 AM  02:41:18 AM  06:30:56 AM  12:00:05 AM  12:00:0	  12:00:04 AM  02:41:18 AM  06:30:56 AM  12:00:05 AM  12:00:0
+  12:00:05 AM  07:46:29 PM  06:30:56 AM  12:00:06 AM  12:00:0	  12:00:05 AM  07:46:29 PM  06:30:56 AM  12:00:06 AM  12:00:0
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  col11       col12       col13       col14       col15      	  col11       col12       col13       col14       col15      
+=============================================================	=============================================================
+  07/25/2021  07/25/2021  07/25/2021  07/25/2021  07/25/2021 	  07/25/2021  07/25/2021  07/25/2021  07/25/2021  07/25/2021 
+  NULL        07/25/2021  07/25/2021  07/25/2021  07/25/2021 	  NULL        07/25/2021  07/25/2021  07/25/2021  07/25/2021 
+  07/25/2021  07/25/2021  07/25/2021  NULL        07/25/2021 	  07/25/2021  07/25/2021  07/25/2021  NULL        07/25/2021 
+  07/25/2021  07/25/2021  07/25/2021  07/25/2021  NULL       	  07/25/2021  07/25/2021  07/25/2021  07/25/2021  NULL       
+  07/25/2021  07/25/2021  07/25/2021  07/25/2021  07/25/2021 	  07/25/2021  07/25/2021  07/25/2021  07/25/2021  07/25/2021 
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  col10                          col12                       	  col10                          col12                       
+=============================================================	=============================================================
+  12:00:00.000 AM 07/25/2021     12:34:56.000 AM 07/25/2021  	  12:00:00.000 AM 07/25/2021     12:34:56.000 AM 07/25/2021  
+  12:00:00.000 AM 07/26/2021     12:34:56.000 AM 07/25/2021  	  12:00:00.000 AM 07/26/2021     12:34:56.000 AM 07/25/2021  
+  12:00:00.000 AM 07/27/2021     12:34:56.000 AM 07/25/2021  	  12:00:00.000 AM 07/27/2021     12:34:56.000 AM 07/25/2021  
+  12:00:00.000 AM 07/27/2021     12:34:56.000 AM 07/25/2021  	  12:00:00.000 AM 07/27/2021     12:34:56.000 AM 07/25/2021  
+  12:00:00.000 AM 07/27/2021     12:34:56.000 AM 07/25/2021  	  12:00:00.000 AM 07/27/2021     12:34:56.000 AM 07/25/2021  
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  col1                       col4                       col5 	  col1                       col4                       col5 
+=============================================================	=============================================================
+  09:00:01 AM 01/01/1970     12:25:45 PM 01/01/1970     12:25	  09:00:01 AM 01/01/1970     12:25:45 PM 01/01/1970     12:25
+  09:00:02 AM 01/01/1970     03:30:56 PM 01/01/1970     03:30	  09:00:02 AM 01/01/1970     03:30:56 PM 01/01/1970     03:30
+  09:00:03 AM 01/01/1970     03:30:56 PM 01/01/1970     06:36	  09:00:03 AM 01/01/1970     03:30:56 PM 01/01/1970     06:36
+  09:00:04 AM 01/01/1970     03:30:56 PM 01/01/1970     09:41	  09:00:04 AM 01/01/1970     03:30:56 PM 01/01/1970     09:41
+  09:00:05 AM 01/01/1970     03:30:56 PM 01/01/1970     12:46	  09:00:05 AM 01/01/1970     03:30:56 PM 01/01/1970     12:46
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  col10                                            col11     	  col10                                            col11     
+=============================================================	=============================================================
+  12:00:00.000 AM 07/25/2021 Asia/Seoul KST        12:34:56.7	  12:00:00.000 AM 07/25/2021 Asia/Seoul KST        12:34:56.7
+  12:00:00.000 AM 07/26/2021 Asia/Seoul KST        NULL      	  12:00:00.000 AM 07/26/2021 Asia/Seoul KST        NULL      
+  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7	  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7
+  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7	  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7
+  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7	  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  col10                                            col11     	  col10                                            col11     
+=============================================================	=============================================================
+  12:00:00.000 AM 07/25/2021 Asia/Seoul KST        12:34:56.7	  12:00:00.000 AM 07/25/2021 Asia/Seoul KST        12:34:56.7
+  12:00:00.000 AM 07/26/2021 Asia/Seoul KST        NULL      	  12:00:00.000 AM 07/26/2021 Asia/Seoul KST        NULL      
+  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7	  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7
+  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7	  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7
+  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7	  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  col1                                         col4          	  col1                                         col4          
+=============================================================	=============================================================
+  09:00:01 AM 01/01/1970 Asia/Seoul KST        12:25:45 PM 01	  09:00:01 AM 01/01/1970 Asia/Seoul KST        12:25:45 PM 01
+  09:00:02 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01	  09:00:02 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01
+  09:00:03 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01	  09:00:03 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01
+  09:00:04 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01	  09:00:04 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01
+  09:00:05 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01	  09:00:05 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+  col1                                         col4          	  col1                                         col4          
+=============================================================	=============================================================
+  09:00:01 AM 01/01/1970 Asia/Seoul KST        12:25:45 PM 01	  09:00:01 AM 01/01/1970 Asia/Seoul KST        12:25:45 PM 01
+  09:00:02 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01	  09:00:02 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01
+  09:00:03 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01	  09:00:03 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01
+  09:00:04 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01	  09:00:04 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01
+  09:00:05 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01	  09:00:05 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type bfile.
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type bfile.
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type bfile.
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type bfile.
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type bfile.
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type bfile.
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type bfile.
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type cfile.
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type cfile.
+_03_select_1-3 : OK
+_03_select_2-4 : OK
+_03_select_3-5 : OK
+_04_dml-6 : OK
+_05_push_down-7 : OK
+_06_host_variable-8 : OK
+_07_server_check-9 : OK
+_08_user_check-10 : OK
+_09_scalar_subquery-11 : OK
+15:49:21----/home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23843_dblink/cbrd_23843_3/cases--- time=14
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Thu Dec 17 15:49:07 KST 2026)'
+[INFO] TEST START (Thu Dec 17 15:49:07 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23843_dblink/cbrd_23843_3/cases
++ cd /home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23843_dblink/cbrd_23843_3/cases
++ case_no=1
++ full_name=cbrd_23843_3.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1797490147
+++ echo 1797490147
++ begin_time=1797490147
+++ date +%Y-%m-%d
++ date_str=2026-12-17
+++ date +%H:%M:%S
++ time_str=15:49:07
++ echo 15:49:07----/home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23843_dblink/cbrd_23843_3/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_37_elderberry/cbrd_23843_dblink/cbrd_23843_3/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/broker /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo cbrd_23843_3
++ case_name=cbrd_23843_3
++ result_file=cbrd_23843_3.result
++ '[' -f cbrd_23843_3.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f cbrd_23843_3.result ']'
++ rm cbrd_23843_3.result
++ touch cbrd_23843_3.result
++ export OS
++ db_name=cbrd23843
++ r_db_name=remotedb
++ rm -rf cbrd23843 remotedb
++ rm -f '*.log'
++ mkdir cbrd23843 remotedb
++ cd cbrd23843
++ cubrid_createdb -r cbrd23843 --db-volume-size=20M --log-volume-size=20M
++ parse_build_version
+++ cubrid_rel
+++ grep CUBRID
+++ awk -F '(' '{print $2}'
+++ sed 's/)//g'
++ build_ver='11.5.0.3486-a5aa0cf '
++ cubrid_major=11
+++ echo 11.5.0.3486-a5aa0cf
+++ awk -F . '{print $2}'
++ cubrid_minor=5
+++ cubrid_rel
+++ grep debug
+++ wc -l
++ isDebug=1
++ '[' 1 -eq 1 ']'
++ IGNORE_TEST_PERFORMANCE=TRUE
++ '[' 11 -ge 9 -a 5 -gt 1 ']'
++ cubrid createdb -r cbrd23843 --db-volume-size=20M --log-volume-size=20M en_US
+Creating database with 128.0M size using locale en_US. The total amount of disk space needed is 168.0M.
+
+CUBRID 11.5.0 (11.5.0.3486) (64 optdebug build)
+
++ cd ..
++ cd remotedb
++ cubrid_createdb -r remotedb --db-volume-size=20M --log-volume-size=20M
++ parse_build_version
+++ cubrid_rel
+++ grep CUBRID
+++ awk -F '(' '{print $2}'
+++ sed 's/)//g'
++ build_ver='11.5.0.3486-a5aa0cf '
++ cubrid_major=11
+++ echo 11.5.0.3486-a5aa0cf
+++ awk -F . '{print $2}'
++ cubrid_minor=5
+++ cubrid_rel
+++ grep debug
+++ wc -l
++ isDebug=1
++ '[' 1 -eq 1 ']'
++ IGNORE_TEST_PERFORMANCE=TRUE
++ '[' 11 -ge 9 -a 5 -gt 1 ']'
++ cubrid createdb -r remotedb --db-volume-size=20M --log-volume-size=20M en_US
+Creating database with 128.0M size using locale en_US. The total amount of disk space needed is 168.0M.
+
+CUBRID 11.5.0 (11.5.0.3486) (64 optdebug build)
+
++ cd ..
++ cubrid server start cbrd23843
+@ cubrid master start
+++ cubrid master start: success
+@ cubrid server start: cbrd23843
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3486) (64 optdebug build)
+
+++ cubrid server start: success
++ cubrid server start remotedb
+@ cubrid server start: remotedb
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3486) (64 optdebug build)
+
+++ cubrid server start: success
++ cubrid broker start
+@ cubrid broker start
+++ cubrid broker start: success
++ csql -u dba remotedb -i init.sql
+Execute OK. (0.000369 sec) Committed. (0.000126 sec) 
+Execute OK. (0.004499 sec) Committed. (0.000193 sec) 
+5 rows affected. (0.001503 sec) Committed. (0.000003 sec) 
+Execute OK. (0.002065 sec) Committed. (0.000128 sec) 
+1 row affected. (0.000439 sec) Committed. (0.000001 sec) 
+1 row affected. (0.000262 sec) Committed. (0.000001 sec) 
+1 row affected. (0.000306 sec) Committed. (0.000001 sec) 
+1 row affected. (0.000340 sec) Committed. (0.000010 sec) 
+1 row affected. (0.000449 sec) Committed. (0.000001 sec) 
+1 row affected. (0.000269 sec) Committed. (0.000001 sec) 
+1 row affected. (0.000241 sec) Committed. (0.000001 sec) 
+1 row affected. (0.000331 sec) Committed. (0.000001 sec) 
+Execute OK. (0.001680 sec) Committed. (0.000137 sec) 
+1 row affected. (0.000479 sec) Committed. (0.000001 sec) 
+Execute OK. (0.001460 sec) Committed. (0.000144 sec) 
+5 rows affected. (0.000385 sec) Committed. (0.000001 sec) 
+++ hostname -I
+++ tr ' ' '\n'
+++ grep -m1 -E '^([0-9]{1,3}\.){3}[0-9]{1,3}$'
++ host_ip=10.233.71.194
++ '[' -z 10.233.71.194 ']'
++ '[' -z 10.233.71.194 ']'
++ echo 'dblink target ip: 10.233.71.194'
+dblink target ip: 10.233.71.194
+++ get_broker_port_from_shell_config
++++ awk '/<port>/' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
+++ port='  <port>13091</port>'
+++ port='13091</port>'
+++ port=13091
+++ echo 13091
++ broker_port=13091
+++ echo 10.233.71.194:13091:remotedb:dba::
++ remote_url=10.233.71.194:13091:remotedb:dba::
++ case_list=(`ls *.sql | grep "^_0[0-9]_" | awk -F'.' '{print $1}'`)
+++ grep '^_0[0-9]_'
+++ ls _01_syntax.sql _02_data_type.sql _03_select_1.sql _03_select_2.sql _03_select_3.sql _04_dml.sql _05_push_down.sql _06_host_variable.sql _07_server_check.sql _08_user_check.sql _09_scalar_subquery.sql init.sql
+++ awk -F. '{print $1}'
++ for case_name in "${case_list[@]}"
++ run_sql _01_syntax
++ cp _01_syntax.sql run_test.sql
++ sed -i s/remote-conn-url/10.233.71.194:13091:remotedb:dba::/g run_test.sql
++ sed -i -e s/HOST_NAME/10.233.71.194/g -e s/PORT_NUM/13091/g -e s/DB_NAME/remotedb/g run_test.sql
++ csql -u dba cbrd23843 -i run_test.sql
++ format_csql_output _01_syntax.log
++ '[' -n _01_syntax.log ']'
++ sed -i '/SQL statement execution time/d' _01_syntax.log
++ sed -i '/(.* sec)/d' _01_syntax.log
++ sed -i /Committed./d _01_syntax.log
++ format_query_plan _01_syntax.log
++ sed -i '/Join graph segments/,/Query stmt:/s/[0-9]/?/g' _01_syntax.log
++ sed -i 's/\([0-9]\.[0-9][0-9][
+...[truncated]...
+6789012345       12345          	  1                     123456789012345       12345          
+  2                     234567890123456       23456          	  2                     234567890123456       23456          
+  3                     345678901234567       23456          	  3                     345678901234567       23456          
+  4                     456789012345678       23456          	  4                     456789012345678       23456          
+  5                     567890123456789       23456          	  5                     567890123456789       23456          
+
+
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+
+           col1           col3           col4           col5 	           col1           col3           col4           col5 
+=============================================================	=============================================================
+   1.000000e+00   1.234568e+14   1.234500e+04   1.234512e+04 	   1.000000e+00   1.234568e+14   1.234500e+04   1.234512e+04 
+   2.000000e+00   2.345679e+14   2.345600e+04   2.345623e+04 	   2.000000e+00   2.345679e+14   2.345600e+04   2.345623e+04 
+   3.000000e+00   3.456789e+14   2.345600e+04   3.456734e+04 	   3.000000e+00   3.456789e+14   2.345600e+04   3.456734e+04 
+   4.000000e+00   4.567890e+14   2.345600e+04   4.567846e+04 	   4.000000e+00   4.567890e+14   2.345600e+04   4.567846e+04 
+   5.000000e+00   5.678901e+14   2.345600e+04   5.678957e+04 	   5.000000e+00   5.678901e+14   2.345600e+04   5.678957e+04 
+
+
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+
+                      col1                      col3         	                      col1                      col3         
+=============================================================	=============================================================
+     1.000000000000000e+00     1.234567890123450e+14     1.23	     1.000000000000000e+00     1.234567890123450e+14     1.23
+     2.000000000000000e+00     2.345678901234560e+14     2.34	     2.000000000000000e+00     2.345678901234560e+14     2.34
+     3.000000000000000e+00     3.456789012345670e+14     2.34	     3.000000000000000e+00     3.456789012345670e+14     2.34
+     4.000000000000000e+00     4.567890123456780e+14     2.34	     4.000000000000000e+00     4.567890123456780e+14     2.34
+     5.000000000000000e+00     5.678901234567890e+14     2.34	     5.000000000000000e+00     5.678901234567890e+14     2.34
+
+
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+
+  col1                  col2                  col3           	  col1                  col2                  col3           
+=============================================================	=============================================================
+  '1'                   'ABC'                 '12345678901234	  '1'                   'ABC'                 '12345678901234
+  '2'                   'BCD'                 '23456789012345	  '2'                   'BCD'                 '23456789012345
+  '3'                   'CDE'                 '34567890123456	  '3'                   'CDE'                 '34567890123456
+  '4'                   'EFG'                 '45678901234567	  '4'                   'EFG'                 '45678901234567
+  '5'                   'FGH'                 '56789012345678	  '5'                   'FGH'                 '56789012345678
+
+
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+
+  col1         col3         col4         col6         col7   	  col1         col3         col4         col6         col7   
+=============================================================	=============================================================
+  12:00:01 AM  11:25:45 PM  03:25:45 AM  12:00:01 AM  12:00:0	  12:00:01 AM  11:25:45 PM  03:25:45 AM  12:00:01 AM  12:00:0
+  12:00:02 AM  04:30:56 PM  06:30:56 AM  12:00:02 AM  12:00:0	  12:00:02 AM  04:30:56 PM  06:30:56 AM  12:00:02 AM  12:00:0
+  12:00:03 AM  05:36:07 PM  06:30:56 AM  12:00:03 AM  12:00:0	  12:00:03 AM  05:36:07 PM  06:30:56 AM  12:00:03 AM  12:00:0
+  12:00:04 AM  02:41:18 AM  06:30:56 AM  12:00:05 AM  12:00:0	  12:00:04 AM  02:41:18 AM  06:30:56 AM  12:00:05 AM  12:00:0
+  12:00:05 AM  07:46:29 PM  06:30:56 AM  12:00:06 AM  12:00:0	  12:00:05 AM  07:46:29 PM  06:30:56 AM  12:00:06 AM  12:00:0
+
+
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+
+  col11       col12       col13       col14       col15      	  col11       col12       col13       col14       col15      
+=============================================================	=============================================================
+  07/25/2021  07/25/2021  07/25/2021  07/25/2021  07/25/2021 	  07/25/2021  07/25/2021  07/25/2021  07/25/2021  07/25/2021 
+  NULL        07/25/2021  07/25/2021  07/25/2021  07/25/2021 	  NULL        07/25/2021  07/25/2021  07/25/2021  07/25/2021 
+  07/25/2021  07/25/2021  07/25/2021  NULL        07/25/2021 	  07/25/2021  07/25/2021  07/25/2021  NULL        07/25/2021 
+  07/25/2021  07/25/2021  07/25/2021  07/25/2021  NULL       	  07/25/2021  07/25/2021  07/25/2021  07/25/2021  NULL       
+  07/25/2021  07/25/2021  07/25/2021  07/25/2021  07/25/2021 	  07/25/2021  07/25/2021  07/25/2021  07/25/2021  07/25/2021 
+
+
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+
+  col10                          col12                       	  col10                          col12                       
+=============================================================	=============================================================
+  12:00:00.000 AM 07/25/2021     12:34:56.000 AM 07/25/2021  	  12:00:00.000 AM 07/25/2021     12:34:56.000 AM 07/25/2021  
+  12:00:00.000 AM 07/26/2021     12:34:56.000 AM 07/25/2021  	  12:00:00.000 AM 07/26/2021     12:34:56.000 AM 07/25/2021  
+  12:00:00.000 AM 07/27/2021     12:34:56.000 AM 07/25/2021  	  12:00:00.000 AM 07/27/2021     12:34:56.000 AM 07/25/2021  
+  12:00:00.000 AM 07/27/2021     12:34:56.000 AM 07/25/2021  	  12:00:00.000 AM 07/27/2021     12:34:56.000 AM 07/25/2021  
+  12:00:00.000 AM 07/27/2021     12:34:56.000 AM 07/25/2021  	  12:00:00.000 AM 07/27/2021     12:34:56.000 AM 07/25/2021  
+
+
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+
+  col1                       col4                       col5 	  col1                       col4                       col5 
+=============================================================	=============================================================
+  09:00:01 AM 01/01/1970     12:25:45 PM 01/01/1970     12:25	  09:00:01 AM 01/01/1970     12:25:45 PM 01/01/1970     12:25
+  09:00:02 AM 01/01/1970     03:30:56 PM 01/01/1970     03:30	  09:00:02 AM 01/01/1970     03:30:56 PM 01/01/1970     03:30
+  09:00:03 AM 01/01/1970     03:30:56 PM 01/01/1970     06:36	  09:00:03 AM 01/01/1970     03:30:56 PM 01/01/1970     06:36
+  09:00:04 AM 01/01/1970     03:30:56 PM 01/01/1970     09:41	  09:00:04 AM 01/01/1970     03:30:56 PM 01/01/1970     09:41
+  09:00:05 AM 01/01/1970     03:30:56 PM 01/01/1970     12:46	  09:00:05 AM 01/01/1970     03:30:56 PM 01/01/1970     12:46
+
+
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+
+  col10                                            col11     	  col10                                            col11     
+=============================================================	=============================================================
+  12:00:00.000 AM 07/25/2021 Asia/Seoul KST        12:34:56.7	  12:00:00.000 AM 07/25/2021 Asia/Seoul KST        12:34:56.7
+  12:00:00.000 AM 07/26/2021 Asia/Seoul KST        NULL      	  12:00:00.000 AM 07/26/2021 Asia/Seoul KST        NULL      
+  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7	  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7
+  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7	  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7
+  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7	  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7
+
+
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+
+  col10                                            col11     	  col10                                            col11     
+=============================================================	=============================================================
+  12:00:00.000 AM 07/25/2021 Asia/Seoul KST        12:34:56.7	  12:00:00.000 AM 07/25/2021 Asia/Seoul KST        12:34:56.7
+  12:00:00.000 AM 07/26/2021 Asia/Seoul KST        NULL      	  12:00:00.000 AM 07/26/2021 Asia/Seoul KST        NULL      
+  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7	  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7
+  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7	  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7
+  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7	  12:00:00.000 AM 07/27/2021 Asia/Seoul KST        12:34:56.7
+
+
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+
+  col1                                         col4          	  col1                                         col4          
+=============================================================	=============================================================
+  09:00:01 AM 01/01/1970 Asia/Seoul KST        12:25:45 PM 01	  09:00:01 AM 01/01/1970 Asia/Seoul KST        12:25:45 PM 01
+  09:00:02 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01	  09:00:02 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01
+  09:00:03 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01	  09:00:03 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01
+  09:00:04 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01	  09:00:04 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01
+  09:00:05 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01	  09:00:05 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01
+
+
+=== <Result of SELECT Command in Line ?> ===			=== <Result of SELECT Command in Line ?> ===
+
+  col1                                         col4          	  col1                                         col4          
+=============================================================	=============================================================
+  09:00:01 AM 01/01/1970 Asia/Seoul KST        12:25:45 PM 01	  09:00:01 AM 01/01/1970 Asia/Seoul KST        12:25:45 PM 01
+  09:00:02 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01	  09:00:02 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01
+  09:00:03 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01	  09:00:03 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01
+  09:00:04 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01	  09:00:04 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01
+  09:00:05 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01	  09:00:05 AM 01/01/1970 Asia/Seoul KST        03:30:56 PM 01
+
+
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type bfile.
+
+
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type bfile.
+
+
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type bfile.
+
+
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type bfile.
+
+
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type bfile.
+
+
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type bfile.
+
+
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type bfile.
+
+
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type cfile.
+
+
+In      line    ?,      column  ?,				In      line    ?,      column  ?,
+
+ERROR: dblink - not supported type object.		      |	ERROR: dblink - not supported type cfile.
+
++ let 'answer_no = answer_no + 1'
++ rm run_test.sql
++ for case_name in "${case_list[@]}"
++ run_sql _03_select_1
++ cp _03_select_1.sql run_test.sql
++ sed -i s/remote-conn-url/10.233.71.194:13091:remotedb:dba::/g run_test.sql
++ sed -i -e s/HOST_NAME/10.233.71.194/g -e s/PORT_NUM/13091/g -e s/DB_NAME/remotedb/g run_test.sql
++ csql -u dba cbrd23843 -i run_test.sql
++ format_csql_output _03_select_1.log
++ '[' -n _03_select_1.log ']'
++ sed -i '/SQL statement execution time/d' _03_select_1.log
++ sed -i '/(.* sec)/d' _03_select_1.log
++ sed -i /Committed./d _03_select_1.log
++ format_query_plan _03_select_1.log
++ sed -i '/Join graph segments/,/Query stmt:/s/[0-9]/?/g' _03_select_1.log
++ sed -i 's/\([0-9]\.[0-9][0-9][0-9][0-9][0-9][0-9] sec\)/?/g' _03_select_1.log
++ sed -i 's/time: [0-9]*/time:?/g' _03_select_1.log
++ sed -i 's/fetch: [0-9]*/fetch:?/g' _03_select_1.log
++ sed -i 's/ioread: [0-9]*/ioread:?/g' _03_select_1.log
++ sed -i 's/"time": [0-9]*/"time":?/g' _03_select_1.log
++ sed -i 's/"fetch": [0-9]*/"fetch":?/g' _03_select_1.log
++ sed -i 's/hit: [0-9]*/hit:?/g' _03_select_1.log
++ sed -i 's/miss: [0-9]*/miss:?/g' _03_select_1.log
++ sed -i 's/size: [0-9]*/size:?/g' _03_select_1.log
++ sed -i s/10.233.71.194:13091:remotedb:dba::/remote-conn-url/g _03_select_1.log
++ sed -i -e s/10.233.71.194/HOST_NAME/g -e s/13091/PORT_NUM/g _03_select_1.log
++ sed -i -E 's/(Result of SELECT Command in Line )[0-9]+/\1?/g' _03_select_1.log
++ sed -i -E 's/(before '\''.{40}).*'\''$/\1...'\''/' _03_select_1.log
++ compare_result_between_files _03_select_1.log _03_select_1.answer
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file _03_select_1.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=_03_select_1.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l '_03_select_1.log*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access '_03_select_1.log*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f _03_select_1.log ']'
+++ newfilename=_03_select_1.log
+++ echo _03_select_1.log
+++ return 1
++ left=_03_select_1.log
+++ get_best_compat_file _03_select_1.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileN

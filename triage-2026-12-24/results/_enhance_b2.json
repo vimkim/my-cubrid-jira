@@ -1,0 +1,23 @@
+{
+  "id": "_enhance_b2",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_01_utility/_40_broker/_enhance_b2/cases/_enhance_b2.sh",
+  "verdict": "tc_defect",
+  "origin_issue": null,
+  "flaky_label": true,
+  "summary": "[TC][flaky] _enhance_b2.sh: 두 DROP TABLE의 실행 시간 순서가 뒤바뀌면 결과 순서가 답지와 달라져 실패한다",
+  "draft_file": "issues/flaky-qa-2026-12-_enhance_b2.md",
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "broker_log_top -t 출력에서 DROP TABLE 두 블록(P 1 0, P 7 0)의 순서가 답지와 반대",
+  "relates_with": [],
+  "dup_candidates": [],
+  "proposed_commands": [],
+  "evidence": [
+    "triage-2026-12-24/evidence/_enhance_b2/"
+  ],
+  "notes": "",
+  "ref": null
+}

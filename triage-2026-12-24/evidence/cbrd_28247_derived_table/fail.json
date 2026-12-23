@@ -1,0 +1,576 @@
+{
+  "schema_version": 2,
+  "identity": {
+    "id": 23491,
+    "repository": "CUBRID/cubrid-testcases",
+    "suite": "sql",
+    "path": "sql/_13_issues/_26_2h/cases/cbrd_28247_derived_table.sql",
+    "variant": null
+  },
+  "target": {
+    "id": 487095,
+    "snapshot_key": "58b5aedfaa12613d3fa2eaf36c9907625f70d95c3b89c4f8bc7d536c539f591e",
+    "parser_version": 4,
+    "repository": "CUBRID/cubrid",
+    "run_id": 51322077065,
+    "suite": "sql",
+    "shard": "03",
+    "engine_sha": "cce27a989067f1c4a02a44bac6633989409cbfb2",
+    "testcase_sha": null,
+    "testcase_branch": null,
+    "build_mode": "debug",
+    "completed_at": "2026-12-23T12:35:25Z",
+    "attempt": null,
+    "job_id": null,
+    "complete": 0,
+    "diagnostics": [
+      {
+        "detail": "tc.read.tc_sha: missing or invalid full SHA",
+        "reason": "provenance_unresolved"
+      },
+      {
+        "detail": "the test runner did not report successful completion",
+        "reason": "runner_error"
+      }
+    ],
+    "metadata": {
+      "attribution": "partial",
+      "candidate_job_id": 158554560494,
+      "completed_at": "2026-12-23T12:35:25Z",
+      "event": "issue_comment",
+      "fetch_consistency": "stable",
+      "github_metadata_digest": "02536144d59c211959700243a36b7c3c62ee462e50129d62712b3b6830420faa",
+      "ordering": "unique_job",
+      "repository": "CUBRID/cubrid",
+      "retrieved_at": "2026-12-23T14:03:30Z",
+      "run_attempts": 1,
+      "run_url": "https://github.com/CUBRID/cubrid/actions/runs/51322077065",
+      "workflow_branch": "develop",
+      "workflow_sha": "9c63c1786c5d0f3a98191eaa5bf4c2f4b5d7c528"
+    },
+    "manifest_digest": "8a39f77e49019b131ba711cd13d8fd3d5376178710ad84786da7e2073e50523b",
+    "first_seen": "2026-12-23T14:03:30Z",
+    "last_seen": "2026-12-23T14:03:30Z",
+    "active": 1,
+    "ordinal": 1,
+    "outcome": "FAIL",
+    "duration_ms": 91.0,
+    "original": "/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28247_derived_table.sql",
+    "raw_verdict": "nok",
+    "evidence": "summary_info",
+    "locator": "1763",
+    "pull_request": {
+      "association": "run_title",
+      "author": "soheejung-cs",
+      "author_url": "https://github.com/soheejung-cs",
+      "base_ref": "develop",
+      "checked_at": "2026-12-23T14:01:09Z",
+      "head_ref": "CBRD-29312",
+      "metadata_digest": "65e3f5a29377f90f3fd9fbd1a64c1ba93509bf8c5f8fe5bf10e2486f141ca6d2",
+      "number": 9465,
+      "title": "[CBRD-29312] Reserve less server memory up front, and stop comparing strings per row where a flag or a byte decides",
+      "url": "https://github.com/CUBRID/cubrid/pull/9465"
+    },
+    "engine_branch": null,
+    "source": "http://192.168.1.48:30080/runs/51322077065/sql/shard/03/summary_info",
+    "evidence_digest": "2c8fb4d9a72295990b7f48b4461553d1d4503704e995b176746c7b7e9b823d31"
+  },
+  "history_result": "SEEN_BEFORE",
+  "prior_verified_executions": 4,
+  "prior_failures": [
+    352333,
+    354890,
+    375133,
+    419754
+  ],
+  "failed_commits": [
+    "7533c2ae944e55499ffbd08b07f038da196c8966",
+    "bf875ce2e36eb1802aa08ecf4faecf557e0ace54",
+    "cce27a989067f1c4a02a44bac6633989409cbfb2",
+    "cfabb4b68d0b3c5ed844d3cf8e2c78790b1013c4",
+    "d86fef67d26b987d2e8990031585d6d576a48ede"
+  ],
+  "occurrences": [
+    {
+      "id": 352333,
+      "snapshot_key": "cc3d8ce25b779d30997e6cd819d1826b81d6dfec3d8e8b31e83e910fce30abd2",
+      "parser_version": 4,
+      "repository": "CUBRID/cubrid",
+      "run_id": 48734396557,
+      "suite": "sql",
+      "shard": "03",
+      "engine_sha": "cfabb4b68d0b3c5ed844d3cf8e2c78790b1013c4",
+      "testcase_sha": "d9ebe4ae89c77a357108dfaac673dadd39bce760",
+      "testcase_branch": "tc/pr-9179",
+      "build_mode": "debug",
+      "completed_at": "2026-12-11T14:36:42Z",
+      "attempt": null,
+      "job_id": null,
+      "complete": 0,
+      "diagnostics": [
+        {
+          "detail": "the test runner did not report successful completion",
+          "reason": "runner_error"
+        }
+      ],
+      "metadata": {
+        "attribution": "partial",
+        "candidate_job_id": 149813932677,
+        "completed_at": "2026-12-11T14:36:42Z",
+        "event": "issue_comment",
+        "fetch_consistency": "stable",
+        "github_metadata_digest": "9b26acfcf14ef7ae7daca70775e4fa3bee198d9b78a3ba0f25ddbe725c8e688e",
+        "ordering": "unique_job",
+        "repository": "CUBRID/cubrid",
+        "retrieved_at": "2026-12-11T15:04:08Z",
+        "run_attempts": 1,
+        "run_url": "https://github.com/CUBRID/cubrid/actions/runs/48734396557",
+        "workflow_branch": "develop",
+        "workflow_sha": "48c8085da887a5aef637270a327aabb7ff3196f0"
+      },
+      "manifest_digest": "8f69e4e08b6bbf8a27f3af3e83e3469a371d5ed5f484dc1220df24465d99503b",
+      "first_seen": "2026-12-11T15:04:08Z",
+      "last_seen": "2026-12-13T21:01:41Z",
+      "active": 1,
+      "ordinal": 1,
+      "outcome": "FAIL",
+      "duration_ms": 4033.0,
+      "original": "/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28247_derived_table.sql",
+      "raw_verdict": "nok",
+      "evidence": "summary_info",
+      "locator": "1732",
+      "pull_request": {
+        "association": "run_title",
+        "author": "YeunjunLee",
+        "author_url": "https://github.com/YeunjunLee",
+        "base_ref": "develop",
+        "checked_at": "2026-12-13T21:01:40Z",
+        "head_ref": "CBRD-28693",
+        "metadata_digest": "e5eafd8b8b397f2b8cc476c1fc5e4a5c52ee0b69a244f6dc3c414d1231025f80",
+        "number": 9179,
+        "title": "[CBRD-28693] Keep the HA apply info of the master in restoreslave -s slave when the copy log bases differ",
+        "url": "https://github.com/CUBRID/cubrid/pull/9179"
+      },
+      "engine_branch": null,
+      "source": "http://192.168.1.48:30080/runs/48734396557/sql/shard/03/summary_info",
+      "evidence_digest": "44859deb037457c738fc7e2c8cc51e91c546f93a2f2bb9a887102d1b35f166e7"
+    },
+    {
+      "id": 354890,
+      "snapshot_key": "c496948beabe5fd0133887a8e0e9fda5e9a039afc6808e41342149bb59692302",
+      "parser_version": 4,
+      "repository": "CUBRID/cubrid",
+      "run_id": 48736608393,
+      "suite": "sql",
+      "shard": "03",
+      "engine_sha": "d86fef67d26b987d2e8990031585d6d576a48ede",
+      "testcase_sha": "57bed1cfe48b36b07dd5636912635a4ac1263e88",
+      "testcase_branch": "tc/pr-9178",
+      "build_mode": "debug",
+      "completed_at": "2026-12-11T16:14:46Z",
+      "attempt": null,
+      "job_id": null,
+      "complete": 0,
+      "diagnostics": [
+        {
+          "detail": "the test runner did not report successful completion",
+          "reason": "runner_error"
+        }
+      ],
+      "metadata": {
+        "attribution": "partial",
+        "candidate_job_id": 149821250699,
+        "completed_at": "2026-12-11T16:14:46Z",
+        "event": "issue_comment",
+        "fetch_consistency": "stable",
+        "github_metadata_digest": "81884175524fdbfa3a6f9839a7c770b203898e5327de88ef658327cbb703470b",
+        "ordering": "unique_job",
+        "repository": "CUBRID/cubrid",
+        "retrieved_at": "2026-12-11T17:05:05Z",
+        "run_attempts": 1,
+        "run_url": "https://github.com/CUBRID/cubrid/actions/runs/48736608393",
+        "workflow_branch": "develop",
+        "workflow_sha": "48c8085da887a5aef637270a327aabb7ff3196f0"
+      },
+      "manifest_digest": "382202446a77222f1e4ee6859f21ce95a514d7b18803233d4518019071760b7f",
+      "first_seen": "2026-12-11T17:05:05Z",
+      "last_seen": "2026-12-12T07:00:58Z",
+      "active": 1,
+      "ordinal": 1,
+      "outcome": "FAIL",
+      "duration_ms": 3895.0,
+      "original": "/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28247_derived_table.sql",
+      "raw_verdict": "nok",
+      "evidence": "summary_info",
+      "locator": "1732",
+      "pull_request": {
+        "association": "run_title",
+        "author": "jongmin-won",
+        "author_url": "https://github.com/jongmin-won",
+        "base_ref": "develop",
+        "checked_at": "2026-12-12T07:00:58Z",
+        "head_ref": "CBRD-28814",
+        "metadata_digest": "929a5e6847a2f03b56cf4e9caf439de678ec5041eb22605668f47a5ddae4cd9d",
+        "number": 9178,
+        "title": "[CBRD-28814] Keep the integer part of a string with too many zero fractional digits and do not make negative zero when converting a string to NUMERIC",
+        "url": "https://github.com/CUBRID/cubrid/pull/9178"
+      },
+      "engine_branch": null,
+      "source": "http://192.168.1.48:30080/runs/48736608393/sql/shard/03/summary_info",
+      "evidence_digest": "27fb07ec4c20d8758c76ba4dd2e8559be804c03ce0fe2b4d5c891d3e3bbb233d"
+    },
+    {
+      "id": 375133,
+      "snapshot_key": "264034eed9f083fbd68c1c3238b99cd3d46a173d81b1f5c27692c1433493548f",
+      "parser_version": 4,
+      "repository": "CUBRID/cubrid",
+      "run_id": 49216505535,
+      "suite": "sql",
+      "shard": "03",
+      "engine_sha": "bf875ce2e36eb1802aa08ecf4faecf557e0ace54",
+      "testcase_sha": "d9ebe4ae89c77a357108dfaac673dadd39bce760",
+      "testcase_branch": "tc/pr-9179",
+      "build_mode": "debug",
+      "completed_at": "2026-12-14T06:44:43Z",
+      "attempt": null,
+      "job_id": null,
+      "complete": 0,
+      "diagnostics": [
+        {
+          "detail": "the test runner did not report successful completion",
+          "reason": "runner_error"
+        }
+      ],
+      "metadata": {
+        "attribution": "partial",
+        "candidate_job_id": 151411254754,
+        "completed_at": "2026-12-14T06:44:43Z",
+        "event": "issue_comment",
+        "fetch_consistency": "stable",
+        "github_metadata_digest": "f08ad4de22f1b1d439694c18ca289d078c860691290811e7c77b8cbd1622b3cb",
+        "ordering": "unique_job",
+        "repository": "CUBRID/cubrid",
+        "retrieved_at": "2026-12-14T07:02:19Z",
+        "run_attempts": 1,
+        "run_url": "https://github.com/CUBRID/cubrid/actions/runs/49216505535",
+        "workflow_branch": "develop",
+        "workflow_sha": "e0cedd82439bd5b3306e6258112fc742dbe5fd8c"
+      },
+      "manifest_digest": "89c579861fa3764aad9c592916c3160cb1669b6e96e673030024d121b40d4fac",
+      "first_seen": "2026-12-14T07:02:20Z",
+      "last_seen": "2026-12-14T21:01:22Z",
+      "active": 1,
+      "ordinal": 1,
+      "outcome": "FAIL",
+      "duration_ms": 3918.0,
+      "original": "/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28247_derived_table.sql",
+      "raw_verdict": "nok",
+      "evidence": "summary_info",
+      "locator": "1732",
+      "pull_request": {
+        "association": "run_title",
+        "author": "YeunjunLee",
+        "author_url": "https://github.com/YeunjunLee",
+        "base_ref": "develop",
+        "checked_at": "2026-12-14T21:01:21Z",
+        "head_ref": "CBRD-28693",
+        "metadata_digest": "66878518fa49efd25758b3fbc13f8b0b5c4190cf68b4b1c2a8872a40e5ba97d5",
+        "number": 9179,
+        "title": "[CBRD-28693] Keep the HA apply info of the master in restoreslave -s slave when the copy log bases differ",
+        "url": "https://github.com/CUBRID/cubrid/pull/9179"
+      },
+      "engine_branch": null,
+      "source": "http://192.168.1.48:30080/runs/49216505535/sql/shard/03/summary_info",
+      "evidence_digest": "02a15a59605ada0a67c5d36dbdeb810caf1de3644262a0db5454ffc74fdcb3b5"
+    },
+    {
+      "id": 419754,
+      "snapshot_key": "7ea366c69614e60022e481caeb368dfc29b5a20454654a9898d780dbe594657b",
+      "parser_version": 4,
+      "repository": "CUBRID/cubrid",
+      "run_id": 49977958030,
+      "suite": "sql",
+      "shard": "03",
+      "engine_sha": "7533c2ae944e55499ffbd08b07f038da196c8966",
+      "testcase_sha": null,
+      "testcase_branch": null,
+      "build_mode": "debug",
+      "completed_at": "2026-12-17T05:29:30Z",
+      "attempt": null,
+      "job_id": null,
+      "complete": 0,
+      "diagnostics": [
+        {
+          "detail": "tc.read.tc_sha: missing or invalid full SHA",
+          "reason": "provenance_unresolved"
+        },
+        {
+          "detail": "the test runner did not report successful completion",
+          "reason": "runner_error"
+        }
+      ],
+      "metadata": {
+        "attribution": "partial",
+        "candidate_job_id": 154056812377,
+        "completed_at": "2026-12-17T05:29:30Z",
+        "event": "issue_comment",
+        "fetch_consistency": "stable",
+        "github_metadata_digest": "65740857e92ec58806800c88536d6b165d1e72b4da0aa9fb9ad1fb3d4cf0b923",
+        "ordering": "unique_job",
+        "repository": "CUBRID/cubrid",
+        "retrieved_at": "2026-12-17T06:05:47Z",
+        "run_attempts": 1,
+        "run_url": "https://github.com/CUBRID/cubrid/actions/runs/49977958030",
+        "workflow_branch": "develop",
+        "workflow_sha": "c05ce4ca03515554bd19935623ce8496aee42053"
+      },
+      "manifest_digest": "51d5a374b5bc6613b5af0c454e13385047c69351370102d8f63715a09b61edd0",
+      "first_seen": "2026-12-17T06:05:47Z",
+      "last_seen": "2026-12-17T20:01:56Z",
+      "active": 1,
+      "ordinal": 1,
+      "outcome": "FAIL",
+      "duration_ms": 67.0,
+      "original": "/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28247_derived_table.sql",
+      "raw_verdict": "nok",
+      "evidence": "summary_info",
+      "locator": "1747",
+      "pull_request": {
+        "association": "run_title",
+        "author": "Hamkua",
+        "author_url": "https://github.com/Hamkua",
+        "base_ref": "develop",
+        "checked_at": "2026-12-17T20:01:55Z",
+        "head_ref": "CBRD-28840",
+        "metadata_digest": "5ee1c5d11a9c0c6bdaf94216fa9636e6557e0b1686080627716468e0aca029ec",
+        "number": 9279,
+        "title": "[CBRD-28840] Estimate a materialized CTE without a recursive part by its own plan, not as 5 rows",
+        "url": "https://github.com/CUBRID/cubrid/pull/9279"
+      },
+      "engine_branch": null,
+      "source": "http://192.168.1.48:30080/runs/49977958030/sql/shard/03/summary_info",
+      "evidence_digest": "ea50d54e30c992fbbc57ac432b98400c3bbe84ba92350e0aaf3d0406eacc2112"
+    },
+    {
+      "id": 487095,
+      "snapshot_key": "58b5aedfaa12613d3fa2eaf36c9907625f70d95c3b89c4f8bc7d536c539f591e",
+      "parser_version": 4,
+      "repository": "CUBRID/cubrid",
+      "run_id": 51322077065,
+      "suite": "sql",
+      "shard": "03",
+      "engine_sha": "cce27a989067f1c4a02a44bac6633989409cbfb2",
+      "testcase_sha": null,
+      "testcase_branch": null,
+      "build_mode": "debug",
+      "completed_at": "2026-12-23T12:35:25Z",
+      "attempt": null,
+      "job_id": null,
+      "complete": 0,
+      "diagnostics": [
+        {
+          "detail": "tc.read.tc_sha: missing or invalid full SHA",
+          "reason": "provenance_unresolved"
+        },
+        {
+          "detail": "the test runner did not report successful completion",
+          "reason": "runner_error"
+        }
+      ],
+      "metadata": {
+        "attribution": "partial",
+        "candidate_job_id": 158554560494,
+        "completed_at": "2026-12-23T12:35:25Z",
+        "event": "issue_comment",
+        "fetch_consistency": "stable",
+        "github_metadata_digest": "02536144d59c211959700243a36b7c3c62ee462e50129d62712b3b6830420faa",
+        "ordering": "unique_job",
+        "repository": "CUBRID/cubrid",
+        "retrieved_at": "2026-12-23T14:03:30Z",
+        "run_attempts": 1,
+        "run_url": "https://github.com/CUBRID/cubrid/actions/runs/51322077065",
+        "workflow_branch": "develop",
+        "workflow_sha": "9c63c1786c5d0f3a98191eaa5bf4c2f4b5d7c528"
+      },
+      "manifest_digest": "8a39f77e49019b131ba711cd13d8fd3d5376178710ad84786da7e2073e50523b",
+      "first_seen": "2026-12-23T14:03:30Z",
+      "last_seen": "2026-12-23T14:03:30Z",
+      "active": 1,
+      "ordinal": 1,
+      "outcome": "FAIL",
+      "duration_ms": 91.0,
+      "original": "/home/cubrid-testcases/sql/_13_issues/_26_2h/cases/cbrd_28247_derived_table.sql",
+      "raw_verdict": "nok",
+      "evidence": "summary_info",
+      "locator": "1763",
+      "pull_request": {
+        "association": "run_title",
+        "author": "soheejung-cs",
+        "author_url": "https://github.com/soheejung-cs",
+        "base_ref": "develop",
+        "checked_at": "2026-12-23T14:01:09Z",
+        "head_ref": "CBRD-29312",
+        "metadata_digest": "65e3f5a29377f90f3fd9fbd1a64c1ba93509bf8c5f8fe5bf10e2486f141ca6d2",
+        "number": 9465,
+        "title": "[CBRD-29312] Reserve less server memory up front, and stop comparing strings per row where a flag or a byte decides",
+        "url": "https://github.com/CUBRID/cubrid/pull/9465"
+      },
+      "engine_branch": null,
+      "source": "http://192.168.1.48:30080/runs/51322077065/sql/shard/03/summary_info",
+      "evidence_digest": "2c8fb4d9a72295990b7f48b4461553d1d4503704e995b176746c7b7e9b823d31"
+    }
+  ],
+  "coverage": {
+    "source": "gha-ci",
+    "repository": "CUBRID/cubrid",
+    "window": {
+      "since": "2026-12-09T00:00:00Z",
+      "until": "2026-12-23T22:00:04Z",
+      "basis": "run_creation_utc"
+    },
+    "discovery_complete": true,
+    "enumerated_runs": 5610,
+    "executions": 27304,
+    "complete_results": 6465,
+    "partial_results": 20839,
+    "unresolved_attempts": 27304,
+    "unresolved_revisions": 18309,
+    "unordered_executions": 8627,
+    "reasons": [
+      "access_denied_or_missing",
+      "attempt_unresolved",
+      "count_mismatch",
+      "counts_unavailable",
+      "execution_inventory_unknown",
+      "incomplete_shard",
+      "no_observations",
+      "not_indexed",
+      "ordering_unknown",
+      "parse_unsupported",
+      "provenance_conflict",
+      "provenance_unresolved",
+      "results_unavailable",
+      "runner_error",
+      "runs_in_progress"
+    ],
+    "refreshable_reasons": [
+      "not_indexed",
+      "runs_in_progress"
+    ],
+    "structural_reasons": [
+      "access_denied_or_missing",
+      "attempt_unresolved",
+      "count_mismatch",
+      "counts_unavailable",
+      "execution_inventory_unknown",
+      "incomplete_shard",
+      "no_observations",
+      "ordering_unknown",
+      "parse_unsupported",
+      "provenance_conflict",
+      "provenance_unresolved",
+      "results_unavailable",
+      "runner_error"
+    ],
+    "needs_refresh": true,
+    "suggested_sync": [
+      "cubrid-tcc",
+      "sync-data",
+      "--since",
+      "2026-12-23T21:33:09Z",
+      "--until",
+      "2026-12-23T21:33:09Z",
+      "--suite",
+      "sql",
+      "--revisit-limit",
+      "0"
+    ],
+    "complete": false,
+    "excluded_sources": [
+      "CircleCI",
+      "QA portal",
+      "unit tests"
+    ],
+    "upstream_limit": "Runs deleted before initial collection may be undetectable.",
+    "last_sync": "2026-12-23T22:04:41Z",
+    "generation": 5617631,
+    "earliest_retained_execution": "2026-12-09T01:39:23Z",
+    "gap_counts": {
+      "missing_runs": 0,
+      "stale_runs": 0,
+      "unverified_runs": 0,
+      "missing_shards": 0,
+      "gaps": 11720,
+      "in_progress_runs": 1
+    }
+  },
+  "comparison_groups": {
+    "ancestors": [],
+    "same_branch": [],
+    "other_or_unknown_branch": [
+      {
+        "execution_id": 352333,
+        "ancestry": null,
+        "context": {
+          "testcase_sha": "unknown",
+          "build_mode": "equal",
+          "ctp_sha": "unknown",
+          "platform": "unknown",
+          "configuration_digest": "unknown",
+          "execution_variant": "unknown"
+        }
+      },
+      {
+        "execution_id": 354890,
+        "ancestry": null,
+        "context": {
+          "testcase_sha": "unknown",
+          "build_mode": "equal",
+          "ctp_sha": "unknown",
+          "platform": "unknown",
+          "configuration_digest": "unknown",
+          "execution_variant": "unknown"
+        }
+      },
+      {
+        "execution_id": 375133,
+        "ancestry": null,
+        "context": {
+          "testcase_sha": "unknown",
+          "build_mode": "equal",
+          "ctp_sha": "unknown",
+          "platform": "unknown",
+          "configuration_digest": "unknown",
+          "execution_variant": "unknown"
+        }
+      },
+      {
+        "execution_id": 419754,
+        "ancestry": null,
+        "context": {
+          "testcase_sha": "unknown",
+          "build_mode": "equal",
+          "ctp_sha": "unknown",
+          "platform": "unknown",
+          "configuration_digest": "unknown",
+          "execution_variant": "unknown"
+        }
+      }
+    ]
+  },
+  "inconsistent_observed_outcomes": [],
+  "scope": {
+    "branches": "all indexed branches",
+    "engine_sha": null,
+    "ancestor_of": null,
+    "outcome": "FAIL",
+    "pr": null
+  },
+  "reasons": [],
+  "target_run_indexed": null,
+  "suggested_sync": null,
+  "not_indexed_reason": null,
+  "suite_last_sync": null,
+  "suite_last_checked": null,
+  "target_selection": "latest_indexed_failure"
+}

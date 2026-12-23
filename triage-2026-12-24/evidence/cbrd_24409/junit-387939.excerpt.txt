@@ -1,0 +1,686 @@
+execution 387939 run 49455883390 shard 29 engine dc451bf4c718d69190e1539e695740a094ae9e40 bad_in_shard 1
+shell/_39_fig_cake/cbrd_24044_enhance_optimizer/cbrd_24409/cases/cbrd_24409.sh
+Test failed
+
+EnvIdentify: EnvId=local[parallel-29]
+Hostname: cubrid-arc-586zc-runner-d8r96-workflow
+cbrd_24409-1 : OK
+cbrd_24409-2 : OK
+cbrd_24409-3 : OK
+cbrd_24409-4 : OK
+cbrd_24409-5 : NOK
+diff test_update_catalog.log test_update_catalog.answer failed
+CLASS STATISTICS						CLASS STATISTICS
+****************						****************
+ Class name: _db_partition Timestamp: [Timestamp has been era	 Class name: _db_partition Timestamp: [Timestamp has been era
+ Total pages in class heap: 5				      |	 Total pages in class heap: 1
+ Total objects: 5						 Total objects: 5
+ Number of attributes: 7					 Number of attributes: 7
+ Attribute: class_partition_type (integer)			 Attribute: class_partition_type (integer)
+    Number of Distinct Values: 2				    Number of Distinct Values: 2
+ Attribute: ptype (integer)					 Attribute: ptype (integer)
+    Number of Distinct Values: 1				    Number of Distinct Values: 1
+ Attribute: class_of (object)					 Attribute: class_of (object)
+    Number of Distinct Values: 5				    Number of Distinct Values: 5
+    B+tree statistics:						    B+tree statistics:
+        Index: i__db_partition_class_of_pname , BTID: { [BTID	        Index: i__db_partition_class_of_pname , BTID: { [BTID
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+ Attribute: comment (character varying)				 Attribute: comment (character varying)
+    Number of Distinct Values: 0				    Number of Distinct Values: 0
+ Attribute: pvalues (sequence)					 Attribute: pvalues (sequence)
+    Number of Distinct Values: 0				    Number of Distinct Values: 0
+ Attribute: pexpr (character varying)				 Attribute: pexpr (character varying)
+    Number of Distinct Values: 1				    Number of Distinct Values: 1
+ Attribute: pname (character varying)				 Attribute: pname (character varying)
+    Number of Distinct Values: 4				    Number of Distinct Values: 4
+13:14:55----/home/cubrid-testcases-private-ex/shell/_39_fig_cake/cbrd_24044_enhance_optimizer/cbrd_24409/cases--- time=40
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Tue Dec 15 13:14:15 KST 2026)'
+[INFO] TEST START (Tue Dec 15 13:14:15 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_39_fig_cake/cbrd_24044_enhance_optimizer/cbrd_24409/cases
++ cd /home/cubrid-testcases-private-ex/shell/_39_fig_cake/cbrd_24044_enhance_optimizer/cbrd_24409/cases
++ case_no=1
++ full_name=cbrd_24409.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1797308055
+++ echo 1797308055
++ begin_time=1797308055
+++ date +%Y-%m-%d
++ date_str=2026-12-15
+++ date +%H:%M:%S
++ time_str=13:14:15
++ echo 13:14:15----/home/cubrid-testcases-private-ex/shell/_39_fig_cake/cbrd_24044_enhance_optimizer/cbrd_24409/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_39_fig_cake/cbrd_24044_enhance_optimizer/cbrd_24409/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo cbrd_24409
++ case_name=cbrd_24409
++ result_file=cbrd_24409.result
++ '[' -f cbrd_24409.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f cbrd_24409.result ']'
++ rm cbrd_24409.result
++ touch cbrd_24409.result
++ export OS
++ db=db24409
++ mkdir db24409
++ cd db24409
++ cubrid_createdb -r db24409 --db-volume-size=20M --log-volume-size=20M
++ parse_build_version
+++ cubrid_rel
+++ grep CUBRID
+++ awk -F '(' '{print $2}'
+++ sed 's/)//g'
++ build_ver='11.5.0.3426-dc451bf '
++ cubrid_major=11
+++ echo 11.5.0.3426-dc451bf
+++ awk -F . '{print $2}'
++ cubrid_minor=5
+++ cubrid_rel
+++ grep debug
+++ wc -l
++ isDebug=1
++ '[' 1 -eq 1 ']'
++ IGNORE_TEST_PERFORMANCE=TRUE
++ '[' 11 -ge 9 -a 5 -gt 1 ']'
++ cubrid createdb -r db24409 --db-volume-size=20M --log-volume-size=20M en_US
+Creating database with 128.0M size using locale en_US. The total amount of disk space needed is 168.0M.
+
+CUBRID 11.5.0 (11.5.0.3426) (64 optdebug build)
+
++ cubrid server start db24409
+@ cubrid master start
+++ cubrid master start: success
+@ cubrid server start: db24409
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3426) (64 optdebug build)
+
+++ cubrid server start: success
++ cd ..
++ run_query '
+--general cases
+drop table if exists tbl;
+create table tbl (col1 int, col2 int, col3 int, col4 varchar(20), col5 numeric(20,10), col6 varchar(20), col7 varchar(20), col8 varchar(20));
+insert into tbl select rownum, rownum/20,1, lpad(to_char(rownum/1000),20,'\''0'\''), rownum/100000, lpad(to_char(rownum/10000),20,'\''0'\''), lpad(to_char(rownum/100),20,'\''0'\''), lpad(to_char(rownum/10),20,'\''0'\'') from db_class a, db_class b, db_class c, db_class d limit 1000000;
+create index idx on tbl(col3,col2,col1);
+update statistics on tbl;
+'
++ csql -u dba db24409 -l -c '
+--general cases
+drop table if exists tbl;
+create table tbl (col1 int, col2 int, col3 int, col4 varchar(20), col5 numeric(20,10), col6 varchar(20), col7 varchar(20), col8 varchar(20));
+insert into tbl select rownum, rownum/20,1, lpad(to_char(rownum/1000),20,'\''0'\''), rownum/100000, lpad(to_char(rownum/10000),20,'\''0'\''), lpad(to_char(rownum/100),20,'\''0'\''), lpad(to_char(rownum/10),20,'\''0'\'') from db_class a, db_class b, db_class c, db_class d limit 1000000;
+create index idx on tbl(col3,col2,col1);
+update statistics on tbl;
+'
+Execute OK. (0.000316 sec) Committed. (0.000116 sec) 
+Execute OK. (0.002652 sec) Committed. (0.000368 sec) 
+1000000 rows affected. (7.138438 sec) Committed. (0.342224 sec) 
+Execute OK. (0.652183 sec) Committed. (0.001651 sec) 
+Statistics updated successfully: 1 table, 8 columns.
+Execute OK. (0.603261 sec) Committed. (0.000225 sec) 
++ call_info_stats tbl test_general.log
++ csql -u dba db24409
++ sed -i 's/Timestamp: [^"]*/Timestamp: [Timestamp has been erased]/g' test_general.log
++ sed -i 's/BTID: {[^}]*}/BTID: { [BTID has been erased] }/g' test_general.log
++ sed -i 's/Cardinality:.*/Cardinality: [Cardinality info has been erased]/g' test_general.log
++ run_query 'update statistics on tbl with fullscan;'
++ csql -u dba db24409 -l -c 'update statistics on tbl with fullscan;'
+Statistics updated successfully: 1 table, 8 columns.
+Execute OK. (0.698894 sec) Committed. (0.000205 sec) 
++ call_info_stats tbl test_general.log
++ csql -u dba db24409
++ sed -i 's/Timestamp: [^"]*/Timestamp: [Timestamp has been erased]/g' test_general.log
++ sed -i 's/BTID: {[^}]*}/BTID: { [BTID has been erased] }/g' test_general.log
++ sed -i 's/Cardinality:.*/Cardinality: [Cardinality info has been erased]/g' test_general.log
++ compare_result_between_files test_general.log test_general.answer
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file test_general.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=test_general.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'test_general.log*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'test_general.log*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f test_general.log ']'
+++ newfilename=test_general.log
+++ echo test_general.log
+++ return 1
++ left=test_general.log
+++ get_best_compat_file test_general.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=test_general.answer
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'test_general.answer*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'test_general.answer*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f test_general.answer ']'
+++ newfilename=test_general.answer
+++ echo test_general.answer
+++ return 1
++ right=test_general.answer
++ '[' test_general.log == '' ']'
++ '[' test_general.answer == '' ']'
++ dos2unix test_general.log
+dos2unix: converting file test_general.log to Unix format...
++ dos2unix test_general.answer
+dos2unix: converting file test_general.answer to Unix format...
++ echo 'start to compare files: diff test_general.log test_general.answer'
+start to compare files: diff test_general.log test_general.answer
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ diff_ignore_lineno test_general.log test_general.answer -b
++ local f1=test_general.log
++ local f2=test_general.answer
++ local op=-b
++ local tmp1=test_general.log_temp_diff
++ local tmp2=test_general.answer_temp_diff
++ cp -f test_general.log test_general.log_temp_diff
++ cp -f test_general.answer test_general.answer_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' test_general.log_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' test_general.answer_temp_diff
++ diff test_general.log_temp_diff test_general.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 1 : OK'
+----------------- 1 : OK
++ echo 'cbrd_24409-1 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ run_query '
+--partition table without index
+drop table if exists tbl;
+create table tbl (col1 int, col2 int, col3 int, col4 varchar(20), col5 numeric(20,10), col6 varchar(20), col7 varchar(20), col8 varchar(20)) PARTITION BY HASH (col1) PARTITIONS 4;
+insert into tbl select rownum, rownum/20,1, lpad(to_char(rownum/1000),20,'\''0'\''), rownum/100000, lpad(to_char(rownum/10000),20,'\''0'\''), lpad(to_char(rownum/100),20,'\''0'\''), lpad(to_char(rownum/10),20,'\''0'\'') from db_class a, db_class b, db_class c, db_class d limit 1000000;
+update statistics on tbl;
+'
++ csql -u dba db24409 -l -c '
+--partition table without index
+drop table if exists tbl;
+create table tbl (col1 int, col2 int, col3 int, col4 varchar(20), col5 numeric(20,10), col6 varchar(20), col7 varchar(20), col8 varchar(20)) PARTITION BY HASH (col1) PARTITIONS 4;
+insert into tbl select rownum, rownum/20,1, lpad(to_char(rownum/1000),20,'\''0'\''), rownum/100000, lpad(to_char(rownum/10000),20,'\''0'\''), lpad(to_char(rownum/100),20,'\''0'\''), lpad(to_char(rownum/10),20,'\''0'\'') from db_class a, db_class b, db_class c, db_class d limit 1000000;
+update statistics on tbl;
+'
+Execute OK. (0.008523 sec) Committed. (0.006213 sec) 
+Execute OK. (0.012153 sec) Committed. (0.000378 sec) 
+1000000 rows affected. (7.274628 sec) Committed. (0.120157 sec) 
+Statistics updated successfully: 1 table, 8 columns.
+Execute OK. (0.921814 sec) Committed. (0.004513 sec) 
++ call_info_stats tbl test_partition_noidx.log
++ csql -u dba db24409
++ sed -i 's/Timestamp: [^"]*/Timestamp: [Timestamp has been erased]/g' test_partition_noidx.log
++ sed -i 's/BTID: {[^}]*}/BTID: { [BTID has been erased] }/g' test_partition_noidx.log
++ sed -i 's/Cardinality:.*/Cardinality: [Cardinality info has been erased]/g' test_partition_noidx.log
++ run_query 'update statistics on tbl with fullscan;'
++ csql -u dba db24409 -l -c 'update statistics on tbl with fullscan;'
+Statistics updated successfully: 1 table, 8 columns.
+Execute OK. (0.966997 sec) Committed. (0.000183 sec) 
++ call_info_stats tbl test_partition_noidx.log
++ csql -u dba db24409
++ sed -i 's/Timestamp: [^"]*/Timestamp: [Timestamp has been erased]/g' test_partition_noidx.log
++ sed -i 's/BTID: {[^}]*}/BTID: { [BTID has been erased] }/g' test_partition_noidx.log
++ sed -i 's/Cardinality:.*/Cardinality: [Cardinality info has been erased]/g' test_partition_noidx.log
++ compare_result_between_files test_partition_noidx.log test_partition_noidx.answer
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file test_partition_noidx.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=test_partition_noidx.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'test_partition_noidx.log*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'test_partition_noidx.log*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f test_partition_noidx.log ']'
+++ newfilename=test_partition_noidx.log
+++ echo test_partition_noidx.log
+++ return 1
++ left=test_partition_noidx.log
+++ get_best_compat_file test_partition_noidx.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=test_partition_noidx.answer
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'test_partition_noidx.answer*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'test_partition_noidx.answer*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f test_partition_noidx.answer ']'
+++ newfilename=test_partition_noidx.answer
+++ echo test_partition_noidx.answer
+++ return 1
++ right=test_partition_noidx.answer
++ '[' test_partition_noidx.log == '' ']'
++ '[' test_partition_noidx.answer == '' ']'
++ dos2unix test_partition_noidx.log
+dos2unix: converting file test_partition_noidx.log to Unix format...
++ dos2unix test_partition_noidx.answer
+dos2unix: converting file test_partition_noidx.answer to Unix format...
++ echo 'start to compare files: diff test_partition_noidx.log test_partition_noidx.answer'
+start to compare files: diff test_partition_noidx.log test_partition_noidx.answer
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ diff_ignore_lineno test_partition_noidx.log test_partition_noidx.answer -b
++ local f1=test_partition_noidx.log
++ local f2=test_partition_noidx.answer
++ local op=-b
++ local tmp1=test_partition_noidx.log_temp_diff
++ local tmp2=test_partition_noidx.answer_temp_diff
++ cp -f test_partition_noidx.log test_partition_noidx.log_temp_diff
++ cp -f test_partition_noidx.answer test_partition_noidx.answer_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' test_partition_noidx.log_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' test_partition_noidx.answer_temp_diff
++ diff test_partition_noidx.log_temp_diff test_partition_noidx.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 2 : OK'
+----------------- 2 : OK
++ echo 'cbrd_24409-2 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ run_query '
+--partition table with index
+drop table if exists tbl;
+create table tbl (col1 int, col2 int, col3 int, col4 varchar(20), col5 numeric(20,10), col6 varchar(20), col7 varchar(20), col8 varchar(20)) PARTITION BY HASH (col1) PARTITIONS 4;
+insert into tbl select rownum, rownum/20,1, lpad(to_char(rownum/1000),20,'\''0'\''), rownum/100000, lpad(to_char(rownum/10000),20,'\''0'\''), lpad(to_char(rownum/100),20,'\''0'\''), lpad(to_char(rownum/10),20,'\''0'\'') from db_class a, db_class b, db_class c, db_class d limit 1000000;
+create index idx on tbl(col1, col2);
+create index idx2 on tbl(col3, col2, col1);
+create index idx3 on tbl(col2);
+update statistics on tbl;
+'
++ csql -u dba db24409 -l -c '
+--partition table with index
+drop table if exists tbl;
+create table tbl (col1 int, col2 int, col3 int, col4 varchar(20), col5 numeric(20,10), col6 varchar(20), col7 varchar(20), col8 varchar(20)) PARTITION BY HASH (col1) PARTITIONS 4;
+insert into tbl select rownum, rownum/20,1, lpad(to_char(rownum/1000),20,'\''0'\''), rownum/100000, lpad(to_char(rownum/10000),20,'\''0'\''), lpad(to_char(rownum/100),20,'\''0'\''), lpad(to_char(rownum/10),20,'\''0'\'') from db_class a, db_class b, db_class c, db_class d limit 1000000;
+create index idx on tbl(col1, col2);
+create index idx2 on tbl(col3, col2, col1);
+create index idx3 on tbl(col2);
+update statistics on tbl;
+'
+Execute OK. (0.012212 sec) Committed. (0.006981 sec) 
+Execute OK. (0.027080 sec) Committed. (0.000591 sec) 
+1000000 rows affected. (7.552217 sec) Committed. (0.122027 sec) 
+Execute OK. (0.824741 sec) Committed. (0.005505 sec) 
+Execute OK. (0.756969 sec) Committed. (0.006839 sec) 
+Execute OK. (0.220911 sec) Committed. (0.004253 sec) 
+Statistics updated successfully: 1 table, 8 columns.
+Execute OK. (1.468089 sec) Committed. (0.000548 sec) 
++ call_info_stats tbl test_partition_idx.log
++ csql -u dba db24409
++ sed -i 's/Timestamp: [^"]*/Timestamp: [Timestamp has been erased]/g' test_partition_idx.log
++ sed -i 's/BTID: {[^}]*}/BTID: { [BTID has been erased] }/g' test_partition_idx.log
++ sed -i 's/Cardinality:.*/Cardinality: [Cardinality info has been erased]/g' test_partition_idx.log
++ run_query 'update statistics on tbl with fullscan;'
++ csql -u dba db24409 -l -c 'update statistics on tbl with fullscan;'
+Statistics updated successfully: 1 table, 8 columns.
+Execute OK. (1.456625 sec) Committed. (0.000230 sec) 
++ call_info_stats tbl test_partition_idx.log
++ csql -u dba db24409
++ sed -i 's/Timestamp: [^"]*/Timestamp: [Timestamp has been erased]/g' test_partition_idx.log
++ sed -i 's/BTID: {[^}]*}/BTID: { [BTID has been erased] }/g' test_partition_idx.log
++ sed -i 's/Cardinality:.*/Cardinality: [Cardinality info has been erased]/g' test_partition_idx.log
+++ cubrid_rel
+++ grep debug
+++ wc -l
++ '[' 1 -eq 1 ']'
++ compare_result_between_files test_partition_idx.log test_partition_idx_debug.answer
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_b
+...[truncated]...
+9]*/In indexes? line ?/g' test_update_all.log_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' test_update_all_debug.answer_temp_diff
++ diff test_update_all.log_temp_diff test_update_all_debug.answer_temp_diff -b
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 4 : OK'
+----------------- 4 : OK
++ echo 'cbrd_24409-4 : OK'
++ let 'case_no = case_no + 1'
++ let 'answer_no = answer_no + 1'
++ run_query '
+-- update statistics on catalog classes
+drop table if exists tbl;
+CREATE TABLE tbl (col1 int, col2 int, col3 int) PARTITION BY HASH (col1) PARTITIONS 4;
+update statistics on catalog classes;
+'
++ csql -u dba db24409 -l -c '
+-- update statistics on catalog classes
+drop table if exists tbl;
+CREATE TABLE tbl (col1 int, col2 int, col3 int) PARTITION BY HASH (col1) PARTITIONS 4;
+update statistics on catalog classes;
+'
+Execute OK. (0.021499 sec) Committed. (0.008277 sec) 
+Execute OK. (0.008870 sec) Committed. (0.000794 sec) 
+Execute OK. (0.026685 sec) Committed. (0.000784 sec) 
++ call_info_stats _db_partition test_update_catalog.log
++ csql -u dba db24409
++ sed -i 's/Timestamp: [^"]*/Timestamp: [Timestamp has been erased]/g' test_update_catalog.log
++ sed -i 's/BTID: {[^}]*}/BTID: { [BTID has been erased] }/g' test_update_catalog.log
++ sed -i 's/Cardinality:.*/Cardinality: [Cardinality info has been erased]/g' test_update_catalog.log
++ compare_result_between_files test_update_catalog.log test_update_catalog.answer
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file test_update_catalog.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=test_update_catalog.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'test_update_catalog.log*_D*'
+++ awk -F _D '{print $NF}'
+++ grep -E '_D[0-9\.]+'
+ls: cannot access 'test_update_catalog.log*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f test_update_catalog.log ']'
+++ newfilename=test_update_catalog.log
+++ echo test_update_catalog.log
+++ return 1
++ left=test_update_catalog.log
+++ get_best_compat_file test_update_catalog.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=test_update_catalog.answer
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'test_update_catalog.answer*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'test_update_catalog.answer*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f test_update_catalog.answer ']'
+++ newfilename=test_update_catalog.answer
+++ echo test_update_catalog.answer
+++ return 1
++ right=test_update_catalog.answer
++ '[' test_update_catalog.log == '' ']'
++ '[' test_update_catalog.answer == '' ']'
++ dos2unix test_update_catalog.log
+dos2unix: converting file test_update_catalog.log to Unix format...
++ dos2unix test_update_catalog.answer
+dos2unix: converting file test_update_catalog.answer to Unix format...
++ echo 'start to compare files: diff test_update_catalog.log test_update_catalog.answer'
+start to compare files: diff test_update_catalog.log test_update_catalog.answer
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ diff_ignore_lineno test_update_catalog.log test_update_catalog.answer -b
++ local f1=test_update_catalog.log
++ local f2=test_update_catalog.answer
++ local op=-b
++ local tmp1=test_update_catalog.log_temp_diff
++ local tmp2=test_update_catalog.answer_temp_diff
++ cp -f test_update_catalog.log test_update_catalog.log_temp_diff
++ cp -f test_update_catalog.answer test_update_catalog.answer_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' test_update_catalog.log_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' test_update_catalog.answer_temp_diff
++ diff test_update_catalog.log_temp_diff test_update_catalog.answer_temp_diff -b
+5c5
+<  Total pages in class heap: 5
+---
+>  Total pages in class heap: 1
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 5 : NOK'
+----------------- 5 : NOK
++ echo 'cbrd_24409-5 : NOK'
+++ grep 'Internal Error' /home/CUBRID/log/server/db24409_20261215_1314.err /home/CUBRID/log/server/db24409_latest.err
+++ wc -l
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ echo 'diff test_update_catalog.log test_update_catalog.answer failed'
++ diff_ignore_lineno test_update_catalog.log test_update_catalog.answer -y
++ local f1=test_update_catalog.log
++ local f2=test_update_catalog.answer
++ local op=-y
++ local tmp1=test_update_catalog.log_temp_diff
++ local tmp2=test_update_catalog.answer_temp_diff
++ cp -f test_update_catalog.log test_update_catalog.log_temp_diff
++ tee -a /home/cubrid-testcases-private-ex/shell/_39_fig_cake/cbrd_24044_enhance_optimizer/cbrd_24409/cases/cbrd_24409.result
++ cp -f test_update_catalog.answer test_update_catalog.answer_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' test_update_catalog.log_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' test_update_catalog.answer_temp_diff
++ diff test_update_catalog.log_temp_diff test_update_catalog.answer_temp_diff -y
+
+CLASS STATISTICS						CLASS STATISTICS
+****************						****************
+ Class name: _db_partition Timestamp: [Timestamp has been era	 Class name: _db_partition Timestamp: [Timestamp has been era
+ Total pages in class heap: 5				      |	 Total pages in class heap: 1
+ Total objects: 5						 Total objects: 5
+ Number of attributes: 7					 Number of attributes: 7
+ Attribute: class_partition_type (integer)			 Attribute: class_partition_type (integer)
+    Number of Distinct Values: 2				    Number of Distinct Values: 2
+
+ Attribute: ptype (integer)					 Attribute: ptype (integer)
+    Number of Distinct Values: 1				    Number of Distinct Values: 1
+
+ Attribute: class_of (object)					 Attribute: class_of (object)
+    Number of Distinct Values: 5				    Number of Distinct Values: 5
+    B+tree statistics:						    B+tree statistics:
+        Index: i__db_partition_class_of_pname , BTID: { [BTID	        Index: i__db_partition_class_of_pname , BTID: { [BTID
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+
+ Attribute: comment (character varying)				 Attribute: comment (character varying)
+    Number of Distinct Values: 0				    Number of Distinct Values: 0
+
+ Attribute: pvalues (sequence)					 Attribute: pvalues (sequence)
+    Number of Distinct Values: 0				    Number of Distinct Values: 0
+
+ Attribute: pexpr (character varying)				 Attribute: pexpr (character varying)
+    Number of Distinct Values: 1				    Number of Distinct Values: 1
+
+ Attribute: pname (character varying)				 Attribute: pname (character varying)
+    Number of Distinct Values: 4				    Number of Distinct Values: 4
+
+
+
++ let 'answer_no = answer_no + 1'
++ cubrid server stop db24409
+@ cubrid server stop: db24409
+
+Server db24409 notified of shutdown.
+This may take several minutes. Please wait.
+++ cubrid server stop: success
++ cubrid deletedb db24409
++ rm -f test_general.log test_partition_idx.log test_partition_noidx.log test_update_all.log test_update_catalog.log test_general.answer_temp_diff test_general.log_temp_diff test_partition_idx_debug.answer_temp_diff test_partition_idx.log_temp_diff test_partition_noidx.answer_temp_diff test_partition_noidx.log_temp_diff test_update_all_debug.answer_temp_diff test_update_all.log_temp_diff test_update_catalog.answer_temp_diff test_update_catalog.log_temp_diff csql.err
++ rm -rf db24409
++ finish
++ rm -f 'userver.err.*'
++ rm -f 'uclient.err.*'
++ rm -f 'client.err.*'
++ rm -rf ./lob ./lobfile
++ cubrid service stop
+@ cubrid broker stop
+++ cubrid broker is not running.
+@ cubrid manager server stop
+++ cubrid manager server is not running.
+@ cubrid master stop
+++ cubrid master stop: success
++ pkill cub
++ '[' 1 -eq 1 ']'
++ count_time
+++ get_curr_second
++++ date +%s
+++ str=1797308095
+++ echo 1797308095
++ end_time=1797308095
++ duration=40
+++ date +%Y-%m-%d
++ date_str=2026-12-15
+++ date +%H:%M:%S
++ time_str=13:14:55
++ echo 13:14:55----/home/cubrid-testcases-private-ex/shell/_39_fig_cake/cbrd_24044_enhance_optimizer/cbrd_24409/cases--- time=40
++ '[' 40 -gt 7200 ']'
++ '[' 40 -gt 3600 ']'
++ '[' 40 -gt 1800 ']'
++ '[' 40 -gt 600 ']'
++ release_broker_sharedmemory
++ '[' Linux == Linux -o Linux == AIX ']'
+++ ipcs
+++ grep root
+++ awk '{print $2}'
++ broker_sid=
++ '[' -n '' ']'
++ delete_ini
++ '[' Linux = Windows_NT ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
+cp: cannot stat '/home/CUBRID/conf/cubrid.conf.org': No such file or directory
++ restore_all_conf
++ restore_db_conf
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ restore_broker_conf
++ '[' -f /home/CUBRID/conf/cubrid_broker.conf.org ']'
++ restore_gateway_conf
++ '[' -f /home/CUBRID/conf/cubrid_gateway.conf.org ']'
++ restore_ha_conf
++ '[' -f /home/CUBRID/conf/cubrid_ha.conf.org ']'
+++ date
++ echo '[INFO] TEST STOP (Tue Dec 15 13:14:55 KST 2026)'
+[INFO] TEST STOP (Tue Dec 15 13:14:55 KST 2026)
+

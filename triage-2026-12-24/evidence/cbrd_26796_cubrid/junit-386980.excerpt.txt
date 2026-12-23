@@ -1,0 +1,536 @@
+execution 386980 run 49441563253 shard 47 engine 68d67c9b2f0a2a8f115827a180eeea1cb340c8d9 bad_in_shard 1
+shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases/cbrd_26796_cubrid.sh
+Test failed
+
+EnvIdentify: EnvId=local[parallel-47]
+Hostname: cubrid-arc-586zc-runner-rqwz6-workflow
+cbrd_26796_cubrid-1 : OK  case1_cubrid: executed without error
+cbrd_26796_cubrid-2 : OK  case1_cubrid_affected_rows: affected-row counts [2]
+cbrd_26796_cubrid-3 : OK  case1_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-4 : OK  case2_cubrid: executed without error
+cbrd_26796_cubrid-5 : OK  case2_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-6 : OK  case3_cubrid: executed without error
+cbrd_26796_cubrid-7 : OK  case3_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-8 : OK  case4_cubrid: executed without error
+cbrd_26796_cubrid-9 : OK  case4_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-10 : OK  case4b_cubrid: executed without error
+cbrd_26796_cubrid-11 : OK  case4b_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-12 : OK  case5_cubrid: the unique violation on the remote sink rejected the whole INSERT: no row of id=701 (which would have succeeded alone) landed, remote_t row count unchanged (before=12, after=12)
+cbrd_26796_cubrid-13 : OK  case5_cubrid_direct: 0 matching row(s) in remote_t, read directly on rmt26796_1
+cbrd_26796_cubrid-14 : OK  case5b_cubrid: the unique violation on the remote sink rejected the whole INSERT: no row of id=703 (two rows of the same id via UNION ALL, no ORDER BY) landed, remote_t row count unchanged (before=12, after=12)
+cbrd_26796_cubrid-15 : OK  case5b_cubrid_direct: 0 matching row(s) in remote_t, read directly on rmt26796_1
+cbrd_26796_cubrid-16 : OK  case6_cubrid: the unique violation on the remote sink rejected the whole INSERT: no row of id=702 (which would have succeeded alone; autocommit ON) landed, remote_t row count unchanged (before=12, after=12)
+cbrd_26796_cubrid-17 : OK  case6_cubrid_direct: 0 matching row(s) in remote_t, read directly on rmt26796_1
+cbrd_26796_cubrid-18 : OK  case7_cubrid: executed without error
+cbrd_26796_cubrid-19 : OK  case7_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-20 : OK  case8_cubrid: data matched the expected snapshot
+cbrd_26796_cubrid-21 : OK  case9_cubrid: statement was rejected with the expected message, see case9.log
+cbrd_26796_cubrid-22 : OK  case9_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-23 : OK  case10_cubrid: executed without error
+cbrd_26796_cubrid-24 : OK  case10_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-25 : OK  case10_cubrid_row_delta: remote_t grew by exactly 4 (before=13, after=17)
+cbrd_26796_cubrid-26 : OK  case11_cubrid_rollback_stmt: executed without error, affected-row counts [2]
+cbrd_26796_cubrid-27 : NOK case11_cubrid_rollback: data mismatch: 'FAIL'
+cbrd_26796_cubrid-28 : OK  case11_cubrid_commit: data matched the expected snapshot
+cbrd_26796_cubrid-29 : OK  case11b_cubrid_second_failed: the second INSERT hit the unique violation
+cbrd_26796_cubrid-30 : OK  case11b_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-31 : OK  case12_cubrid: executed without error
+cbrd_26796_cubrid-32 : OK  case12_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-33 : OK  case13_cubrid: statement was rejected with the expected message, see case13.log
+cbrd_26796_cubrid-34 : OK  case13_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-35 : OK  case13_cubrid_direct: 0 matching row(s) in remote_t, read directly on rmt26796_1
+cbrd_26796_cubrid-36 : OK  case14_cubrid: executed without error
+cbrd_26796_cubrid-37 : OK  case14_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-38 : OK  case15_cubrid: executed without error
+cbrd_26796_cubrid-39 : OK  case15_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-40 : OK  case16_cubrid: executed without error
+cbrd_26796_cubrid-41 : OK  case16_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-42 : OK  case17_cubrid: executed without error
+cbrd_26796_cubrid-43 : OK  case17_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-44 : OK  case18_cubrid: executed without error
+cbrd_26796_cubrid-45 : OK  case18_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-46 : OK  case19_cubrid: executed without error
+cbrd_26796_cubrid-47 : OK  case19_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-48 : OK  case20_cubrid: executed without error
+cbrd_26796_cubrid-49 : OK  case20_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-50 : OK  case21_cubrid: executed without error
+cbrd_26796_cubrid-51 : OK  case21_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-52 : OK  case22_cubrid: executed without error
+cbrd_26796_cubrid-53 : OK  case22_cubrid_affected_rows: affected-row counts [5000]
+cbrd_26796_cubrid-54 : OK  case22_cubrid_count: data matched the expected snapshot
+cbrd_26796_cubrid-55 : OK  case22_cubrid_endpoints: data matched the expected snapshot
+cbrd_26796_cubrid-56 : OK  case22_cubrid_content: data matched the expected snapshot
+cbrd_26796_cubrid-57 : OK  case26_cubrid: executed without error, affected-row counts [1]
+cbrd_26796_cubrid-58 : OK  case26_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-59 : OK  case27_cubrid: executed without error, affected-row counts [2]
+cbrd_26796_cubrid-60 : OK  case27_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-61 : OK  case28_cubrid: executed without error, affected-row counts [2]
+cbrd_26796_cubrid-62 : OK  case28_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-63 : OK  case29_cubrid: executed without error, affected-row counts [7]
+cbrd_26796_cubrid-64 : OK  case29_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-65 : OK  case30a_cubrid: executed without error, affected-row counts [2]
+cbrd_26796_cubrid-66 : OK  case30a_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-67 : OK  case30b_cubrid: executed without error, affected-row counts [1]
+cbrd_26796_cubrid-68 : OK  case30b_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-69 : OK  case31a_cubrid: executed without error, affected-row counts [1]
+cbrd_26796_cubrid-70 : OK  case31a_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-71 : OK  case31b_cubrid: executed without error, affected-row counts [1]
+cbrd_26796_cubrid-72 : OK  case31b_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-73 : OK  case31c_cubrid: executed without error, affected-row counts [2]
+cbrd_26796_cubrid-74 : OK  case31c_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-75 : OK  case32a_cubrid: executed without error, affected-row counts [0]
+cbrd_26796_cubrid-76 : OK  case32a_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-77 : OK  case32b_cubrid: executed without error, affected-row counts [0]
+cbrd_26796_cubrid-78 : OK  case32b_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-79 : OK  case32c_cubrid: executed without error, affected-row counts [0]
+cbrd_26796_cubrid-80 : OK  case32c_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-81 : OK  case32d_cubrid: executed without error, affected-row counts [0 2]
+cbrd_26796_cubrid-82 : OK  case32d_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-83 : OK  case33a_cubrid: executed without error, affected-row counts [1 2]
+cbrd_26796_cubrid-84 : OK  case33a_cubrid_local: data matched the expected snapshot
+cbrd_26796_cubrid-85 : NOK case33a_cubrid_remote_rows: data mismatch: 'FAIL'
+cbrd_26796_cubrid-86 : OK  case33b_cubrid: executed without error, affected-row counts [1 2]
+cbrd_26796_cubrid-87 : OK  case33b_cubrid_local: data matched the expected snapshot
+cbrd_26796_cubrid-88 : OK  case33b_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-89 : OK  case34_cubrid_rejected: the second statement was rejected by the remote
+cbrd_26796_cubrid-90 : OK  case34_cubrid_commit_ok: the first statement reported 2 rows and the COMMIT was not refused
+cbrd_26796_cubrid-91 : OK  case34_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-92 : OK  case35_cubrid_second_failed: the failing INSERT hit the unique violation
+cbrd_26796_cubrid-93 : OK  case35_cubrid_next_stmt: affected-row counts [2 2]
+cbrd_26796_cubrid-94 : OK  case35_cubrid_first_tx_rows: data matched the expected snapshot
+cbrd_26796_cubrid-95 : OK  case35_cubrid_next_tx_rows: data matched the expected snapshot
+cbrd_26796_cubrid-96 : OK  case36_cubrid: executed without error, affected-row counts [2]
+cbrd_26796_cubrid-97 : OK  case36_cubrid_values: data matched the expected snapshot
+cbrd_26796_cubrid-98 : OK  case36_cubrid_nulls: data matched the expected snapshot
+cbrd_26796_cubrid-99 : OK  case37_cubrid: executed without error
+cbrd_26796_cubrid-100 : OK  case37_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-101 : OK  case38_cubrid: executed without error, affected-row counts [1]
+cbrd_26796_cubrid-102 : OK  case38_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-103 : OK  case39a_cubrid: executed without error, affected-row counts [2]
+cbrd_26796_cubrid-104 : OK  case39a_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-105 : OK  case39b_cubrid: executed without error, affected-row counts [3]
+cbrd_26796_cubrid-106 : OK  case39b_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-107 : OK  case39c_cubrid: executed without error, affected-row counts [1]
+cbrd_26796_cubrid-108 : OK  case39c_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-109 : OK  case40_cubrid: executed without error, affected-row counts [1]
+cbrd_26796_cubrid-110 : OK  case40_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-111 : OK  case42_cubrid: statement was rejected with the expected message, see case42.log
+cbrd_26796_cubrid-112 : OK  case42_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-113 : OK  case23_cubrid: statement was rejected with the expected message, see case23.log
+cbrd_26796_cubrid-114 : OK  case23_cubrid_remote_rows: data matched the expected snapshot
+cbrd_26796_cubrid-115 : OK  case24_cubrid_enum: statement was rejected with the expected message, see case24_enum.log
+cbrd_26796_cubrid-116 : OK  case24_cubrid_enum_remote_rows: 0 matching row(s) in remote_enum_t, read directly on rmt26796_1
+cbrd_26796_cubrid-117 : OK  case24_cubrid_set: statement was rejected with the expected message, see case24_set.log
+cbrd_26796_cubrid-118 : OK  case24_cubrid_set_remote_rows: 0 matching row(s) in remote_set_t, read directly on rmt26796_1
+cbrd_26796_cubrid-119 : OK  case24_cubrid_multiset: statement was rejected with the expected message, see case24_multiset.log
+cbrd_26796_cubrid-120 : OK  case24_cubrid_multiset_remote_rows: 0 matching row(s) in remote_multiset_t, read directly on rmt26796_1
+cbrd_26796_cubrid-121 : OK  case24_cubrid_sequence: statement was rejected with the expected message, see case24_sequence.log
+cbrd_26796_cubrid-122 : OK  case24_cubrid_sequence_remote_rows: 0 matching row(s) in remote_sequence_t, read directly on rmt26796_1
+cbrd_26796_cubrid-123 : OK  case24_cubrid_clob: statement was rejected with the expected message, see case24_clob.log
+cbrd_26796_cubrid-124 : OK  case24_cubrid_clob_remote_rows: 0 matching row(s) in remote_clob_t, read directly on rmt26796_1
+cbrd_26796_cubrid-125 : OK  case24_cubrid_blob: statement was rejected with the expected message, see case24_blob.log
+cbrd_26796_cubrid-126 : OK  case24_cubrid_blob_remote_rows: 0 matching row(s) in remote_blob_t, read directly on rmt26796_1
+cbrd_26796_cubrid-127 : OK  case24_cubrid_object: statement was rejected with the expected message, see case24_object.log
+cbrd_26796_cubrid-128 : OK  case24_cubrid_object_remote_rows: 0 matching row(s) in remote_object_t, read directly on rmt26796_1
+cbrd_26796_cubrid-129 : OK  case25_cubrid_reserved_table: statement was rejected with the expected message, see case25_reserved_table.log
+cbrd_26796_cubrid-130 : OK  case25_cubrid_reserved_table_remote_rows: 0 matching row(s) in "ORDER", read directly on rmt26796_1
+cbrd_26796_cubrid-131 : OK  case25_cubrid_special_char_table: statement was rejected with the expected message, see case25_special_char_table.log
+cbrd_26796_cubrid-132 : OK  case25_cubrid_special_char_table_remote_rows: 0 matching row(s) in "my-tbl", read directly on rmt26796_1
+cbrd_26796_cubrid-133 : OK  case25_cubrid_reserved_column: statement was rejected with the expected message, see case25_reserved_column.log
+cbrd_26796_cubrid-134 : OK  case25_cubrid_reserved_column_remote_rows: 0 matching row(s) in col_kw_t, read directly on rmt26796_1
+cbrd_26796_cubrid-135 : OK  case41_cubrid: executed without error, affected-row counts [1]
+cbrd_26796_cubrid-136 : OK  case41_cubrid_hex: 1 matching row(s) in remote_t, read directly on rmt26796_1
+cbrd_26796_cubrid-137 : OK  case43a_cubrid: statement was rejected with the expected message, see case43a.log
+cbrd_26796_cubrid-138 : OK  case43a_cubrid_remote_rows: 0 matching row(s) in remote_monetary_t, read directly on rmt26796_1
+cbrd_26796_cubrid-139 : OK  case43b_cubrid: statement was rejected with the expected message, see case43b.log
+cbrd_26796_cubrid-140 : OK  case43b_cubrid_direct: 0 matching row(s) in remote_enum_t, read directly on rmt26796_1
+cbrd_26796_cubrid-141 : OK  case44_cubrid: executed without error, affected-row counts [3]
+cbrd_26796_cubrid-142 : OK  case44_cubrid_values: 3 matching row(s) in remote_json_t, read directly on rmt26796_1
+cbrd_26796_cubrid-143 : OK  case44_cubrid_server_alive: data matched the expected snapshot
+cbrd_26796_cubrid-144 : OK  case45_cubrid_stmts: executed without error, affected-row counts [1 2]
+cbrd_26796_cubrid-145 : OK  case45_cubrid: accepted limitation: a savepoint does not reach the remote (manual: dblink_auto_commit); local marker undone, remote rows 1971/1972 kept
+cbrd_26796_cubrid-146 : OK  case51_cubrid: executed without error, affected-row counts [2]
+cbrd_26796_cubrid-147 : OK  case51_cubrid_remote_rows: 2 matching row(s) in remote_t, read directly on rmt26796_1
+cbrd_26796_cubrid-148 : OK  case51b_cubrid: executed without error, affected-row counts [2]
+cbrd_26796_cubrid-149 : OK  case51b_cubrid_remote_rows: 2 matching row(s) in remote_t, read directly on rmt26796_1
+cbrd_26796_cubrid-150 : OK  case52_cubrid: executed without error, affected-row counts [1]
+cbrd_26796_cubrid-151 : OK  case52_cubrid_values: 1 matching row(s) in remote_bit_t, read directly on rmt26796_1
+cbrd_26796_cubrid-152 : OK  case53a_cubrid: statement was rejected with the expected message, see case53a.log
+cbrd_26796_cubrid-153 : OK  case53a_cubrid_remote_rows: 0 matching row(s) in remote_t, read directly on rmt26796_1
+cbrd_26796_cubrid-154 : OK  case53b_cubrid: executed without error, affected-row counts [1]
+cbrd_26796_cubrid-155 : OK  case53b_cubrid_remote_rows: 1 matching row(s) in remote_t, read directly on rmt26796_1
+cbrd_26796_cubrid-156 : OK  case54_cubrid_setup: the trigger with an obj-reading sink was created
+cbrd_26796_cubrid-157 : OK  case54_cubrid: the firing INSERT reported 1 row and the trigger's sink landed 1 row(s) (id = 2552 AND name = 'y' AND src = 'trg_obj')
+cbrd_26796_cubrid-158 : OK  case54b_cubrid_setup: the trigger with a sink that reads new was created
+cbrd_26796_cubrid-159 : OK  case54b_cubrid: the firing INSERT reported 1 row and the trigger's sink landed 1 row(s) (id = 2572 AND name = 'y' AND src = 'trg_new')
+cbrd_26796_cubrid-160 : OK  case54c_cubrid_setup: the trigger with obj.id in an IN list of a sink was created
+cbrd_26796_cubrid-161 : OK  case54c_cubrid: 2561 and 2562 landed, from obj.id and 112 of the IN list
+cbrd_26796_cubrid-162 : OK  case55_cubrid: 0 rows reported without an error
+cbrd_26796_cubrid-163 : OK  case55_cubrid_remote_rows: 0 matching row(s) in remote_t, read directly on rmt26796_1
+cbrd_26796_cubrid-164 : NOK case57_cubrid: expected sink 2, count 2, update 1 and a unique violation without a lock timeout, got sink=[2] count=[0] update=[0]: ERROR: dblink - Your transaction (index 2, DBA@cubrid-arc-586zc-runner-rqwz6-workflow|25399) timed out waiting on S_LOCK lock on transaction MVCCID 86 (X_LOCK on instance 0|5313|82 of class dba.remote_t). You are waiting for user(s) DBA@cubrid-arc-586zc-runner-rqwz6-workflow|broker1_cub_cas_1(25398) to finish.[CAS INFO-127.0.0.1:13091,2,25399]. | 2 rows affected. (0.004718 sec) | 0 row affected.
+cbrd_26796_cubrid-165 : OK  case56a_cubrid: statement was rejected with the expected message, see case56a.log
+cbrd_26796_cubrid-166 : OK  case56b_cubrid: statement was rejected with the expected message, see case56b.log
+cbrd_26796_cubrid-167 : OK  case56c_cubrid: statement was rejected with the expected message, see case56c.log
+cbrd_26796_cubrid-168 : OK  case56d_cubrid: statement was rejected with the expected message, see case56d.log
+cbrd_26796_cubrid-169 : OK  case56_cubrid_remote_rows: 0 matching row(s) in remote_t, read directly on rmt26796_1
+cbrd_26796_cubrid-170 : OK  case58_cubrid_setup: the trigger with a sink that counts its firing table was created
+cbrd_26796_cubrid-171 : OK  case58_cubrid: Known wrong result: CBRD-28722 -- the failed INSERT left no local row, but its trigger's remote rows 5801/5802 were committed (should leave no remote row)
+cbrd_26796_cubrid-172 : OK  case59a_cubrid_setup: the trigger with a sink that reads a view was created
+cbrd_26796_cubrid-173 : OK  case59a_cubrid: the firing INSERT reported 1 row and the trigger's sink landed 2 row(s) (id IN (5901, 5902) AND src = 'trg_view')
+cbrd_26796_cubrid-174 : OK  case59c_cubrid: CREATE TRIGGER with a sink whose column list and select list differ in count was refused with the column count error
+cbrd_26796_cubrid-175 : OK  case59b_cubrid_setup: the trigger with a sink whose source is a UNION ALL was created
+cbrd_26796_cubrid-176 : OK  case59b_cubrid: the firing INSERT reported 1 row and the trigger's sink landed 2 row(s) (id IN (5911, 5912) AND src = 'trg_union')
+11:10:46----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases--- time=27
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Tue Dec 15 11:10:19 KST 2026)'
+[INFO] TEST START (Tue Dec 15 11:10:19 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases
++ cd /home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases
++ case_no=1
++ full_name=cbrd_26796_cubrid.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1797300619
+++ echo 1797300619
++ begin_time=1797300619
+++ date +%Y-%m-%d
++ date_str=2026-12-15
+++ date +%H:%M:%S
++ time_str=11:10:19
++ echo 11:10:19----/home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ grep 32bit
+++ cubrid_rel
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo cbrd_26796_cubrid
++ case_name=cbrd_26796_cubrid
++ result_file=cbrd_26796_cubrid.result
++ '[' -f cbrd_26796_cubrid.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f cbrd_26796_cubrid.result ']'
++ rm cbrd_26796_cubrid.result
++ touch cbrd_26796_cubrid.result
++ export OS
++ set -x
++ local_db=lcl26796
++ remote_db1=rmt26796_1
++ remote_db2=rmt26796_2
+++ pwd
++ path=/home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases
++ dblink_unique_re='dblink - Operation would have caused one or more unique constraint violations'
++ dblink_block_msg='dblink: remote INSERT with local data supports only a source that mixes local tables with a remote table on the insert target'\''s own server'
++ order_reject_msg='Syntax error: unexpected '\''ORDER'\'''
++ dblink_abort_msg='DBLINK Transaction ABORTED'
++ crash_re='server failure|Assertion|communication error|Failed to connect'
++ count_error_re='number of attributes\([0-9]+\) and select columns\([0-9]+\) are not equal|column count mismatch'
++ stop_all
++ cubrid broker stop
++ cubrid server stop lcl26796
++ cubrid server stop rmt26796_1
++ cubrid server stop rmt26796_2
++ rm -rf lcl26796 rmt26796_1 rmt26796_2
++ change_db_parameter lock_timeout=5s
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ cp /home/CUBRID/conf/cubrid.conf /home/CUBRID/conf/cubrid.conf.org
++ change_parameter /home/CUBRID/conf/cubrid.conf lock_timeout=5s
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=lock_timeout=5s
++ key=lock_timeout
++ value=5s
+++ echo lock_timeout
+++ sed 's/^ *//g'
++ key=lock_timeout
+++ echo lock_timeout
+++ sed 's/ *$//g'
++ key=lock_timeout
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' lock_timeout '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^lock_timeout *='
++ echo lock_timeout=5s
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ change_db_parameter auto_restart_server=no
++ '[' Linux = Windows_NT ']'
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ change_parameter /home/CUBRID/conf/cubrid.conf auto_restart_server=no
++ filename=/home/CUBRID/conf/cubrid.conf
++ parameter=auto_restart_server=no
++ key=auto_restart_server
++ value=no
+++ echo auto_restart_server
+++ sed 's/^ *//g'
++ key=auto_restart_server
+++ echo auto_restart_server
+++ sed 's/ *$//g'
++ key=auto_restart_server
++ '[' -f /home/CUBRID/conf/cubrid.conf ']'
++ '[' auto_restart_server '!=' '' ']'
++ cat /home/CUBRID/conf/cubrid.conf
++ grep -v '^auto_restart_server *='
++ echo auto_restart_server=no
++ cat /home/CUBRID/conf/cubrid.conf.bak
++ rm /home/CUBRID/conf/cubrid.conf.bak
++ mkdir -p rmt26796_1
++ cd rmt26796_1
++ cubrid_createdb -r rmt26796_1 --db-volume-size=20m --log-volume-size=20m
++ cd /home/cubrid-testcases-private-ex/shell/_06_issues/_26_1h/cbrd_26796/cbrd_26796_cubrid/cases
++ mkdir -p rmt26796_2
++ cd rmt26796_2
++ cubrid_createdb -r rmt26796_2
+...[truncated]...
+96 --no-auto-commit
+++ remote_t_count srv1
+++ sql_count lcl26796 remote_t@srv1 ''
+++ local db=lcl26796 tbl=remote_t@srv1 where=
+++ csql -C -udba lcl26796 -c 'SELECT COUNT(*) FROM remote_t@srv1;'
+++ grep -E '^[[:space:]]*[0-9]+[[:space:]]*$'
+++ tr -d '[:space:]'
++ local after5b=12
+++ remote_t_count srv1 'id = 703'
+++ sql_count lcl26796 remote_t@srv1 'id = 703'
+++ local db=lcl26796 tbl=remote_t@srv1 'where=id = 703'
+++ csql -C -udba lcl26796 -c 'SELECT COUNT(*) FROM remote_t@srv1 WHERE id = 703;'
+++ grep -E '^[[:space:]]*[0-9]+[[:space:]]*$'
+++ tr -d '[:space:]'
++ local got5b_703=0
++ check_all_or_nothing case5b_cubrid case5b.log 12 12 0 'id=703 (two rows of the same id via UNION ALL, no ORDER BY)'
++ local label=case5b_cubrid logf=case5b.log before=12 after=12 left=0 'what=id=703 (two rows of the same id via UNION ALL, no ORDER BY)'
++ grep -qE 'dblink - Operation would have caused one or more unique constraint violations' case5b.log
++ '[' -n 12 ']'
++ '[' 12 = 12 ']'
++ '[' 0 = 0 ']'
++ write_ok 'case5b_cubrid: the unique violation on the remote sink rejected the whole INSERT: no row of id=703 (two rows of the same id via UNION ALL, no ORDER BY) landed, remote_t row count unchanged (before=12, after=12)'
++ '[' -z 'case5b_cubrid: the unique violation on the remote sink rejected the whole INSERT: no row of id=703 (two rows of the same id via UNION ALL, no ORDER BY) landed, remote_t row count unchanged (before=12, after=12)' ']'
++ echo '----------------- 14 : OK ' case5b_cubrid: the unique violation on the remote sink rejected the whole INSERT: no row of id=703 '(two' rows of the same id via UNION ALL, no ORDER 'BY)' landed, remote_t row count unchanged '(before=12,' 'after=12)'
+----------------- 14 : OK  case5b_cubrid: the unique violation on the remote sink rejected the whole INSERT: no row of id=703 (two rows of the same id via UNION ALL, no ORDER BY) landed, remote_t row count unchanged (before=12, after=12)
++ echo 'cbrd_26796_cubrid-14 : OK ' case5b_cubrid: the unique violation on the remote sink rejected the whole INSERT: no row of id=703 '(two' rows of the same id via UNION ALL, no ORDER 'BY)' landed, remote_t row count unchanged '(before=12,' 'after=12)'
++ let 'case_no = case_no + 1'
++ check_remote1_count case5b_cubrid_direct remote_t 'id = 703' 0
++ local label=case5b_cubrid_direct tbl=remote_t 'where=id = 703' want=0 n
+++ remote1_count remote_t 'id = 703'
+++ sql_count rmt26796_1 remote_t 'id = 703'
+++ local db=rmt26796_1 tbl=remote_t 'where=id = 703'
+++ csql -C -udba rmt26796_1 -c 'SELECT COUNT(*) FROM remote_t WHERE id = 703;'
+++ grep -E '^[[:space:]]*[0-9]+[[:space:]]*$'
+++ tr -d '[:space:]'
++ n=0
++ '[' 0 = 0 ']'
++ write_ok 'case5b_cubrid_direct: 0 matching row(s) in remote_t, read directly on rmt26796_1'
++ '[' -z 'case5b_cubrid_direct: 0 matching row(s) in remote_t, read directly on rmt26796_1' ']'
++ echo '----------------- 15 : OK ' case5b_cubrid_direct: 0 matching 'row(s)' in remote_t, read directly on rmt26796_1
+----------------- 15 : OK  case5b_cubrid_direct: 0 matching row(s) in remote_t, read directly on rmt26796_1
++ echo 'cbrd_26796_cubrid-15 : OK ' case5b_cubrid_direct: 0 matching 'row(s)' in remote_t, read directly on rmt26796_1
++ let 'case_no = case_no + 1'
+++ remote_t_count srv1
+++ sql_count lcl26796 remote_t@srv1 ''
+++ local db=lcl26796 tbl=remote_t@srv1 where=
+++ csql -C -udba lcl26796 -c 'SELECT COUNT(*) FROM remote_t@srv1;'
+++ grep -E '^[[:space:]]*[0-9]+[[:space:]]*$'
+++ tr -d '[:space:]'
++ local before6=12
++ csql -C -udba lcl26796 -c 'INSERT INTO remote_t@srv1 (id, name, src) SELECT id, name, '\''dup2'\'' FROM local_dup_t2 ORDER BY id DESC;'
+++ remote_t_count srv1
+++ sql_count lcl26796 remote_t@srv1 ''
+++ local db=lcl26796 tbl=remote_t@srv1 where=
+++ csql -C -udba lcl26796 -c 'SELECT COUNT(*) FROM remote_t@srv1;'
+++ grep -E '^[[:space:]]*[0-9]+[[:space:]]*$'
+++ tr -d '[:space:]'
++ local after6=12
+++ remote_t_count srv1 'id = 702'
+++ sql_count lcl26796 remote_t@srv1 'id = 702'
+++ local db=lcl26796 tbl=remote_t@srv1 'where=id = 702'
+++ grep -E '^[[:space:]]*[0-9]+[[:space:]]*$'
+++ csql -C -udba lcl26796 -c 'SELECT COUNT(*) FROM remote_t@srv1 WHERE id = 702;'
+++ tr -d '[:space:]'
++ local got6_702=0
++ check_all_or_nothing case6_cubrid case6.log 12 12 0 'id=702 (which would have succeeded alone; autocommit ON)'
++ local label=case6_cubrid logf=case6.log before=12 after=12 left=0 'what=id=702 (which would have succeeded alone; autocommit ON)'
++ grep -qE 'dblink - Operation would have caused one or more unique constraint violations' case6.log
++ '[' -n 12 ']'
++ '[' 12 = 12 ']'
++ '[' 0 = 0 ']'
++ write_ok 'case6_cubrid: the unique violation on the remote sink rejected the whole INSERT: no row of id=702 (which would have succeeded alone; autocommit ON) landed, remote_t row count unchanged (before=12, after=12)'
++ '[' -z 'case6_cubrid: the unique violation on the remote sink rejected the whole INSERT: no row of id=702 (which would have succeeded alone; autocommit ON) landed, remote_t row count unchanged (before=12, after=12)' ']'
++ echo '----------------- 16 : OK ' case6_cubrid: the unique violation on the remote sink rejected the whole INSERT: no row of id=702 '(which' would have succeeded 'alone;' autocommit 'ON)' landed, remote_t row count unchanged '(before=12,' 'after=12)'
+----------------- 16 : OK  case6_cubrid: the unique violation on the remote sink rejected the whole INSERT: no row of id=702 (which would have succeeded alone; autocommit ON) landed, remote_t row count unchanged (before=12, after=12)
++ echo 'cbrd_26796_cubrid-16 : OK ' case6_cubrid: the unique violation on the remote sink rejected the whole INSERT: no row of id=702 '(which' would have succeeded 'alone;' autocommit 'ON)' landed, remote_t row count unchanged '(before=12,' 'after=12)'
++ let 'case_no = case_no + 1'
++ check_remote1_count case6_cubrid_direct remote_t 'id = 702' 0
++ local label=case6_cubrid_direct tbl=remote_t 'where=id = 702' want=0 n
+++ remote1_count remote_t 'id = 702'
+++ sql_count rmt26796_1 remote_t 'id = 702'
+++ local db=rmt26796_1 tbl=remote_t 'where=id = 702'
+++ csql -C -udba rmt26796_1 -c 'SELECT COUNT(*) FROM remote_t WHERE id = 702;'
+++ grep -E '^[[:space:]]*[0-9]+[[:space:]]*$'
+++ tr -d '[:space:]'
++ n=0
++ '[' 0 = 0 ']'
++ write_ok 'case6_cubrid_direct: 0 matching row(s) in remote_t, read directly on rmt26796_1'
++ '[' -z 'case6_cubrid_direct: 0 matching row(s) in remote_t, read directly on rmt26796_1' ']'
++ echo '----------------- 17 : OK ' case6_cubrid_direct: 0 matching 'row(s)' in remote_t, read directly on rmt26796_1
+----------------- 17 : OK  case6_cubrid_direct: 0 matching row(s) in remote_t, read directly on rmt26796_1
++ echo 'cbrd_26796_cubrid-17 : OK ' case6_cubrid_direct: 0 matching 'row(s)' in remote_t, read directly on rmt26796_1
++ let 'case_no = case_no + 1'
++ run_expect_success case7_cubrid 'INSERT INTO remote_t@srv1 (id, name, src) VALUES (999, '\''values_still_works'\'', '\''values'\'');' case7.log
++ local label=case7_cubrid 'query=INSERT INTO remote_t@srv1 (id, name, src) VALUES (999, '\''values_still_works'\'', '\''values'\'');' logf=case7.log rows=
++ printf '%s\n' 'INSERT INTO remote_t@srv1 (id, name, src) VALUES (999, '\''values_still_works'\'', '\''values'\'');'
++ run_session case7.log
++ local logf=case7.log
++ shift
++ csql -C -udba lcl26796
++ check_session_ok case7_cubrid case7.log ''
++ local label=case7_cubrid logf=case7.log want= got
+++ affected_counts case7.log
+++ grep -oE '^[[:space:]]*[0-9]+ rows? affected' case7.log
+++ awk '{ printf "%s%s", sep, $1; sep = " " } END { printf "\n" }'
++ got=1
++ grep -q ERROR case7.log
++ '[' -n '' ']'
++ write_ok 'case7_cubrid: executed without error'
++ '[' -z 'case7_cubrid: executed without error' ']'
++ echo '----------------- 18 : OK ' case7_cubrid: executed without error
+----------------- 18 : OK  case7_cubrid: executed without error
++ echo 'cbrd_26796_cubrid-18 : OK ' case7_cubrid: executed without error
++ let 'case_no = case_no + 1'
++ check_data_pass case7_cubrid_remote_rows 'SELECT DECODE(GROUP_CONCAT(id || '\'','\'' || name || '\'','\'' || src), '\''999,values_still_works,values'\'', '\''PASS'\'', '\''FAIL'\'') FROM remote_t@srv1 WHERE id = 999;' case7_chk.log
++ local label=case7_cubrid_remote_rows 'query=SELECT DECODE(GROUP_CONCAT(id || '\'','\'' || name || '\'','\'' || src), '\''999,values_still_works,values'\'', '\''PASS'\'', '\''FAIL'\'') FROM remote_t@srv1 WHERE id = 999;' logf=case7_chk.log
++ csql -C -udba lcl26796 -c 'SELECT DECODE(GROUP_CONCAT(id || '\'','\'' || name || '\'','\'' || src), '\''999,values_still_works,values'\'', '\''PASS'\'', '\''FAIL'\'') FROM remote_t@srv1 WHERE id = 999;'
++ grep -qE '^[[:space:]]*'\''PASS'\''[[:space:]]*$' case7_chk.log
++ write_ok 'case7_cubrid_remote_rows: data matched the expected snapshot'
++ '[' -z 'case7_cubrid_remote_rows: data matched the expected snapshot' ']'
++ echo '----------------- 19 : OK ' case7_cubrid_remote_rows: data matched the expected snapshot
+----------------- 19 : OK  case7_cubrid_remote_rows: data matched the expected snapshot
++ echo 'cbrd_26796_cubrid-19 : OK ' case7_cubrid_remote_rows: data matched the expected snapshot
++ let 'case_no = case_no + 1'
++ check_data_pass case8_cubrid 'SELECT DECODE(GROUP_CONCAT(id || '\'','\'' || name ORDER BY id || '\'','\'' || name), '\''101,r1,102,r2'\'', '\''PASS'\'', '\''FAIL'\'') FROM remote_t@srv1 WHERE id IN (101, 102);' case8.log
++ local label=case8_cubrid 'query=SELECT DECODE(GROUP_CONCAT(id || '\'','\'' || name ORDER BY id || '\'','\'' || name), '\''101,r1,102,r2'\'', '\''PASS'\'', '\''FAIL'\'') FROM remote_t@srv1 WHERE id IN (101, 102);' logf=case8.log
++ csql -C -udba lcl26796 -c 'SELECT DECODE(GROUP_CONCAT(id || '\'','\'' || name ORDER BY id || '\'','\'' || name), '\''101,r1,102,r2'\'', '\''PASS'\'', '\''FAIL'\'') FROM remote_t@srv1 WHERE id IN (101, 102);'
++ grep -qE '^[[:space:]]*'\''PASS'\''[[:space:]]*$' case8.log
++ write_ok 'case8_cubrid: data matched the expected snapshot'
++ '[' -z 'case8_cubrid: data matched the expected snapshot' ']'
++ echo '----------------- 20 : OK ' case8_cubrid: data matched the expected snapshot
+----------------- 20 : OK  case8_cubrid: data matched the expected snapshot
++ echo 'cbrd_26796_cubrid-20 : OK ' case8_cubrid: data matched the expected snapshot
++ let 'case_no = case_no + 1'
++ run_expect_reject case9_cubrid 'INSERT INTO remote_t@srv1 (id, name, src) ( SELECT id + 500, name, '\''x'\'' FROM local_t UNION ALL SELECT id + 500, val, '\''y'\'' FROM other_t@srv2 );' case9.log 'dblink: remote INSERT with local data supports only a source that mixes local tables with a remote table on the insert target'\''s own server'
++ local label=case9_cubrid 'query=INSERT INTO remote_t@srv1 (id, name, src) ( SELECT id + 500, name, '\''x'\'' FROM local_t UNION ALL SELECT id + 500, val, '\''y'\'' FROM other_t@srv2 );' logf=case9.log 'expect_msg=dblink: remote INSERT with local data supports only a source that mixes local tables with a remote table on the insert target'\''s own server'
++ printf '%s\n' 'INSERT INTO remote_t@srv1 (id, name, src) ( SELECT id + 500, name, '\''x'\'' FROM local_t UNION ALL SELECT id + 500, val, '\''y'\'' FROM other_t@srv2 );'
++ run_session case9.log
++ local logf=case9.log
++ shift
++ csql -C -udba lcl26796
++ grep -qF 'dblink: remote INSERT with local data supports only a source that mixes local tables with a remote table on the insert target'\''s own server' case9.log
++ write_ok 'case9_cubrid: statement was rejected with the expected message, see case9.log'
++ '[' -z 'case9_cubrid: statement was rejected with the expected message, see case9.log' ']'
++ echo '----------------- 21 : OK ' case9_cubrid: statement was rejected with the expected message, see case9.log
+----------------- 21 : OK  case9_cubrid: statement was rejected with the expected message, see case9.log
++ echo 'cbrd_26796_cubrid-21 : OK ' case9_cubrid: statement was rejected with the expected message, see case9.log
++ let 'case_no = case_no + 1'
++ check_data_pass case9_cubrid_remote_rows 'SELECT DECODE(COUNT(*), 0, '\''PASS'\'', '\''FAIL'\'') FROM remote_t@srv1 WHERE id IN (611, 612, 1101);' case9_chk.log
++ local label=case9_cubrid_remote_rows 'query=SELECT DECODE(COUNT(*), 0, '\''PASS'\'', '\''FAIL'\'') FROM remote_t@srv1 WHERE id IN (611, 612, 1101);' logf=case9_chk.log
++ csql -C -udba lcl26796 -c 'SELECT DECODE(COUNT(*), 0, '\''PASS'\'', '\''FAIL'\'') FROM remote_t@srv1 WHERE id IN (611, 612, 1101);'
++ grep -qE '^[[:space:]]*'\''PASS'\''[[:space:]]*$' case9_chk.log
++ write_ok 'case9_cubrid_remote_rows: data matched the expected snapshot'
++ '[' -z 'case9_cubrid_remote_rows: data matched the expected snapshot' ']'
++ echo '----------------- 22 : OK ' case9_cubrid_remote_rows: data matched the expected snapshot
+----------------- 22 : OK  case9_cubrid_remote_rows: data matched the expected snapshot
++ echo 'cbrd_26796_cubrid-22 : OK ' case9_cubrid_remote_rows: data matched the expected snapshot
++ let 'case_no = case_no + 1'
+++ remote_t_count srv1
+++ sql_count lcl26796 remote_t@srv1 ''
+++ local db=lcl26796 tbl=remote_t@srv1 where=
+++ grep -E '^[[:space:]]*[0-9]+[[:space:]]*$'
+++ tr -d '[:space:]'
+++ csql -C -udba lcl26796 -c 'SELECT COUNT(*) FROM remote_t@srv1;'
++ local before10=13
++ run_expect_success case10_cubrid 'INSERT INTO remote_t@srv1 (id, name, src) ( SELECT id + 800, name, '\''selfL'\'' FROM local_t UNION ALL SELECT id + 800, name, '\''selfR'\'' FROM remote_t@srv1 WHERE src = '\''seed'\'' );' case10.log
++ local label=case10_cubrid 'query=INSERT INTO remote_t@srv1 (id, name, src) ( SELECT id + 800, name, '\''selfL'\'' FROM local_t UNION ALL SELECT id + 800, name, '\''selfR'\'' FROM remote_t@srv1 WHERE src = '\''seed'\'' );' logf=case10.log rows=
++ printf '%s\n' 'INSERT INTO remote_t@srv1 (id, name, src) ( SELECT id + 800, name, '\''selfL'\'' FROM local_t UNION ALL SELECT id + 800, name, '\''selfR'\'' FROM remote_t@srv1 WHERE src = '\''seed'\'' );'
++ run_session case10.log
++ local logf=case10.log
++ shift
++ csql -C -udba lcl26796
++ check_session_ok case10_cubrid case10.log ''
++ local label=case10_cubrid logf=case10.log want= got
+++ affected_counts case10.log
+++ awk '{ printf "%s%s", sep, $1; sep = " " } END { printf "\n" }'
+++ grep -oE '^[[:space:]]*[0-9]+ rows? affected' case10.log
++ got=4
++ grep -q ERROR case10.log
++ '[' -n '' ']'
++ write_ok 'case10_cubrid: executed without error'
++ '[' -z 'case10_cubrid: executed without error' ']'
++ echo '----------------- 23 : OK ' case10_cubrid: executed without error
+----------------- 23 : OK  case10_cubrid: executed without error
++ echo 'cbrd_26796_cubrid-23 : OK ' case10_cubrid: executed without error
++ let 'case_no = case_no + 1'
+++ remote_t_count srv1
+++ sql_count lcl26796 remote_t@srv1 ''
+++ local db=lcl26796 tbl=remote_t@srv1 where=
+++ csql -C -udba lcl26796 -c 'SELECT COUNT(*) FROM remote_t@srv1;'
+++ grep -E '^[[:space:]]*[0-9]+[[:space:]]*$'
+++ tr -d '[:space:]'
++ local after10=17
++ check_data_pass case10_cubrid_remote_rows 'SELECT DECODE(GROUP_CONCAT(id || '\'','\'' || name || '\'','\'' || s

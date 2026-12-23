@@ -1,0 +1,23 @@
+{
+  "id": "cbrd_24409",
+  "suite": "shell",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "shell/_39_fig_cake/cbrd_24044_enhance_optimizer/cbrd_24409/cases/cbrd_24409.sh",
+  "verdict": "pr_caused",
+  "origin_issue": null,
+  "flaky_label": false,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "",
+  "relates_with": [],
+  "dup_candidates": [],
+  "proposed_commands": [],
+  "evidence": [
+    "triage-2026-12-24/evidence/cbrd_24409/"
+  ],
+  "notes": "자동 triage: PR 고유 실패로 판정. draft PR #9490(CBRD-29358)이 파티션 테이블의 통계 수집 방식을 바꿔 run 51408394577에서 distinct 값이 9993 대신 10000으로 나왔다. TC 브랜치의 답지를 고친 뒤(d03d3253d) 같은 엔진의 run 51420327120에서 통과했다. 2026-12-15 PR #9167(머지됨)의 run 49455883390 실패는 TC 20개가 함께 실패한 실행으로, _db_partition의 페이지 수가 달랐다. develop 실행에서는 실패가 없다.",
+  "ref": "run:51408394577"
+}

@@ -1,0 +1,649 @@
+execution 492982 run 51408394577 shard 13 engine 8f38413ced4b8263d5293efe380ee814a77e1e8d bad_in_shard 1
+shell/_39_fig_cake/cbrd_24044_enhance_optimizer/cbrd_24409/cases/cbrd_24409.sh
+Test failed
+
+EnvIdentify: EnvId=local[parallel-13]
+Hostname: cubrid-arc-586zc-runner-h9nlk-workflow
+cbrd_24409-1 : OK
+cbrd_24409-2 : NOK
+diff test_partition_noidx.log test_partition_noidx.answer failed
+CLASS STATISTICS						CLASS STATISTICS
+****************						****************
+ Class name: tbl Timestamp: [Timestamp has been erased]		 Class name: tbl Timestamp: [Timestamp has been erased]
+ Total pages in class heap: 10404				 Total pages in class heap: 10404
+ Total objects: 1000000						 Total objects: 1000000
+ Number of attributes: 8					 Number of attributes: 8
+ Attribute: col3 (integer)					 Attribute: col3 (integer)
+    Number of Distinct Values: 1				    Number of Distinct Values: 1
+ Attribute: col2 (integer)					 Attribute: col2 (integer)
+    Number of Distinct Values: 50083				    Number of Distinct Values: 50083
+ Attribute: col1 (integer)					 Attribute: col1 (integer)
+    Number of Distinct Values: 994976				    Number of Distinct Values: 994976
+ Attribute: col8 (character varying)				 Attribute: col8 (character varying)
+    Number of Distinct Values: 100113				    Number of Distinct Values: 100113
+ Attribute: col7 (character varying)				 Attribute: col7 (character varying)
+    Number of Distinct Values: 10000			      |	    Number of Distinct Values: 9993
+ Attribute: col6 (character varying)				 Attribute: col6 (character varying)
+    Number of Distinct Values: 101				    Number of Distinct Values: 101
+ Attribute: col5 (numeric)					 Attribute: col5 (numeric)
+    Number of Distinct Values: 11				    Number of Distinct Values: 11
+ Attribute: col4 (character varying)				 Attribute: col4 (character varying)
+    Number of Distinct Values: 1001				    Number of Distinct Values: 1001
+CLASS STATISTICS						CLASS STATISTICS
+****************						****************
+ Class name: tbl Timestamp: [Timestamp has been erased]		 Class name: tbl Timestamp: [Timestamp has been erased]
+ Total pages in class heap: 10404				 Total pages in class heap: 10404
+ Total objects: 1000000						 Total objects: 1000000
+ Number of attributes: 8					 Number of attributes: 8
+ Attribute: col3 (integer)					 Attribute: col3 (integer)
+    Number of Distinct Values: 1				    Number of Distinct Values: 1
+ Attribute: col2 (integer)					 Attribute: col2 (integer)
+    Number of Distinct Values: 50083				    Number of Distinct Values: 50083
+ Attribute: col1 (integer)					 Attribute: col1 (integer)
+    Number of Distinct Values: 994976				    Number of Distinct Values: 994976
+ Attribute: col8 (character varying)				 Attribute: col8 (character varying)
+    Number of Distinct Values: 100113				    Number of Distinct Values: 100113
+ Attribute: col7 (character varying)				 Attribute: col7 (character varying)
+    Number of Distinct Values: 10000			      |	    Number of Distinct Values: 9993
+ Attribute: col6 (character varying)				 Attribute: col6 (character varying)
+    Number of Distinct Values: 101				    Number of Distinct Values: 101
+ Attribute: col5 (numeric)					 Attribute: col5 (numeric)
+    Number of Distinct Values: 11				    Number of Distinct Values: 11
+ Attribute: col4 (character varying)				 Attribute: col4 (character varying)
+    Number of Distinct Values: 1001				    Number of Distinct Values: 1001
+cbrd_24409-3 : NOK
+diff test_partition_idx.log test_partition_idx_debug.answer failed
+CLASS STATISTICS						CLASS STATISTICS
+****************						****************
+ Class name: tbl Timestamp: [Timestamp has been erased]		 Class name: tbl Timestamp: [Timestamp has been erased]
+ Total pages in class heap: 10404				 Total pages in class heap: 10404
+ Total objects: 1000000						 Total objects: 1000000
+ Number of attributes: 8					 Number of attributes: 8
+ Attribute: col3 (integer)					 Attribute: col3 (integer)
+    Number of Distinct Values: 1				    Number of Distinct Values: 1
+    B+tree statistics:						    B+tree statistics:
+        Index: idx2 , BTID: { [BTID has been erased] }		        Index: idx2 , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+ Attribute: col2 (integer)					 Attribute: col2 (integer)
+    Number of Distinct Values: 50083				    Number of Distinct Values: 50083
+    B+tree statistics:						    B+tree statistics:
+        Index: idx3 , BTID: { [BTID has been erased] }		        Index: idx3 , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+ Attribute: col1 (integer)					 Attribute: col1 (integer)
+    Number of Distinct Values: 994976				    Number of Distinct Values: 994976
+    B+tree statistics:						    B+tree statistics:
+        Index: idx , BTID: { [BTID has been erased] }		        Index: idx , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+ Attribute: col8 (character varying)				 Attribute: col8 (character varying)
+    Number of Distinct Values: 100113				    Number of Distinct Values: 100113
+ Attribute: col7 (character varying)				 Attribute: col7 (character varying)
+    Number of Distinct Values: 10000			      |	    Number of Distinct Values: 9993
+ Attribute: col6 (character varying)				 Attribute: col6 (character varying)
+    Number of Distinct Values: 101				    Number of Distinct Values: 101
+ Attribute: col5 (numeric)					 Attribute: col5 (numeric)
+    Number of Distinct Values: 11				    Number of Distinct Values: 11
+ Attribute: col4 (character varying)				 Attribute: col4 (character varying)
+    Number of Distinct Values: 1001				    Number of Distinct Values: 1001
+CLASS STATISTICS						CLASS STATISTICS
+****************						****************
+ Class name: tbl Timestamp: [Timestamp has been erased]		 Class name: tbl Timestamp: [Timestamp has been erased]
+ Total pages in class heap: 10404				 Total pages in class heap: 10404
+ Total objects: 1000000						 Total objects: 1000000
+ Number of attributes: 8					 Number of attributes: 8
+ Attribute: col3 (integer)					 Attribute: col3 (integer)
+    Number of Distinct Values: 1				    Number of Distinct Values: 1
+    B+tree statistics:						    B+tree statistics:
+        Index: idx2 , BTID: { [BTID has been erased] }		        Index: idx2 , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+ Attribute: col2 (integer)					 Attribute: col2 (integer)
+    Number of Distinct Values: 50083				    Number of Distinct Values: 50083
+    B+tree statistics:						    B+tree statistics:
+        Index: idx3 , BTID: { [BTID has been erased] }		        Index: idx3 , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+ Attribute: col1 (integer)					 Attribute: col1 (integer)
+    Number of Distinct Values: 994976				    Number of Distinct Values: 994976
+    B+tree statistics:						    B+tree statistics:
+        Index: idx , BTID: { [BTID has been erased] }		        Index: idx , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+ Attribute: col8 (character varying)				 Attribute: col8 (character varying)
+    Number of Distinct Values: 100113				    Number of Distinct Values: 100113
+ Attribute: col7 (character varying)				 Attribute: col7 (character varying)
+    Number of Distinct Values: 10000			      |	    Number of Distinct Values: 9993
+ Attribute: col6 (character varying)				 Attribute: col6 (character varying)
+    Number of Distinct Values: 101				    Number of Distinct Values: 101
+ Attribute: col5 (numeric)					 Attribute: col5 (numeric)
+    Number of Distinct Values: 11				    Number of Distinct Values: 11
+ Attribute: col4 (character varying)				 Attribute: col4 (character varying)
+    Number of Distinct Values: 1001				    Number of Distinct Values: 1001
+cbrd_24409-4 : NOK
+diff test_update_all.log test_update_all_debug.answer failed
+CLASS STATISTICS						CLASS STATISTICS
+****************						****************
+ Class name: tbl Timestamp: [Timestamp has been erased]		 Class name: tbl Timestamp: [Timestamp has been erased]
+ Total pages in class heap: 10404				 Total pages in class heap: 10404
+ Total objects: 1000000						 Total objects: 1000000
+ Number of attributes: 8					 Number of attributes: 8
+ Attribute: col3 (integer)					 Attribute: col3 (integer)
+    Number of Distinct Values: 1				    Number of Distinct Values: 1
+    B+tree statistics:						    B+tree statistics:
+        Index: idx2 , BTID: { [BTID has been erased] }		        Index: idx2 , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+ Attribute: col2 (integer)					 Attribute: col2 (integer)
+    Number of Distinct Values: 50083				    Number of Distinct Values: 50083
+    B+tree statistics:						    B+tree statistics:
+        Index: idx3 , BTID: { [BTID has been erased] }		        Index: idx3 , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+ Attribute: col1 (integer)					 Attribute: col1 (integer)
+    Number of Distinct Values: 994976				    Number of Distinct Values: 994976
+    B+tree statistics:						    B+tree statistics:
+        Index: idx , BTID: { [BTID has been erased] }		        Index: idx , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+ Attribute: col8 (character varying)				 Attribute: col8 (character varying)
+    Number of Distinct Values: 100113				    Number of Distinct Values: 100113
+ Attribute: col7 (character varying)				 Attribute: col7 (character varying)
+    Number of Distinct Values: 10000			      |	    Number of Distinct Values: 9993
+ Attribute: col6 (character varying)				 Attribute: col6 (character varying)
+    Number of Distinct Values: 101				    Number of Distinct Values: 101
+ Attribute: col5 (numeric)					 Attribute: col5 (numeric)
+    Number of Distinct Values: 11				    Number of Distinct Values: 11
+ Attribute: col4 (character varying)				 Attribute: col4 (character varying)
+    Number of Distinct Values: 1001				    Number of Distinct Values: 1001
+CLASS STATISTICS						CLASS STATISTICS
+****************						****************
+ Class name: tbl Timestamp: [Timestamp has been erased]		 Class name: tbl Timestamp: [Timestamp has been erased]
+ Total pages in class heap: 10404				 Total pages in class heap: 10404
+ Total objects: 1000000						 Total objects: 1000000
+ Number of attributes: 8					 Number of attributes: 8
+ Attribute: col3 (integer)					 Attribute: col3 (integer)
+    Number of Distinct Values: 1				    Number of Distinct Values: 1
+    B+tree statistics:						    B+tree statistics:
+        Index: idx2 , BTID: { [BTID has been erased] }		        Index: idx2 , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+ Attribute: col2 (integer)					 Attribute: col2 (integer)
+    Number of Distinct Values: 50083				    Number of Distinct Values: 50083
+    B+tree statistics:						    B+tree statistics:
+        Index: idx3 , BTID: { [BTID has been erased] }		        Index: idx3 , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+ Attribute: col1 (integer)					 Attribute: col1 (integer)
+    Number of Distinct Values: 994976				    Number of Distinct Values: 994976
+    B+tree statistics:						    B+tree statistics:
+        Index: idx , BTID: { [BTID has been erased] }		        Index: idx , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+ Attribute: col8 (character varying)				 Attribute: col8 (character varying)
+    Number of Distinct Values: 100113				    Number of Distinct Values: 100113
+ Attribute: col7 (character varying)				 Attribute: col7 (character varying)
+    Number of Distinct Values: 10000			      |	    Number of Distinct Values: 9993
+ Attribute: col6 (character varying)				 Attribute: col6 (character varying)
+    Number of Distinct Values: 101				    Number of Distinct Values: 101
+ Attribute: col5 (numeric)					 Attribute: col5 (numeric)
+    Number of Distinct Values: 11				    Number of Distinct Values: 11
+ Attribute: col4 (character varying)				 Attribute: col4 (character varying)
+    Number of Distinct Values: 1001				    Number of Distinct Values: 1001
+cbrd_24409-5 : OK
+04:15:28----/home/cubrid-testcases-private-ex/shell/_39_fig_cake/cbrd_24044_enhance_optimizer/cbrd_24409/cases--- time=35
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Thu Dec 24 04:14:53 KST 2026)'
+[INFO] TEST START (Thu Dec 24 04:14:53 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_39_fig_cake/cbrd_24044_enhance_optimizer/cbrd_24409/cases
++ cd /home/cubrid-testcases-private-ex/shell/_39_fig_cake/cbrd_24044_enhance_optimizer/cbrd_24409/cases
++ case_no=1
++ full_name=cbrd_24409.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1798053293
+++ echo 1798053293
++ begin_time=1798053293
+++ date +%Y-%m-%d
++ date_str=2026-12-24
+++ date +%H:%M:%S
++ time_str=04:14:53
++ echo 04:14:53----/home/cubrid-testcases-private-ex/shell/_39_fig_cake/cbrd_24044_enhance_optimizer/cbrd_24409/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_39_fig_cake/cbrd_24044_enhance_optimizer/cbrd_24409/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ grep -iw ON
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo cbrd_24409
++ case_name=cbrd_24409
++ result_file=cbrd_24409.result
++ '[' -f cbrd_24409.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f cbrd_24409.result ']'
++ rm cbrd_24409.result
++ touch cbrd_24409.result
++ export OS
++ db=db24409
++ mkdir db24409
++ cd db24409
++ cubrid_createdb -r db24409 --db-volume-size=20M --log-volume-size=20M
++ parse_build_version
+++ grep CUBRID
+++ cubrid_rel
+++ awk -F '(' '{print $2}'
+++ sed 's/)//g'
++ build_ver='11.5.0.3714-8f38413 '
++ cubrid_major=11
+++ echo 11.5.0.3714-8f38413
+++ awk -F . '{print $2}'
++ cubrid_minor=5
+++ cubrid_rel
+++ grep debug
+++ wc -l
++ isDebug=1
++ '[' 1 -eq 1 ']'
++ IGNORE_TEST_PERFORMANCE=TRUE
++ '[' 11 -ge 9 -a 5 -gt 1 ']'
++ cubrid createdb -r db24409 --db-volume-size=20M --log-volume-size=20M en_US
+Creating database with 128.0M size using locale en_US. The total amount of disk space needed is 168.0M.
+
+CUBRID 11.5.0 (11.5.0.3714) (64 optdebug build)
+
++ cubrid server start db24409
+@ cubrid master start
+++ cubrid master start: success
+@ cubrid server start: db24409
+
+This may take a long time depending on the amount of recovery works to do.
+
+CUBRID 11.5.0 (11.5.0.3714) (64 optdebug build)
+
+++ cubrid server start: success
++ cd ..
++ run_query '
+--general cases
+drop table if exists tbl;
+create table tbl (col1 int, col2 int, col3 int, col4 varchar(20), col5 numeric(20,10), col6 varchar(20), col7 varchar(20), col8 varchar(20));
+insert into tbl select rownum, rownum/20,1, lpad(to_char(rownum/1000),20,'\''0'\''), rownum/100000, lpad(to_char(rownum/10000),20,'\''0'\''), lpad(to_char(rownum/100),20,'\''0'\''), lpad(to_char(rownum/10),20,'\''0'\'') from db_class a, db_class b, db_class c, db_class d limit 1000000;
+create index idx on tbl(col3,col2,col1);
+update statistics on tbl;
+'
++ csql -u dba db24409 -l -c '
+--general cases
+drop table if exists tbl;
+create table tbl (col1 int, col2 int, col3 int, col4 varchar(20), col5 numeric(20,10), col6 varchar(20), col7 varchar(20), col8 varchar(20));
+insert into tbl select rownum, rownum/20,1, lpad(to_char(rownum/1000),20,'\''0'\''), rownum/100000, lpad(to_char(rownum/10000),20,'\''0'\''), lpad(to_char(rownum/100),20,'\''0'\''), lpad(to_char(rownum/10),20,'\''0'\'') from db_class a, db_class b, db_class c, db_class d limit 1000000;
+create index idx on tbl(col3,col2,col1);
+update statistics on tbl;
+'
+Execute OK. (0.000316 sec) Committed. (0.000253 sec) 
+Execute OK. (0.002521 sec) Committed. (0.000301 sec) 
+1000000 rows affected. (6.473029 sec) Committed. (0.266309 sec) 
+Execute OK. (0.682244 sec) Committed. (0.001966 sec) 
+Statistics updated successfully: 1 table, 8 columns.
+Execute OK. (0.701507 sec) Committed. (0.033826 sec) 
++ call_info_stats tbl test_general.log
++ csql -u dba db24409
++ sed -i 's/Timestamp: [^"]*/Timestamp: [Timestamp has been erased]/g' test_general.log
++ sed -i 's/BTID: {[^}]*}/BTID: { [BTID has been erased] }/g' test_general.log
++ sed -i 's/Cardinality:.*/Cardinality: [Cardinality info has been erased]/g' test_general.log
++ run_query 'update statistics on tbl with fullscan;'
++ csql -u dba db24409 -l -c 'update statistics on tbl with fullscan;'
+Statistics updated successfully: 1 table, 8 columns.
+Execute OK. (0.629098 sec) Committed. (0.000698 sec) 
++ call_info_stats tbl test_general.log
++ csql -u dba db24409
++ sed -i 's/Timestamp: [^"]*/Timestamp: [Timestamp has been erased]/g' test_general.log
++ sed -i 's/BTID: {[^}]*}/BTID: { [BTID has been erased] }/g' test_general.log
++ sed -i 's/Cardinality:.*/Cardinality: [Cardinality info has been erased]/g' test_general.log
++ compare_result_between_files test_general.log test_general.answer
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file test_general.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=test_general.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'test_general.log*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'test_general.log*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f test_general.log ']'
+++ newfilename=test_general.log
+++ echo test_general.log
+++ return 1
++ left=test_general.log
+++ get_best_compat_file test_general.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=test_general.answer
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ grep -E '_D[0-9\.]+'
+++ ls -l 'test_general.answer*_D*'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'test_general.answer*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f test_general.answer ']'
+++ newfilename=test_general.answer
+++ echo test_general.answer
+++ return 1
++ right=test_general.answer
++ '[' test_general.log == '' ']'
++ '[' test_general.answer == '' ']'
++ dos2unix test_general.log
+dos2unix: converting file test_general.log to Unix format...
++ dos2unix test_general.answer
+dos2unix: converting file test_general.answer to Unix format...
++ echo 'start to compare files: diff test_general.log test_general.answer'
+start to compare files: diff test_general.log test_general.answer
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ diff_ignore_lineno test_general.log test_general.answer -b
++ local f1=test_general.log
++ local f2=test_general.answer
++ local op=-b
++ local tmp1=test_general.log_temp_diff
++ local tmp2=test_general.answer_temp_diff
++ cp -f test_general.log test_general.log_temp_diff
++ cp -f test_general.answer test_general.answer_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' test_general.log_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' test_general.answer_temp_diff
++ diff test_general.log_temp_diff test_general.answer_temp_diff -b
++ write
+...[truncated]...
+]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' test_partition_idx.log_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' test_partition_idx_debug.answer_temp_diff
++ diff test_partition_idx.log_temp_diff test_partition_idx_debug.answer_temp_diff -b
+30c30
+<     Number of Distinct Values: 10000
+---
+>     Number of Distinct Values: 9993
+72c72
+<     Number of Distinct Values: 10000
+---
+>     Number of Distinct Values: 9993
++ write_nok
++ '[' -z '' ']'
++ echo '----------------- 3 : NOK'
+----------------- 3 : NOK
++ echo 'cbrd_24409-3 : NOK'
+++ grep 'Internal Error' /home/CUBRID/log/server/db24409_20261224_0414.err /home/CUBRID/log/server/db24409_latest.err
+++ wc -l
++ internal_err=0
++ '[' 0 -gt 0 ']'
++ let 'case_no = case_no + 1'
++ echo 'diff test_partition_idx.log test_partition_idx_debug.answer failed'
++ diff_ignore_lineno test_partition_idx.log test_partition_idx_debug.answer -y
++ local f1=test_partition_idx.log
++ local f2=test_partition_idx_debug.answer
++ local op=-y
++ local tmp1=test_partition_idx.log_temp_diff
++ local tmp2=test_partition_idx_debug.answer_temp_diff
++ cp -f test_partition_idx.log test_partition_idx.log_temp_diff
++ tee -a /home/cubrid-testcases-private-ex/shell/_39_fig_cake/cbrd_24044_enhance_optimizer/cbrd_24409/cases/cbrd_24409.result
++ cp -f test_partition_idx_debug.answer test_partition_idx_debug.answer_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e "s/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g" -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e "s/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e "s/In the command from line[ 0-9]*/In the command from line ?/g" -e "s/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g" -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e "s/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g" -e "s/In schema[0-9]* line [0-9]*/In schema? line ?/g" -e "s/In indexes[0-9]* line [0-9]*/In indexes? line ?/g")
++ local -a mask_exprs
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' test_partition_idx.log_temp_diff
++ LC_ALL=C
++ sed -i -e 's/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g' -e 's/의[[:space:]]*결과,[[:space:]]*명령어[[:space:]]*라인[[:space:]]*[0-9][0-9]*/의 결과, 명령어 라인 ?/g' -e 's/��[[:space:]]*���,[[:space:]]*��ɾ�[[:space:]]*����[[:space:]]*[0-9][0-9]*/�� ���, ��ɾ� ���� ?/g' -e 's/In[\t ]*line[\t 0-9]*,[\t ]*column[\t 0-9]*/In      line    ?,      column  ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,[[:space:]]*열[[:space:]]*[0-9][0-9]*,/라인 ?, 열 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,[[:space:]]*��[[:space:]]*[0-9][0-9]*,/���� ?, �� ?,/g' -e 's/In the command from line[ 0-9]*/In the command from line ?/g' -e 's/라인[[:space:]]*[0-9][0-9]*,/라인 ?,/g' -e 's/����[[:space:]]*[0-9][0-9]*,/���� ?,/g' -e 's/Commit transaction at line[ 0-9]*/Commit transaction at line ?/g' -e 's/In schema[0-9]* line [0-9]*/In schema? line ?/g' -e 's/In indexes[0-9]* line [0-9]*/In indexes? line ?/g' test_partition_idx_debug.answer_temp_diff
++ diff test_partition_idx.log_temp_diff test_partition_idx_debug.answer_temp_diff -y
+
+CLASS STATISTICS						CLASS STATISTICS
+****************						****************
+ Class name: tbl Timestamp: [Timestamp has been erased]		 Class name: tbl Timestamp: [Timestamp has been erased]
+ Total pages in class heap: 10404				 Total pages in class heap: 10404
+ Total objects: 1000000						 Total objects: 1000000
+ Number of attributes: 8					 Number of attributes: 8
+ Attribute: col3 (integer)					 Attribute: col3 (integer)
+    Number of Distinct Values: 1				    Number of Distinct Values: 1
+    B+tree statistics:						    B+tree statistics:
+        Index: idx2 , BTID: { [BTID has been erased] }		        Index: idx2 , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+
+ Attribute: col2 (integer)					 Attribute: col2 (integer)
+    Number of Distinct Values: 50083				    Number of Distinct Values: 50083
+    B+tree statistics:						    B+tree statistics:
+        Index: idx3 , BTID: { [BTID has been erased] }		        Index: idx3 , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+
+ Attribute: col1 (integer)					 Attribute: col1 (integer)
+    Number of Distinct Values: 994976				    Number of Distinct Values: 994976
+    B+tree statistics:						    B+tree statistics:
+        Index: idx , BTID: { [BTID has been erased] }		        Index: idx , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+
+ Attribute: col8 (character varying)				 Attribute: col8 (character varying)
+    Number of Distinct Values: 100113				    Number of Distinct Values: 100113
+
+ Attribute: col7 (character varying)				 Attribute: col7 (character varying)
+    Number of Distinct Values: 10000			      |	    Number of Distinct Values: 9993
+
+ Attribute: col6 (character varying)				 Attribute: col6 (character varying)
+    Number of Distinct Values: 101				    Number of Distinct Values: 101
+
+ Attribute: col5 (numeric)					 Attribute: col5 (numeric)
+    Number of Distinct Values: 11				    Number of Distinct Values: 11
+
+ Attribute: col4 (character varying)				 Attribute: col4 (character varying)
+    Number of Distinct Values: 1001				    Number of Distinct Values: 1001
+
+
+
+
+CLASS STATISTICS						CLASS STATISTICS
+****************						****************
+ Class name: tbl Timestamp: [Timestamp has been erased]		 Class name: tbl Timestamp: [Timestamp has been erased]
+ Total pages in class heap: 10404				 Total pages in class heap: 10404
+ Total objects: 1000000						 Total objects: 1000000
+ Number of attributes: 8					 Number of attributes: 8
+ Attribute: col3 (integer)					 Attribute: col3 (integer)
+    Number of Distinct Values: 1				    Number of Distinct Values: 1
+    B+tree statistics:						    B+tree statistics:
+        Index: idx2 , BTID: { [BTID has been erased] }		        Index: idx2 , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+
+ Attribute: col2 (integer)					 Attribute: col2 (integer)
+    Number of Distinct Values: 50083				    Number of Distinct Values: 50083
+    B+tree statistics:						    B+tree statistics:
+        Index: idx3 , BTID: { [BTID has been erased] }		        Index: idx3 , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+
+ Attribute: col1 (integer)					 Attribute: col1 (integer)
+    Number of Distinct Values: 994976				    Number of Distinct Values: 994976
+    B+tree statistics:						    B+tree statistics:
+        Index: idx , BTID: { [BTID has been erased] }		        Index: idx , BTID: { [BTID has been erased] }
+        Cardinality: [Cardinality info has been erased]		        Cardinality: [Cardinality info has been erased]
+
+ Attribute: col8 (character varying)				 Attribute: col8 (character varying)
+    Number of Distinct Values: 100113				    Number of Distinct Values: 100113
+
+ Attribute: col7 (character varying)				 Attribute: col7 (character varying)
+    Number of Distinct Values: 10000			      |	    Number of Distinct Values: 9993
+
+ Attribute: col6 (character varying)				 Attribute: col6 (character varying)
+    Number of Distinct Values: 101				    Number of Distinct Values: 101
+
+ Attribute: col5 (numeric)					 Attribute: col5 (numeric)
+    Number of Distinct Values: 11				    Number of Distinct Values: 11
+
+ Attribute: col4 (character varying)				 Attribute: col4 (character varying)
+    Number of Distinct Values: 1001				    Number of Distinct Values: 1001
+
+
+
++ let 'answer_no = answer_no + 1'
++ run_query '
+--update statistics on all classes
+update statistics on all classes;
+'
++ csql -u dba db24409 -l -c '
+--update statistics on all classes
+update statistics on all classes;
+'
+Statistics updated successfully: 38 tables, 363 columns (61 skipped: histogram type not supported).
+Execute OK. (1.379867 sec) Committed. (0.001793 sec) 
++ call_info_stats tbl test_update_all.log
++ csql -u dba db24409
++ sed -i 's/Timestamp: [^"]*/Timestamp: [Timestamp has been erased]/g' test_update_all.log
++ sed -i 's/BTID: {[^}]*}/BTID: { [BTID has been erased] }/g' test_update_all.log
++ sed -i 's/Cardinality:.*/Cardinality: [Cardinality info has been erased]/g' test_update_all.log
++ run_query 'update statistics on all classes with fullscan;'
++ csql -u dba db24409 -l -c 'update statistics on all classes with fullscan;'
+Statistics updated successfully: 38 tables, 363 columns (61 skipped: histogram type not supported).
+Execute OK. (1.326991 sec) Committed. (0.001797 sec) 
++ call_info_stats tbl test_update_all.log
++ csql -u dba db24409
++ sed -i 's/Timestamp: [^"]*/Timestamp: [Timestamp has been erased]/g' test_update_all.log
++ sed -i 's/BTID: {[^}]*}/BTID: { [BTID has been erased] }/g' test_update_all.log
++ sed -i 's/Cardinality:.*/Cardinality: [Cardinality info has been erased]/g' test_update_all.log
+++ grep debug
+++ cubrid_rel
+++ wc -l
++ '[' 1 -eq 1 ']'
++ compare_result_between_files test_update_all.log test_update_all_debug.answer
++ cci_driver=
++ server=
++ '[' 2 -lt 2 ']'
++ '[' -f /home/CUBRID/qa.conf ']'
+++ get_best_compat_file test_update_all.log
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=test_update_all.log
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ ls -l 'test_update_all.log*_D*'
+++ grep -E '_D[0-9\.]+'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'test_update_all.log*_D*': No such file or directory
++++ wc -l
++++ cat listdrv
+++ '[' 0 -eq 0 ']'
+++ '[' -f test_update_all.log ']'
+++ newfilename=test_update_all.log
+++ echo test_update_all.log
+++ return 1
++ left=test_update_all.log
+++ get_best_compat_file test_update_all_debug.answer
+++ suffix_os=
+++ best_driver=
+++ best_server=
+++ fileName=test_update_all_debug.answer
+++ current_server=
+++ cci_driver=
+++ newfilename=
+++ '[' Linux = Windows_NT ']'
+++ '[' Linux = AIX ']'
+++ grep -E '_D[0-9\.]+'
+++ ls -l 'test_update_all_debug.answer*_D*'
+++ awk -F _D '{print $NF}'
+ls: cannot access 'test_update_all_debug.answer*_D*': No such file or directory
++++ cat listdrv
++++ wc -l
+++ '[' 0 -eq 0 ']'
+++ '[' -f test_update_all_debug.answer ']'
+++ newfilename=test_update_all_debug.answer
+++ echo test_update_all_debug.answer
+++ return 1
++ right=test_update_all_debug.answer
++ '[' test_update_all.log == '' ']'
++ '[' test_update_all_debug.answer == '' ']'
++ dos2unix test_update_all.log
+dos2unix: converting file test_update_all.log to Unix format...
++ dos2unix test_update_all_debug.answer
+dos2unix: converting file test_update_all_debug.answer to Unix format...
++ echo 'start to compare files: diff test_update_all.log test_update_all_debug.answer'
+start to compare files: diff test_update_all.log test_update_all_debug.answer
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ '[' '' = error ']'
++ '[' '' = sort ']'
++ diff_ignore_lineno test_update_all.log test_update_all_debug.answer -b
++ local f1=test_update_all.log
++ local f2=test_update_all_debug.answer
++ local op=-b
++ local tmp1=test_update_all.log_temp_diff
++ local tmp2=test_update_all_debug.answer_temp_diff
++ cp -f test_update_all.log test_update_all.log_temp_diff
++ cp -f test_update_all_debug.answer test_update_all_debug.answer_temp_diff
++ mask_exprs=(-e "s/Command in Line[[:space:]]*[0-9][0-9]*/Command in Line ?/g" -e 

@@ -1,0 +1,23 @@
+{
+  "id": "cbrd_27993",
+  "suite": "sql",
+  "bucket": "flaky",
+  "triage_stage": "analyze",
+  "path": "sql/_13_issues/_26_2h/cases/cbrd_27993.sql",
+  "verdict": "pr_caused",
+  "origin_issue": null,
+  "flaky_label": false,
+  "summary": "",
+  "draft_file": null,
+  "comment_file": null,
+  "existing_issue": null,
+  "failure_signature": "",
+  "relates_with": [],
+  "dup_candidates": [],
+  "proposed_commands": [],
+  "evidence": [
+    "triage-2026-12-24/evidence/cbrd_27993/"
+  ],
+  "notes": "자동 triage: PR 고유 실패로 판정. PR #7566(feature/package)의 run 51243714337 실패는 trace 답지를 고친 뒤(70efadd05) 같은 엔진의 run 51275285284에서 통과했다. draft PR #9465(CBRD-29312)의 run 51322077065 실패는 sql TC 166개가 함께 실패한 실행이고, 커밋을 추가한 뒤 run 51338114524에서 통과했다. 2026-12-10 실패는 실험용 커밋 749cf28b9d의 실행이다.",
+  "ref": "run:51322077065"
+}

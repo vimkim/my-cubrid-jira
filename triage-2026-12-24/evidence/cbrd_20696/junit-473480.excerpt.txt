@@ -1,0 +1,206 @@
+execution 473480 run 51243714337 shard 14 engine 1c747f1c791b5ee315ac2a6ece23a70bc3a5c6cf bad_in_shard 1
+shell/_06_issues/_17_1h/cbrd_20696/cases/cbrd_20696.sh
+Test failed
+
+EnvIdentify: EnvId=local[parallel-14]
+Hostname: cubrid-arc-586zc-runner-8jdzb-workflow
+cbrd_20696-1 : OK
+cbrd_20696-2 : OK
+cbrd_20696-3 : OK
+cbrd_20696-4 : NOK the database directory totals 151M on a debug build and on a release build, got 152M
+13:37:03----/home/cubrid-testcases-private-ex/shell/_06_issues/_17_1h/cbrd_20696/cases--- time=1
+============================= CONSOLE OUTPUT =============================
+++ begin_time=0
+++ end_time=0
+++ need_count_time=1
+++ cubrid_major=
+++ cubrid_minor=
+++ IGNORE_TEST_PERFORMANCE=
+++ '[' '!' -n en_US ']'
++++ get_os
+++++ uname
++++ osname=Linux
++++ case "$osname" in
++++ echo Linux
+++ export OS=Linux
+++ OS=Linux
+++ '[' Linux = Windows_NT ']'
+++ source /home/cubrid-testtools/CTP/shell/init_path/shell_utils.sh
++ init test
+++ date
++ echo '[INFO] TEST START (Wed Dec 23 13:37:02 KST 2026)'
+[INFO] TEST START (Wed Dec 23 13:37:02 KST 2026)
+++ pwd
++ cur_path=/home/cubrid-testcases-private-ex/shell/_06_issues/_17_1h/cbrd_20696/cases
++ cd /home/cubrid-testcases-private-ex/shell/_06_issues/_17_1h/cbrd_20696/cases
++ case_no=1
++ full_name=cbrd_20696.sh
++ answer_no=1
++ mode=test
++ '[' 1 -eq 1 ']'
+++ get_curr_second
++++ date +%s
+++ str=1798000622
+++ echo 1798000622
++ begin_time=1798000622
+++ date +%Y-%m-%d
++ date_str=2026-12-23
+++ date +%H:%M:%S
++ time_str=13:37:02
++ echo 13:37:02----/home/cubrid-testcases-private-ex/shell/_06_issues/_17_1h/cbrd_20696/cases---- test start
+/home/cubrid-testtools/CTP/shell/init_path/init.sh: line 768: /home/cubrid-testcases-private-ex/shell/_06_issues/_17_1h/cbrd_20696/cases/: Is a directory
++ '[' Linux = Windows_NT ']'
++ export REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
++ REAL_INIT_PATH=/home/cubrid-testtools/CTP/shell/init_path
+++ cubrid_rel
+++ grep 32bit
+++ wc -l
++ is_cubrid_32bits=0
++ '[' 0 == 1 ']'
++ CUBRID_BITS=64
++ export CUBRID_BITS
++ rm -rf /home/CUBRID/log/broker /home/CUBRID/log/manager /home/CUBRID/log/pl /home/CUBRID/log/server
++ '[' Linux = AIX ']'
++ objext=_objects
++ schext=_schema
++ idxext=_indexes
++ trgext=_trigger
++ PATH=/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ '[' Linux = Windows_NT ']'
++ CLASSPATH=/home/CUBRID/jdbc/cubrid_jdbc.jar:/home/cubrid-testtools/CTP/shell/init_path/commonforjdbc.jar:.
++ LD_LIBRARY_PATH=/home/cubrid-testtools/CTP/shell/init_path/commonforc/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:/home/CUBRID/lib:/home/CUBRID/cci/lib:
++ rm '/home/CUBRID/log/server/*.err'
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ chmod u+x /home/cubrid-testtools/CTP/shell/init_path/cubrid
++ PATH=/home/cubrid-testtools/CTP/shell/init_path:/usr/lib/jvm/java-1.8.0/bin:/home/cubrid-testtools/CTP/shell/init_path/../../bin:/home/cubrid-testtools/CTP/shell/init_path/../../common/script:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/home/CUBRID/bin:/usr/sbin:/home/CUBRID/bin:/usr/sbin:/home/cubrid-testtools/CTP/bin:/home/cubrid-testtools/CTP/common/script:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/root/bin
++ export PATH
++ export CLASSPATH
++ export LD_LIBRARY_PATH
++ export LIBRARY_PATH
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf SERVICE
+++ grep -iw ON
+++ grep -v grep
+++ wc -l
++ isAvailableServiceForBroker1=1
++ '[' 1 -ne 0 ']'
+++ ini.sh -s %BROKER1 /home/CUBRID/conf/cubrid_broker.conf BROKER_PORT
++ broker_port=13091
++ sed -i 's@<port>[0-9]*</port>@<port>13091</port>@g' /home/cubrid-testtools/CTP/shell/init_path/shell_config.xml
++ '[' test = test ']'
++ run_mode=1
+++ echo cbrd_20696
++ case_name=cbrd_20696
++ result_file=cbrd_20696.result
++ '[' -f cbrd_20696.tar ']'
++ '[' 1 -eq 1 ']'
++ '[' -f cbrd_20696.result ']'
++ rm cbrd_20696.result
++ touch cbrd_20696.result
++ export OS
++ set -x
++ rm -rf 'db20696*'
++ mkdir db20696
++ cd db20696
++ cubrid_createdb --db-volume-size=20m --log-volume-size=20M db20696
++ cd ..
++ grep -F 'Creating database with 128.0M size using locale en_US. The total amount of disk space needed is 168.0M.' a.txt
+Creating database with 128.0M size using locale en_US. The total amount of disk space needed is 168.0M.
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 1 : OK'
+----------------- 1 : OK
++ echo 'cbrd_20696-1 : OK'
++ let 'case_no = case_no + 1'
++ check_size db20696/db20696 128M 'the data volume is 128M'
+++ ls -lh db20696/db20696
+++ awk '{print $5}'
++ size=128M
++ '[' 128M == 128M ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 2 : OK'
+----------------- 2 : OK
++ echo 'cbrd_20696-2 : OK'
++ let 'case_no = case_no + 1'
++ check_size db20696/db20696_lgat 20M 'the active log is 20M'
+++ ls -lh db20696/db20696_lgat
+++ awk '{print $5}'
++ size=20M
++ '[' 20M == 20M ']'
++ write_ok
++ '[' -z '' ']'
++ echo '----------------- 3 : OK'
+----------------- 3 : OK
++ echo 'cbrd_20696-3 : OK'
++ let 'case_no = case_no + 1'
+++ cubrid_rel
+++ grep -c debug
++ debug_build=1
++ '[' 1 -eq 1 ']'
++ total_expected=151M
+++ ls -lh db20696
+++ grep '^total '
+++ awk '{print $2}'
++ total_size=152M
++ '[' 152M == 151M ']'
++ write_nok 'the database directory totals 151M on a debug build and on a release build, got 152M'
++ '[' -z 'the database directory totals 151M on a debug build and on a release build, got 152M' ']'
++ '[' -f 'the database directory totals 151M on a debug build and on a release build, got 152M' ']'
++ echo '----------------- 4 : NOK' the database directory totals 151M on a debug build and on a release build, got 152M
+----------------- 4 : NOK the database directory totals 151M on a debug build and on a release build, got 152M
++ echo 'cbrd_20696-4 : NOK' the database directory totals 151M on a debug build and on a release build, got 152M
++ let 'case_no = case_no + 1'
++ cubrid deletedb db20696
++ rm -rf db20696
++ rm -f a.txt
++ finish
++ rm -f 'userver.err.*'
++ rm -f 'uclient.err.*'
++ rm -f 'client.err.*'
++ rm -rf ./lob ./lobfile
++ cubrid service stop
+++ cubrid service is not running.
++ pkill cub
++ '[' 1 -eq 1 ']'
++ count_time
+++ get_curr_second
++++ date +%s
+++ str=1798000623
+++ echo 1798000623
++ end_time=1798000623
++ duration=1
+++ date +%Y-%m-%d
++ date_str=2026-12-23
+++ date +%H:%M:%S
++ time_str=13:37:03
++ echo 13:37:03----/home/cubrid-testcases-private-ex/shell/_06_issues/_17_1h/cbrd_20696/cases--- time=1
++ '[' 1 -gt 7200 ']'
++ '[' 1 -gt 3600 ']'
++ '[' 1 -gt 1800 ']'
++ '[' 1 -gt 600 ']'
++ release_broker_sharedmemory
++ '[' Linux == Linux -o Linux == AIX ']'
+++ ipcs
+++ grep root
+++ awk '{print $2}'
++ broker_sid=
++ '[' -n '' ']'
++ delete_ini
++ '[' Linux = Windows_NT ']'
++ cp /home/CUBRID/conf/cubrid.conf.org /home/CUBRID/conf/cubrid.conf
+cp: cannot stat '/home/CUBRID/conf/cubrid.conf.org': No such file or directory
++ restore_all_conf
++ restore_db_conf
++ '[' -f /home/CUBRID/conf/cubrid.conf.org ']'
++ restore_broker_conf
++ '[' -f /home/CUBRID/conf/cubrid_broker.conf.org ']'
++ restore_gateway_conf
++ '[' -f /home/CUBRID/conf/cubrid_gateway.conf.org ']'
++ restore_ha_conf
++ '[' -f /home/CUBRID/conf/cubrid_ha.conf.org ']'
+++ date
++ echo '[INFO] TEST STOP (Wed Dec 23 13:37:03 KST 2026)'
+[INFO] TEST STOP (Wed Dec 23 13:37:03 KST 2026)
+

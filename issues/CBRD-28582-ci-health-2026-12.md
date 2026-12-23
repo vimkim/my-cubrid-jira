@@ -94,7 +94,7 @@
 | CBRD-29187 | flaky | 경계 | `cbrd_25817.sh` | `cub_pl`을 `kill -9`로 끄고 고정 2초 뒤 보낸 `call session_test_1();`의 `Result`가 20초 안에 나오지 않는다(2회, 같은 엔진에서 통과·실패 혼재 2건). 실패 시 csql 출력이 지워져 재시작 전 호출 오류인지 응답 지연인지 미확인 |
 | CBRD-29211 | flaky | 경계 | `cbrd_28802.sh` | 판정 3에서 serial `z0`와 `z1k`의 `RVHF_SERIAL_UPDATE_PARTIAL` 최대 redo 길이가 16/24바이트로 엇갈려 NOK가 된다(2026-12-16 TC 추가 뒤 9회, PR 6개와 develop 수동 실행 1회, 양방향). 로그 구간에 다른 레코드가 들어온 TC 문제인지 같은 쓰기의 부분 redo 길이가 달라지는 엔진 동작인지 미확인 |
 
-## 검증팀 요청 이슈 (CUBRIDQA 9건)
+## 검증팀 요청 이슈 (CUBRIDQA 10건)
 
 TC 결함이 분명한 건을 `CUBRIDQA` `Task`로 등록하고 이 이슈와 `Relates`로 연결했다(2026-12-10 합의 이후 독립 이슈 방식).
 
@@ -109,6 +109,7 @@ TC 결함이 분명한 건을 `CUBRIDQA` `Task`로 등록하고 이 이슈와 `R
 | CUBRIDQA-1822 | flaky | TC 결함 | `cbrd_27509.sql` | Case 10이 `ORDER BY` 없는 `LIMIT 1`의 결과를 처음 넣은 행으로 고정했다(2026-12-22 TC 추가 후 8회 실패 / 92회 통과, PR 7개, PR #9406은 같은 엔진·TC에서 통과·실패 혼재) |
 | CUBRIDQA-1823 | flaky | TC 결함 | `cbrd_27019.sh` | 시나리오 2에서 값 추출 중에 끝난 `ALTER SERIAL`이 3회에 그쳐 하한 4회에 못 미친다(2026-12-08 이후 2회 실패 / 1,360회 통과). 값의 중복·누락 검사는 모두 통과 |
 | CUBRIDQA-1824 | flaky | TC 결함 | `cbrd_29180.sh` | 강제 종료한 `cub_server`가 `csql -S` 시작 전에 볼륨 잠금을 놓으면 "bug path not reached" NOK를 낸다(2026-12-22 TC 추가 후 2회 실패 / 17회 통과). 복구·checkdb 검사는 모두 통과 |
+| CUBRIDQA-1825 | flaky | TC 결함 | `width_bucket_numeric_err.sql` | `ORDER BY` 없는 63~84줄 `SELECT`들이 heap scan 순서 변동으로 19·20번째 행 또는 15번째 행 순서가 뒤바뀌어 간헐 실패한다(PR #9305 동일 head에서 1실패·1통과, 누적 2실패 / 4,272통과 및 `test_sql_by_cci` PR #8837 사례) |
 
 ## 기존 이슈로 대응 중인 TC (38건)
 
